@@ -1429,18 +1429,18 @@ def _v5_process_berth(berth, grid, dates, crops):
                 start_m=sp["start_m"], end_m=sp["end_m"], max_resid_db=sp["max_resid_db"]))
         used = set()
         for h in hulls:
+            if h["len_m"] < V5_LOAD_MIN_M:
+                continue        # <200 m spots take no part in matching
             best, bd = None, V5_MATCH_M
             for j, q in enumerate(prev):
                 if q["side"] == h["side"] and j not in used and abs(q["pos_m"] - h["pos_m"]) < bd:
                     best, bd = j, abs(q["pos_m"] - h["pos_m"])
             if best is not None:
                 used.add(best)
-                h["visit_id"] = prev[best]["visit_id"] if h["len_m"] >= V5_LOAD_MIN_M else ""
+                h["visit_id"] = prev[best]["visit_id"]
             else:
                 h["arrived"] = True
-                if h["len_m"] >= V5_LOAD_MIN_M:
-                    h["new_load"] = True
-            if h["len_m"] >= V5_LOAD_MIN_M and not h["visit_id"]:
+                h["new_load"] = True
                 visit_seq += 1
                 h["visit_id"] = f"{berth[:2]}{visit_seq:04d}"
         rec["hulls"] = hulls
@@ -1448,7 +1448,7 @@ def _v5_process_berth(berth, grid, dates, crops):
                                 **{"class": q["class"]}, visit_id=q["visit_id"])
                            for j, q in enumerate(prev)
                            if j not in used and q["len_m"] >= V5_LOAD_MIN_M]
-        prev = hulls
+        prev = [h for h in hulls if h["len_m"] >= V5_LOAD_MIN_M]
     return recs
 
 

@@ -298,6 +298,18 @@ def coreg(db, ref):
         return None, sh          # status "BAD_COREG"
     return ndimage.shift(db, sh, order=1, mode="nearest"), sh
 
+V5_SPLIT_M = 450
+
+def _split_run(ii, prof):
+    """Cut a run of bins longer than V5_SPLIT_M at the profile minimum inside its
+    middle 60 %; repeat on both parts until every part is <= V5_SPLIT_M."""
+    if len(ii) * 10 <= V5_SPLIT_M:
+        return [ii]
+    n = len(ii)
+    lo, hi = int(np.ceil(0.2 * n)), int(np.floor(0.8 * n))
+    m = lo + int(np.argmin(prof[ii[lo:hi + 1]]))
+    return _split_run(ii[:m], prof) + _split_run(ii[m + 1:], prof)
+
 def detect_ships(db, bg, along, dist, side, L):
     """Returns (ships, r, profs). r: median-filtered residual with, inside each side's
     band, that band's own median (same pass) subtracted. profs: {side: (prof, bins)}."""
@@ -318,11 +330,11 @@ def detect_ships(db, bg, along, dist, side, L):
         on = ndimage.binary_closing(prof > V5_THR_DB, structure=np.ones(6))
         lab, n = ndimage.label(on)
         for k in range(1, n + 1):
-            ii = np.where(lab == k)[0]
-            len_m = (ii[-1] - ii[0] + 1) * 10
-            if len_m >= V5_MIN_LEN:
-                out.append(dict(side=s, start_m=float(bins[ii[0]]), end_m=float(bins[ii[-1]] + 10),
-                                len_m=len_m, max_resid_db=round(float(prof[ii].max()), 1)))
+            for ii in _split_run(np.where(lab == k)[0], prof):
+                len_m = (ii[-1] - ii[0] + 1) * 10
+                if len_m >= V5_MIN_LEN:
+                    out.append(dict(side=s, start_m=float(bins[ii[0]]), end_m=float(bins[ii[-1]] + 10),
+                                    len_m=len_m, max_resid_db=round(float(prof[ii].max()), 1)))
     return out, r, profs
 
 def v5_class(len_m):
