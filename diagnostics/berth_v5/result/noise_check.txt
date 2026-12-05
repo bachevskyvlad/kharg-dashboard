@@ -1,0 +1,3 @@
+sea_island: n=103 passes | band median(resid vs P20): median=2.9 dB [p10 -0.6, p90 5.5] | band p80(resid): median=5.5 dB | bias P20 vs median-bg: 0.2 dB
+east_t_head: n=105 passes | band median(resid vs P20): median=2.4 dB [p10 0.5, p90 4.8] | band p80(resid): median=4.3 dB | bias P20 vs median-bg: -0.0 dB
+southeast_pier: n=106 passes | band median(resid vs P20): median=2.3 dB [p10 0.6, p90 4.6] | band p80(resid): median=4.7 dB | bias P20 vs median-bg: -0.1 dB
