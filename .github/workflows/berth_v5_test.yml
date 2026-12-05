@@ -6,13 +6,14 @@ name: Berth v5 — run (manual)
 #   selfcheck   prove incremental == full on the same dates (writes nothing to data/)
 #   db_backup   read-only dump of the live berth_occupancy table → diagnostics/berth_v5/backup/*.csv
 #   db_dryrun   read-only summary of what v5 would write → diagnostics/berth_v5/db_dryrun.md
-# No mode writes to a database table. Table writes: scripts/berth_v5_db.py write (needs go from K).
+#   db_write    upsert v5 rows and delete rows v5 does not produce (go from K, 2026-12-05)
+# Only db_write touches the table (go from K 2026-12-05: backup CSV and dry-run are committed).
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "full | incremental | selfcheck | db_backup | db_dryrun"
+        description: "full | incremental | selfcheck | db_backup | db_dryrun | db_write"
         required: true
         default: "selfcheck"
       date_from:
@@ -84,6 +85,7 @@ jobs:
                 --out /tmp/berth_v5_selfcheck/part.json ;;
             db_backup)  python scripts/berth_v5_db.py backup ;;
             db_dryrun)  python scripts/berth_v5_db.py dryrun ;;
+            db_write)   python scripts/berth_v5_db.py write --purge-legacy --go-from-K ;;
             *) echo "unknown mode $MODE"; exit 1 ;;
           esac
 
