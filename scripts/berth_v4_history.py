@@ -1293,6 +1293,7 @@ V5_DIR        = ROOT / "diagnostics" / "berth_v5"
 V5_CACHE      = V5_DIR / "cache"
 V5_JSON       = ROOT / "data" / "berth_occupancy_v5_test.json"
 V5_CSV        = V5_DIR / "passes.csv"
+V5_PROFILES   = V5_DIR / "profiles.npz"
 V5_REF_N      = 15      # first N cached crops → reference image (median)
 V5_BG_N       = 30      # background: last N valid passes before the date
 V5_BG_MIN     = 10      # fewer valid prior passes than this → status NO_BG
@@ -1383,7 +1384,7 @@ def _v5_load_crops(dates, grids, cfg):
 
 def _v5_process_berth(berth, grid, dates, crops):
     """Chronological detection for one berth. Returns {date: record}."""
-    from berth_detect_core import coreg, detect_ships, v5_class, v5_point_lonlat
+    from berth_detect_core import coreg, detect_ships, v5_class, v5_point_lonlat, V5_THR_DB
     valid = [d for d in dates if crops[d] is not None]
     recs = {}
     if not valid:
@@ -1406,13 +1407,14 @@ def _v5_process_berth(berth, grid, dates, crops):
         if len(hist) < V5_BG_MIN:
             rec["status"] = "NO_BG"; hist.append(al); continue
         bg = np.percentile(np.stack(hist), 20, axis=0)
-        ships, resid = detect_ships(al, bg, grid["along"], grid["dist"], grid["side"], grid["L"])
+        ships, resid, profs = detect_ships(al, bg, grid["along"], grid["dist"], grid["side"], grid["L"])
+        rec["profiles"] = profs
         hist.append(al)
         hulls = []
         for sp in ships:
             m = ((grid["side"] == sp["side"]) & (grid["dist"] >= 15) & (grid["dist"] <= 115) &
                  (grid["along"] >= sp["start_m"]) & (grid["along"] < sp["end_m"]) &
-                 (resid > 4.0))
+                 (resid > V5_THR_DB))
             dd = grid["dist"][m] if m.any() else np.array([65.0])
             perp = float(np.median(dd))
             width = float(max(dd.max() - dd.min(), 10.0))
@@ -1456,7 +1458,7 @@ def run_v5(date_from, cache_from, dates_file):
     dates = sorted({d for d in all_dates if cache_from <= d <= today})
     print(f"v5 test: {len(dates)} dates {dates[0]} → {dates[-1]} (cache from {cache_from}, "
           f"output from {date_from}); dates source: {dates_file}")
-    from berth_detect_core import v5_grid
+    from berth_detect_core import v5_grid, V5_THR_DB as V5_THR_DB_
     grids = {b: v5_grid(b) for b in BERTH_COORDS}
     for b, g in grids.items():
         print(f"  {b}: grid {g['h']}x{g['w']} px, L={g['L']:.0f} m")
@@ -1494,6 +1496,14 @@ def run_v5(date_from, cache_from, dates_file):
                     end_m=top["end_m"] if top else "", max_resid_db=top["max_resid_db"] if top else ""))
         passes.append(pe)
 
+    prof_arrays = {}
+    for d in out_dates:
+        for b in berths:
+            for sd, (prof, bins) in res[b][d].get("profiles", {}).items():
+                k = f"{d}__{b}__{sd:+d}"
+                prof_arrays[k + "__prof"] = prof.astype(np.float32)
+                prof_arrays[k + "__bins"] = bins.astype(np.float32)
+
     visits = {}
     for d, b, h in hull_log:
         if not h["visit_id"]:
@@ -1528,7 +1538,7 @@ def run_v5(date_from, cache_from, dates_file):
                    "residual profile). Not production data.",
            "berths": berths, "passes": passes, "loadings": loadings, "visits": visits,
            "metrics": metrics,
-           "params": dict(thr_db=4.0, min_len_m=120, load_min_len_m=V5_LOAD_MIN_M,
+           "params": dict(thr_db=V5_THR_DB_, min_len_m=120, load_min_len_m=V5_LOAD_MIN_M,
                           match_m=V5_MATCH_M, ref_n=V5_REF_N, bg_n=V5_BG_N, bg_min=V5_BG_MIN,
                           max_nan=V5_MAX_NAN, orbits=V5_ORBITS,
                           dates_source=str(dates_file), date_from=date_from, cache_from=cache_from)}
@@ -1539,7 +1549,9 @@ def run_v5(date_from, cache_from, dates_file):
         w = csv.DictWriter(f, fieldnames=["date", "berth", "side", "status", "shift_px", "n_ships",
                                           "len_m", "start_m", "end_m", "max_resid_db"])
         w.writeheader(); w.writerows(csv_rows)
+    np.savez_compressed(V5_PROFILES, **prof_arrays)
     from collections import Counter
+    print(f"Saved {V5_PROFILES} ({len(prof_arrays) // 2} profiles)")
     print(f"Saved {V5_JSON} ({len(passes)} passes, {len(loadings)} loadings, {len(visits)} visits)")
     print(f"Saved {V5_CSV} ({len(csv_rows)} rows)")
     for b in berths:

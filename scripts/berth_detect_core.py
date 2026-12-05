@@ -230,7 +230,7 @@ def find_blobs(ratio_arr, water_mask, axis_uvec, merge_gap_m, min_len_m,
 
 UTM_EPSG   = 32639
 V5_PAD_M   = 300
-V5_THR_DB  = 4.0
+V5_THR_DB  = 6.0
 V5_MIN_LEN = 120
 
 def _utm_transformers():
@@ -299,17 +299,22 @@ def coreg(db, ref):
     return ndimage.shift(db, sh, order=1, mode="nearest"), sh
 
 def detect_ships(db, bg, along, dist, side, L):
+    """Returns (ships, r, profs). r: median-filtered residual with, inside each side's
+    band, that band's own median (same pass) subtracted. profs: {side: (prof, bins)}."""
     r = ndimage.median_filter(db - bg, 3)
     bins = np.arange(-300, L + 310, 10)
     out = []
+    profs = {}
     for s in (1, -1):
         band = (side == s) & (dist >= 15) & (dist <= 115)
+        r[band] = r[band] - np.median(r[band])
         idx = np.digitize(along[band], bins) - 1
         vals = r[band]
         prof = np.full(len(bins), -99.0)
         for i in np.unique(idx):
             if 0 <= i < len(bins):
                 prof[i] = np.percentile(vals[idx == i], 80)
+        profs[s] = (prof, bins)
         on = ndimage.binary_closing(prof > V5_THR_DB, structure=np.ones(6))
         lab, n = ndimage.label(on)
         for k in range(1, n + 1):
@@ -318,7 +323,7 @@ def detect_ships(db, bg, along, dist, side, L):
             if len_m >= V5_MIN_LEN:
                 out.append(dict(side=s, start_m=float(bins[ii[0]]), end_m=float(bins[ii[-1]] + 10),
                                 len_m=len_m, max_resid_db=round(float(prof[ii].max()), 1)))
-    return out, r
+    return out, r, profs
 
 def v5_class(len_m):
     if len_m >= 300: return "VLCC"
