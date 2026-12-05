@@ -370,15 +370,25 @@ def render_panel(sar_arr, ships_to_draw, departed_ships, counts, date_str):
 
     s = scale  # pixel scale factor
 
+    # Minimum box half-sizes in OUTPUT pixels (after scale)
+    MIN_HALF_W = 18   # ≥ 36px wide in 1200px output
+    MIN_HALF_H = 40   # ≥ 80px tall
+
+    def scaled_bbox(lat, lon, length_m):
+        bbox = ship_bbox_px(float(lat), float(lon), int(length_m or 100), sar_arr.shape)
+        cx = int((bbox[0] + bbox[2]) / 2 * s)
+        cy = int((bbox[1] + bbox[3]) / 2 * s)
+        hw = max(int((bbox[2] - bbox[0]) / 2 * s), MIN_HALF_W)
+        hh = max(int((bbox[3] - bbox[1]) / 2 * s), MIN_HALF_H)
+        return (cx - hw, cy - hh, cx + hw, cy + hh)
+
     # Draw departed ships (dashed, on previous panel)
     for ship in departed_ships:
         cls = classify(ship.get('length_m', 0))
         if cls == 'small':
             continue
         color = hex_rgba(CLASS_COLORS[cls], 180)
-        bbox = ship_bbox_px(float(ship['lat']), float(ship['lon']),
-                            int(ship.get('length_m') or 100), sar_arr.shape)
-        bbox_s = (int(bbox[0]*s), int(bbox[1]*s), int(bbox[2]*s), int(bbox[3]*s))
+        bbox_s = scaled_bbox(ship['lat'], ship['lon'], ship.get('length_m', 100))
         draw_dashed_rect(draw, bbox_s, color, width=2)
         label = f'{CLASS_LABELS[cls]} · left'
         draw_label_bg(draw, (bbox_s[0], max(0, bbox_s[1] - LABEL_FONT_SIZE - 4)),
@@ -392,9 +402,8 @@ def render_panel(sar_arr, ships_to_draw, departed_ships, counts, date_str):
             continue
         color  = hex_rgba(CLASS_COLORS[cls], 220)
         colorw = hex_rgba(CLASS_COLORS[cls], 255)
-        bbox = ship_bbox_px(lat, lon, int(ship.get('length_m') or 100), sar_arr.shape)
-        bbox_s = (int(bbox[0]*s), int(bbox[1]*s), int(bbox[2]*s), int(bbox[3]*s))
-        draw.rectangle(bbox_s, outline=colorw, width=2)
+        bbox_s = scaled_bbox(lat, lon, ship.get('length_m', 100))
+        draw.rectangle(bbox_s, outline=colorw, width=3)
         since = ship.get('since_label')
         label = f'{CLASS_LABELS[cls]} · {since}' if since else f'{CLASS_LABELS[cls]} · new'
         draw_label_bg(draw, (bbox_s[0], max(0, bbox_s[1] - LABEL_FONT_SIZE - 4)),

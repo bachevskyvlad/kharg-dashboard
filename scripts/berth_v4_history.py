@@ -76,12 +76,60 @@ AOI_BBOX_LST = [50.26, 29.17, 50.40, 29.31]
 
 # ── Catalog & fetch (Planetary Computer) ──────────────────────────────────────
 
+def _discover_orbit35_from_db(date_from, date_to):
+    """Query anchorage_daily for orbit-35 dates and fetch their PC STAC items.
+
+    anchorage_daily uses CDSE for discovery so it always has the latest dates.
+    This avoids PC STAC catalog lag that leaves berths stale.
+    """
+    import urllib.request as _ureq
+    supa_url = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    supa_key = os.environ.get("SUPABASE_KEY") or os.environ.get("SUPABASE_SERVICE_KEY") or ""
+    if not (supa_url and supa_key):
+        return []
+    try:
+        url = (f"{supa_url}/rest/v1/anchorage_daily"
+               f"?select=date&date=gte.{date_from}&date=lte.{date_to}&order=date.asc")
+        req = _ureq.Request(url, headers={"apikey": supa_key,
+                                           "Authorization": f"Bearer {supa_key}"})
+        with _ureq.urlopen(req, timeout=30) as resp:
+            rows = json.loads(resp.read())
+    except Exception as exc:
+        print(f"  DB orbit-35 lookup failed: {exc}")
+        return []
+    dates = sorted({r["date"] for r in rows if r.get("date")})
+    if not dates:
+        return []
+    print(f"  orbit-35 dates from anchorage_daily: {len(dates)} ({dates[0]} → {dates[-1]})")
+    from berth_pc_fetch import find_item_pc
+    entries = []
+    for d in dates:
+        try:
+            item = find_item_pc(d, 35, AOI_BBOX_LST)
+            if item:
+                dt_raw = item.datetime.strftime("%Y-%m-%dT%H:%M:%SZ") if item.datetime else ""
+                entries.append({"date_str": d, "orbit": 35, "item": item,
+                                 "dt_raw": dt_raw, "scene_dt": dt_raw})
+        except Exception as exc:
+            print(f"  PC fetch for {d} orbit-35 failed: {exc}")
+    return entries
+
+
 def discover_dates(date_from, date_to):
     print(f"Discovering S1 catalog {date_from} → {date_to} (Planetary Computer) ...")
     entries = discover_dates_pc(date_from, date_to, AOI_BBOX_LST, orbits=tuple(ORBITS))
-    # rename 'item' → keep as-is; add 'scene_dt' alias for compatibility
     for e in entries:
         e["scene_dt"] = e["dt_raw"]
+
+    # If PC STAC returned 0 orbit-35 results, fall back to anchorage_daily (CDSE-sourced)
+    pc_orbits = {e["orbit"] for e in entries}
+    if 35 not in pc_orbits:
+        print("  PC STAC: no orbit-35 results — supplementing from anchorage_daily ...")
+        db_entries = _discover_orbit35_from_db(date_from, date_to)
+        # merge: DB entries take precedence for orbit-35; keep PC entries for other orbits
+        pc_non35 = [e for e in entries if e["orbit"] != 35]
+        entries = sorted(db_entries + pc_non35, key=lambda x: (x["date_str"], x["orbit"]))
+
     print(f"  unique (date, orbit) pairs: {len(entries)}")
     return entries
 
