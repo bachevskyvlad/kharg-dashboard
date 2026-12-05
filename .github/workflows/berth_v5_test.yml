@@ -23,6 +23,10 @@ on:
         description: "First date used for the reference/background history"
         required: false
         default: "2023-07-01"
+      use_actions_cache:
+        description: "true | false — false proves every crop comes from the Storage cache"
+        required: false
+        default: "true"
 
 concurrency:
   group: berth-v5-run
@@ -48,6 +52,7 @@ jobs:
         run: pip install sentinelhub scipy numpy scikit-image shapely pyproj requests --quiet
 
       - name: Restore legacy crop cache (one-time migration into the store)
+        if: inputs.use_actions_cache != 'false'
         uses: actions/cache/restore@v4
         with:
           path: diagnostics/berth_v5/cache
