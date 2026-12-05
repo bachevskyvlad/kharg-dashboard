@@ -13,7 +13,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2025-01-19,southeast_pier,-1,OK,0.0,0,,,,
 2025-01-31,sea_island,1,OK,0.2,0,,,,
 2025-01-31,sea_island,-1,OK,0.2,0,,,,
-2025-01-31,east_t_head,1,OK,0.22,1,750.0,1080.0,1830.0,25.4
+2025-01-31,east_t_head,1,OK,0.22,2,390.0,1440.0,1830.0,25.4
 2025-01-31,east_t_head,-1,OK,0.22,1,200.0,1550.0,1750.0,14.2
 2025-01-31,southeast_pier,1,OK,0.14,0,,,,
 2025-01-31,southeast_pier,-1,OK,0.14,0,,,,
@@ -55,7 +55,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2025-04-13,southeast_pier,-1,OK,0.1,0,,,,
 2025-04-25,sea_island,1,OK,0.3,0,,,,
 2025-04-25,sea_island,-1,OK,0.3,1,170.0,190.0,360.0,8.3
-2025-04-25,east_t_head,1,OK,0.22,2,480.0,1440.0,1920.0,34.3
+2025-04-25,east_t_head,1,OK,0.22,2,380.0,1440.0,1820.0,34.3
 2025-04-25,east_t_head,-1,OK,0.22,0,,,,
 2025-04-25,southeast_pier,1,OK,0.0,0,,,,
 2025-04-25,southeast_pier,-1,OK,0.0,0,,,,
@@ -85,7 +85,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2025-06-12,southeast_pier,-1,OK,0.22,0,,,,
 2025-06-24,sea_island,1,OK,0.22,0,,,,
 2025-06-24,sea_island,-1,OK,0.22,1,390.0,90.0,480.0,25.7
-2025-06-24,east_t_head,1,OK,0.1,1,790.0,1070.0,1860.0,28.1
+2025-06-24,east_t_head,1,OK,0.1,2,400.0,1460.0,1860.0,27.5
 2025-06-24,east_t_head,-1,OK,0.1,0,,,,
 2025-06-24,southeast_pier,1,OK,0.0,0,,,,
 2025-06-24,southeast_pier,-1,OK,0.0,0,,,,
@@ -145,19 +145,19 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2025-09-04,southeast_pier,-1,OK,0.1,0,,,,
 2025-09-10,sea_island,1,OK,0.1,0,,,,
 2025-09-10,sea_island,-1,OK,0.1,0,,,,
-2025-09-10,east_t_head,1,OK,0.14,1,720.0,1080.0,1800.0,28.3
+2025-09-10,east_t_head,1,OK,0.14,2,360.0,1080.0,1440.0,24.7
 2025-09-10,east_t_head,-1,OK,0.14,0,,,,
 2025-09-10,southeast_pier,1,OK,0.0,1,120.0,300.0,420.0,23.1
 2025-09-10,southeast_pier,-1,OK,0.0,0,,,,
 2025-09-16,sea_island,1,OK,0.61,0,,,,
 2025-09-16,sea_island,-1,OK,0.61,1,400.0,620.0,1020.0,27.9
-2025-09-16,east_t_head,1,OK,0.5,1,850.0,1070.0,1920.0,40.9
+2025-09-16,east_t_head,1,OK,0.5,2,380.0,1440.0,1820.0,40.9
 2025-09-16,east_t_head,-1,OK,0.5,0,,,,
 2025-09-16,southeast_pier,1,OK,0.1,1,210.0,0.0,210.0,28.1
 2025-09-16,southeast_pier,-1,OK,0.1,0,,,,
 2025-09-22,sea_island,1,OK,0.3,0,,,,
 2025-09-22,sea_island,-1,OK,0.3,1,360.0,90.0,450.0,22.9
-2025-09-22,east_t_head,1,OK,0.2,1,770.0,1060.0,1830.0,26.2
+2025-09-22,east_t_head,1,OK,0.2,2,390.0,1060.0,1450.0,21.7
 2025-09-22,east_t_head,-1,OK,0.2,1,240.0,1530.0,1770.0,10.9
 2025-09-22,southeast_pier,1,OK,0.0,0,,,,
 2025-09-22,southeast_pier,-1,OK,0.0,0,,,,
@@ -175,7 +175,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2025-10-04,southeast_pier,-1,OK,0.14,0,,,,
 2025-10-10,sea_island,1,OK,0.3,0,,,,
 2025-10-10,sea_island,-1,OK,0.3,2,360.0,650.0,1010.0,18.2
-2025-10-10,east_t_head,1,OK,0.22,1,740.0,1080.0,1820.0,30.7
+2025-10-10,east_t_head,1,OK,0.22,2,370.0,1450.0,1820.0,29.7
 2025-10-10,east_t_head,-1,OK,0.22,0,,,,
 2025-10-10,southeast_pier,1,OK,0.2,0,,,,
 2025-10-10,southeast_pier,-1,OK,0.2,0,,,,
@@ -217,7 +217,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2025-11-15,southeast_pier,-1,OK,0.1,0,,,,
 2025-11-21,sea_island,1,OK,0.32,0,,,,
 2025-11-21,sea_island,-1,OK,0.32,0,,,,
-2025-11-21,east_t_head,1,OK,0.14,1,740.0,1080.0,1820.0,29.0
+2025-11-21,east_t_head,1,OK,0.14,2,370.0,1450.0,1820.0,29.0
 2025-11-21,east_t_head,-1,OK,0.14,0,,,,
 2025-11-21,southeast_pier,1,OK,0.1,0,,,,
 2025-11-21,southeast_pier,-1,OK,0.1,0,,,,
@@ -325,7 +325,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2026-03-09,southeast_pier,-1,OK,0.1,0,,,,
 2026-03-15,sea_island,1,OK,0.1,0,,,,
 2026-03-15,sea_island,-1,OK,0.1,0,,,,
-2026-03-15,east_t_head,1,OK,0.41,1,750.0,1110.0,1860.0,30.8
+2026-03-15,east_t_head,1,OK,0.41,2,430.0,1430.0,1860.0,30.8
 2026-03-15,east_t_head,-1,OK,0.41,1,260.0,1510.0,1770.0,17.5
 2026-03-15,southeast_pier,1,OK,0.1,0,,,,
 2026-03-15,southeast_pier,-1,OK,0.1,0,,,,
@@ -451,7 +451,7 @@ date,berth,side,status,shift_px,n_ships,len_m,start_m,end_m,max_resid_db
 2026-07-02,southeast_pier,-1,OK,0.2,0,,,,
 2026-07-08,sea_island,1,OK,0.0,0,,,,
 2026-07-08,sea_island,-1,OK,0.0,1,390.0,620.0,1010.0,22.0
-2026-07-08,east_t_head,1,OK,0.22,1,750.0,1070.0,1820.0,27.0
+2026-07-08,east_t_head,1,OK,0.22,2,370.0,1070.0,1440.0,27.0
 2026-07-08,east_t_head,-1,OK,0.22,0,,,,
 2026-07-08,southeast_pier,1,OK,0.1,0,,,,
 2026-07-08,southeast_pier,-1,OK,0.1,0,,,,
