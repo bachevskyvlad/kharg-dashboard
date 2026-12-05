@@ -70,7 +70,9 @@ def _last_date_berths():
             try:
                 with open(path) as f:
                     data = json.load(f)
-                passes = data.get("passes") or []
+                # v5 files carry a status per pass; a NO_DATA / BAD_COREG pass is not fresh data
+                passes = [p for p in (data.get("passes") or [])
+                          if p.get("status", "OK") not in ("NO_DATA", "BAD_COREG")]
                 if passes:
                     return max(p.get("date", "") for p in passes if p.get("date"))
             except Exception as e:

@@ -1,19 +1,31 @@
-name: Berth v5 — test run (manual)
+name: Berth v5 — run (manual)
+
+# Manual only. Modes:
+#   full        whole history → data/berth_occupancy.json (+ passes.csv, profiles.npz); fills the crop store
+#   incremental extend the existing data/berth_occupancy.json with new dates
+#   selfcheck   prove incremental == full on the same dates (writes nothing to data/)
+#   db_backup   read-only dump of the live berth_occupancy table → diagnostics/berth_v5/backup/*.csv
+#   db_dryrun   read-only summary of what v5 would write → diagnostics/berth_v5/db_dryrun.md
+# No mode writes to a database table. Table writes: scripts/berth_v5_db.py write (needs go from K).
 
 on:
   workflow_dispatch:
     inputs:
+      mode:
+        description: "full | incremental | selfcheck | db_backup | db_dryrun"
+        required: true
+        default: "selfcheck"
       date_from:
         description: "Output window start"
         required: false
-        default: "2025-01-01"
+        default: "2024-01-01"
       cache_from:
-        description: "First date fetched into the crop cache (background history)"
+        description: "First date used for the reference/background history"
         required: false
-        default: "2024-07-01"
+        default: "2023-07-01"
 
 concurrency:
-  group: berth-v5-test
+  group: berth-v5-run
   cancel-in-progress: false
 
 permissions:
@@ -26,54 +38,60 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          pip install sentinelhub scipy numpy scikit-image shapely pyproj rasterio \
-            pystac-client planetary-computer requests --quiet
+        run: pip install sentinelhub scipy numpy scikit-image shapely pyproj requests --quiet
 
-      - name: Restore crop cache
-        uses: actions/cache@v4
+      - name: Restore legacy crop cache (one-time migration into the store)
+        uses: actions/cache/restore@v4
         with:
           path: diagnostics/berth_v5/cache
           key: berth-v5-cache-${{ github.run_id }}
           restore-keys: berth-v5-cache-
 
-      - name: Berth v5 test (CDSE) — no DB writes, no deploy
+      - name: Run
         env:
-          CLIENT_ID:     ${{ secrets.CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+          CLIENT_ID:            ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET:        ${{ secrets.CLIENT_SECRET }}
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY:         ${{ secrets.SUPABASE_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
-          python scripts/berth_v4_history.py --v5-test \
-            --from "${{ inputs.date_from }}" --cache-from "${{ inputs.cache_from }}"
+          set -e
+          MODE="${{ inputs.mode }}"
+          FROM="${{ inputs.date_from }}"
+          CF="${{ inputs.cache_from }}"
+          R=diagnostics/berth_v5/result
+          case "$MODE" in
+            full)
+              python scripts/berth_v5.py --full --from "$FROM" --cache-from "$CF" \
+                --out data/berth_occupancy.json --csv $R/passes.csv --profiles $R/profiles.npz ;;
+            incremental)
+              python scripts/berth_v5.py --incremental --from "$FROM" --cache-from "$CF" \
+                --out data/berth_occupancy.json ;;
+            selfcheck)
+              python scripts/berth_v5.py --selfcheck --from "$FROM" --cache-from "$CF" \
+                --out /tmp/berth_v5_selfcheck/part.json ;;
+            db_backup)  python scripts/berth_v5_db.py backup ;;
+            db_dryrun)  python scripts/berth_v5_db.py dryrun ;;
+            *) echo "unknown mode $MODE"; exit 1 ;;
+          esac
 
-      - name: Noise-floor check (diagnostic)
-        run: python diagnostics/berth_v5/noise_check.py
-
-      - name: Upload results
-        uses: actions/upload-artifact@v4
-        with:
-          name: berth-v5-test
-          path: |
-            data/berth_occupancy_v5_test.json
-            diagnostics/berth_v5/passes.csv
-            diagnostics/berth_v5/profiles.npz
-
-      - name: Commit results (diagnostics/ only — not data/, not deployed)
+      - name: Commit outputs to the dispatched branch
         run: |
-          mkdir -p diagnostics/berth_v5/result
-          cp data/berth_occupancy_v5_test.json diagnostics/berth_v5/result/
-          cp diagnostics/berth_v5/passes.csv diagnostics/berth_v5/result/
-          cp diagnostics/berth_v5/profiles.npz diagnostics/berth_v5/result/
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          git add diagnostics/berth_v5/result
-          git diff --cached --quiet && { echo "no change"; exit 0; }
-          git commit -m "diag: berth v5 test results [run ${{ github.run_id }}]"
-          git pull --rebase --autostash origin main
-          git push
+          for p in data/berth_occupancy.json diagnostics/berth_v5/result/passes.csv \
+                   diagnostics/berth_v5/result/profiles.npz diagnostics/berth_v5/db_dryrun.md \
+                   diagnostics/berth_v5/backup; do
+            [ -e "$p" ] && git add -f "$p"
+          done
+          git diff --cached --quiet && { echo "no output changes"; exit 0; }
+          git commit -m "berth v5 (${{ inputs.mode }}): outputs [run ${{ github.run_id }}]"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
