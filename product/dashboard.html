@@ -1060,7 +1060,7 @@
         </div>
 
         <div style="font-size:0.65rem;color:var(--dim);border-top:1px solid var(--border);padding-top:0.75rem;line-height:1.6">
-            Sentinel-1 radar · orbit 35 · updated every pass. Vessel class estimated from hull size. Visits shorter than the gap between passes may be missed — lower bound.
+            Sentinel-1, orbit 35, same pass as tank and anchorage data
         </div>
     </div>
 
@@ -3349,6 +3349,30 @@ document.addEventListener('DOMContentLoaded', function() {
     return hullClass(h.len_m || 0, berth);
   }
 
+  // Single source: data.passes. Loadings = hulls flagged new_load (>=200 m) on a valid berth pass.
+  function berthOk(p, b) {
+    var st = (p[b] || {}).status;
+    return st === undefined || st === null || st === 'OK';
+  }
+
+  function loadingsFromPasses(data) {
+    if (data.__ld) return data.__ld;
+    var out = [];
+    (data.passes || []).forEach(function(p) {
+      BERTHS.forEach(function(b) {
+        if (!berthOk(p, b)) return;
+        ((p[b] || {}).hulls || []).forEach(function(h) {
+          var c = h['class'];
+          if ((h.new_load === true || h.new_load === 'True') && (c === 'VLCC' || c === 'SuezAframax')) {
+            out.push({ date: p.date, berth: b, 'class': c, len_m: h.len_m });
+          }
+        });
+      });
+    });
+    data.__ld = out;
+    return out;
+  }
+
   function clsColor(cls) {
     if (cls === 'VLCC') return '#f87171';
     if (cls === 'SuezAframax') return '#fbbf24';
@@ -3380,9 +3404,9 @@ document.addEventListener('DOMContentLoaded', function() {
     return null;
   }
 
-  // ── Block 1: Cards — computed from data.loadings ───────────────────────────
+  // ── Block 1: Cards — computed from data.passes ───────────────────────────
   function renderCards(data) {
-    var loadings = (data.loadings || [])
+    var loadings = loadingsFromPasses(data)
       .slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
     var today = new Date();
     var cutoff4w = new Date(today); cutoff4w.setDate(cutoff4w.getDate()-28);
@@ -3456,16 +3480,16 @@ document.addEventListener('DOMContentLoaded', function() {
   var _boChart = null;
 
   function renderChart(data, range) {
-    var visits = (data.visits || []).filter(function(v){ return v.class_max === 'VLCC' || v.class_max === 'SuezAframax'; });
+    var visits = loadingsFromPasses(data);
     var co = cutoffDate(range);
-    if (co) visits = visits.filter(function(v){ return new Date(v.start_date) >= co; });
+    if (co) visits = visits.filter(function(v){ return new Date(v.date) >= co; });
 
     var months = {}, order = [];
     visits.forEach(function(v) {
-      var m = v.start_date.slice(0,7);
+      var m = v.date.slice(0,7);
       if (!months[m]) { months[m] = {vlcc:0, suez:0, na:0}; order.push(m); }
       if (v.berth === 'southeast_pier') months[m].na++;
-      else if (v.class_max === 'VLCC') months[m].vlcc++;
+      else if (v['class'] === 'VLCC') months[m].vlcc++;
       else months[m].suez++;
     });
     order.sort();
@@ -3520,7 +3544,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Load oil estimate from loadings array for each pass date
     var loadingsByDate = {};
-    (data.loadings || []).forEach(function(l) {
+    loadingsFromPasses(data).forEach(function(l) {
       if (!loadingsByDate[l.date]) loadingsByDate[l.date] = [];
       loadingsByDate[l.date].push(l);
     });
@@ -3531,6 +3555,7 @@ document.addEventListener('DOMContentLoaded', function() {
       BERTHS.forEach(function(b){ berthCls[b] = null; });
 
       BERTHS.forEach(function(b) {
+        if (!berthOk(p, b)) return;
         ((p[b] || {}).hulls || []).forEach(function(h) {
           var cls = displayClass(h, b);
           if (!cls) return;
@@ -3540,8 +3565,8 @@ document.addEventListener('DOMContentLoaded', function() {
         });
       });
 
-      var shipCount = 0;
-      BERTHS.forEach(function(b){ if (berthCls[b]) shipCount++; });
+      var shipCount = 0, validBerths = 0;
+      BERTHS.forEach(function(b){ if (berthOk(p, b)) validBerths++; if (berthCls[b]) shipCount++; });
 
       // Oil estimate from confirmed loadings on this date
       var oilPass = 0;
@@ -3553,6 +3578,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
       var cells = BERTHS.map(function(b) {
         var cls = berthCls[b];
+        if (!berthOk(p, b)) return '<td style="text-align:center;padding:0.3rem 0.5rem;color:#475569;font-style:italic;font-size:0.68rem">no data</td>';
         if (!cls) return '<td style="text-align:center;padding:0.3rem 0.5rem;color:#374151">—</td>';
         var clr = cls === 'VLCC' ? '#f87171' : cls === 'SuezAframax' ? '#fbbf24' : '#64748b';
         return '<td style="text-align:center;padding:0.3rem 0.5rem"><span style="color:' + clr + '">' + cls + '</span></td>';
@@ -3565,7 +3591,7 @@ document.addEventListener('DOMContentLoaded', function() {
       rows.push('<tr style="border-bottom:1px solid rgba(255,255,255,0.03)">' +
         '<td style="padding:0.3rem 0.5rem;color:var(--muted);white-space:nowrap">' + fmtDate(p.date) + '</td>' +
         cells.join('') +
-        '<td style="text-align:center;padding:0.3rem 0.5rem;color:var(--muted)">' + (shipCount > 0 ? shipCount : '—') + '</td>' +
+        '<td style="text-align:center;padding:0.3rem 0.5rem;color:var(--muted)">' + (validBerths > 0 && shipCount > 0 ? shipCount : '—') + '</td>' +
         oilCell + '</tr>');
     });
     tbody.innerHTML = rows.join('');
