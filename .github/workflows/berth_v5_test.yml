@@ -52,6 +52,9 @@ jobs:
           python scripts/berth_v4_history.py --v5-test \
             --from "${{ inputs.date_from }}" --cache-from "${{ inputs.cache_from }}"
 
+      - name: Noise-floor check (diagnostic)
+        run: python diagnostics/berth_v5/noise_check.py
+
       - name: Upload results
         uses: actions/upload-artifact@v4
         with:
