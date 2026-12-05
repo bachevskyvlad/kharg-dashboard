@@ -222,3 +222,105 @@ def find_blobs(ratio_arr, water_mask, axis_uvec, merge_gap_m, min_len_m,
     best = blobs[0] if blobs else None
     detected = bool(best and best["length_m"] >= min_len_m and best["aspect"] >= min_aspect)
     return blobs, best, detected
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+# v5: UTM 39N grid, per-pixel along/dist/side, coregistration, residual detector
+# ══════════════════════════════════════════════════════════════════════════════
+
+UTM_EPSG   = 32639
+V5_PAD_M   = 300
+V5_THR_DB  = 4.0
+V5_MIN_LEN = 120
+
+def _utm_transformers():
+    from pyproj import Transformer
+    return (Transformer.from_crs(4326, UTM_EPSG, always_xy=True),
+            Transformer.from_crs(UTM_EPSG, 4326, always_xy=True))
+
+def _extend_xy(xy, d):
+    """Extend a UTM polyline by d metres past both ends along its end segments."""
+    p = [np.asarray(q, float) for q in xy]
+    a = p[0] - (p[1] - p[0]) / np.hypot(*(p[1] - p[0])) * d
+    b = p[-1] + (p[-1] - p[-2]) / np.hypot(*(p[-1] - p[-2])) * d
+    return [a] + p + [b]
+
+def v5_grid(berth):
+    """10 m UTM 39N grid covering the whole berth line + V5_PAD_M on every side.
+
+    Returns dict: bbox (minx, miny, maxx, maxy in UTM), w, h, along, dist, side, L,
+    line_xy. Row 0 is the northern edge (same orientation as a Sentinel Hub raster).
+    along: position along the line in metres (0 at the first point, L at the last,
+    negative / > L beyond the ends). dist: distance to the line. side: sign of
+    cross(direction first→last, vector first→pixel).
+    """
+    fwd, _ = _utm_transformers()
+    xy = [fwd.transform(lon, lat) for lon, lat in BERTH_COORDS[berth]]
+    xs = [q[0] for q in xy]; ys = [q[1] for q in xy]
+    x0 = np.floor((min(xs) - V5_PAD_M) / RESOLUTION) * RESOLUTION
+    x1 = np.ceil((max(xs) + V5_PAD_M) / RESOLUTION) * RESOLUTION
+    y0 = np.floor((min(ys) - V5_PAD_M) / RESOLUTION) * RESOLUTION
+    y1 = np.ceil((max(ys) + V5_PAD_M) / RESOLUTION) * RESOLUTION
+    w = int(round((x1 - x0) / RESOLUTION)); h = int(round((y1 - y0) / RESOLUTION))
+    cx = x0 + (np.arange(w) + 0.5) * RESOLUTION
+    cy = y1 - (np.arange(h) + 0.5) * RESOLUTION
+    gx, gy = np.meshgrid(cx, cy)
+    pts = shapely.points(gx.ravel(), gy.ravel())
+    line = LineString(xy)
+    ext  = LineString([tuple(q) for q in _extend_xy(xy, V5_PAD_M)])
+    along = shapely.line_locate_point(ext, pts) - V5_PAD_M
+    dist  = shapely.distance(line, pts)
+    d = np.array(xy[-1]) - np.array(xy[0])
+    cross = d[0] * (gy.ravel() - xy[0][1]) - d[1] * (gx.ravel() - xy[0][0])
+    side = np.where(cross >= 0, 1, -1)
+    return dict(bbox=(float(x0), float(y0), float(x1), float(y1)), w=w, h=h,
+                along=along.reshape(h, w), dist=dist.reshape(h, w),
+                side=side.reshape(h, w), L=float(line.length), line_xy=xy)
+
+def v5_point_lonlat(grid, along_m, side, perp_m):
+    """lon/lat of a point at `along_m` on the berth axis, offset perp_m to `side`."""
+    xy = [np.asarray(q, float) for q in grid["line_xy"]]
+    ext = _extend_xy(xy, V5_PAD_M)
+    line = LineString([tuple(q) for q in ext])
+    p = line.interpolate(float(along_m) + V5_PAD_M)
+    d = xy[-1] - xy[0]; d = d / np.hypot(*d)
+    n = np.array([-d[1], d[0]])
+    x, y = p.x + n[0] * side * perp_m, p.y + n[1] * side * perp_m
+    _, inv = _utm_transformers()
+    lon, lat = inv.transform(x, y)
+    return float(lon), float(lat)
+
+def coreg(db, ref):
+    from skimage.registration import phase_cross_correlation
+    g = lambda a: np.hypot(*np.gradient(ndimage.gaussian_filter(a, 1)))
+    sh = phase_cross_correlation(g(ref), g(db), upsample_factor=10)[0]
+    if np.hypot(*sh) > 3:
+        return None, sh          # status "BAD_COREG"
+    return ndimage.shift(db, sh, order=1, mode="nearest"), sh
+
+def detect_ships(db, bg, along, dist, side, L):
+    r = ndimage.median_filter(db - bg, 3)
+    bins = np.arange(-300, L + 310, 10)
+    out = []
+    for s in (1, -1):
+        band = (side == s) & (dist >= 15) & (dist <= 115)
+        idx = np.digitize(along[band], bins) - 1
+        vals = r[band]
+        prof = np.full(len(bins), -99.0)
+        for i in np.unique(idx):
+            if 0 <= i < len(bins):
+                prof[i] = np.percentile(vals[idx == i], 80)
+        on = ndimage.binary_closing(prof > V5_THR_DB, structure=np.ones(6))
+        lab, n = ndimage.label(on)
+        for k in range(1, n + 1):
+            ii = np.where(lab == k)[0]
+            len_m = (ii[-1] - ii[0] + 1) * 10
+            if len_m >= V5_MIN_LEN:
+                out.append(dict(side=s, start_m=float(bins[ii[0]]), end_m=float(bins[ii[-1]] + 10),
+                                len_m=len_m, max_resid_db=round(float(prof[ii].max()), 1)))
+    return out, r
+
+def v5_class(len_m):
+    if len_m >= 300: return "VLCC"
+    if len_m >= 200: return "SuezAframax"
+    return "hull <200m"

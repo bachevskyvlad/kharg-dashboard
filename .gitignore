@@ -108,3 +108,5 @@ diagnostics/esri_crops.zip
 .oil_digest/
 oil_digest_state.sqlite
 oil_digest_inbox/
+
+diagnostics/berth_v5/cache/

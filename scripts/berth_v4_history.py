@@ -1280,14 +1280,288 @@ def write_db_from_files():
         sys.exit(f"FATAL: DB write failed — {exc}")
 
 
+
+# ══════════════════════════════════════════════════════════════════════════════
+# v5 TEST RUN — CDSE (Sentinel Hub) crops on a UTM 39N grid, coregistered,
+# rolling-percentile background, residual-profile detector.
+# Writes ONLY data/berth_occupancy_v5_test.json + diagnostics/berth_v5/*.
+# Never touches the DB, data/berth_occupancy.json or the dashboard.
+# ══════════════════════════════════════════════════════════════════════════════
+
+V5_ORBITS     = [35]
+V5_DIR        = ROOT / "diagnostics" / "berth_v5"
+V5_CACHE      = V5_DIR / "cache"
+V5_JSON       = ROOT / "data" / "berth_occupancy_v5_test.json"
+V5_CSV        = V5_DIR / "passes.csv"
+V5_REF_N      = 15      # first N cached crops → reference image (median)
+V5_BG_N       = 30      # background: last N valid passes before the date
+V5_BG_MIN     = 10      # fewer valid prior passes than this → status NO_BG
+V5_MAX_NAN    = 0.10    # crop with more nodata than this → NO_DATA (partial footprint)
+V5_MATCH_M    = 150.0   # same-side hull centre closer than this = same ship
+V5_LOAD_MIN_M = 200.0   # hulls shorter than this are written but never loadings
+
+
+def _v5_sh_config():
+    from sentinelhub import SHConfig
+    cfg = SHConfig()
+    cfg.sh_client_id     = os.environ.get("CLIENT_ID") or ""
+    cfg.sh_client_secret = os.environ.get("CLIENT_SECRET") or ""
+    cfg.sh_token_url = "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token"
+    cfg.sh_base_url  = "https://sh.dataspace.copernicus.eu"
+    if not cfg.sh_client_id or not cfg.sh_client_secret:
+        sys.exit("FATAL: CLIENT_ID and CLIENT_SECRET env vars must be set")
+    return cfg
+
+
+def _v5_fetch_crop(date_str, grid, cfg, retries=3):
+    """VV gamma0-terrain linear power on the berth's UTM grid → dB (NaN = nodata)."""
+    import time
+    from sentinelhub import (SentinelHubRequest, DataCollection, MimeType,
+                             MosaickingOrder)
+    from sar_evalscript import SAR_EVALSCRIPT, linear_to_db
+    col = DataCollection.SENTINEL1_IW.define_from(
+        "s1iw_cdse_berth_v5", service_url="https://sh.dataspace.copernicus.eu")
+    x0, y0, x1, y1 = grid["bbox"]
+    bbox = BBox(bbox=[x0, y0, x1, y1], crs=CRS.UTM_39N)
+    last_exc = None
+    for attempt in range(retries):
+        try:
+            req = SentinelHubRequest(
+                evalscript=SAR_EVALSCRIPT,
+                input_data=[SentinelHubRequest.input_data(
+                    data_collection=col,
+                    time_interval=(f"{date_str}T00:00:00Z", f"{date_str}T23:59:59Z"),
+                    mosaicking_order=MosaickingOrder.MOST_RECENT,
+                    other_args={
+                        "processing": {"orthorectify": True,
+                                       "backCoeff": "GAMMA0_TERRAIN",
+                                       "demInstance": "COPERNICUS_30"},
+                        "dataFilter": {"orbitDirection": "DESCENDING"},
+                    },
+                )],
+                responses=[SentinelHubRequest.output_response("default", MimeType.TIFF)],
+                bbox=bbox, resolution=(RESOLUTION, RESOLUTION), config=cfg,
+            )
+            data = req.get_data()
+            if not data:
+                return None
+            lin = np.asarray(data[0]).squeeze().astype(np.float32)
+            if lin.shape != (grid["h"], grid["w"]):
+                raise RuntimeError(f"unexpected tile shape {lin.shape}, "
+                                   f"expected {(grid['h'], grid['w'])}")
+            return linear_to_db(lin)
+        except Exception as exc:
+            last_exc = exc
+            time.sleep(5 * (attempt + 1))
+    raise RuntimeError(f"Sentinel Hub request failed for {date_str}: {last_exc}")
+
+
+def _v5_load_crops(dates, grids, cfg):
+    """{berth: {date: dB array | None}} — disk cache, resumable; None = NO_DATA."""
+    V5_CACHE.mkdir(parents=True, exist_ok=True)
+    crops = {b: {} for b in grids}
+    for i, d in enumerate(dates, 1):
+        for b, g in grids.items():
+            npy = V5_CACHE / f"{d}_{b}.npy"
+            marker = V5_CACHE / f"{d}_{b}.nodata"
+            if npy.exists():
+                crops[b][d] = np.load(npy); continue
+            if marker.exists():
+                crops[b][d] = None; continue
+            db = _v5_fetch_crop(d, g, cfg)
+            if db is None or np.isnan(db).mean() > V5_MAX_NAN:
+                marker.write_text("")
+                crops[b][d] = None
+                continue
+            db = np.where(np.isnan(db), np.nanmedian(db), db).astype(np.float32)
+            np.save(npy, db)
+            crops[b][d] = db
+        if i % 10 == 0 or i == len(dates):
+            print(f"  crops {i}/{len(dates)} ({d})")
+    return crops
+
+
+def _v5_process_berth(berth, grid, dates, crops):
+    """Chronological detection for one berth. Returns {date: record}."""
+    from berth_detect_core import coreg, detect_ships, v5_class, v5_point_lonlat
+    valid = [d for d in dates if crops[d] is not None]
+    recs = {}
+    if not valid:
+        return {d: dict(status="NO_DATA", shift_px=None, shift_yx=None, hulls=[], departed=[])
+                for d in dates}
+    ref = np.median(np.stack([crops[d] for d in valid[:V5_REF_N]]), axis=0)
+    hist = deque(maxlen=V5_BG_N)
+    prev = []            # hulls of the previous valid (status OK) pass
+    visit_seq = 0
+    for d in dates:
+        rec = dict(status="OK", shift_px=None, shift_yx=None, hulls=[], departed=[])
+        recs[d] = rec
+        if crops[d] is None:
+            rec["status"] = "NO_DATA"; continue
+        al, sh = coreg(crops[d], ref)
+        rec["shift_px"] = round(float(np.hypot(*sh)), 2)
+        rec["shift_yx"] = [round(float(sh[0]), 2), round(float(sh[1]), 2)]
+        if al is None:
+            rec["status"] = "BAD_COREG"; continue
+        if len(hist) < V5_BG_MIN:
+            rec["status"] = "NO_BG"; hist.append(al); continue
+        bg = np.percentile(np.stack(hist), 20, axis=0)
+        ships, resid = detect_ships(al, bg, grid["along"], grid["dist"], grid["side"], grid["L"])
+        hist.append(al)
+        hulls = []
+        for sp in ships:
+            m = ((grid["side"] == sp["side"]) & (grid["dist"] >= 15) & (grid["dist"] <= 115) &
+                 (grid["along"] >= sp["start_m"]) & (grid["along"] < sp["end_m"]) &
+                 (resid > 4.0))
+            dd = grid["dist"][m] if m.any() else np.array([65.0])
+            perp = float(np.median(dd))
+            width = float(max(dd.max() - dd.min(), 10.0))
+            pos = (sp["start_m"] + sp["end_m"]) / 2
+            lon, lat = v5_point_lonlat(grid, pos, sp["side"], perp)
+            hulls.append(dict(
+                side=sp["side"], perp_m=round(perp, 1), pos_m=round(pos, 1),
+                lon=round(lon, 6), lat=round(lat, 6), len_m=float(sp["len_m"]),
+                width_m=round(width, 1), aspect=round(sp["len_m"] / width, 2),
+                **{"class": v5_class(sp["len_m"])},
+                new_load=False, arrived=False, visit_id="",
+                start_m=sp["start_m"], end_m=sp["end_m"], max_resid_db=sp["max_resid_db"]))
+        used = set()
+        for h in hulls:
+            best, bd = None, V5_MATCH_M
+            for j, q in enumerate(prev):
+                if q["side"] == h["side"] and j not in used and abs(q["pos_m"] - h["pos_m"]) < bd:
+                    best, bd = j, abs(q["pos_m"] - h["pos_m"])
+            if best is not None:
+                used.add(best)
+                h["visit_id"] = prev[best]["visit_id"] if h["len_m"] >= V5_LOAD_MIN_M else ""
+            else:
+                h["arrived"] = True
+                if h["len_m"] >= V5_LOAD_MIN_M:
+                    h["new_load"] = True
+            if h["len_m"] >= V5_LOAD_MIN_M and not h["visit_id"]:
+                visit_seq += 1
+                h["visit_id"] = f"{berth[:2]}{visit_seq:04d}"
+        rec["hulls"] = hulls
+        rec["departed"] = [dict(side=q["side"], pos_m=q["pos_m"], len_m=q["len_m"],
+                                **{"class": q["class"]}, visit_id=q["visit_id"])
+                           for j, q in enumerate(prev)
+                           if j not in used and q["len_m"] >= V5_LOAD_MIN_M]
+        prev = hulls
+    return recs
+
+
+def run_v5(date_from, cache_from, dates_file):
+    today = datetime.utcnow().strftime("%Y-%m-%d")
+    all_dates = json.loads(Path(dates_file).read_text())["dates"]
+    dates = sorted({d for d in all_dates if cache_from <= d <= today})
+    print(f"v5 test: {len(dates)} dates {dates[0]} → {dates[-1]} (cache from {cache_from}, "
+          f"output from {date_from}); dates source: {dates_file}")
+    from berth_detect_core import v5_grid
+    grids = {b: v5_grid(b) for b in BERTH_COORDS}
+    for b, g in grids.items():
+        print(f"  {b}: grid {g['h']}x{g['w']} px, L={g['L']:.0f} m")
+    crops = _v5_load_crops(dates, grids, _v5_sh_config())
+    res = {b: _v5_process_berth(b, grids[b], dates, crops[b]) for b in grids}
+
+    out_dates = [d for d in dates if d >= date_from]
+    berths = list(BERTH_COORDS)
+    passes, loadings, hull_log, csv_rows = [], [], [], []
+    for d in out_dates:
+        pe = {"date": d, "orbit": V5_ORBITS[0]}
+        sts = {res[b][d]["status"] for b in berths}
+        pe["status"] = sts.pop() if len(sts) == 1 else "MIXED"
+        pe["shift_px"] = max([res[b][d]["shift_px"] or 0.0 for b in berths])
+        for b in berths:
+            r = res[b][d]
+            pe[b] = {"det": ("OCC" if r["hulls"] else "EMP") if r["status"] == "OK" else r["status"],
+                     "status": r["status"], "shift_px": r["shift_px"], "shift_yx": r["shift_yx"],
+                     "hulls": r["hulls"], "departed": r["departed"]}
+            for h in r["hulls"]:
+                hull_log.append((d, b, h))
+                if h["new_load"]:
+                    loadings.append(dict(date=d, orbit=V5_ORBITS[0], berth=b, side=h["side"],
+                                         pos_m=h["pos_m"], lon=h["lon"], lat=h["lat"],
+                                         len_m=h["len_m"], **{"class": h["class"]},
+                                         visit_id=h["visit_id"], start_m=h["start_m"],
+                                         end_m=h["end_m"], max_resid_db=h["max_resid_db"]))
+            for s in (1, -1):
+                ss = sorted([h for h in r["hulls"] if h["side"] == s], key=lambda h: -h["len_m"])
+                top = ss[0] if ss else None
+                csv_rows.append(dict(
+                    date=d, berth=b, side=s, status=r["status"], shift_px=r["shift_px"],
+                    n_ships=len(ss) if r["status"] == "OK" else "",
+                    len_m=top["len_m"] if top else "", start_m=top["start_m"] if top else "",
+                    end_m=top["end_m"] if top else "", max_resid_db=top["max_resid_db"] if top else ""))
+        passes.append(pe)
+
+    visits = {}
+    for d, b, h in hull_log:
+        if not h["visit_id"]:
+            continue
+        v = visits.setdefault(h["visit_id"], dict(visit_id=h["visit_id"], berth=b, side=h["side"],
+                              first_date=d, last_date=d, n_passes=0, max_len_m=0.0))
+        v["last_date"] = d; v["n_passes"] += 1; v["max_len_m"] = max(v["max_len_m"], h["len_m"])
+    for v in visits.values():
+        v["class"] = "VLCC" if v["max_len_m"] >= 300 else "SuezAframax"
+    visits = sorted(visits.values(), key=lambda v: v["first_date"])
+
+    cut = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=28)).strftime("%Y-%m-%d")
+    l4 = [l for l in loadings if l["date"] >= cut]
+    last = loadings[-1] if loadings else None
+    avg = {}
+    for b in berths:
+        dur = [(datetime.strptime(v["last_date"], "%Y-%m-%d") -
+                datetime.strptime(v["first_date"], "%Y-%m-%d")).days
+               for v in visits if v["berth"] == b and v["first_date"] >= "2025-01-01"]
+        avg[b] = round(sum(dur) / len(dur), 1) if dur else None
+    metrics = {
+        "loadings_4w": {"total": len(l4),
+                        "VLCC": sum(l["class"] == "VLCC" for l in l4),
+                        "SuezAframax": sum(l["class"] == "SuezAframax" for l in l4)},
+        "last_ship": ({k: last[k] for k in ("date", "berth", "class", "len_m")} if last else None),
+        "days_since_loading": ((datetime.strptime(today, "%Y-%m-%d") -
+                                datetime.strptime(last["date"], "%Y-%m-%d")).days if last else None),
+        "avg_visit_days_2025": avg,
+    }
+    obj = {"generated": today, "version": "v5.0-test",
+           "note": "TEST — v5 detector (CDSE UTM-39N crops, coregistered, rolling-P20 background, "
+                   "residual profile). Not production data.",
+           "berths": berths, "passes": passes, "loadings": loadings, "visits": visits,
+           "metrics": metrics,
+           "params": dict(thr_db=4.0, min_len_m=120, load_min_len_m=V5_LOAD_MIN_M,
+                          match_m=V5_MATCH_M, ref_n=V5_REF_N, bg_n=V5_BG_N, bg_min=V5_BG_MIN,
+                          max_nan=V5_MAX_NAN, orbits=V5_ORBITS,
+                          dates_source=str(dates_file), date_from=date_from, cache_from=cache_from)}
+    V5_JSON.parent.mkdir(parents=True, exist_ok=True)
+    V5_JSON.write_text(json.dumps(obj, separators=(",", ":")))
+    V5_DIR.mkdir(parents=True, exist_ok=True)
+    with open(V5_CSV, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["date", "berth", "side", "status", "shift_px", "n_ships",
+                                          "len_m", "start_m", "end_m", "max_resid_db"])
+        w.writeheader(); w.writerows(csv_rows)
+    from collections import Counter
+    print(f"Saved {V5_JSON} ({len(passes)} passes, {len(loadings)} loadings, {len(visits)} visits)")
+    print(f"Saved {V5_CSV} ({len(csv_rows)} rows)")
+    for b in berths:
+        print(f"  {b}: " + ", ".join(f"{k}={v}" for k, v in
+              sorted(Counter(res[b][d]['status'] for d in out_dates).items())))
+
+
 if __name__ == "__main__":
     import argparse as _ap
     _p = _ap.ArgumentParser()
     _p.add_argument("--incremental", action="store_true")
+    _p.add_argument("--v5-test", action="store_true",
+                    help="v5 detector test run (CDSE). Writes only data/berth_occupancy_v5_test.json + diagnostics/berth_v5/")
+    _p.add_argument("--from", dest="date_from", default="2025-01-01")
+    _p.add_argument("--cache-from", default="2024-07-01")
+    _p.add_argument("--dates-file", default=str(ROOT / "data" / "data_daily.json"))
     _p.add_argument("--write-db", action="store_true",
                     help="Read CSV+passes_latest.json and upsert to DB (assert gate must have passed)")
     _args = _p.parse_args()
-    if _args.write_db:
+    if _args.v5_test:
+        run_v5(_args.date_from, _args.cache_from, _args.dates_file)
+    elif _args.write_db:
         write_db_from_files()
     else:
         run(incremental=_args.incremental)

@@ -1,0 +1,58 @@
+name: Berth v5 — test run (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date_from:
+        description: "Output window start"
+        required: false
+        default: "2025-01-01"
+      cache_from:
+        description: "First date fetched into the crop cache (background history)"
+        required: false
+        default: "2024-07-01"
+
+concurrency:
+  group: berth-v5-test
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install sentinelhub scipy numpy scikit-image shapely pyproj rasterio \
+            pystac-client planetary-computer requests --quiet
+
+      - name: Restore crop cache
+        uses: actions/cache@v4
+        with:
+          path: diagnostics/berth_v5/cache
+          key: berth-v5-cache-${{ github.run_id }}
+          restore-keys: berth-v5-cache-
+
+      - name: Berth v5 test (CDSE) — no DB writes, no deploy
+        env:
+          CLIENT_ID:     ${{ secrets.CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
+        run: |
+          python scripts/berth_v4_history.py --v5-test \
+            --from "${{ inputs.date_from }}" --cache-from "${{ inputs.cache_from }}"
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: berth-v5-test
+          path: |
+            data/berth_occupancy_v5_test.json
+            diagnostics/berth_v5/passes.csv
