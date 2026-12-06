@@ -128,10 +128,15 @@ class DB:
         return (r[0], self.req('GET', f'rv_anchorage_ships?obs_id=eq.{q}&select=*&order=n')) if r else (None, [])
 
     def write(self, row, ships):
-        """Insert or replace one observation and its ships (status auto)."""
-        self.req('POST', 'rv_anchorage_obs?on_conflict=obs_id', [row], 'resolution=merge-duplicates,return=minimal')
-        self.req('DELETE', f'rv_anchorage_ships?obs_id=eq.{urllib.parse.quote(row["obs_id"])}', prefer='return=minimal')
+        """Insert a new observation or replace an automatic one, with its ships. Never touches a reviewed row: the PATCH only
+        matches status auto, the INSERT ignores an existing obs_id. Returns False if nothing was written."""
+        q = urllib.parse.quote(row['obs_id'])
+        if not self.req('PATCH', f'rv_anchorage_obs?obs_id=eq.{q}&status=eq.auto', row, 'return=representation'):
+            if not self.req('POST', 'rv_anchorage_obs?on_conflict=obs_id', [row], 'resolution=ignore-duplicates,return=representation'):
+                return False
+        self.req('DELETE', f'rv_anchorage_ships?obs_id=eq.{q}', prefer='return=minimal')
         if ships: self.req('POST', 'rv_anchorage_ships', ships, 'return=minimal')
+        return True
 
     def patch(self, oid, fields, ships=None):
         q = urllib.parse.quote(oid)
@@ -228,3 +233,15 @@ def tg_replies():
         last = u['update_id']; m = u.get('message') or u.get('channel_post') or {}
         if str((m.get('chat') or {}).get('id')) == chat and m.get('text'): out.append(m['text'])
     return out, (lambda: last is not None and _tg('getUpdates', {'offset': last + 1, 'timeout': 0}))
+
+
+# ---------- review lines -> workflow anchorage_review.yml (backup is committed there before any write) ----------
+def dispatch_review(lines):
+    tok, repo = env('GITHUB_TOKEN'), env('GITHUB_REPOSITORY')
+    body = json.dumps({'ref': 'main', 'inputs': {'lines': '\n'.join(lines)}}).encode()
+    r = urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/workflows/anchorage_review.yml/dispatches', data=body,
+                               method='POST', headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'})
+    try:
+        urllib.request.urlopen(r, timeout=60).read(); return True, f'строки аналитика ({len(lines)}) отправлены в anchorage_review.yml'
+    except urllib.error.HTTPError as e:
+        return False, f'строки аналитика не отправлены: HTTP {e.code} (останутся в Telegram до следующего запуска, но не дольше суток)'

@@ -32,11 +32,8 @@ def search_passes(L, start, end, cat=None, min_cov=None):
     for e in g.values():
         e['fp_cov'] = round(unary_union([shape(i.geometry) for i in e['items']]).intersection(poly).area / poly.area, 3)
     g = {k: e for k, e in g.items() if e['fp_cov'] >= min_cov}
-    out = {}
-    for (d, o), e in sorted(g.items()):
-        same = [x for x in g if x[0] == d]
-        out[d if len(same) == 1 else f"{d}_{e['time'].replace(':', '')}"] = e
-    return out
+    # key = date_HHMM always: the key must not change when a second pass of the same date shows up in a later search
+    return {f"{d}_{e['time'].replace(':', '')}": e for (d, o), e in sorted(g.items())}
 
 
 def mosaic_rtc(L, items, asset='vv'):

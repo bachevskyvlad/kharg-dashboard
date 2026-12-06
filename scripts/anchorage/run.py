@@ -1,6 +1,6 @@
 """Anchorage step of pipeline.yml: tankers at anchor on 4 Iranian roadsteads (Kharg, Bandar Abbas with Larak and Hormuz, Jask, Chabahar).
 
-  1. apply the analyst's OK/FIX lines: workflow input REVIEW_LINES (sent from Claude) + replies to the bot in TG_CHAT;
+  1. the analyst's OK/FIX replies to the bot in TG_CHAT are sent on to anchorage_review.yml (backup committed there first);
   2. restore the last 40 days of observation JSON from Storage (bucket anchorage-obs) to continue the dwell chain;
   3. count new Sentinel-1 (radar) and Sentinel-2 (optics) scenes per port (count.py, Planetary Computer, no key);
   4. write new observations to rv_anchorage_obs / rv_anchorage_ships with status 'auto' (reviewed rows are never overwritten);
@@ -22,14 +22,14 @@ today = dt.date.fromisoformat(a.to) if a.to else dt.datetime.now(dt.timezone.utc
 db = C.DB(); tg = not (a.no_telegram or a.dry_run); log = []
 if not a.dry_run: db.ensure_bucket()
 
-# 1. analyst's lines
-lines = apply_review.decision_lines(os.environ.get('REVIEW_LINES', '').replace('\\n', '\n'))
-mark_read = lambda: None
+# 1. analyst's lines from Telegram -> anchorage_review.yml (it commits the backup before writing; CLAUDE.md §C)
+applied = []
 if tg:
     msgs, mark_read = C.tg_replies()
-    lines += [l for m in msgs for l in apply_review.decision_lines(m)]
-applied = apply_review.apply_lines(lines, db, a.dry_run) if lines else []
-mark_read()
+    lines = [l for m in msgs for l in apply_review.decision_lines(m)]
+    ok, info = C.dispatch_review(lines) if lines else (True, '')
+    if ok: mark_read()
+    if lines: applied.append(info)
 log += applied
 
 # 2. restore the observation window
@@ -44,8 +44,12 @@ for p in ports:
         open(os.path.join(C.OBS, p, f['name']), 'wb').write(db.download(f'{p}/{f["name"]}'))
 
 # 3. count
-written, starts = [], {}
+written, starts, failed = [], {}, set()
+fresh_from = (today - dt.timedelta(days=2)).isoformat()
 for p in ports:
+    for f in C.obs_files(p):                       # a scene of the last 2 days that was missing / partial may be complete now
+        o = C.load_obs(f)
+        if o['date'] >= fresh_from and o.get('regions', {}).get('count', {}).get('status') != 'ok': os.remove(f)
     have = [C.load_obs(f)['date'] for f in C.obs_files(p)]
     start = (dt.date.fromisoformat(max(have)) - dt.timedelta(days=3)) if have else today - dt.timedelta(days=10)
     starts[p] = start.isoformat(); first = db.first_date(p) or starts[p]
@@ -54,7 +58,7 @@ for p in ports:
     r = subprocess.run(cmd, capture_output=True, text=True)
     print(r.stdout[-3000:], flush=True)
     if r.returncode:
-        log.append(f'{C.PORT_RU[p]}: счёт не удался ({((r.stderr.strip().splitlines() or ["?"])[-1])[:200]})'); continue
+        log.append(f'{C.PORT_RU[p]}: счёт не удался ({((r.stderr.strip().splitlines() or ["?"])[-1])[:200]})'); failed.add(p); continue
     # 4. write
     for f in C.obs_files(p):
         o = C.load_obs(f)
@@ -64,13 +68,14 @@ for p in ports:
         same = cur and all(cur.get(k) == row[k] for k in ('n_total', 'n_vlcc', 'n_suez', 'n_afra', 'n_pmax', 'n_new', 'n_gone', 'n_long')) \
             and [(s['n'], s['length_m'], s['state'], s['since']) for s in cur_ships] == [(s['n'], s['length_m'], s['state'], s['since']) for s in ships]
         if same: continue
-        if not a.dry_run: db.write(row, ships)
+        if not a.dry_run and not db.write(row, ships): continue            # reviewed in the meantime
         written.append((o, row, not cur))
 
 # 5. Storage window + site snapshots
 if not a.dry_run:
     keep_from = (today - dt.timedelta(days=C.KEEP_DAYS)).isoformat()
     for p in ports:
+        if p in failed: continue                                           # never seed the next run with half-made files
         for f in C.obs_files(p):
             name = os.path.basename(f)
             if name[:10] >= starts[p]: db.upsert_file(f'{p}/{name}', open(f, 'rb').read())
@@ -108,7 +113,7 @@ pend = db.pending() if not a.dry_run else []
 new = [x for x in written if x[2]]
 msg.append((f'Новых снимков: {len(new)}, записаны в Supabase со статусом «авто», глазами не проверены.' if new else 'Новых снимков нет.')
            + (f' Ждут проверки: {len(pend)}. Файл проверки — в Claude: «проверка рейдов».' if pend else ' Всё проверено.'))
-if applied: msg.append('Применены строки аналитика:\n' + '\n'.join(applied))
+if applied: msg.append('\n'.join(applied))
 text = '\n'.join(msg); print(text, flush=True)
 if tg and (new or applied):
     last = max((o for o, _, n in written if n), key=lambda o: (o['date'], o.get('time_utc') or ''), default=None)

@@ -1,7 +1,7 @@
--- OilRadar · рейды. Таблицы навыка oilradar-anchorage.
+-- OilRadar · рейды. Таблицы навыка oilradar-tankers-at-anchor (код: scripts/anchorage/).
 -- Выполнить ОДИН раз в Supabase → SQL Editor. Старые таблицы не трогает.
--- Навык пишет сюда сам (ключом сервиса) со статусом 'auto'. После проверки аналитиком статус становится
--- 'approved' (числа не меняются) или 'corrected' (строки перезаписаны, прежняя версия в бэкапе на Mac).
+-- GitHub (pipeline.yml, шаг anchorage) пишет сюда сам (ключом сервиса) со статусом 'auto'. После проверки аналитиком статус становится
+-- 'approved' (числа не меняются) или 'corrected' (строки перезаписаны, прежняя версия — CSV в scripts/backups/anchorage/).
 
 create table if not exists public.rv_anchorage_obs (
   obs_id          text primary key,                 -- kharg_2026-12-05_s1_0238 (порт_дата_датчик_ЧЧММ UTC)

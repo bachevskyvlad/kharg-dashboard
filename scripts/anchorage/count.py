@@ -328,6 +328,29 @@ def overview(loc, r, out, cache, width=1800):
     fo = os.path.join(out, loc, f"{r['key']}_{r['sensor']}_overview.jpg"); im.save(fo, quality=85); return fo
 
 
+def migrate_s1_names(out, loc, cache=None):
+    """Older runs keyed an S1 pass by <date> when it was the only pass of that date in the search; the key is now always
+    <date>_<HHMM>. Rename the observation, its overview and cached scene, and fix 'key' inside."""
+    d0 = os.path.join(out, loc)
+    if not os.path.isdir(d0): return 0
+    n = 0
+    for x in sorted(os.listdir(d0)):
+        if not (len(x) == 18 and x.endswith('_s1.json') and x[:4].isdigit()): continue
+        f = os.path.join(d0, x); r = json.load(open(f)); new = f"{r['date']}_{(r.get('time_utc') or '0000').replace(':', '')}"
+        if os.path.exists(os.path.join(d0, new + '_s1.json')): os.remove(f); n += 1; continue
+        old = r.get('key') or r['date']; r['key'] = new
+        json.dump(r, open(os.path.join(d0, new + '_s1.json'), 'w'), ensure_ascii=False); os.remove(f); n += 1
+        if os.path.exists(os.path.join(d0, old + '_s1_overview.jpg')):
+            os.rename(os.path.join(d0, old + '_s1_overview.jpg'), os.path.join(d0, new + '_s1_overview.jpg'))
+        c0 = os.path.join(cache, loc) if cache else None
+        if c0 and os.path.exists(os.path.join(c0, old + '_s1.png')):
+            os.rename(os.path.join(c0, old + '_s1.png'), os.path.join(c0, new + '_s1.png'))
+            m = os.path.join(c0, old + '_s1.meta.json')
+            if os.path.exists(m):
+                mm = json.load(open(m)); mm['key'] = new; json.dump(mm, open(os.path.join(c0, new + '_s1.meta.json'), 'w')); os.remove(m)
+    return n
+
+
 def migrate_s2_names(out, loc):
     """Older runs wrote <date>.json for S2; rename to <date>_s2.json."""
     d0 = os.path.join(out, loc)
@@ -371,7 +394,7 @@ def main():
     if 's2' in sensors:
         jobs = []
         for loc in locs:
-            migrate_s2_names(out, loc)
+            migrate_s2_names(out, loc); migrate_s1_names(out, loc, cache)
             ds = sorted(s2lib.search_dates(s2lib.location(loc), start, end, cat)); print(loc, len(ds), 'S2 dates', flush=True); jobs += [('s2', loc, d) for d in ds]
         run(jobs)
     # phase 2: S1 (only passes whose footprint covers the main region)
@@ -384,7 +407,7 @@ def main():
             s1lib.static_land(L, cache)   # build the static land mask once, before the workers start
         run(jobs)
     for loc in locs:
-        migrate_s2_names(out, loc)
+        migrate_s2_names(out, loc); migrate_s1_names(out, loc, cache)
         if 's1' in sensors:
             if a.rebuild_static or not os.path.exists(static_file(loc)):
                 st = build_static(loc, out); print(loc, 'static S1 targets', None if st is None else len(st))

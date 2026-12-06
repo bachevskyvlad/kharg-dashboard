@@ -102,7 +102,7 @@ jobs:
 
       # ── step 2: anchorage — tankers at anchor, 4 roadsteads ──────────────────
       # Kharg, Bandar Abbas (Larak, Hormuz), Jask, Chabahar. Sentinel-1 + Sentinel-2 from Planetary Computer.
-      # Applies the analyst's OK/FIX replies in TG_CHAT (lines from Claude go via anchorage_review.yml), counts new scenes,
+      # Sends the analyst's OK/FIX replies in TG_CHAT on to anchorage_review.yml (lines from Claude go there directly), counts new scenes,
       # writes rv_anchorage_obs / rv_anchorage_ships (status auto), Telegram summary, site/data/anchorage.json.
       # The review page is built in Claude (skill .claude/skills/oilradar-tankers-at-anchor), never here.
       # ─────────────────────────────────────────────────────────────────────────
@@ -119,6 +119,7 @@ jobs:
           TG_BOT:               ${{ secrets.TG_BOT }}
           TG_CHAT:              ${{ secrets.TG_CHAT }}
           ANCHORAGE_WORK:       ${{ runner.temp }}/anchorage
+          GITHUB_TOKEN:         ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/anchorage/run.py
 
       # ── step 3: berths (v5: CDSE crops from the Storage cache, only new dates hit the API) ──

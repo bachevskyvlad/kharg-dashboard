@@ -10,7 +10,7 @@ import os, sys, re, json, argparse, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 
-LINE = re.compile(r'\s*(OK|FIX)\s+(\w+)\s+(\d{4}-\d{2}-\d{2})\s+(s[12])\s+(\d{3,4})\s*(.*)$')
+LINE = re.compile(r'\s*(OK|FIX)\s+(\w+)\s+(\d{4}-\d{2}-\d{2})\s+(s[12])\s+(\d{3,4})\s*(.*)$', re.I)
 
 
 def inpoly(lon, lat, P):
@@ -44,7 +44,7 @@ def _apply(line, store, dry):
     for line in [line]:
         m = LINE.match(line.strip())
         if not m: report.append(f'не понял строку: {line!r}'); continue
-        kind, port, date, sensor, hhmm, rest = m.groups(); oid = f'{port}_{date}_{sensor}_{hhmm.zfill(4)}'
+        kind, port, date, sensor, hhmm, rest = m.groups(); kind, port, sensor = kind.upper(), port.lower(), sensor.lower(); oid = f'{port}_{date}_{sensor}_{hhmm.zfill(4)}'
         obs, ships = store.get(oid)
         if not obs: report.append(f'{oid}: такой записи нет'); continue
         if (obs.get('review_line') or '').strip() == line.strip():
@@ -53,7 +53,7 @@ def _apply(line, store, dry):
         if kind == 'FIX':                                  # validate everything before touching the rows
             by = {s['n']: dict(s) for s in ships}; changes = []
             for part in [p.strip() for p in rest.split('|') if p.strip()]:
-                key, _, val = part.partition(':')
+                key, _, val = part.partition(':'); key = key.strip().lower()
                 if key == 'no':
                     for n in [int(x) for x in val.split(',') if x.strip().isdigit()]:
                         if n in by: by[n]['decision'] = 'rejected'; changes.append(f'№{n} не танкер')
@@ -104,7 +104,7 @@ if __name__ == '__main__':
     lines = [l for x in a.lines for l in ((sys.stdin.read() if x == '-' else x).splitlines()) if l.strip()]
     if a.backup_only:
         for l in decision_lines('\n'.join(lines)):
-            k, port, date, sensor, hhmm, _ = LINE.match(l).groups(); oid = f'{port}_{date}_{sensor}_{hhmm.zfill(4)}'
+            k, port, date, sensor, hhmm, _ = LINE.match(l).groups(); k, port, sensor = k.upper(), port.lower(), sensor.lower(); oid = f'{port}_{date}_{sensor}_{hhmm.zfill(4)}'
             obs, ships = store.get(oid)
             if obs: C.backup([obs], ships, f'{k} {oid}')
         print('бэкап записан'); sys.exit()

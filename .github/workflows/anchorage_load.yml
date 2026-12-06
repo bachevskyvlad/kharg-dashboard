@@ -1,9 +1,10 @@
 name: Anchorage history load (one-time)
 
 # Replaces the old anchorage tables with the recount 2017 → today (4 roadsteads, tankers >= 220 m).
+# Own concurrency group: the pipeline (cancel-in-progress) cannot cancel it. Run it outside 03:00-05:00 / 15:00 UTC.
 # Data: assets of a draft release (bundle.json.gz, window.tar.gz) uploaded from the analyst's Mac.
 # apply=false (default): dry run, prints what would be deleted and written.
-# apply=true: backup CSV of the old tables committed first (CLAUDE.md §C), then delete old rows, write new rows,
+# apply=true: backup CSV of the old tables committed first (CLAUDE.md §C), then write new rows, then delete old rows,
 #             export site/data/anchorage.json, commit, deploy.
 
 on:
@@ -18,7 +19,7 @@ on:
         default: "false"
 
 concurrency:
-  group: pipeline
+  group: anchorage-load
   cancel-in-progress: false
 
 jobs:
@@ -40,7 +41,8 @@ jobs:
       - name: Download bundle
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release download "${{ inputs.tag }}" -p 'bundle.json.gz' -p 'window.tar.gz' -D "$RUNNER_TEMP/bundle"
+          TAG:      ${{ inputs.tag }}
+        run: gh release download "$TAG" -p 'bundle.json.gz' -p 'window.tar.gz' -D "$RUNNER_TEMP/bundle"
 
       - name: Dry run (summary)
         env:
@@ -62,7 +64,7 @@ jobs:
           git pull --rebase origin main
           git push
 
-      - name: Delete old rows, write new rows, export
+      - name: Write new rows, delete old rows, export
         if: inputs.apply == 'true'
         env:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}

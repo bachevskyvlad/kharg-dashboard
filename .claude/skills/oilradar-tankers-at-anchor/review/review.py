@@ -59,9 +59,13 @@ def build():
             (os.path.join(OBS, p, x) for x in os.listdir(os.path.join(OBS, p)) if x.startswith(date) and x.endswith('_s1.json')
              and C.obs_id(json.load(open(os.path.join(OBS, p, x)))) == oid), None)
         if not f or not os.path.exists(f): notes.append(f'{oid}: снимок не найден здесь, в файле его нет'); continue
-        mine = [(s['n'], s['len_r']) for s in json.load(open(f))['ships'] if s.get('n')]
-        db = [(s['n'], s['length_m']) for s in sb(f'rv_anchorage_ships?obs_id=eq.{urllib.parse.quote(oid)}&select=n,length_m&order=n')]
-        if mine != db: notes.append(f'{oid}: здесь {len(mine)} танкеров, в Supabase {len(db)} — номера могут не совпасть, строку FIX проверьте')
+        o = json.load(open(f)); num = {s['n']: s for s in o['ships'] if s.get('n')}
+        rows = sb(f'rv_anchorage_ships?obs_id=eq.{urllib.parse.quote(oid)}&select=n,length_m,state,since,dwell_days,since_first&order=n')
+        if [(n, s['len_r']) for n, s in sorted(num.items())] != [(r['n'], r['length_m']) for r in rows]:
+            notes.append(f'{oid}: здесь {len(num)} танкеров, в Supabase {len(rows)} — номера могут не совпасть, строку FIX проверьте'); continue
+        for r in rows:                     # "стоит / новый" and "since" exactly as GitHub stored them (its chain has the full window)
+            num[r['n']].update(state=r['state'], since=r['since'], dwell_days=r['dwell_days'], since_first=r['since_first'])
+        json.dump(o, open(f, 'w'), ensure_ascii=False)
     ent = book.latest_entries(OBS, C.PORTS, ids)
     older = sorted(ids - {C.obs_id(r) for _, r, _ in ent})
     book.build(ent, CACHE, OUT, older)
