@@ -9,22 +9,23 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <script src="/public/vendor/chart.min.js"></script>
+<script src="/assets/js/chart-theme.js"></script>
     <link rel="stylesheet" href="/public/vendor/leaflet.css"/>
     <script src="/public/vendor/leaflet.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --bg: #0a0e17;
-            --sidebar: #0d1320;
-            --surface: #111827;
-            --border: rgba(255,255,255,0.07);
-            --muted: #94a3b8;
-            --dim: #64748b;
-            --text: #e2e8f0;
-            --accent: #3b82f6;
-            --green: #34d399;
-            --red: #f87171;
-            --yellow: #fbbf24;
+            --bg: #ffffff;
+            --sidebar: #ffffff;
+            --surface: #ffffff;
+            --border: rgba(0,0,0,0.112);
+            --muted: #3a3a3a;
+            --dim: #767676;
+            --text: #000000;
+            --accent: #7a2ff2;
+            --green: #1f7a3f;
+            --red: #c4262e;
+            --yellow: #b45309;
         }
         html, body { height: 100%; overflow: hidden; }
         body { font-family: "PingFang SC","Microsoft YaHei","微软雅黑",sans-serif !important; background: var(--bg); color: var(--text); display: flex; }
@@ -46,13 +47,13 @@
             padding: 1.5rem 1.25rem 1rem;
             border-bottom: 1px solid var(--border);
         }
-        .logo-mark { font-size: 0.9rem; font-weight: 700; letter-spacing: 0.2em; color: var(--accent); }
-        .logo-sub { font-size: 0.58rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.04em; line-height: 1.5; }
+        .logo-mark { font-size: 0.9rem; font-weight: 700; letter-spacing:0; color: var(--accent); }
+        .logo-sub { font-size:0.66rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.04em; line-height: 1.5; }
 
         .sidebar-nav { flex: 1; padding: 0.75rem 0; overflow-y: auto; }
         .nav-group-label {
             padding: 0.55rem 1.25rem 0.2rem;
-            font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase;
+            font-size:0.66rem; letter-spacing:0; text-transform:none;
             color: var(--dim); font-weight: 600;
         }
         .nav-item {
@@ -63,8 +64,8 @@
             border-left: 2px solid transparent;
             letter-spacing: 0.02em;
         }
-        .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-        .nav-item.active { color: var(--text); border-left-color: var(--accent); background: rgba(59,130,246,0.1); }
+        .nav-item:hover { color: var(--text); background: rgba(0,0,0,0.064); }
+        .nav-item.active { color: var(--text); border-left-color: var(--accent); background: rgba(122,47,242,0.1); }
         .nav-icon { font-size: 0.85rem; opacity: 0.7; }
         .nav-divider { margin: 0.5rem 1.25rem; border: none; border-top: 1px solid var(--border); }
 
@@ -72,9 +73,9 @@
             padding: 1rem 1.25rem;
             border-top: 1px solid var(--border);
         }
-        .user-email { font-size: 0.65rem; color: var(--muted); display: block; margin-bottom: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .logout-btn { background: none; border: 1px solid rgba(220,38,38,0.2); color: var(--red); padding: 0.3rem 0.75rem; border-radius: 4px; font-size: 0.68rem; cursor: pointer; width: 100%; font-family: inherit; transition: border-color 0.2s; }
-        .logout-btn:hover { border-color: rgba(220,38,38,0.5); }
+        .user-email { font-size:0.72rem; color: var(--muted); display: block; margin-bottom: 0.6rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .logout-btn { background: none; border: 1px solid rgba(196,38,46,0.2); color: var(--red); padding: 0.3rem 0.75rem; border-radius: 4px; font-size: 0.68rem; cursor: pointer; width: 100%; font-family: inherit; transition: border-color 0.2s; }
+        .logout-btn:hover { border-color: rgba(196,38,46,0.5); }
 
         /* ── MAIN ── */
         .main { margin-left: 200px; flex: 1; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
@@ -94,17 +95,17 @@
             display: flex; flex-direction: column; justify-content: center;
         }
         .kpi-stat:last-child { border-right: none; }
-        .kpi-label { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; margin-bottom: 0.35rem; }
-        .kpi-value { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; line-height: 1; color: var(--text); }
+        .kpi-label { font-size:0.64rem; color: var(--muted); text-transform:none; letter-spacing:0; font-weight: 600; margin-bottom: 0.35rem; }
+        .kpi-value { font-family:Archivo,sans-serif; font-size: 1.4rem; font-weight: 700; line-height: 1; color: var(--text); }
         .kpi-unit { font-size: 0.7rem; color: var(--muted); font-weight: 400; }
-        .kpi-sub { font-size: 0.62rem; color: var(--dim); margin-top: 0.25rem; }
+        .kpi-sub { font-size:0.69rem; color: var(--dim); margin-top: 0.25rem; }
 
         /* Alert */
         .alert-wrap { padding: 0 2rem; }
         .alert-banner { border-radius: 6px; padding: 0.65rem 1rem; margin: 1.25rem 0 0; display: none; font-size: 0.78rem; align-items: center; gap: 0.6rem; }
         .alert-banner.visible { display: flex; }
-        .alert-banner.pulse { background: rgba(5,150,105,0.07); border: 1px solid rgba(5,150,105,0.25); color: #065f46; }
-        .alert-banner.critical { background: rgba(220,38,38,0.07); border: 1px solid rgba(220,38,38,0.25); color: #991b1b; }
+        .alert-banner.pulse { background: rgba(31,122,63,0.07); border: 1px solid rgba(31,122,63,0.25); color: #065f46; }
+        .alert-banner.critical { background: rgba(196,38,46,0.07); border: 1px solid rgba(196,38,46,0.25); color: #991b1b; }
 
         /* ── SECTIONS ── */
         .section { display: none; flex: 1; padding: 2rem; }
@@ -113,16 +114,16 @@
         /* Period + granularity controls */
         .ctrl-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; gap: 1rem; flex-wrap: wrap; }
         .ctrl-group { display: flex; gap: 0.5rem; align-items: center; }
-        .ctrl-label { font-size: 0.6rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-        .btn-group { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
+        .ctrl-label { font-size:0.68rem; color: var(--muted); text-transform:none; letter-spacing:0; }
+        .btn-group { display: flex; border-top:1.5px solid #000; overflow: hidden; }
         .tbtn { background: transparent; border: none; border-right: 1px solid var(--border); color: var(--muted); padding: 0.3rem 0.7rem; font-size: 0.72rem; cursor: pointer; font-family: inherit; transition: all 0.15s; }
         .tbtn:last-child { border-right: none; }
         .tbtn:hover { color: var(--text); background: rgba(0,0,0,0.03); }
         .tbtn.active { background: rgba(29,78,216,0.08); color: var(--accent); }
         .export-btn { background: transparent; border: 1px solid var(--border); color: var(--dim); padding: 0.32rem 0.85rem; border-radius: 5px; font-size: 0.72rem; cursor: pointer; font-family: inherit; transition: all 0.2s; }
         .export-btn:hover { border-color: rgba(0,0,0,0.2); color: var(--text); }
-        .export-btn.locked { border-color: rgba(217,119,6,0.4); color: var(--yellow); cursor: default; }
-        .export-btn.locked:hover { border-color: rgba(217,119,6,0.6); color: var(--yellow); }
+        .export-btn.locked { border-color: rgba(180,83,9,0.4); color: var(--yellow); cursor: default; }
+        .export-btn.locked:hover { border-color: rgba(180,83,9,0.6); color: var(--yellow); }
 
         /* Paywall overlay */
         .paywall-wrap { position: relative; }
@@ -134,7 +135,7 @@
             border-radius: 10px; z-index: 10; gap: 0.6rem;
         }
         .paywall-icon { font-size: 1.5rem; }
-        .paywall-title { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+        .paywall-title { font-family:Archivo,sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--text); }
         .paywall-sub { font-size: 0.72rem; color: var(--muted); text-align: center; max-width: 280px; line-height: 1.5; }
         .paywall-cta { background: var(--accent); color: #fff; border: none; padding: 0.45rem 1.1rem; border-radius: 5px; font-size: 0.72rem; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; margin-top: 0.2rem; }
         .paywall-cta:hover { opacity: 0.88; }
@@ -146,27 +147,27 @@
         .c2 { grid-template-columns: repeat(2, 1fr); }
         @media (max-width: 1200px) { .c4 { grid-template-columns: repeat(2, 1fr); } }
         .card { background: var(--surface); padding: 1.4rem 1.6rem; }
-        .card.red { background: rgba(248,113,113,0.08); }
-        .card.green { background: rgba(52,211,153,0.07); }
-        .card.yellow { background: rgba(251,191,36,0.07); }
+        .card.red { background: rgba(196,38,46,0.08); }
+        .card.green { background: rgba(31,122,63,0.07); }
+        .card.yellow { background: rgba(180,83,9,0.07); }
         .card.orange { background: rgba(251,146,60,0.07); }
-        .card-label { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.8rem; font-weight: 600; }
-        .card-val { font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--text); }
+        .card-label { font-size:0.66rem; color: var(--muted); text-transform:none; letter-spacing:0; margin-bottom: 0.8rem; font-weight: 600; }
+        .card-val { font-family:Archivo,sans-serif; font-size: 2rem; font-weight: 700; line-height: 1; color: var(--text); }
         .card-val.lg { font-size: 1.5rem; letter-spacing: 0.02em; }
         .cu { font-size: 0.8rem; color: var(--muted); font-weight: 400; margin-left: 0.15rem; }
         .card-sub { font-size: 0.68rem; color: var(--muted); margin-top: 0.5rem; }
-        .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.07em; margin-top: 0.5rem; text-transform: uppercase; }
-        .bg { background: rgba(5,150,105,0.1); color: var(--green); }
-        .by { background: rgba(217,119,6,0.1); color: var(--yellow); }
-        .br { background: rgba(220,38,38,0.1); color: var(--red); }
+        .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 3px; font-size:0.66rem; font-weight: 700; letter-spacing:0; margin-top: 0.5rem; text-transform:none; }
+        .bg { background: rgba(31,122,63,0.1); color: var(--green); }
+        .by { background: rgba(180,83,9,0.1); color: var(--yellow); }
+        .br { background: rgba(196,38,46,0.1); color: var(--red); }
         .bb { background: rgba(29,78,216,0.1); color: var(--accent); }
         .bo { background: rgba(234,88,12,0.1); color: #ea580c; }
 
         /* Chart cards */
-        .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(255,255,255,0.05); }
+        .chart-card { border-top:1.5px solid #000;padding:1.4rem 0 1.4rem; margin-bottom: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
         .chart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
-        .chart-ttl { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
-        .chart-meta { font-size: 0.58rem; color: var(--muted); text-align: right; line-height: 1.7; }
+        .chart-ttl { font-size:0.72rem; color: var(--muted); text-transform:none; letter-spacing:0; font-weight: 600; }
+        .chart-meta { font-size:0.66rem; color: var(--muted); text-align: right; line-height: 1.7; }
         .ch { position: relative; }
         .ch-240 { height: 240px; }
         .ch-280 { height: 280px; }
@@ -181,110 +182,110 @@
         .signal .bad { color: var(--red); font-style: normal; font-weight: 600; }
 
         /* Section header */
-        .sec-title { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
+        .sec-title { font-family:Archivo,sans-serif; font-size: 1.05rem; font-weight: 600; color: var(--text); margin-bottom: 0.5rem; }
 
         /* ── SIGNAL RESEARCH ── */
-        .es-block { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.6rem; margin-bottom: 1.25rem; }
+        .es-block { border-top:1.5px solid #000;padding:1.25rem 0 1.25rem; margin-bottom: 1.25rem; }
         .es-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.1rem; gap: 1rem; }
-        .es-label { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+        .es-label { font-size:0.66rem; color: var(--muted); text-transform:none; letter-spacing:0; font-weight: 600; }
         .es-composite { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; flex-shrink: 0; }
-        .es-pct { font-family: 'Space Grotesk', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--dim); line-height: 1; }
+        .es-pct { font-family:Archivo,sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--dim); line-height: 1; }
         .es-pct.active { color: var(--yellow); }
         .es-pct.hot { color: var(--red); }
-        .es-pct-sub { font-size: 0.58rem; color: var(--dim); white-space: nowrap; }
-        .es-pct-sm { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--dim); line-height: 1; }
+        .es-pct-sub { font-size:0.66rem; color: var(--dim); white-space: nowrap; }
+        .es-pct-sm { font-family:Archivo,sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--dim); line-height: 1; }
         .es-row.on  .es-pct-sm { color: var(--yellow); }
         .es-row.hot .es-pct-sm { color: var(--red); }
         .es-grid { display: flex; flex-wrap: wrap; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
         .es-row { flex: 1 1 calc(50% - 1px); min-width: 280px; background: var(--surface); padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; transition: background 0.15s; }
-        .es-row.on  { background: rgba(251,191,36,0.05); }
-        .es-row.hot { background: rgba(248,113,113,0.07); }
+        .es-row.on  { background: rgba(180,83,9,0.05); }
+        .es-row.hot { background: rgba(196,38,46,0.07); }
         .es-row-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-        .es-row-name { font-size: 0.65rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
-        .es-state { font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em; padding: 2px 7px; border-radius: 3px; background: rgba(255,255,255,0.04); color: var(--dim); text-transform: uppercase; }
-        .es-row.on  .es-state { background: rgba(251,191,36,0.15); color: var(--yellow); }
-        .es-row.hot .es-state { background: rgba(248,113,113,0.15); color: var(--red); }
+        .es-row-name { font-size:0.72rem; font-weight: 600; color: var(--muted); text-transform:none; letter-spacing:0; }
+        .es-state { font-size:0.66rem; font-weight: 700; letter-spacing:0; padding: 2px 7px; border-radius: 3px; background: rgba(0,0,0,0.064); color: var(--dim); text-transform:none; }
+        .es-row.on  .es-state { background: rgba(180,83,9,0.15); color: var(--yellow); }
+        .es-row.hot .es-state { background: rgba(196,38,46,0.15); color: var(--red); }
         .es-row-desc { font-size: 0.68rem; color: var(--muted); line-height: 1.55; }
         .es-row-foot { display: flex; align-items: baseline; justify-content: space-between; margin-top: 0.2rem; }
-        .es-row-p { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--dim); line-height: 1; }
+        .es-row-p { font-family:Archivo,sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--dim); line-height: 1; }
         .es-row.on  .es-row-p { color: var(--yellow); }
         .es-row.hot .es-row-p { color: var(--red); }
-        .es-row-lift { font-size: 0.6rem; color: var(--dim); text-align: right; line-height: 1.5; }
-        .es-row-trigger { font-family: monospace; font-size: 0.6rem; color: var(--dim); }
+        .es-row-lift { font-size:0.68rem; color: var(--dim); text-align: right; line-height: 1.5; }
+        .es-row-trigger { font-family:Archivo,sans-serif; font-size:0.68rem; color: var(--dim); }
         @media (max-width: 820px) { .es-grid { grid-template-columns: 1fr; } }
 
         /* Tooltip */
-        .es-tip { position: fixed; z-index: 9999; background: #0d1320; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 0.65rem 0.85rem; font-size: 0.7rem; color: #94a3b8; line-height: 1.55; max-width: 280px; pointer-events: none; opacity: 0; transition: opacity 0.12s; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
+        .es-tip { position: fixed; z-index: 9999; background: #ffffff; border: 1px solid rgba(0,0,0,0.192); border-radius: 6px; padding: 0.65rem 0.85rem; font-size: 0.7rem; color: #3a3a3a; line-height: 1.55; max-width: 280px; pointer-events: none; opacity: 0; transition: opacity 0.12s; box-shadow: 0 4px 16px rgba(0,0,0,0.4); }
 
         /* Pulse log */
-        .pulse-log { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem 1.6rem; margin-bottom: 1.25rem; }
-        .pulse-log-label { font-size: 0.58rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; margin-bottom: 0.9rem; }
-        .pulse-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .pulse-log { border-top:1.5px solid #000;padding:1.25rem 0 1.25rem; margin-bottom: 1.25rem; }
+        .pulse-log-label { font-size:0.66rem; color: var(--muted); text-transform:none; letter-spacing:0; font-weight: 600; margin-bottom: 0.9rem; }
+        .pulse-row { display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
         .pulse-row:last-child { border-bottom: none; }
-        .pulse-dates { font-family: monospace; font-size: 0.7rem; color: var(--dim); }
-        .pulse-vol { font-family: 'Space Grotesk', sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--green); }
+        .pulse-dates { font-family:Archivo,sans-serif; font-size: 0.7rem; color: var(--dim); }
+        .pulse-vol { font-family:Archivo,sans-serif; font-size: 0.85rem; font-weight: 600; color: var(--green); }
 
         /* Gross Flows table */
         .flows-table { width: 100%; border-collapse: collapse; font-size: 0.76rem; }
-        .flows-table th { font-size: 0.55rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; font-weight: 600; }
-        .flows-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.04); font-variant-numeric: tabular-nums; }
+        .flows-table th { font-size:0.64rem; color: var(--muted); text-transform:none; letter-spacing:0; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); text-align: left; font-weight: 600; }
+        .flows-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.064); font-variant-numeric: tabular-nums; }
         .flows-table tr:last-child td { border-bottom: none; }
-        .flows-table td.mono { font-family: monospace; color: var(--dim); font-size: 0.72rem; }
-        .flows-table td.out { color: var(--green); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-        .flows-table td.inp { color: var(--red); font-family: 'Space Grotesk', sans-serif; font-weight: 600; }
-        .flows-table td.net-pos { color: var(--red); font-family: 'Space Grotesk', sans-serif; }
-        .flows-table td.net-neg { color: var(--green); font-family: 'Space Grotesk', sans-serif; }
+        .flows-table td.mono { font-family:Archivo,sans-serif; color: var(--dim); font-size: 0.72rem; }
+        .flows-table td.out { color: var(--green); font-family:Archivo,sans-serif; font-weight: 600; }
+        .flows-table td.inp { color: var(--red); font-family:Archivo,sans-serif; font-weight: 600; }
+        .flows-table td.net-pos { color: var(--red); font-family:Archivo,sans-serif; }
+        .flows-table td.net-neg { color: var(--green); font-family:Archivo,sans-serif; }
         .flows-table td.tanks { color: var(--muted); font-size: 0.68rem; }
         .flows-table tr:hover td { background: rgba(0,0,0,0.02); }
         .flows-total td { background: rgba(0,0,0,0.025) !important; font-weight: 600; border-top: 1px solid var(--border); }
         .flows-loading { color: var(--muted); font-size: 0.78rem; padding: 2rem 0; text-align: center; }
-        .period-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 3px; font-size: 0.6rem; font-weight: 600; margin-left: 0.5rem; vertical-align: middle; }
+        .period-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 3px; font-size:0.68rem; font-weight: 600; margin-left: 0.5rem; vertical-align: middle; }
 
         /* Map */
-        .map-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.4rem 1.6rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        .map-card { border-top:1.5px solid #000;padding:1.4rem 0 1.4rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
         #tankMap { height: calc(100vh - 280px); min-height: 400px; border-radius: 7px; }
         .map-controls { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.9rem; }
-        .map-date { font-family: monospace; font-size: 0.7rem; color: var(--dim); min-width: 90px; }
+        .map-date { font-family:Archivo,sans-serif; font-size: 0.7rem; color: var(--dim); min-width: 90px; }
         .map-slider { flex: 1; accent-color: var(--accent); }
         .map-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.28rem 0.65rem; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
         .tank-div-icon { background: none !important; border: none !important; }
         /* API section */
-        .api-ep { background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.25rem; }
+        .api-ep { border-top:1.5px solid #000;padding:1rem 0 1rem; }
         .api-ep-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
-        .api-method { font-family: monospace; font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
-        .api-path { font-family: monospace; font-size: 0.78rem; color: var(--text); }
+        .api-method { font-family:Archivo,sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing:0; }
+        .api-path { font-family:Archivo,sans-serif; font-size: 0.78rem; color: var(--text); }
         .api-desc { font-size: 0.72rem; color: var(--muted); }
-        .api-pre { font-family: monospace; font-size: 0.68rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.06); padding: 0.6rem 0.9rem; color: #94a3b8; white-space: pre-wrap; word-break: break-all; margin-bottom: 0.5rem; }
-        .api-fields { font-size: 0.65rem; color: var(--dim); font-family: monospace; letter-spacing: 0.5px; }
+        .api-pre { font-family:Archivo,sans-serif; font-size: 0.68rem; background: rgba(0,0,0,0.3); border: 1px solid rgba(0,0,0,0.096); padding: 0.6rem 0.9rem; color: #3a3a3a; white-space: pre-wrap; word-break: break-all; margin-bottom: 0.5rem; }
+        .api-fields { font-size:0.72rem; color: var(--dim); font-family:Archivo,sans-serif; letter-spacing: 0.5px; }
         /* API redesign */
-        .api-key-box { background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+        .api-key-box { border-top:1.5px solid #000;padding:1rem 0 1rem; margin-bottom: 1.25rem; }
         .api-key-row { display: flex; align-items: center; gap: 0.5rem; }
-        .api-key-val { font-family: monospace; font-size: 0.72rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); background: rgba(0,0,0,0.2); border: 1px solid var(--border); padding: 0.45rem 0.75rem; }
-        .api-btn-primary { background: var(--accent); border: none; color: #fff; padding: 0.45rem 1rem; font-size: 0.68rem; cursor: pointer; font-family: monospace; letter-spacing: 1px; white-space: nowrap; flex-shrink: 0; }
-        .api-btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.45rem 0.75rem; font-size: 0.68rem; cursor: pointer; font-family: monospace; letter-spacing: 1px; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s; }
+        .api-key-val { font-family:Archivo,sans-serif; font-size: 0.72rem; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); background: rgba(0,0,0,0.2); border: 1px solid var(--border); padding: 0.45rem 0.75rem; }
+        .api-btn-primary { background: var(--accent); border: none; color: #fff; padding: 0.45rem 1rem; font-size: 0.68rem; cursor: pointer; font-family:Archivo,sans-serif; letter-spacing:0; white-space: nowrap; flex-shrink: 0; }
+        .api-btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.45rem 0.75rem; font-size: 0.68rem; cursor: pointer; font-family:Archivo,sans-serif; letter-spacing:0; white-space: nowrap; flex-shrink: 0; transition: border-color .15s, color .15s; }
         .api-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
         .api-btn-ghost.copied { border-color: var(--green) !important; color: var(--green) !important; }
         .api-ref-table { width: 100%; border-collapse: collapse; font-size: 0.72rem; margin-bottom: 1.25rem; }
-        .api-ref-table th { text-align: left; font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); padding: 0 0.75rem 0.5rem; border-bottom: 1px solid var(--border); font-weight: 400; }
-        .api-ref-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: top; }
+        .api-ref-table th { text-align: left; font-size:0.68rem; letter-spacing:0; text-transform:none; color: var(--dim); padding: 0 0.75rem 0.5rem; border-bottom: 1px solid var(--border); font-weight: 400; }
+        .api-ref-table td { padding: 0.55rem 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.064); vertical-align: top; }
         .api-ref-table tr:last-child td { border-bottom: none; }
         .api-ref-table tr { cursor: pointer; }
-        .api-ref-table tr:hover td { background: rgba(255,255,255,0.02); }
-        .api-ref-table tr.ep-active td { background: rgba(59,130,246,0.06); }
+        .api-ref-table tr:hover td { background: rgba(0,0,0,0.032); }
+        .api-ref-table tr.ep-active td { background: rgba(122,47,242,0.06); }
         .api-ref-table tr.ep-active td:first-child { border-left: 2px solid var(--accent); }
-        .ep-method { font-family: monospace; font-size: 0.65rem; font-weight: 700; color: var(--accent); letter-spacing: 1px; }
-        .ep-path-cell { font-family: monospace; font-size: 0.73rem; color: var(--text); }
+        .ep-method { font-family:Archivo,sans-serif; font-size:0.72rem; font-weight: 700; color: var(--accent); letter-spacing:0; }
+        .ep-path-cell { font-family:Archivo,sans-serif; font-size: 0.73rem; color: var(--text); }
         .ep-desc-cell { font-size: 0.7rem; color: var(--muted); }
-        .ep-fields-cell { font-family: monospace; font-size: 0.62rem; color: var(--dim); }
-        .api-curl-block { background: var(--surface); border: 1px solid var(--border); padding: 1rem 1.25rem; }
+        .ep-fields-cell { font-family:Archivo,sans-serif; font-size:0.69rem; color: var(--dim); }
+        .api-curl-block { border-top:1.5px solid #000;padding:1rem 0 1rem; }
         .api-curl-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem; }
-        .api-curl-title { font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); }
-        .api-curl-pre { font-family: monospace; font-size: 0.7rem; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.06); padding: 0.75rem 1rem; color: #94a3b8; white-space: pre-wrap; word-break: break-all; margin: 0; line-height: 1.6; }
+        .api-curl-title { font-size:0.72rem; letter-spacing:0; text-transform:none; color: var(--dim); }
+        .api-curl-pre { font-family:Archivo,sans-serif; font-size: 0.7rem; background: rgba(0,0,0,0.35); border: 1px solid rgba(0,0,0,0.096); padding: 0.75rem 1rem; color: #3a3a3a; white-space: pre-wrap; word-break: break-all; margin: 0; line-height: 1.6; }
 
         /* Anchorage range buttons */
-        .aq-rbtn { font-family: monospace; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; cursor: pointer; transition: all .15s; }
+        .aq-rbtn { font-family:Archivo,sans-serif; font-size: 0.68rem; letter-spacing:0; text-transform:none; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 4px 10px; cursor: pointer; transition: all .15s; }
         .aq-rbtn:hover { border-color: var(--accent); color: var(--accent); }
-        .aq-cbtn { font-family: monospace; font-size: 0.68rem; letter-spacing: 1px; text-transform: uppercase; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 4px 10px; cursor: pointer; display: inline-flex; align-items: center; }
+        .aq-cbtn { font-family:Archivo,sans-serif; font-size: 0.68rem; letter-spacing:0; text-transform:none; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 4px 10px; cursor: pointer; display: inline-flex; align-items: center; }
         .aq-cbtn:hover { border-color: var(--accent); }
         .aq-cbtn-off { opacity: 0.35; text-decoration: line-through; }
         .aq-cbtn:disabled { opacity: 0.2; cursor: not-allowed; }
@@ -333,7 +334,7 @@
                 border-left: none; border-bottom: 1px solid var(--border);
                 padding: 0.9rem 1.25rem; font-size: 0.78rem; white-space: nowrap;
             }
-            .mob-dropdown .nav-item.active { border-left: 3px solid var(--accent); background: rgba(59,130,246,0.08); }
+            .mob-dropdown .nav-item.active { border-left: 3px solid var(--accent); background: rgba(122,47,242,0.08); }
             .mob-dropdown-footer {
                 padding: 0.75rem 1.25rem; border-top: 1px solid var(--border);
                 display: flex; align-items: center; justify-content: flex-end;
@@ -372,7 +373,7 @@
             .kpi-stat { padding: 0.6rem 0.75rem; }
             .kpi-label { font-size: 0.5rem; margin-bottom: 0.25rem; }
             .kpi-value { font-size: 1.05rem; }
-            .kpi-unit { font-size: 0.6rem; }
+            .kpi-unit { font-size:0.68rem; }
             .kpi-sub { font-size: 0.56rem; }
             .section { padding: 0.9rem; }
         }
@@ -388,82 +389,84 @@
         }
         .ob-overlay.hidden { opacity: 0; pointer-events: none; }
         .ob-modal {
-            background: #111827; border: 1px solid #1e293b; border-radius: 10px;
+            background: #ffffff; border: 1px solid #d9d9d9; border-radius: 10px;
             width: 100%; max-width: 460px; overflow: hidden;
             box-shadow: 0 24px 64px rgba(0,0,0,0.6);
         }
         .ob-step { display: none; padding: 2rem 2rem 1.5rem; }
         .ob-step.active { display: block; }
         .ob-eyebrow {
-            font-family: 'Courier New', monospace; font-size: 0.58rem;
-            letter-spacing: 0.18em; text-transform: uppercase;
-            color: #3b82f6; margin-bottom: 0.75rem;
+            font-family: 'Courier New', monospace; font-size:0.66rem;
+            letter-spacing:0; text-transform:none;
+            color: #7a2ff2; margin-bottom: 0.75rem;
         }
-        .ob-title { font-size: 1.15rem; font-weight: 600; color: #f1f5f9; line-height: 1.3; margin-bottom: 0.75rem; }
-        .ob-body { font-size: 0.82rem; color: #94a3b8; line-height: 1.65; }
-        .ob-body strong { color: #e2e8f0; font-weight: 600; }
+        .ob-title { font-size: 1.15rem; font-weight: 600; color: #000000; line-height: 1.3; margin-bottom: 0.75rem; }
+        .ob-body { font-size: 0.82rem; color: #3a3a3a; line-height: 1.65; }
+        .ob-body strong { color: #000000; font-weight: 600; }
         .ob-visual { margin: 1.25rem 0 0; }
         .ob-sar-rows {
-            background: #0d1220; border: 1px solid #1e293b; border-radius: 6px;
+            background: #ffffff; border: 1px solid #d9d9d9; border-radius: 6px;
             padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.7rem;
         }
         .ob-sar-row { display: flex; align-items: flex-start; gap: 0.75rem; }
         .ob-sar-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 0.3rem; }
-        .ob-sar-text { font-size: 0.72rem; color: #94a3b8; line-height: 1.5; }
-        .ob-sar-text strong { color: #e2e8f0; }
+        .ob-sar-text { font-size: 0.72rem; color: #3a3a3a; line-height: 1.5; }
+        .ob-sar-text strong { color: #000000; }
         .ob-cadence {
-            background: #0d1220; border: 1px solid #1e293b; border-radius: 6px;
+            background: #ffffff; border: 1px solid #d9d9d9; border-radius: 6px;
             padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1.25rem;
         }
-        .ob-cadence-num { font-family: 'Courier New', monospace; font-size: 1.8rem; font-weight: 700; color: #3b82f6; white-space: nowrap; flex-shrink: 0; line-height: 1; }
-        .ob-cadence-label { font-size: 0.55rem; letter-spacing: 0.1em; text-transform: uppercase; color: #475569; font-weight: 600; margin-bottom: 0.25rem; }
-        .ob-cadence-desc { font-size: 0.72rem; color: #94a3b8; line-height: 1.5; }
-        .ob-cadence-sub { font-family: 'Courier New', monospace; font-size: 0.6rem; color: #334155; margin-top: 0.5rem; }
+        .ob-cadence-num { font-family: 'Courier New', monospace; font-size: 1.8rem; font-weight: 700; color: #7a2ff2; white-space: nowrap; flex-shrink: 0; line-height: 1; }
+        .ob-cadence-label { font-size:0.64rem; letter-spacing:0; text-transform:none; color: #8c8c8c; font-weight: 600; margin-bottom: 0.25rem; }
+        .ob-cadence-desc { font-size: 0.72rem; color: #3a3a3a; line-height: 1.5; }
+        .ob-cadence-sub { font-family: 'Courier New', monospace; font-size:0.68rem; color: #bfbfbf; margin-top: 0.5rem; }
         .ob-signal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
         .ob-signal-pill {
-            background: #0d1220; border: 1px solid #1e293b; border-radius: 6px; padding: 0.9rem 1rem;
+            background: #ffffff; border: 1px solid #d9d9d9; border-radius: 6px; padding: 0.9rem 1rem;
         }
-        .ob-signal-pill.build { border-left: 3px solid #f87171; }
-        .ob-signal-pill.draw  { border-left: 3px solid #34d399; }
-        .ob-pill-label { font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; color: #475569; font-weight: 600; margin-bottom: 0.35rem; }
+        .ob-signal-pill.build { border-left: 3px solid #c4262e; }
+        .ob-signal-pill.draw  { border-left: 3px solid #1f7a3f; }
+        .ob-pill-label { font-size: 0.52rem; letter-spacing:0; text-transform:none; color: #8c8c8c; font-weight: 600; margin-bottom: 0.35rem; }
         .ob-pill-val { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.25rem; }
-        .ob-signal-pill.build .ob-pill-val { color: #f87171; }
-        .ob-signal-pill.draw  .ob-pill-val { color: #34d399; }
-        .ob-pill-desc { font-size: 0.65rem; color: #64748b; line-height: 1.45; }
+        .ob-signal-pill.build .ob-pill-val { color: #c4262e; }
+        .ob-signal-pill.draw  .ob-pill-val { color: #1f7a3f; }
+        .ob-pill-desc { font-size:0.72rem; color: #767676; line-height: 1.45; }
         .ob-section-list { display: flex; flex-direction: column; gap: 0.5rem; }
         .ob-section-row {
-            background: #0d1220; border: 1px solid #1e293b; border-radius: 5px;
+            background: #ffffff; border: 1px solid #d9d9d9; border-radius: 5px;
             padding: 0.7rem 1rem; display: flex; align-items: center; gap: 0.9rem;
         }
-        .ob-section-num { font-family: 'Courier New', monospace; font-size: 0.6rem; color: #3b82f6; font-weight: 700; width: 16px; flex-shrink: 0; }
-        .ob-section-name { font-size: 0.78rem; font-weight: 600; color: #e2e8f0; margin-bottom: 0.1rem; }
-        .ob-section-desc { font-size: 0.65rem; color: #64748b; }
+        .ob-section-num { font-family: 'Courier New', monospace; font-size:0.68rem; color: #7a2ff2; font-weight: 700; width: 16px; flex-shrink: 0; }
+        .ob-section-name { font-size: 0.78rem; font-weight: 600; color: #000000; margin-bottom: 0.1rem; }
+        .ob-section-desc { font-size:0.72rem; color: #767676; }
         .ob-footer {
             padding: 1.25rem 2rem 1.5rem;
             display: flex; align-items: center; justify-content: space-between;
-            border-top: 1px solid #1e293b;
+            border-top: 1px solid #d9d9d9;
         }
         .ob-dots { display: flex; gap: 6px; align-items: center; }
-        .ob-dot { width: 6px; height: 6px; border-radius: 50%; background: #1e293b; transition: all 0.2s; cursor: pointer; }
-        .ob-dot.active { background: #3b82f6; width: 18px; border-radius: 3px; }
+        .ob-dot { width: 6px; height: 6px; border-radius: 50%; background: #d9d9d9; transition: all 0.2s; cursor: pointer; }
+        .ob-dot.active { background: #7a2ff2; width: 18px; border-radius: 3px; }
         .ob-btn-row { display: flex; gap: 0.6rem; }
         .ob-skip {
-            background: none; border: none; color: #475569; font-size: 0.75rem;
+            background: none; border: none; color: #8c8c8c; font-size: 0.75rem;
             cursor: pointer; padding: 0.5rem 0.75rem; border-radius: 4px;
             font-family: inherit; transition: color 0.15s;
         }
-        .ob-skip:hover { color: #94a3b8; }
+        .ob-skip:hover { color: #3a3a3a; }
         .ob-next {
-            background: #3b82f6; border: none; color: #fff; font-size: 0.75rem;
+            background: #7a2ff2; border: none; color: #fff; font-size: 0.75rem;
             font-weight: 600; cursor: pointer; padding: 0.5rem 1.1rem;
             border-radius: 4px; font-family: inherit; transition: background 0.15s;
             letter-spacing: 0.02em;
         }
-        .ob-next:hover { background: #1e40af; }
-        .ob-next.finish { background: #34d399; }
+        .ob-next:hover { background: #5a1fc0; }
+        .ob-next.finish { background: #1f7a3f; }
         .ob-next.finish:hover { background: #047857; }
     </style>
 <script src="/assets/js/anchorage_source.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/report.css">
 </head>
 <body>
 
@@ -485,7 +488,7 @@
             <span class="nav-icon">⊞</span> 单罐地图
         </div>
         <div class="nav-item" id="nav-signals" onclick="showSection('signals')" style="opacity:0.35;pointer-events:none">
-            <span class="nav-icon">⚡</span> 出口信号 <span id="signals-badge" style="display:none;background:var(--accent);color:#fff;font-size:0.6rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:4px"></span>
+            <span class="nav-icon">⚡</span> 出口信号 <span id="signals-badge" style="display:none;background:var(--accent);color:#fff;font-size:0.68rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:4px"></span>
         </div>
         <hr class="nav-divider">
         <div class="nav-group-label">船舶</div>
@@ -504,7 +507,7 @@
     <div class="sidebar-footer">
         <span class="user-email" id="userEmail">加载中…</span>
         <button class="logout-btn" onclick="logout()">退出登录</button>
-        <a href="/dashboard" style="display:block;margin-top:0.5rem;font-size:0.62rem;color:var(--muted);text-decoration:none;text-align:center;padding:0.2rem 0.5rem;border:1px solid var(--border);border-radius:3px;transition:color 0.15s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">EN</a>
+        <a href="/dashboard" style="display:block;margin-top:0.5rem;font-size:0.69rem;color:var(--muted);text-decoration:none;text-align:center;padding:0.2rem 0.5rem;border:1px solid var(--border);border-radius:3px;transition:color 0.15s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">EN</a>
     </div>
 
     <!-- Mobile hamburger button (only visible on mobile via CSS) -->
@@ -637,12 +640,12 @@
         <div class="cards c3" style="margin-bottom:1.25rem">
             <div class="card green">
                 <div class="card-label">总流出量</div>
-                <div class="card-val" id="fTotalOut" style="color:#34d399">--<span class="cu"> Mb</span></div>
+                <div class="card-val" id="fTotalOut" style="color:#1f7a3f">--<span class="cu"> Mb</span></div>
                 <div class="card-sub" id="fTotalOutSub">所有轨道全部储罐流出量之和</div>
             </div>
             <div class="card red">
                 <div class="card-label">总流入量</div>
-                <div class="card-val" id="fTotalIn" style="color:#f87171">--<span class="cu"> Mb</span></div>
+                <div class="card-val" id="fTotalIn" style="color:#c4262e">--<span class="cu"> Mb</span></div>
                 <div class="card-sub" id="fTotalInSub">所有轨道全部储罐流入量之和</div>
             </div>
             <div class="card">
@@ -660,9 +663,9 @@
             <div class="ch ch-280"><canvas id="flowsECRChart"></canvas></div>
             <div style="font-size:0.7rem;color:var(--muted);padding:0.9rem 0 0.25rem;line-height:1.7">
                 <b style="color:var(--dim)">出口覆盖率</b> — 本次轨道中从终端流出的石油量与从上游油田流入的石油量之比。<br><br>
-                <b style="color:#34d399">ECR &gt; 1.2（绿色）</b> — 出口超过上游流入；终端正在动用储备。<br><br>
+                <b style="color:#1f7a3f">ECR &gt; 1.2（绿色）</b> — 出口超过上游流入；终端正在动用储备。<br><br>
                 <b style="color:var(--dim)">ECR ≈ 1（灰色，0.85–1.2）</b> — 上游流入与出口大致相等；石油直接流转。<br><br>
-                <b style="color:#f87171">ECR &lt; 0.85（红色）</b> — 上游流入明显超过出口；石油正在储罐中积累。
+                <b style="color:#c4262e">ECR &lt; 0.85（红色）</b> — 上游流入明显超过出口；石油正在储罐中积累。
             </div>
         </div>
 
@@ -686,8 +689,8 @@
             </div>
             <div class="ch ch-320"><canvas id="flowsDivergentChart"></canvas></div>
             <div style="font-size:0.7rem;color:var(--muted);padding:0.9rem 0 0.25rem;line-height:1.7">
-                <b style="color:#34d399">出口速度（绿色）</b> — 石油离开终端装入油轮的速率，Mb/d。<br><br>
-                <b style="color:#f87171">生产流入（红色）</b> — 石油从上游油田流入储罐的速率，Mb/d。<br><br>
+                <b style="color:#1f7a3f">出口速度（绿色）</b> — 石油离开终端装入油轮的速率，Mb/d。<br><br>
+                <b style="color:#c4262e">生产流入（红色）</b> — 石油从上游油田流入储罐的速率，Mb/d。<br><br>
                 <b style="color:var(--dim)">注意：</b> SAR测量储罐液位，而非直接测量流量。每次轨道低于1.5 Mb的变动可能是操作噪音，而非真实的出口或生产事件。
             </div>
         </div>
@@ -702,11 +705,11 @@
                     <thead><tr>
                         <th>周期</th>
                         <th>天数</th>
-                        <th style="color:#34d399">总流出</th>
-                        <th style="color:#34d399">流出Mb/d</th>
+                        <th style="color:#1f7a3f">总流出</th>
+                        <th style="color:#1f7a3f">流出Mb/d</th>
                         <th>流出储罐</th>
-                        <th style="color:#f87171">总流入</th>
-                        <th style="color:#f87171">流入Mb/d</th>
+                        <th style="color:#c4262e">总流入</th>
+                        <th style="color:#c4262e">流入Mb/d</th>
                         <th>流入储罐</th>
                         <th>净变化</th>
                     </tr></thead>
@@ -734,17 +737,17 @@
 
     <div class="section" id="sec-api">
         <div class="sec-title" style="margin-bottom:0.4rem">API访问</div>
-        <div class="signal" style="margin-bottom:1.5rem">通过 <code style="background:rgba(255,255,255,0.06);padding:1px 5px;font-size:0.78rem">X-API-Key: &lt;key&gt;</code> 请求头或 <code style="background:rgba(255,255,255,0.06);padding:1px 5px;font-size:0.78rem">?api_key=</code> 查询参数传递密钥。所有端点支持 <code style="background:rgba(255,255,255,0.06);padding:1px 5px;font-size:0.78rem">?from=YYYY-MM-DD</code>、<code style="background:rgba(255,255,255,0.06);padding:1px 5px;font-size:0.78rem">?to=YYYY-MM-DD</code> 及 <code style="background:rgba(255,255,255,0.06);padding:1px 5px;font-size:0.78rem">?format=csv</code>。</div>
+        <div class="signal" style="margin-bottom:1.5rem">通过 <code style="background:rgba(0,0,0,0.096);padding:1px 5px;font-size:0.78rem">X-API-Key: &lt;key&gt;</code> 请求头或 <code style="background:rgba(0,0,0,0.096);padding:1px 5px;font-size:0.78rem">?api_key=</code> 查询参数传递密钥。所有端点支持 <code style="background:rgba(0,0,0,0.096);padding:1px 5px;font-size:0.78rem">?from=YYYY-MM-DD</code>、<code style="background:rgba(0,0,0,0.096);padding:1px 5px;font-size:0.78rem">?to=YYYY-MM-DD</code> 及 <code style="background:rgba(0,0,0,0.096);padding:1px 5px;font-size:0.78rem">?format=csv</code>。</div>
 
         <!-- API Key -->
         <div class="api-key-box">
-            <div style="font-size:0.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--dim);margin-bottom:0.5rem">您的API密钥</div>
+            <div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--dim);margin-bottom:0.5rem">您的API密钥</div>
             <div class="api-key-row">
                 <span id="api-key-display" class="api-key-val">点击生成获取您的密钥</span>
                 <button class="api-btn-primary" onclick="generateKey()" id="api-gen-btn">生成</button>
                 <button class="api-btn-ghost" id="api-copy-btn" onclick="copyKey()" style="display:none">复制密钥</button>
             </div>
-            <div style="font-size:0.62rem;color:var(--dim);margin-top:0.45rem">确定性密钥 — 每次相同。请保密。</div>
+            <div style="font-size:0.69rem;color:var(--dim);margin-top:0.45rem">确定性密钥 — 每次相同。请保密。</div>
         </div>
 
         <!-- Endpoint reference table -->
@@ -811,29 +814,29 @@
     <div class="section" id="sec-anchorage">
         <div class="sec-title" style="margin-bottom:0.4rem">油轮队列 — 哈尔格锚地 · 完整历史 2017年至今</div>
 
-        <div style="background:var(--surface);border:1px solid var(--border);padding:1.25rem 1.5rem 1rem;margin-bottom:1.25rem;">
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="display:flex;gap:2rem;flex-wrap:wrap;">
                 <div>
-                    <div style="font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem">队列指数</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">队列指数</div>
                     <div style="font-size:2rem;font-weight:700;color:var(--accent)" id="aq-tqi">—</div>
                     <div style="font-size:0.7rem;color:var(--muted)" id="aq-tqi-label">最新 / p95</div>
                 </div>
                 <div>
-                    <div style="font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem">当前总计</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">当前总计</div>
                     <div style="font-size:2rem;font-weight:700;color:var(--text)" id="aq-total">—</div>
                     <div style="font-size:0.7rem;color:var(--muted)" id="aq-date">艘</div>
                 </div>
                 <div>
-                    <div style="font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem">历史平均</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">历史平均</div>
                     <div style="font-size:2rem;font-weight:700;color:var(--green)" id="aq-avg">—</div>
                     <div style="font-size:0.7rem;color:var(--muted)">艘/周（2017年起）</div>
                 </div>
             </div>
         </div>
 
-        <div style="background:var(--surface);border:1px solid var(--border);padding:1.25rem 1.5rem 1rem;margin-bottom:1.25rem;">
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                <div style="font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent)">每周出口船舶数量</div>
+                <div style="font-size:0.85rem;font-weight:800;color:#000">每周出口船舶数量</div>
                 <div style="display:flex;gap:4px" id="aq-range-btns">
                     <button class="aq-rbtn" data-r="1m">1M</button>
                     <button class="aq-rbtn aq-rbtn-active" data-r="3m">3M</button>
@@ -848,21 +851,21 @@
 
 <div id="aq-snaps" style="display:none;margin-bottom:1.25rem;">
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
-    <div data-snap="previous" style="background:var(--surface,rgba(255,255,255,0.02));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px">上一次SAR过境 · <span class="aq-snap-date">—</span></div>
+    <div data-snap="previous" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">上一次SAR过境 · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
-    <div data-snap="latest" style="background:var(--surface,rgba(255,255,255,0.02));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:8px">最新SAR过境 · <span class="aq-snap-date">—</span></div>
+    <div data-snap="latest" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">最新SAR过境 · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
   </div>
 </div>
         <div style="position:relative;" id="aq-table-wrap">
-            <div style="background:var(--surface);border:1px solid var(--border);padding:1.25rem 1.5rem 1rem;">
-                <div style="font-size:0.7rem;letter-spacing:1px;text-transform:uppercase;color:var(--accent);margin-bottom:1rem">每周明细</div>
+            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
+                <div style="font-size:0.85rem;font-weight:800;color:#000;margin-bottom:1rem">每周明细</div>
                 <div style="overflow-x:auto;">
-                    <table id="aq-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:monospace;">
+                    <table id="aq-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
                         <thead>
                             <tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
                                 <th style="text-align:left;padding:0.4rem 0.6rem;font-weight:500">日期</th>
@@ -877,7 +880,7 @@
                     </table>
                 </div>
             </div>
-            <div id="aq-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(10,14,23,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
+            <div id="aq-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
                 <div style="font-size:1.1rem">🔒</div>
                 <div style="font-size:0.85rem;font-weight:600;color:var(--text)">每周明细 — 仅限付费计划</div>
                 <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">逐次轨道船舶数量可在完整计划中查看。</div>
@@ -897,9 +900,9 @@
         </div>
 
         <!-- Composite score -->
-        <div style="background:var(--surface);border:1px solid var(--border);padding:1.1rem 1.5rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+        <div style="border-top:1.5px solid #000;padding:1.1rem 0 1.1rem;margin-bottom:1.25rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
             <div>
-                <div style="font-size:0.58rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem">综合下降概率</div>
+                <div style="font-size:0.66rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.3rem">综合下降概率</div>
                 <div style="display:flex;align-items:baseline;gap:0.5rem">
                     <span id="esPct" class="es-pct">—</span>
                     <span style="font-size:0.7rem;color:var(--muted)">出口概率</span>
@@ -912,7 +915,7 @@
         </div>
 
         <!-- How to read -->
-        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-left:3px solid var(--accent);padding:0.9rem 1.2rem;margin-bottom:1.25rem;font-size:0.74rem;line-height:1.6;color:var(--muted)">
+        <div style="background:rgba(0,0,0,0.048);border:1px solid var(--border);border-left:3px solid var(--accent);padding:0.9rem 1.2rem;margin-bottom:1.25rem;font-size:0.74rem;line-height:1.6;color:var(--muted)">
             <span style="color:var(--text);font-weight:600">如何解读：</span>
             每张卡片显示一种市场状态及该状态为真时出口下降的历史概率。
             激活表示当前条件成立。这不保证出口发生 — 而是基于历史观测概率偏高。
@@ -937,7 +940,7 @@
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;padding-top:0.6rem;border-top:1px solid var(--border)">
                     <span style="color:var(--muted)">Condition</span>
-                    <span id="est-pressure" style="font-family:monospace;color:var(--text)">—</span>
+                    <span id="est-pressure" style="font-family:Archivo,sans-serif;color:var(--text)">—</span>
                 </div>
             </div>
 
@@ -957,7 +960,7 @@
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;padding-top:0.6rem;border-top:1px solid var(--border)">
                     <span style="color:var(--muted)">Condition</span>
-                    <span id="est-staging" style="font-family:monospace;color:var(--text)">—</span>
+                    <span id="est-staging" style="font-family:Archivo,sans-serif;color:var(--text)">—</span>
                 </div>
             </div>
 
@@ -977,7 +980,7 @@
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;padding-top:0.6rem;border-top:1px solid var(--border)">
                     <span style="color:var(--muted)">Condition</span>
-                    <span id="est-pendulum" style="font-family:monospace;color:var(--text)">—</span>
+                    <span id="est-pendulum" style="font-family:Archivo,sans-serif;color:var(--text)">—</span>
                 </div>
             </div>
 
@@ -997,13 +1000,13 @@
                 </div>
                 <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.7rem;padding-top:0.6rem;border-top:1px solid var(--border)">
                     <span style="color:var(--muted)">Condition</span>
-                    <span id="est-streak" style="font-family:monospace;color:var(--text)">—</span>
+                    <span id="est-streak" style="font-family:Archivo,sans-serif;color:var(--text)">—</span>
                 </div>
             </div>
 
         </div><!-- /es-grid -->
 
-        <div style="font-size:0.65rem;color:var(--dim);margin-top:1rem;line-height:1.5">
+        <div style="font-size:0.72rem;color:var(--dim);margin-top:1rem;line-height:1.5">
             概率来自2017年至今的卫星观测历史。每个信号的样本量：40–120个合格事件。
             出口信号是研究成果，不构成交易信号。历史发生率不保证未来结果。
         </div>
@@ -1056,8 +1059,8 @@ function applyTierRestrictions() {
 
 function showUpgradeToast(feature) {
     const t = document.createElement('div');
-    t.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;background:#3b82f6;color:#fff;padding:0.65rem 1.1rem;border-radius:6px;font-size:0.75rem;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15)';
-    t.innerHTML = `${feature}可在完整计划中使用。 <a href="javascript:openWechat()" style="color:#93c5fd;text-decoration:underline">微信联系 →</a>`;
+    t.style.cssText = 'position:fixed;bottom:1.5rem;right:1.5rem;background:#7a2ff2;color:#fff;padding:0.65rem 1.1rem;border-radius:6px;font-size:0.75rem;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15)';
+    t.innerHTML = `${feature}可在完整计划中使用。 <a href="javascript:openWechat()" style="color:#c4a6fa;text-decoration:underline">微信联系 →</a>`;
     document.body.appendChild(t);
     setTimeout(() => t.remove(), 5000);
 }
@@ -1292,7 +1295,7 @@ function render() {
     if (latestFR !== null) {
         const rs = latestFR >= 0 ? '+' : '';
         document.getElementById('mRate').innerHTML = rs + (latestFR * 7).toFixed(2) + '<span class="cu"> Mb</span>';
-        document.getElementById('mRate').style.color = latestFR >= 0 ? '#f87171' : '#34d399';
+        document.getElementById('mRate').style.color = latestFR >= 0 ? '#c4262e' : '#1f7a3f';
         document.getElementById('mRateSub').textContent = latestFR >= 0 ? '▲ 蓄积' : '▼ 下降';
         document.getElementById('cRate').className = latestFR >= 0 ? 'card red' : 'card green';
     }
@@ -1300,7 +1303,7 @@ function render() {
     document.getElementById('mDaysLabel').textContent = daysLabel;
     if (daysVal !== null) {
         document.getElementById('mDays').innerHTML = daysVal + '<span class="cu"> d</span>';
-        document.getElementById('mDays').style.color = daysVal < 30 ? '#f87171' : daysVal < 60 ? '#fbbf24' : '#f1f5f9';
+        document.getElementById('mDays').style.color = daysVal < 30 ? '#c4262e' : daysVal < 60 ? '#b45309' : '#000000';
         document.getElementById('cDays').className = daysVal < 30 ? 'card orange' : daysVal < 60 ? 'card yellow' : 'card';
     } else { document.getElementById('mDays').innerHTML = '—'; }
     document.getElementById('mDaysSub').textContent = daysSub;
@@ -1483,19 +1486,19 @@ function destroyCharts() {
 }
 
 const _isNarrow = window.matchMedia('(max-width: 820px)').matches;
-const gX = { ticks: { color: '#64748b', maxTicksLimit: _isNarrow ? 5 : 10, maxRotation: _isNarrow ? 45 : 45, autoSkip: true, font: { size: _isNarrow ? 9 : 10 } }, grid: { color: 'rgba(255,255,255,0.05)' } };
-const gY = { ticks: { color: '#64748b', font: { size: 10 }, callback: v => Math.round(v) }, grid: { color: 'rgba(255,255,255,0.05)' } };
+const gX = { ticks: { color: '#767676', maxTicksLimit: _isNarrow ? 5 : 10, maxRotation: _isNarrow ? 45 : 45, autoSkip: true, font: { size: _isNarrow ? 9 : 10 } }, grid: { color: 'rgba(0,0,0,0.08)' } };
+const gY = { ticks: { color: '#767676', font: { size: 10 }, callback: v => Math.round(v) }, grid: { color: 'rgba(0,0,0,0.08)' } };
 
 function renderMainChart(dates, values) {
     charts.main = new Chart(document.getElementById('mainChart').getContext('2d'), {
         type: 'line',
         data: { labels: dates, datasets: [
-            { label: '储量 (Mb)', data: values, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
-            { label: '85% threshold', data: dates.map(() => MAX_CAP * 0.85), borderColor: 'rgba(220,38,38,0.3)', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 1 }
+            { label: '储量 (Mb)', data: values, borderColor: '#7a2ff2', backgroundColor: 'rgba(122,47,242,0.1)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
+            { label: '85% threshold', data: dates.map(() => MAX_CAP * 0.85), borderColor: 'rgba(196,38,46,0.3)', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 1 }
         ]},
         options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: 'index' },
-            plugins: { legend: { labels: { color: '#6b7280', boxWidth: 10, font: { size: 10 } } },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8', filter: item => item.datasetIndex === 0, callbacks: { label: ctx => ` ${ctx.parsed.y.toFixed(2)} Mb` } } },
+            plugins: { legend: { labels: { color: '#767676', boxWidth: 10, font: { size: 10 } } },
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a', filter: item => item.datasetIndex === 0, callbacks: { label: ctx => ` ${ctx.parsed.y.toFixed(2)} Mb` } } },
             scales: { x: gX, y: gY } }
     });
 }
@@ -1504,10 +1507,10 @@ function renderFillRateChart(dates, rates) {
     charts.fr = new Chart(document.getElementById('fillRateChart').getContext('2d'), {
         type: 'bar',
         data: { labels: dates, datasets: [{ label: '变化 (Mb · 7d)', data: rates ? rates.map(r => r === null ? null : r * 7) : rates,
-            backgroundColor: rates.map(r => r === null ? 'transparent' : r >= 0 ? 'rgba(220,38,38,0.6)' : 'rgba(5,150,105,0.6)'), borderWidth: 0 }]},
+            backgroundColor: rates.map(r => r === null ? 'transparent' : r >= 0 ? 'rgba(196,38,46,0.6)' : 'rgba(31,122,63,0.6)'), borderWidth: 0 }]},
         options: { responsive: true, maintainAspectRatio: false,
-            plugins: { legend: { labels: { color: '#6b7280', boxWidth: 10, font: { size: 10 } } },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8' } },
+            plugins: { legend: { labels: { color: '#767676', boxWidth: 10, font: { size: 10 } } },
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a' } },
             scales: { x: gX, y: { ...gY, ticks: { ...gY.ticks, callback: v => v.toFixed(2) + ' Mb' } } } }
     });
 }
@@ -1519,13 +1522,13 @@ function renderSPIChart(dates, spi) {
     charts.spi = new Chart(document.getElementById('spiChart').getContext('2d'), {
         type: 'line',
         data: { labels: dates, datasets: [
-            { label: 'Fill Level (%)', data: spi, borderColor: '#fbbf24', backgroundColor: 'rgba(217,119,6,0.06)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
-            { label: '85% alert', data: dates.map(() => 85), borderColor: 'rgba(220,38,38,0.3)', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 1 }
+            { label: 'Fill Level (%)', data: spi, borderColor: '#b45309', backgroundColor: 'rgba(180,83,9,0.06)', fill: true, tension: 0.3, pointRadius: 0, borderWidth: 2 },
+            { label: '85% alert', data: dates.map(() => 85), borderColor: 'rgba(196,38,46,0.3)', borderDash: [6,4], pointRadius: 0, fill: false, borderWidth: 1 }
         ]},
         options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: 'index' },
-            plugins: { legend: { labels: { color: '#6b7280', boxWidth: 10, font: { size: 10 } } },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8', filter: item => item.datasetIndex === 0 } },
-            scales: { x: gX, y: { min: spiMin, max: spiMax, ticks: { color: '#64748b', callback: v => v + '%', font: { size: 10 } }, grid: gY.grid } } }
+            plugins: { legend: { labels: { color: '#767676', boxWidth: 10, font: { size: 10 } } },
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a', filter: item => item.datasetIndex === 0 } },
+            scales: { x: gX, y: { min: spiMin, max: spiMax, ticks: { color: '#767676', callback: v => v + '%', font: { size: 10 } }, grid: gY.grid } } }
     });
 }
 
@@ -1535,10 +1538,10 @@ function renderMonthlyChart(dates, values) {
     charts.monthly = new Chart(document.getElementById('monthlyChart').getContext('2d'), {
         type: 'bar',
         data: { labels: monthly.map(m => m.month), datasets: [{ label: 'Monthly Balance (Mb)', data,
-            backgroundColor: data.map(v => v >= 0 ? 'rgba(220,38,38,0.6)' : 'rgba(5,150,105,0.6)'), borderWidth: 0, borderRadius: 3 }]},
+            backgroundColor: data.map(v => v >= 0 ? 'rgba(196,38,46,0.6)' : 'rgba(31,122,63,0.6)'), borderWidth: 0, borderRadius: 3 }]},
         options: { responsive: true, maintainAspectRatio: false, interaction: { intersect: false, mode: 'index' },
-            plugins: { legend: { labels: { color: '#6b7280', boxWidth: 10, font: { size: 10 } } },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8',
+            plugins: { legend: { labels: { color: '#767676', boxWidth: 10, font: { size: 10 } } },
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a',
                     callbacks: { label: ctx => ctx.parsed.y >= 0 ? ` +${Math.round(ctx.parsed.y)} Mb (build)` : ` ${Math.round(ctx.parsed.y)} Mb (draw)` } } },
             scales: { x: gX, y: { ...gY, ticks: { ...gY.ticks, callback: v => Math.round(v) } } } }
     });
@@ -1649,7 +1652,7 @@ function renderFlows(raw) {
     const netEl = document.getElementById('fNet');
     const netSign = totalNet >= 0 ? '+' : '';
     netEl.innerHTML = netSign + totalNet.toFixed(2) + '<span class="cu"> Mb</span>';
-    netEl.style.color = totalNet >= 0 ? '#f87171' : '#34d399';
+    netEl.style.color = totalNet >= 0 ? '#c4262e' : '#1f7a3f';
     document.getElementById('fNetSub').textContent = totalNet >= 0 ? '▲ 周期内净蓄积' : '▼ 周期内净下降';
     document.getElementById('fTotalOutSub').textContent = `${passes.length} SAR passes · avg ${(totalOut/passes.length).toFixed(2)} Mb/pass`;
     document.getElementById('fTotalInSub').textContent  = `avg inflow ${(totalIn/passes.length).toFixed(2)} Mb/pass`;
@@ -1695,18 +1698,18 @@ function renderFlows(raw) {
     if (ecrAvg !== null) {
         const e = parseFloat(ecrAvg);
         ecrEl.innerHTML = ecrAvg + '<span style="font-size:0.75rem;color:var(--muted)">x avg</span>';
-        ecrEl.style.color = e > 1.2 ? '#34d399' : e < 0.85 ? '#f87171' : '#D4D9E4';
+        ecrEl.style.color = e > 1.2 ? '#1f7a3f' : e < 0.85 ? '#c4262e' : '#D4D9E4';
         document.getElementById('fECRSub').textContent = e > 1.2 ? '▲ 储备下降模式' : e < 0.85 ? '▼ 蓄积模式' : '≈ 直通/平衡';
     }
     charts.flowsECR && charts.flowsECR.destroy();
     charts.flowsECR = new Chart(document.getElementById('flowsECRChart').getContext('2d'), {
         type: 'bar',
         data: { labels: buckets.map(p => p.d1), datasets: [{ label: 'ECR', data: ecrData,
-            backgroundColor: ecrData.map(v => v === null ? 'transparent' : v > 1.2 ? 'rgba(5,150,105,0.7)' : v < 0.85 ? 'rgba(220,38,38,0.7)' : 'rgba(156,163,175,0.5)'),
+            backgroundColor: ecrData.map(v => v === null ? 'transparent' : v > 1.2 ? 'rgba(31,122,63,0.7)' : v < 0.85 ? 'rgba(196,38,46,0.7)' : 'rgba(118,118,118,0.5)'),
             borderWidth: 0, borderRadius: 2 }] },
         options: { responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8',
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a',
                     callbacks: { title: ctx => { const p = buckets[ctx[0].dataIndex]; return p.d1; },
                         label: ctx => ` ECR: ${ctx.parsed.y.toFixed(2)}x · ${ctx.parsed.y > 1.2 ? 'reserve drawdown' : ctx.parsed.y < 0.85 ? 'accumulation' : 'balanced'}` } } },
             scales: { x: gX, y: { ...gY, ticks: { ...gY.ticks, callback: v => v.toFixed(1) + 'x' } } } }
@@ -1727,11 +1730,11 @@ function renderFlows(raw) {
     charts.flowsTurnover = new Chart(document.getElementById('flowsTurnoverChart').getContext('2d'), {
         type: 'bar',
         data: { labels: buckets.map(p => p.d1), datasets: [{ label: 'Turnover (days)', data: turnoverData,
-            backgroundColor: turnoverData.map(v => v === null ? 'transparent' : v < 40 ? 'rgba(5,150,105,0.7)' : v > 90 ? 'rgba(220,38,38,0.7)' : 'rgba(156,163,175,0.5)'),
+            backgroundColor: turnoverData.map(v => v === null ? 'transparent' : v < 40 ? 'rgba(31,122,63,0.7)' : v > 90 ? 'rgba(196,38,46,0.7)' : 'rgba(118,118,118,0.5)'),
             borderWidth: 0, borderRadius: 2 }] },
         options: { responsive: true, maintainAspectRatio: false,
             plugins: { legend: { display: false },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8',
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a',
                     callbacks: { title: ctx => { const p = buckets[ctx[0].dataIndex]; return p.d1; },
                         label: ctx => ` Turnover: ${Math.round(ctx.parsed.y)}d · ${ctx.parsed.y < 40 ? 'high activity' : ctx.parsed.y > 90 ? 'low activity' : 'normal'}` } } },
             scales: { x: gX, y: { ...gY, ticks: { ...gY.ticks, callback: v => Math.round(v) + 'd' } } } }
@@ -1747,17 +1750,17 @@ function renderFlows(raw) {
             labels: buckets.map(p => p.d1),
             datasets: [
                 { label: 'Export Velocity', data: expVelData,
-                  backgroundColor: 'rgba(5,150,105,0.75)', borderWidth: 0, borderRadius: 2 },
+                  backgroundColor: 'rgba(31,122,63,0.75)', borderWidth: 0, borderRadius: 2 },
                 { label: 'Production Inflow', data: infVelData,
-                  backgroundColor: 'rgba(220,38,38,0.75)', borderWidth: 0, borderRadius: 2 }
+                  backgroundColor: 'rgba(196,38,46,0.75)', borderWidth: 0, borderRadius: 2 }
             ]
         },
         options: {
             responsive: true, maintainAspectRatio: false,
             interaction: { intersect: false, mode: 'index' },
             plugins: {
-                legend: { labels: { color: '#6b7280', boxWidth: 10, font: { size: 10 } } },
-                tooltip: { backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#e2e8f0', bodyColor: '#94a3b8',
+                legend: { labels: { color: '#767676', boxWidth: 10, font: { size: 10 } } },
+                tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#000000', bodyColor: '#3a3a3a',
                     callbacks: {
                         title: ctx => { const p = buckets[ctx[0].dataIndex]; return p.d1; },
                         label: ctx => {
@@ -1772,7 +1775,7 @@ function renderFlows(raw) {
                 x: gX,
                 y: { ...gY,
                     ticks: { ...gY.ticks, callback: v => v.toFixed(2) + ' Mb/d' },
-                    grid: { ...gY.grid, color: ctx => ctx.tick.value === 0 ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.05)' }
+                    grid: { ...gY.grid, color: ctx => ctx.tick.value === 0 ? 'rgba(0,0,0,0.2)' : 'rgba(0,0,0,0.08)' }
                 }
             }
         }
@@ -1827,7 +1830,7 @@ const TANKS = {
 };
 
 function tankColor(r) {
-    if (r === null) return '#1e2d3d';
+    if (r === null) return '#d9d9d9';
     r = Math.max(0, Math.min(1, r));
     if (r < 0.5) { const t = r*2; return `rgb(${Math.round(255+(240-255)*t)},${Math.round(71+(165-71)*t)},${Math.round(87-87*t)})`; }
     const t = (r-0.5)*2; return `rgb(${Math.round(240+(59-240)*t)},${Math.round(165+(130-165)*t)},${Math.round(246*t)})`;
@@ -1837,7 +1840,7 @@ function calcMb(ratio, rm, hm) { return Math.PI*rm*rm*(H_MIN+ratio*(hm-H_MIN))*B
 function pct(arr, p) { const s=[...arr].sort((a,b)=>a-b); const i=(p/100)*(s.length-1); const lo=Math.floor(i),hi=Math.ceil(i); return s[lo]+(s[hi]-s[lo])*(i-lo); }
 function makeTankSVG(id, info, ratio) {
     const r=info.r, sz=r*2+4, cx=r+2, cy=r+2, fh=ratio!==null?ratio*r*2:0, col=tankColor(ratio), num=id.replace(/^t\d+_/,''), fs=Math.max(6,r*0.38);
-    return L.divIcon({ html: `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible"><defs><clipPath id="c-${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(8,10,13,0.85)"/><rect x="${cx-r}" y="${cy+r-fh}" width="${r*2}" height="${fh}" fill="${col}" clip-path="url(#c-${id})" opacity="0.9"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ratio!==null?col:'#1e2d3d'}" stroke-width="1.5" opacity="${ratio!==null?0.7:0.3}"/><text x="${cx}" y="${cy+fs*0.4}" text-anchor="middle" fill="#8ab0cc" font-size="${fs}" font-family="monospace">${num}</text></svg>`,
+    return L.divIcon({ html: `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible"><defs><clipPath id="c-${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(255,255,255,0.85)"/><rect x="${cx-r}" y="${cy+r-fh}" width="${r*2}" height="${fh}" fill="${col}" clip-path="url(#c-${id})" opacity="0.9"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${ratio!==null?col:'#d9d9d9'}" stroke-width="1.5" opacity="${ratio!==null?0.7:0.3}"/><text x="${cx}" y="${cy+fs*0.4}" text-anchor="middle" fill="#8ab0cc" font-size="${fs}" font-family="monospace">${num}</text></svg>`,
         iconSize:[sz,sz], iconAnchor:[cx,cy], className:'tank-div-icon' });
 }
 
@@ -1850,7 +1853,7 @@ async function initTankMap() {
         m.bindPopup('', { maxWidth:220, offset:[0,-(info.r+4)] });
         m.on('click', () => {
             const s = window._ds && window._ds[id];
-            m.getPopup().setContent(s ? `<b style="font-family:monospace">${id}</b><br>填充率: ${s.ratio!==null?(s.ratio*100).toFixed(1)+'%':'N/A'}<br>储量: ${s.mb!==null?s.mb.toFixed(2)+' Mb':'N/A'}` : `<b>${id}</b><br>暂无数据`);
+            m.getPopup().setContent(s ? `<b style="font-family:Archivo,sans-serif">${id}</b><br>填充率: ${s.ratio!==null?(s.ratio*100).toFixed(1)+'%':'N/A'}<br>储量: ${s.mb!==null?s.mb.toFixed(2)+' Mb':'N/A'}` : `<b>${id}</b><br>暂无数据`);
         });
         m.addTo(map); markers[id] = m;
     });
@@ -1905,15 +1908,15 @@ async function initTankMap() {
       <div class="ob-visual">
         <div class="ob-sar-rows">
           <div class="ob-sar-row">
-            <div class="ob-sar-dot" style="background:#3b82f6;"></div>
+            <div class="ob-sar-dot" style="background:#7a2ff2;"></div>
             <div class="ob-sar-text"><strong>满罐</strong> — 浮顶高，阴影小 → 雷达回波弱</div>
           </div>
           <div class="ob-sar-row">
-            <div class="ob-sar-dot" style="background:#475569;"></div>
+            <div class="ob-sar-dot" style="background:#8c8c8c;"></div>
             <div class="ob-sar-text"><strong>空罐</strong> — 浮顶低，阴影大 → 雷达回波强</div>
           </div>
           <div class="ob-sar-row">
-            <div class="ob-sar-dot" style="background:#34d399;"></div>
+            <div class="ob-sar-dot" style="background:#1f7a3f;"></div>
             <div class="ob-sar-text"><strong>dB越低=石油越多。</strong> OilRadar将此转换为全部47个储罐的Mb数据。</div>
           </div>
         </div>
@@ -2162,7 +2165,7 @@ function aqFilter(records, range) {
 }
 
 const AQ_TQI_LABEL = t => t >= 85 ? '高压' : t >= 70 ? '偏高' : '正常';
-const AQ_COLORS = { vlcc:'#ef4444', suezmax:'#f97316', aframax:'#eab308', mr:'#22c55e', small:'#a855f7' };
+const AQ_COLORS = { vlcc:'#000000', suezmax:'#4d4d4d', aframax:'#7a7a7a', mr:'#a6a6a6', small:'#a6a6a6' };
 const AQ_LABELS = { vlcc:'VLCC', suezmax:'Suezmax', aframax:'Aframax', mr:'MR', small:'Small' };
 // Typical full cargo per class, million barrels (crude): VLCC ~2.0, Suezmax ~1.0,
 // Aframax ~0.7, MR/Panamax ~0.35, small (<100 m) ~0.05.
@@ -2191,7 +2194,7 @@ function aqFmtUsd(mbbl) {
   const p = aqNetPrice();
   if (mbbl === null || p === null) return '—';
   const v = mbbl * p;                                  // $ million
-  const c = v < 0 ? '#f97316' : v > 0 ? '#60a5fa' : 'var(--muted)';
+  const c = v < 0 ? '#4d4d4d' : v > 0 ? '#9b63f5' : 'var(--muted)';
   const a = Math.abs(v), t = a >= 1000 ? '$' + (a / 1000).toFixed(2) + 'B' : '$' + a.toFixed(0) + 'M';
   return `<span style="color:${c}">${v > 0 ? '+' : v < 0 ? '−' : ''}${t}</span>`;
 }
@@ -2213,8 +2216,8 @@ function aqPriceControls(table) {
   const v = aqSpread();
   box.innerHTML = `<span>Dubai <span id="aq-dubai" style="color:var(--text)">${_aqDubai === null ? '$--' : '$' + _aqDubai.toFixed(2)}</span></span>
     <label style="display:flex;align-items:center;gap:0.4rem">vs Dubai
-      <input type="range" id="aq-discount" min="-15" max="15" step="1" value="${v}" style="width:90px;accent-color:#60a5fa">
-      <span id="aq-discount-label" style="color:#60a5fa">${aqSpreadLabel(v)}</span></label>`;
+      <input type="range" id="aq-discount" min="-15" max="15" step="1" value="${v}" style="width:90px;accent-color:#9b63f5">
+      <span id="aq-discount-label" style="color:#9b63f5">${aqSpreadLabel(v)}</span></label>`;
   table.parentElement.parentElement.insertBefore(box, table.parentElement);
   document.getElementById('aq-discount').addEventListener('input', e => aqOnSpread(+e.target.value));
   const other = document.getElementById('discountSlider');
@@ -2222,7 +2225,7 @@ function aqPriceControls(table) {
 }
 function aqFmtDelta(v) {
   if (v === null) return '—';
-  const c = v < 0 ? '#f97316' : v > 0 ? '#60a5fa' : 'var(--muted)';
+  const c = v < 0 ? '#4d4d4d' : v > 0 ? '#9b63f5' : 'var(--muted)';
   return `<span style="color:${c}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(2)}</span>`;
 }
 const AQ_ALL    = ['small','mr','aframax','suezmax','vlcc'];          // stack order bottom -> top
@@ -2250,11 +2253,11 @@ function aqDrawFrame(ctx, data, W, H, hoverIdx) {
   const xScale = i => PAD.l + (data.length > 1 ? (i / (data.length - 1)) * cw : cw / 2);
 
   ctx.clearRect(0, 0, W, H);
-  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+  ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1;
   [0.25,0.5,0.75,1].forEach(f => {
     const y = yScale(maxVal * f);
     ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(PAD.l + cw, y); ctx.stroke();
-    ctx.fillStyle = '#64748b'; ctx.font = '10px monospace'; ctx.textAlign = 'right';
+    ctx.fillStyle = '#767676'; ctx.font = '10px Archivo'; ctx.textAlign = 'right';
     ctx.fillText(Math.round(maxVal * f), PAD.l - 4, y + 3);
   });
 
@@ -2272,7 +2275,7 @@ function aqDrawFrame(ctx, data, W, H, hoverIdx) {
     ctx.fill();
   }
 
-  ctx.textAlign = 'center'; ctx.fillStyle = '#64748b'; ctx.font = '10px monospace';
+  ctx.textAlign = 'center'; ctx.fillStyle = '#767676'; ctx.font = '10px Archivo';
   const years = [...new Set(data.map(r => r.date.slice(0,4)))];
   years.forEach(yr => {
     const idx = data.findIndex(r => r.date.startsWith(yr));
@@ -2281,7 +2284,7 @@ function aqDrawFrame(ctx, data, W, H, hoverIdx) {
 
   if (hoverIdx >= 0 && hoverIdx < data.length) {
     const x = xScale(hoverIdx);
-    ctx.strokeStyle = 'rgba(255,255,255,0.2)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = 1;
     ctx.setLineDash([3,3]);
     ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, PAD.t + ch); ctx.stroke();
     ctx.setLineDash([]);
@@ -2310,7 +2313,7 @@ function aqDraw() {
     if (!tip) {
       tip = document.createElement('div');
       tip.id = 'aqTip';
-      tip.style.cssText = 'position:fixed;pointer-events:none;display:none;background:#1e293b;border:1px solid rgba(255,255,255,0.12);padding:8px 12px;font-size:0.72rem;font-family:monospace;color:#e2e8f0;z-index:999;min-width:140px;';
+      tip.style.cssText = 'position:fixed;pointer-events:none;display:none;background:#d9d9d9;border:1px solid rgba(0,0,0,0.192);padding:8px 12px;font-size:0.72rem;font-family:Archivo,sans-serif;color:#000000;z-index:999;min-width:140px;';
       document.body.appendChild(tip);
     }
     canvas.addEventListener('mousemove', e => {
@@ -2325,9 +2328,9 @@ function aqDraw() {
       tip.style.display = 'block';
       tip.style.left = (e.clientX + 14) + 'px';
       tip.style.top  = (e.clientY - 10) + 'px';
-      tip.innerHTML = `<div style="color:#94a3b8;margin-bottom:4px">${r.date}</div>` +
+      tip.innerHTML = `<div style="color:#3a3a3a;margin-bottom:4px">${r.date}</div>` +
         [...aqLayers()].reverse().map(k => `<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px"><span style="width:8px;height:8px;background:${AQ_COLORS[k]};display:inline-block"></span>${AQ_LABELS[k]}: <b>${r[k] ?? 0}</b></div>`).join('') +
-        `<div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:4px;padding-top:4px">Total${aqIsDefault() ? '' : ' (selected)'}: <b>${aqSum(r)}</b></div>` +
+        `<div style="border-top:1px solid rgba(0,0,0,0.128);margin-top:4px;padding-top:4px">Total${aqIsDefault() ? '' : ' (selected)'}: <b>${aqSum(r)}</b></div>` +
         `<div>Δ cargo vs prev pass: <b>${aqFmtDelta(aqDeltaMbbl(r))}</b> Mbbl</div>` +
         `<div>Δ value: <b>${aqFmtUsd(aqDeltaMbbl(r))}</b>${aqNetPrice() === null ? '' : ' @ $' + aqNetPrice().toFixed(1) + '/bbl'}</div>`;
       const ctx2 = canvas.getContext('2d');
@@ -2357,7 +2360,7 @@ function aqRenderKpisAndTable() {
   const tqi = p95 ? Math.round(aqSum(latest) / p95 * 100) : 0;
   document.getElementById('aq-tqi').textContent = tqi;
   document.getElementById('aq-tqi-label').textContent = AQ_TQI_LABEL(tqi);
-  document.getElementById('aq-tqi').style.color = tqi >= 85 ? '#ef4444' : tqi >= 70 ? '#f97316' : 'var(--accent)';
+  document.getElementById('aq-tqi').style.color = tqi >= 85 ? '#c4262e' : tqi >= 70 ? '#4d4d4d' : 'var(--accent)';
   document.getElementById('aq-total').textContent = aqSum(latest);
   document.getElementById('aq-date').textContent = latest.date;
   document.getElementById('aq-avg').textContent = mean.toFixed(1);
@@ -2378,7 +2381,7 @@ function aqRenderKpisAndTable() {
       `<th style="${th}" title="Δ cargo × (Dubai price + spread from the 'vs Dubai' slider). Rough value estimate; actual deal terms are unknown.">Δ value ⓘ</th></tr>`;
     const tbody = document.getElementById('aq-table-body');
     const rows = [..._aqRecords].reverse().slice(0, 52);
-    tbody.innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
+    tbody.innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
         <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${r.date}</td>` +
       cols.map(k => `<td style="padding:0.35rem 0.6rem;text-align:right;color:${AQ_COLORS[k]}">${r[k] ?? 0}</td>`).join('') +
       `<td style="padding:0.35rem 0.6rem;text-align:right;font-weight:600">${aqSum(r)}</td>` +
@@ -2441,13 +2444,13 @@ async function initAnchorage() {
     <button onclick="document.getElementById('wcModal').style.display='none'" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#999;">✕</button>
     <img src="/assets/images/wechat-qr.jpg" alt="WeChat QR" style="width:200px;height:200px;object-fit:contain;margin-bottom:12px;">
     <div style="font-size:13px;color:#333;font-family:PingFang SC,Microsoft YaHei,sans-serif;">微信扫码添加好友</div>
-    <div style="font-size:11px;color:#999;margin-top:4px;font-family:monospace;">wxid_5w6frqnhwr1j12</div>
+    <div style="font-size:11px;color:#999;margin-top:4px;font-family:Archivo,sans-serif;">wxid_5w6frqnhwr1j12</div>
   </div>
 </div>
 <script>
 function openWechat(){var m=document.getElementById('wcModal');m.style.display='flex';}
 document.addEventListener('click',function(e){var m=document.getElementById('wcModal');if(m&&e.target===m)m.style.display='none';});
 </script>
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#6b7280;font-family:sans-serif;border-top:1px solid #e5e7eb;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
+<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 </body>
 </html>

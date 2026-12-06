@@ -1,0 +1,70 @@
+/* OilRadar report look: white page, black ink, Archivo + Source Serif 4, one accent. */
+:root {
+  --r-ink: #000; --r-soft: #3a3a3a; --r-faint: #767676; --r-grid: #d9d9d9; --r-accent: #7a2ff2;
+}
+html, body {
+  background: #fff;
+  color: var(--r-ink);
+  font-family: 'Archivo', sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Archivo', sans-serif; letter-spacing: -0.02em; }
+h1 { font-weight: 800; font-stretch: 84%; line-height: 1.02; }
+h2 { font-weight: 800; font-stretch: 88%; }
+h3 { font-weight: 700; }
+a { color: inherit; }
+::selection { background: var(--r-accent); color: #fff; }
+input, select, textarea, button { font-family: 'Archivo', sans-serif; }
+/* Long-form reading text in the report serif */
+.r-serif, article p, .prose p { font-family: 'Source Serif 4', serif; line-height: 1.5; color: #1d1d1d; }
+/* Scrollbars */
+* { scrollbar-color: #bfbfbf transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #cfcfcf; }
+::-webkit-scrollbar-track { background: transparent; }
+/* Leaflet controls on white */
+.leaflet-container { font-family: 'Archivo', sans-serif; }
+
+/* ── Report structure ─────────────────────────────────────────────── */
+/* Masthead: logo like the report (OILRADAR, heavy, wide, black) */
+.logo, .footer-logo, .nav-logo, .topbar-logo, .logo-mark, .sidebar-logo .logo-mark {
+  font-family: 'Archivo', sans-serif !important; font-weight: 900 !important; font-stretch: 112% !important;
+  letter-spacing: -0.01em !important; text-transform: uppercase !important; color: #000 !important;
+}
+nav, .topbar { border-bottom: 2px solid #000 !important; box-shadow: none !important; }
+footer { border-top: 1px solid #000 !important; }
+
+/* Cards: no boxes, a black rule on top (report "multiples") */
+.product-card, .explain-card, .kpi-card, .metric-card, .map-card, .chart-card, .value-card,
+.access-card, .section-card, .info-card, .pricing-card, .jask-kpi, .monitor-stat, .hero-stat, .how-step, .stat-item {
+  border: 0 !important; border-top: 1.5px solid #000 !important; border-radius: 0 !important;
+  box-shadow: none !important; background: #fff !important;
+}
+.pricing-featured, .product-card.featured { border-top: 3px solid var(--r-accent) !important; }
+.login-card { border: 1px solid #000 !important; border-radius: 0 !important; box-shadow: none !important; background: #fff !important; }
+.chart-canvas-wrap { box-shadow: none !important; border: 0 !important; border-top: 1.5px solid #000 !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+/* Decorative emoji are not part of the report look */
+.stat-emoji, .how-step-icon, .value-icon { display: none !important; }
+
+/* Buttons: square, solid */
+.btn-primary, .nav-cta, .lock-cta-btn, .paywall-cta { border-radius: 0 !important; font-weight: 700; }
+.btn-outline { border-radius: 0 !important; font-weight: 700; }
+
+/* ── Product: metric cards as report multiples ─────────────────────── */
+.cards { background: transparent !important; border: 0 !important; border-radius: 0 !important; column-gap: 1.6rem !important; row-gap: 1.2rem !important; }
+.card, .card.red, .card.green, .card.yellow, .card.orange {
+  background: #fff !important; border-top: 1.5px solid #000; border-radius: 0 !important; padding: 0.75rem 0 0.4rem !important;
+}
+.card-label, .kpi-label { color: #000 !important; font-weight: 800 !important; font-size: 0.8rem !important; letter-spacing: -0.005em !important; }
+.card-val, .kpi-value { font-weight: 800 !important; font-stretch: 92%; letter-spacing: -0.035em !important; }
+.card-val { font-size: 2.5rem !important; line-height: 0.95 !important; }
+.card-sub, .kpi-sub { color: #3a3a3a !important; font-weight: 500; }
+.kpi-bar { background: #fff !important; }
+.chart-card { border: 0 !important; border-top: 1.5px solid #000 !important; border-radius: 0 !important; padding-left: 0 !important; padding-right: 0 !important; box-shadow: none !important; }
+.chart-ttl { color: #000 !important; font-weight: 800 !important; font-size: 0.85rem !important; }
+.chart-meta { color: #767676 !important; }
+
+/* No scanline / CRT overlays on the white page */
+body::before, body::after { background: none !important; }

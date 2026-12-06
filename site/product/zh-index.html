@@ -12,45 +12,45 @@
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
     <style>
         *{margin:0;padding:0;box-sizing:border-box;}
-        body{font-family:'Inter',sans-serif;background:#0a0e17;min-height:100vh;display:flex;flex-direction:column;color:#fff;}
-        .nav{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.05);}
-        .nav-back{color:#64748b;text-decoration:none;font-size:0.875rem;display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;}
+        body{font-family:Archivo,sans-serif;background:#ffffff;min-height:100vh;display:flex;flex-direction:column;color:#fff;}
+        .nav{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(0,0,0,0.08);}
+        .nav-back{color:#767676;text-decoration:none;font-size:0.875rem;display:flex;align-items:center;gap:0.5rem;transition:color 0.2s;}
         .nav-back:hover{color:#fff;}
-        .nav-lang{color:#64748b;text-decoration:none;font-size:0.8rem;border:1px solid rgba(255,255,255,0.12);padding:0.25rem 0.65rem;border-radius:4px;transition:color 0.2s,border-color 0.2s;}
-        .nav-lang:hover{color:#fff;border-color:rgba(255,255,255,0.3);}
+        .nav-lang{color:#767676;text-decoration:none;font-size:0.8rem;border:1px solid rgba(0,0,0,0.192);padding:0.25rem 0.65rem;border-radius:4px;transition:color 0.2s,border-color 0.2s;}
+        .nav-lang:hover{color:#fff;border-color:rgba(0,0,0,0.48);}
         .main{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;}
-        .login-card{background:linear-gradient(145deg,#111827 0%,#0d1320 100%);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:3rem;width:100%;max-width:420px;text-align:center;}
-        .logo{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;letter-spacing:0.2em;color:#3b82f6;margin-bottom:0.5rem;}
-        .subtitle{font-size:0.75rem;letter-spacing:0.15em;color:#64748b;margin-bottom:2.5rem;}
-        .access-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:0.75rem 1.5rem;border-radius:8px;font-size:0.75rem;letter-spacing:0.1em;margin-bottom:2rem;}
-        .google-btn{display:flex;align-items:center;justify-content:center;gap:0.75rem;width:100%;padding:0.9rem;background:#fff;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:0.9375rem;font-weight:500;color:#1f2937;cursor:pointer;transition:all 0.2s;}
-        .google-btn:hover{background:#f8fafc;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.15);}
+        .login-card{background:linear-gradient(145deg,#ffffff 0%,#ffffff 100%);border:1px solid rgba(0,0,0,0.128);border-radius:16px;padding:3rem;width:100%;max-width:420px;text-align:center;}
+        .logo{font-family:Archivo,sans-serif;font-size:2rem;font-weight:700;letter-spacing:0;color:#7a2ff2;margin-bottom:0.5rem;}
+        .subtitle{font-size:0.75rem;letter-spacing:0;color:#767676;margin-bottom:2.5rem;}
+        .access-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,38,46,0.1);border:1px solid rgba(196,38,46,0.2);color:#c4262e;padding:0.75rem 1.5rem;border-radius:8px;font-size:0.75rem;letter-spacing:0;margin-bottom:2rem;}
+        .google-btn{display:flex;align-items:center;justify-content:center;gap:0.75rem;width:100%;padding:0.9rem;background:#fff;border:1px solid #000;border-radius:0;font-family:Archivo,sans-serif;font-size:0.9375rem;font-weight:500;color:#000;cursor:pointer;transition:all 0.2s;}
+        .google-btn:hover{background:#f2f2f2;transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.15);}
         .google-btn svg{width:18px;height:18px;flex-shrink:0;}
-        .divider{display:flex;align-items:center;margin:1.5rem 0;color:#475569;font-size:0.72rem;}
-        .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.08);}
-        .divider span{padding:0 1rem;letter-spacing:0.08em;}
+        .divider{display:flex;align-items:center;margin:1.5rem 0;color:#8c8c8c;font-size:0.72rem;}
+        .divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(0,0,0,0.128);}
+        .divider span{padding:0 1rem;letter-spacing:0;}
         /* Email OTP form */
         .email-form{display:flex;flex-direction:column;gap:0.75rem;text-align:left;}
-        .email-form input{width:100%;padding:0.85rem 1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);border-radius:8px;font-family:'Inter',sans-serif;font-size:0.9375rem;color:#fff;outline:none;transition:border-color 0.2s;}
-        .email-form input::placeholder{color:#475569;}
-        .email-form input:focus{border-color:rgba(59,130,246,0.5);}
-        .email-form input.code-input{letter-spacing:0.25em;font-size:1.25rem;text-align:center;font-family:monospace;}
-        .otp-btn{width:100%;padding:0.9rem;background:#1d4ed8;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:0.9375rem;font-weight:600;color:#fff;cursor:pointer;transition:all 0.2s;}
-        .otp-btn:hover{background:#1e40af;}
+        .email-form input{width:100%;padding:0.85rem 1rem;background:rgba(0,0,0,0.08);border:1px solid rgba(0,0,0,0.192);border-radius:8px;font-family:Archivo,sans-serif;font-size:0.9375rem;color:#fff;outline:none;transition:border-color 0.2s;}
+        .email-form input::placeholder{color:#8c8c8c;}
+        .email-form input:focus{border-color:rgba(122,47,242,0.5);}
+        .email-form input.code-input{letter-spacing:0;font-size:1.25rem;text-align:center;font-family:Archivo,sans-serif;}
+        .otp-btn{width:100%;padding:0.9rem;background:#7a2ff2;border:none;border-radius:0;font-family:Archivo,sans-serif;font-size:0.9375rem;font-weight:600;color:#fff;cursor:pointer;transition:all 0.2s;}
+        .otp-btn:hover{background:#5a1fc0;}
         .otp-btn:disabled{opacity:0.55;cursor:not-allowed;}
-        .back-link{font-size:0.78rem;color:#475569;cursor:pointer;text-align:center;margin-top:0.25rem;}
-        .back-link:hover{color:#94a3b8;}
-        .hint{font-size:0.75rem;color:#475569;text-align:center;line-height:1.5;}
+        .back-link{font-size:0.78rem;color:#8c8c8c;cursor:pointer;text-align:center;margin-top:0.25rem;}
+        .back-link:hover{color:#3a3a3a;}
+        .hint{font-size:0.75rem;color:#8c8c8c;text-align:center;line-height:1.5;}
         /* Messages */
         .msg{padding:0.85rem 1rem;border-radius:8px;margin-bottom:0.5rem;font-size:0.875rem;text-align:left;}
-        .msg.error{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;}
-        .msg.success{background:rgba(5,150,105,0.1);border:1px solid rgba(5,150,105,0.2);color:#6ee7b7;}
+        .msg.error{background:rgba(196,38,46,0.1);border:1px solid rgba(196,38,46,0.2);color:#c4262e;}
+        .msg.success{background:rgba(31,122,63,0.1);border:1px solid rgba(31,122,63,0.2);color:#6ee7b7;}
         .hidden{display:none;}
-        .note{color:#64748b;font-size:0.8125rem;line-height:1.5;margin-top:1.5rem;}
-        .note a{color:#60a5fa;text-decoration:none;}
+        .note{color:#767676;font-size:0.8125rem;line-height:1.5;margin-top:1.5rem;}
+        .note a{color:#9b63f5;text-decoration:none;}
         @media (max-width:480px){
             .nav{padding:1rem 1.25rem;}
             .main{padding:1.25rem;}
@@ -58,6 +58,7 @@
             .logo{font-size:1.6rem;}
         }
     </style>
+<link rel="stylesheet" href="/assets/css/report.css">
 </head>
 <body>
     <nav class="nav">
@@ -200,6 +201,6 @@
             document.getElementById('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') verifyOTP(); });
         });
     </script>
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#6b7280;font-family:sans-serif;border-top:1px solid #e5e7eb;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
+<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 </body>
 </html>

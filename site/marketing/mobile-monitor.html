@@ -25,21 +25,21 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<noscript></noscript>
 <style>
 :root{
-  --black:#080a0d;--deep:#0d1117;--panel:#111820;--border:#1e2d3d;
-  --accent:#3b82f6;--gold:#f59e0b;--red:#ef4444;--text:#c8d6e5;--muted:#5a7a94;--dim:#64748b;--white:#f0f4f8;
+  --black:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:#d9d9d9;
+  --accent:#7a2ff2;--gold:#b45309;--red:#c4262e;--text:#1d1d1d;--muted:#767676;--dim:#767676;--white:#000000;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-body{background:var(--black);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;}
+body{background:var(--black);color:var(--text);font-family:Archivo,sans-serif;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column;}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;background:rgba(8,10,13,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:var(--accent);text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:20px;letter-spacing:0;color:var(--accent);text-decoration:none;}
 .nav-right{display:flex;align-items:center;gap:8px;}
-.btn-schedule{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:transparent;color:var(--accent);padding:8px 12px;border:1px solid var(--accent);text-decoration:none;white-space:nowrap;min-height:36px;display:flex;align-items:center;}
-.btn-dashboard{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;padding:8px 12px;text-decoration:none;white-space:nowrap;min-height:36px;display:flex;align-items:center;}
+.btn-schedule{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:transparent;color:var(--accent);padding:8px 12px;border:1px solid var(--accent);text-decoration:none;white-space:nowrap;min-height:36px;display:flex;align-items:center;}
+.btn-dashboard{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#fff;padding:8px 12px;text-decoration:none;white-space:nowrap;min-height:36px;display:flex;align-items:center;}
 @media(max-width:380px){.btn-schedule{display:none;}}
 
 main{flex:1;padding:56px 0 0;}
@@ -48,45 +48,46 @@ main{flex:1;padding:56px 0 0;}
 .stats-bar{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border);}
 .stat-item{background:var(--panel);padding:16px 10px;border-right:1px solid var(--border);text-align:center;}
 .stat-item:last-child{border-right:none;}
-.stat-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
-.stat-value{font-family:'DM Mono',monospace;font-size:clamp(14px,4vw,18px);font-weight:500;font-variant-numeric:tabular-nums;}
+.stat-label{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:6px;}
+.stat-value{font-family:Archivo,sans-serif;font-size:clamp(14px,4vw,18px);font-weight:500;font-variant-numeric:tabular-nums;}
 .stat-value.blue{color:var(--accent);}
 .stat-value.gold{color:var(--gold);}
 
 /* SIGNAL BANNER */
 .signal-banner{padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--border);}
-.signal-banner.building{background:rgba(245,158,11,0.08);border-bottom-color:rgba(245,158,11,0.2);}
-.signal-banner.drawdown{background:rgba(59,130,246,0.08);border-bottom-color:rgba(59,130,246,0.2);}
-.signal-text{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;}
-.signal-sub{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);}
+.signal-banner.building{background:rgba(180,83,9,0.08);border-bottom-color:rgba(180,83,9,0.2);}
+.signal-banner.drawdown{background:rgba(122,47,242,0.08);border-bottom-color:rgba(122,47,242,0.2);}
+.signal-text{font-family:Archivo,sans-serif;font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;}
+.signal-sub{font-family:Archivo,sans-serif;font-size:11px;color:var(--muted);}
 
 /* CHART */
 .chart-section{padding:20px 16px;border-bottom:1px solid var(--border);}
-.section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.section-label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px;}
 .chart-wrap{background:var(--panel);border:1px solid var(--border);padding:14px 12px;position:relative;}
-.chart-stat-row{font-family:'DM Mono',monospace;font-size:11px;color:var(--text);margin-bottom:12px;padding:10px 12px;background:rgba(59,130,246,0.06);border-left:2px solid var(--accent);display:flex;flex-direction:column;gap:4px;}
-.chart-lock{margin-top:10px;padding:10px 12px;background:rgba(59,130,246,0.06);border:1px dashed var(--border);text-align:center;}
-.chart-lock p{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;}
-.btn-access{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--accent);color:#fff;padding:10px 16px;text-decoration:none;display:inline-block;}
+.chart-stat-row{font-family:Archivo,sans-serif;font-size:11px;color:var(--text);margin-bottom:12px;padding:10px 12px;background:rgba(122,47,242,0.06);border-left:2px solid var(--accent);display:flex;flex-direction:column;gap:4px;}
+.chart-lock{margin-top:10px;padding:10px 12px;background:rgba(122,47,242,0.06);border:1px dashed var(--border);text-align:center;}
+.chart-lock p{font-family:Archivo,sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;}
+.btn-access{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#fff;padding:10px 16px;text-decoration:none;display:inline-block;}
 
 /* EXPLANATION CARDS */
 .explain-section{padding:20px 16px 32px;}
 .explain-cards{display:flex;flex-direction:column;gap:2px;}
-.explain-card{background:var(--panel);border:1px solid var(--border);border-left:2px solid rgba(59,130,246,0.3);padding:20px 16px;}
-.explain-card h4{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.explain-card{background:var(--panel);border:1px solid var(--border);border-left:2px solid rgba(122,47,242,0.3);padding:20px 16px;}
+.explain-card h4{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:10px;}
 .explain-card p{font-size:13px;line-height:1.75;color:var(--text);}
 .explain-card p.sub{color:var(--muted);font-size:12px;margin-top:8px;}
 .explain-card strong{color:var(--white);font-weight:500;}
 
 /* ACCESS CARD */
-.access-card{background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.25);padding:20px 16px;}
-.access-card h4{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.access-card{background:rgba(122,47,242,0.06);border:1px solid rgba(122,47,242,0.25);padding:20px 16px;}
+.access-card h4{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:10px;}
 .access-card p{font-size:13px;line-height:1.75;color:var(--text);margin-bottom:16px;}
 
 footer{background:var(--panel);border-top:1px solid var(--border);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
-.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:5px;color:var(--accent);}
-.footer-copy{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--muted);text-align:right;opacity:0.6;}
+.footer-logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:20px;letter-spacing:0;color:var(--accent);}
+.footer-copy{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;color:var(--muted);text-align:right;opacity:0.6;}
 </style>
+<link rel="stylesheet" href="/assets/css/report.css">
 </head>
 <body>
 
@@ -134,7 +135,7 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
       <div class="signal-text" id="signalText">Loading…</div>
       <div class="signal-sub" id="signalSub">Kharg Island · SAR extraction</div>
     </div>
-    <div id="signalDelta" style="font-family:'DM Mono',monospace;font-size:12px;text-align:right;"></div>
+    <div id="signalDelta" style="font-family:Archivo,sans-serif;font-size:12px;text-align:right;"></div>
   </div>
 
   <!-- CHART -->
@@ -185,13 +186,14 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
 <footer>
   <div class="footer-logo">OilRadar</div>
   <div style="display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0;">
-    <a href="/gas-storage" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;">Gas Storage</a>
-    <a href="/team" style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;">Team</a>
+    <a href="/gas-storage" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Gas Storage</a>
+    <a href="/team" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Team</a>
   </div>
   <div class="footer-copy">Kharg Island · Sentinel-1 SAR<br>© 2024–2026 OilRadar</div>
 </footer>
 
 <script src="/public/vendor/chart.min.js"></script>
+<script src="/assets/js/chart-theme.js"></script>
 <script>
 const NAMEPLATE_MB = 31.78;
 
@@ -227,10 +229,10 @@ async function loadCharts() {
     document.getElementById('statStorage').className = 'stat-value blue';
     if (fr7d !== null) {
       document.getElementById('statFillRate').textContent = frSign + fr7d.toFixed(3) + ' Mb/d';
-      document.getElementById('statFillRate').style.color = fr7d > 0 ? '#f59e0b' : '#3b82f6';
+      document.getElementById('statFillRate').style.color = fr7d > 0 ? '#b45309' : '#7a2ff2';
     }
     document.getElementById('statUtil').textContent = latestUtil + '%';
-    document.getElementById('statUtil').style.color = latestUtil >= 85 ? '#dc2626' : latestUtil >= 70 ? '#f59e0b' : '#3b82f6';
+    document.getElementById('statUtil').style.color = latestUtil >= 85 ? '#c4262e' : latestUtil >= 70 ? '#b45309' : '#7a2ff2';
 
     // Signal banner
     const banner = document.getElementById('signalBanner');
@@ -238,19 +240,19 @@ async function loadCharts() {
     if (isBuilding) {
       banner.className = 'signal-banner building';
       signalEl.textContent = '▲ BUILDING';
-      signalEl.style.color = '#f59e0b';
+      signalEl.style.color = '#b45309';
     } else {
       banner.className = 'signal-banner drawdown';
       signalEl.textContent = '▼ DRAWDOWN';
-      signalEl.style.color = '#3b82f6';
+      signalEl.style.color = '#7a2ff2';
     }
-    document.getElementById('signalDelta').innerHTML = '<span style="color:' + (isBuilding ? '#f59e0b' : '#3b82f6') + '">' + sign + diff + ' Mb</span><br><span style="color:#5a7a94;font-size:9px">day-over-day</span>';
+    document.getElementById('signalDelta').innerHTML = '<span style="color:' + (isBuilding ? '#b45309' : '#7a2ff2') + '">' + sign + diff + ' Mb</span><br><span style="color:#767676;font-size:10.5px">day-over-day</span>';
 
     // Stat row
     document.getElementById('latestStat').innerHTML =
-      '<div>Storage: <strong style="color:#3b82f6">' + latestVal.toFixed(2) + ' Mb</strong></div>' +
-      (fr7d !== null ? '<div>Fill Rate 7d: <strong style="color:' + (fr7d > 0 ? '#f59e0b' : '#3b82f6') + '">' + frSign + fr7d.toFixed(3) + ' Mb/d</strong></div>' : '') +
-      '<div>Utilization: <strong style="color:' + (latestUtil >= 85 ? '#dc2626' : latestUtil >= 70 ? '#f59e0b' : '#3b82f6') + '">' + latestUtil + '%</strong></div>';
+      '<div>Storage: <strong style="color:#7a2ff2">' + latestVal.toFixed(2) + ' Mb</strong></div>' +
+      (fr7d !== null ? '<div>Fill Rate 7d: <strong style="color:' + (fr7d > 0 ? '#b45309' : '#7a2ff2') + '">' + frSign + fr7d.toFixed(3) + ' Mb/d</strong></div>' : '') +
+      '<div>Utilization: <strong style="color:' + (latestUtil >= 85 ? '#c4262e' : latestUtil >= 70 ? '#b45309' : '#7a2ff2') + '">' + latestUtil + '%</strong></div>';
 
     new Chart(document.getElementById('dailyChart'), {
       type: 'line',
@@ -258,9 +260,9 @@ async function loadCharts() {
         labels: dates6m,
         datasets: [{
           data: values6m,
-          borderColor: '#3b82f6',
+          borderColor: '#7a2ff2',
           borderWidth: 2,
-          backgroundColor: 'rgba(59,130,246,0.10)',
+          backgroundColor: 'rgba(122,47,242,0.10)',
           fill: true,
           pointRadius: 0,
           tension: 0.1
@@ -271,22 +273,22 @@ async function loadCharts() {
         maintainAspectRatio: true,
         interaction: { intersect: false, mode: 'index' },
         scales: {
-          x: { ticks: { color: '#5a7a94', font: { family: 'DM Mono, monospace', size: 9 }, maxTicksLimit: 4 }, grid: { color: 'rgba(255,255,255,0.05)' } },
-          y: { ticks: { color: '#5a7a94', font: { family: 'DM Mono, monospace', size: 9 }, callback: v => v.toFixed(0) + ' Mb' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+          x: { ticks: { color: '#767676', font: { family:'Archivo', size: 9 }, maxTicksLimit: 4 }, grid: { color: 'rgba(0,0,0,0.08)' } },
+          y: { ticks: { color: '#767676', font: { family:'Archivo', size: 9 }, callback: v => v.toFixed(0) + ' Mb' }, grid: { color: 'rgba(0,0,0,0.08)' } }
         },
         plugins: {
           legend: { display: false },
-          tooltip: { backgroundColor: '#111820', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1, titleColor: '#5a7a94', bodyColor: '#3b82f6', callbacks: { label: ctx => ' ' + ctx.parsed.y.toFixed(2) + ' Mb' } }
+          tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#767676', bodyColor: '#7a2ff2', callbacks: { label: ctx => ' ' + ctx.parsed.y.toFixed(2) + ' Mb' } }
         }
       }
     });
   } catch(e) {
-    document.getElementById('latestStat').innerHTML = '<span style="color:#dc2626">Error loading data: ' + e.message + '</span>';
+    document.getElementById('latestStat').innerHTML = '<span style="color:#c4262e">Error loading data: ' + e.message + '</span>';
   }
 }
 
 loadCharts();
 </script>
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#6b7280;font-family:sans-serif;border-top:1px solid #e5e7eb;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
+<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 </body>
 </html>
