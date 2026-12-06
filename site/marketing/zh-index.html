@@ -31,18 +31,18 @@
 {"@context":"https://schema.org","@type":"Organization","name":"OilRadar","url":"https://oilradar.io","description":"通过Sentinel-1 SAR卫星图像追踪哈尔格岛伊朗原油出口的卫星情报平台，领先EIA和JODI报告4–7周。","contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://calendly.com/bachevsky/intro"},"founders":[{"@type":"Person","name":"Vladislav Bachevsky","jobTitle":"Founder","sameAs":"https://www.linkedin.com/in/bachevsky/"}]}
 </script>
 <style>
-:root{--bg:#0a0e17;--deep:#0d1320;--panel:#111827;--border:rgba(255,255,255,0.07);--accent:#3b82f6;--accent2:#ef4444;--gold:#f59e0b;--text:#e2e8f0;--muted:#94a3b8;--dim:#64748b;--white:#f8fafc;}
+:root{--bg:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:rgba(0,0,0,0.112);--accent:#7a2ff2;--accent2:#c4262e;--gold:#b45309;--text:#000000;--muted:#3a3a3a;--dim:#767676;--white:#000000;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden;}
+body{background:var(--bg);color:var(--text);font-family:Archivo,sans-serif,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-x:hidden;}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(10,14,23,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px;color:var(--accent);text-decoration:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:22px;letter-spacing:0;color:var(--accent);text-decoration:none;}
 .nav-right{display:flex;align-items:center;gap:28px;}
-.nav-link{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-link{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;transition:color .2s;}
 .nav-link:hover{color:var(--accent);}
-.nav-cta{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:#ffffff;padding:9px 22px;border:none;cursor:pointer;text-decoration:none;transition:opacity .2s;}
+.nav-cta{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#ffffff;padding:9px 22px;border:none;cursor:pointer;text-decoration:none;transition:opacity .2s;}
 .nav-cta:hover{opacity:.85;}
 .lang-switch{border-left:1px solid var(--border);padding-left:16px;margin-left:4px;color:var(--muted)!important;}
 .lang-switch.active-lang{color:var(--accent)!important;font-weight:700;}
@@ -54,16 +54,16 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero-img{height:100vh;overflow:hidden;position:relative;}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(0.85) saturate(0.9);}
 .hero-img::before{content:'';position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(to right,var(--bg),transparent);z-index:1;}
-.hero-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:24px;}
-h1.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,7vw,120px);line-height:.9;color:var(--text);margin-bottom:32px;}
+.hero-label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:24px;}
+h1.hero-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(64px,7vw,120px);line-height:.9;color:var(--text);margin-bottom:32px;}
 h1.hero-title span{color:var(--accent);}
 .hero-sub{font-size:17px;font-weight:300;color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:44px;}
 .hero-sub strong{color:var(--text);font-weight:500;}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
-.btn-primary{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;background:var(--accent);color:#ffffff;padding:14px 32px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .2s;}
+.btn-primary{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#ffffff;padding:14px 32px;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .2s;}
 .btn-primary:hover{opacity:.85;}
-.btn-outline{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;background:transparent;color:var(--accent);padding:13px 32px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;}
-.btn-outline:hover{background:rgba(59,130,246,0.12);}
+.btn-outline{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:transparent;color:var(--accent);padding:13px 32px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s;}
+.btn-outline:hover{background:rgba(122,47,242,0.12);}
 @media(max-width:900px){#hero{grid-template-columns:1fr;}.hero-img{display:none;}.hero-content{padding:100px 24px 60px;}}
 
 /* STATS STRIP */
@@ -71,13 +71,13 @@ h1.hero-title span{color:var(--accent);}
 .stat-item{padding:40px 48px;border-right:1px solid var(--border);text-align:center;}
 .stat-item:last-child{border-right:none;}
 .stat-emoji{font-size:36px;margin-bottom:14px;display:block;}
-.stat-val{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--accent);line-height:1;margin-bottom:10px;}
-.stat-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);line-height:1.7;}
+.stat-val{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:56px;color:var(--accent);line-height:1;margin-bottom:10px;}
+.stat-label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.7;}
 @media(max-width:768px){.stats-strip{grid-template-columns:1fr;}.stat-item{border-right:none;border-bottom:1px solid var(--border);padding:32px 24px;}}
 
 /* SHARED SECTION */
-.section-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block;}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4vw,64px);line-height:1;color:var(--text);margin-bottom:32px;}
+.section-label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:16px;display:block;}
+.section-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(40px,4vw,64px);line-height:1;color:var(--text);margin-bottom:32px;}
 
 /* HOW IT WORKS */
 #how{padding:100px 64px;background:var(--deep);text-align:center;}
@@ -85,7 +85,7 @@ h1.hero-title span{color:var(--accent);}
 .how-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:48px;}
 .how-step{background:var(--panel);border:1px solid var(--border);padding:36px 28px;text-align:center;}
 .how-step-icon{font-size:32px;margin-bottom:16px;display:block;}
-.how-step h3{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text);margin-bottom:10px;}
+.how-step h3{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--text);margin-bottom:10px;}
 .how-step p{font-size:13px;color:var(--muted);line-height:1.8;}
 @media(max-width:900px){#how{padding:70px 24px;}.how-steps{grid-template-columns:1fr;}}
 
@@ -94,11 +94,11 @@ h1.hero-title span{color:var(--accent);}
 .chart-section-inner{width:100%;}
 .chart-outer{position:relative;margin-top:40px;text-align:left;}
 .chart-canvas-wrap{background:var(--panel);border:1px solid var(--border);padding:28px 32px;position:relative;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.3);}
-.chart-lock-overlay{position:absolute;top:0;right:0;width:10%;height:100%;background:linear-gradient(to right,transparent,rgba(10,14,23,0.97) 40%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:10;}
+.chart-lock-overlay{position:absolute;top:0;right:0;width:10%;height:100%;background:linear-gradient(to right,transparent,rgba(255,255,255,0.97) 40%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:10;}
 .lock-icon{font-size:20px;}
-.lock-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-align:center;line-height:1.5;}
-.lock-cta-btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;background:var(--accent);color:#ffffff;padding:8px 14px;text-decoration:none;display:inline-block;margin-top:4px;white-space:nowrap;}
-#chartStat{font-family:'DM Mono',monospace;font-size:13px;color:var(--text);margin-bottom:20px;padding:12px 16px;background:rgba(59,130,246,0.06);border-left:2px solid var(--accent);display:flex;gap:24px;flex-wrap:wrap;}
+.lock-label{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);text-align:center;line-height:1.5;}
+.lock-cta-btn{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;background:var(--accent);color:#ffffff;padding:8px 14px;text-decoration:none;display:inline-block;margin-top:4px;white-space:nowrap;}
+#chartStat{font-family:Archivo,sans-serif;font-size:13px;color:var(--text);margin-bottom:20px;padding:12px 16px;background:rgba(122,47,242,0.06);border-left:2px solid var(--accent);display:flex;gap:24px;flex-wrap:wrap;}
 @media(max-width:768px){#chart-section{padding:70px 24px;}.chart-lock-overlay{width:18%;}}
 
 /* PRODUCTS */
@@ -106,30 +106,30 @@ h1.hero-title span{color:var(--accent);}
 .products-inner{width:100%;}
 .products-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:48px;text-align:left;}
 .product-card{background:var(--panel);border:1px solid var(--border);padding:48px 40px;}
-.product-card.featured{border-color:var(--accent);background:rgba(59,130,246,0.06);}
-.product-badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.product-card.featured{border-color:var(--accent);background:rgba(122,47,242,0.06);}
+.product-badge{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:16px;}
 .product-card.featured .product-badge{color:var(--accent);}
-.product-card h3{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--text);margin-bottom:16px;}
+.product-card h3{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:36px;color:var(--text);margin-bottom:16px;}
 .product-card p{font-size:14px;color:var(--muted);line-height:1.85;margin-bottom:32px;}
 .product-card ul{list-style:none;margin-bottom:32px;display:flex;flex-direction:column;gap:10px;}
-.product-card ul li{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);display:flex;gap:10px;}
+.product-card ul li{font-family:Archivo,sans-serif;font-size:11px;color:var(--muted);display:flex;gap:10px;}
 .product-card ul li::before{content:'→';color:var(--accent);flex-shrink:0;}
 @media(max-width:768px){#products{padding:70px 24px;}.products-grid{grid-template-columns:1fr;}.product-card{padding:32px 24px;}}
 
 /* LEGAL */
 #legal{background:var(--bg);padding:60px 64px;border-top:1px solid var(--border);}
 .legal-inner{max-width:900px;}
-.legal-inner h2{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-bottom:20px;}
+.legal-inner h2{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:20px;}
 .legal-inner p{font-size:11px;color:var(--dim);line-height:1.9;margin-bottom:10px;}
 @media(max-width:768px){#legal{padding:40px 24px;}}
 
 /* FOOTER */
 footer{background:var(--panel);border-top:1px solid var(--border);padding:40px 64px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;}
-.footer-logo{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:6px;color:var(--accent);}
+.footer-logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:24px;letter-spacing:0;color:var(--accent);}
 .footer-links{display:flex;gap:24px;flex-wrap:wrap;}
-.footer-link{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-link{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;transition:color .2s;}
 .footer-link:hover{color:var(--accent);}
-.footer-copy{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;color:var(--dim);opacity:0.6;}
+.footer-copy{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;color:var(--dim);opacity:0.6;}
 @media(max-width:768px){footer{padding:32px 24px;flex-direction:column;gap:16px;}}
 </style>
 <style>
@@ -139,6 +139,8 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
 <meta name="360-site-verification" content="oilradar">
 <meta name="sogou_site_verification" content="oilradar">
 <meta name="baidu_union_verify" content="oilradar">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/report.css">
 </head>
 <body>
 
@@ -273,7 +275,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
 <!-- LEGAL -->
 <section style="padding:60px 64px;background:var(--deep);border-top:1px solid var(--border);">
   <div style="max-width:820px;">
-    <div style="font-family:'PingFang SC','Microsoft YaHei',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:14px;">供应链背景</div>
+    <div style="font-family:'PingFang SC','Microsoft YaHei',monospace;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--dim);margin-bottom:14px;">供应链背景</div>
     <p style="font-size:13px;line-height:1.9;color:var(--muted);">从哈尔格岛装载的原油向东经过<strong style="color:var(--text);">马六甲海峡</strong>（Strait of Malacca）——这是波斯湾石油流向亚洲的主要咽喉要道。大部分经马六甲海峡运输的伊朗原油流向中国<strong style="color:var(--text);">山东省炼厂</strong>，这里聚集了中国规模最大的独立"茶壶"炼油商群体。哈尔格岛的储量下降通常意味着10–18天后经马六甲的油轮过境，以及装船后25–35天内抵达山东港口。</p>
   </div>
 </section>
@@ -300,6 +302,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
 </footer>
 
 <script src="/public/vendor/chart.min.js" defer></script>
+<script src="/assets/js/chart-theme.js" defer></script>
 <script>
 async function loadLandingChart() {
   try {
@@ -329,12 +332,12 @@ async function loadLandingChart() {
     const pctVal = pct(prev);
     const pctSign = pctVal > 0 ? '+' : '';
     const trend = diff > 0
-      ? '<span style="color:#f59e0b">▲ 蓄积</span>'
-      : '<span style="color:#3b82f6">▼ 下降</span>';
+      ? '<span style="color:#b45309">▲ 蓄积</span>'
+      : '<span style="color:#7a2ff2">▼ 下降</span>';
 
     document.getElementById('chartStat').innerHTML =
-      `<div>最新显示: <strong style="color:#3b82f6">${latest.toFixed(2)} Mb</strong></div>` +
-      `<div>日环比: <strong style="color:${diff > 0 ? '#f59e0b' : '#3b82f6'}">${sign}${diff} Mb (${pctSign}${pctVal}%)</strong></div>` +
+      `<div>最新显示: <strong style="color:#7a2ff2">${latest.toFixed(2)} Mb</strong></div>` +
+      `<div>日环比: <strong style="color:${diff > 0 ? '#b45309' : '#7a2ff2'}">${sign}${diff} Mb (${pctSign}${pctVal}%)</strong></div>` +
       `<div>状态: <strong>${trend}</strong></div>` +
       `<div style="color:var(--muted);font-size:11px;">最近2周已锁定 — <a href="javascript:openWechat()" style="color:var(--accent);">申请访问权限</a></div>`;
 
@@ -349,13 +352,13 @@ async function loadLandingChart() {
         datasets: [{
           label: '储量 (Mb)',
           data: filtered.values,
-          borderColor: '#3b82f6',
+          borderColor: '#7a2ff2',
           borderWidth: 2,
-          backgroundColor: 'rgba(59,130,246,0.10)',
+          backgroundColor: 'rgba(122,47,242,0.10)',
           fill: true,
           pointRadius: 2,
-          pointBackgroundColor: '#0a0e17',
-          pointBorderColor: '#3b82f6',
+          pointBackgroundColor: '#ffffff',
+          pointBorderColor: '#7a2ff2',
           tension: 0.1
         }]
       },
@@ -365,26 +368,26 @@ async function loadLandingChart() {
         interaction: { intersect: false, mode: 'index' },
         scales: {
           x: {
-            ticks: { color: '#64748b', font: { family: 'DM Mono, monospace', size: 10 }, maxTicksLimit: 10 },
-            grid: { color: 'rgba(255,255,255,0.05)' }
+            ticks: { color: '#767676', font: { family:'Archivo', size: 10 }, maxTicksLimit: 10 },
+            grid: { color: 'rgba(0,0,0,0.08)' }
           },
           y: {
-            ticks: { color: '#64748b', font: { family: 'DM Mono, monospace', size: 11 }, callback: v => v.toFixed(1) + ' Mb' },
-            grid: { color: 'rgba(255,255,255,0.05)' }
+            ticks: { color: '#767676', font: { family:'Archivo', size: 11 }, callback: v => v.toFixed(1) + ' Mb' },
+            grid: { color: 'rgba(0,0,0,0.08)' }
           }
         },
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: '#111827', borderColor: 'rgba(255,255,255,0.1)', borderWidth: 1,
-            titleColor: '#94a3b8', bodyColor: '#3b82f6',
+            backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1,
+            titleColor: '#3a3a3a', bodyColor: '#7a2ff2',
             callbacks: { label: ctx => ` ${ctx.parsed.y.toFixed(2)} Mb` }
           }
         }
       }
     });
   } catch(e) {
-    document.getElementById('chartStat').innerHTML = '<span style="color:#dc2626">数据加载错误。</span>';
+    document.getElementById('chartStat').innerHTML = '<span style="color:#c4262e">数据加载错误。</span>';
     console.error(e);
   }
 }
@@ -418,13 +421,13 @@ OilRadar — 物理原油供应的卫星情报。追踪哈尔格岛（伊朗主�
     <button onclick="document.getElementById('wcModal').style.display='none'" style="position:absolute;top:10px;right:14px;background:none;border:none;font-size:20px;cursor:pointer;color:#999;">✕</button>
     <img src="/assets/images/wechat-qr.jpg" alt="WeChat QR" style="width:200px;height:200px;object-fit:contain;margin-bottom:12px;">
     <div style="font-size:13px;color:#333;font-family:PingFang SC,Microsoft YaHei,sans-serif;">微信扫码添加好友</div>
-    <div style="font-size:11px;color:#999;margin-top:4px;font-family:monospace;">wxid_5w6frqnhwr1j12</div>
+    <div style="font-size:11px;color:#999;margin-top:4px;font-family:Archivo,sans-serif;">wxid_5w6frqnhwr1j12</div>
   </div>
 </div>
 <script>
 function openWechat(){var m=document.getElementById('wcModal');m.style.display='flex';}
 document.addEventListener('click',function(e){var m=document.getElementById('wcModal');if(m&&e.target===m)m.style.display='none';});
 </script>
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#6b7280;font-family:sans-serif;border-top:1px solid #e5e7eb;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
+<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 </body>
 </html>
