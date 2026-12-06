@@ -36,14 +36,14 @@ git push origin --delete <branch>
 ## B. Деплой
 
 ### B1. После любой правки сайта
-Файлы `product/`, `marketing/`, `assets/`, `_worker.js` → обязательно запустить
+Файлы `site/` (`site/product/`, `site/marketing/`, `site/assets/`, `site/_worker.js`) → обязательно запустить
 `deploy.yml` и дождаться **success**. Задача закрыта только после деплоя.
 
 ### B2. check_site.py — запускать перед деплоем
 ```
 python3 scripts/check_site.py
 ```
-Падает, если в `product/dashboard.html` нет любого из маркеров:
+Падает, если в `site/product/dashboard.html` нет любого из маркеров:
 - `assets/js/config.js`
 - `showSection('hormuz')`
 - `initGulfExit`

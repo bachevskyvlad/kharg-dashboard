@@ -26,7 +26,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
-MASK_FILE = os.path.join(ROOT, 'data', 'exclusion_zones.geojson')
+MASK_FILE = os.path.join(ROOT, 'site', 'data', 'exclusion_zones.geojson')
 RUN_ID = os.environ.get('RUN_ID') or datetime.utcnow().strftime('local-%Y%m%dT%H%M%SZ')
 
 # ТЗ-12.2 rev2 frame (rev1 was lon 50.288–50.462, lat 29.195–29.325, 4054x3472)

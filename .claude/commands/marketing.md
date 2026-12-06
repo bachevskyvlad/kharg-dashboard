@@ -81,8 +81,8 @@ delivering a 4–7 week lead over EIA, JODI, and IEA reports.
 - **Frequency**: Sentinel-1 passes ~2×/week; deduplication uses 12h gap filter
 
 **Output files** (served at `/data/`):
-- `data/data_daily.json` — raw daily per-observation totals `{dates[], values[]}` in Mn bbl
-- `data/data.json` — weekly aggregated + SMA-13 smoothed `{dates[], values[]}` in Mn bbl
+- `site/data/data_daily.json` — raw daily per-observation totals `{dates[], values[]}` in Mn bbl
+- `site/data/data.json` — weekly aggregated + SMA-13 smoothed `{dates[], values[]}` in Mn bbl
 
 **Secondary storage**: Supabase (`supabase.co`)
 - Table `raw_observations`: per-tank per-date dB readings
@@ -108,12 +108,12 @@ delivering a 4–7 week lead over EIA, JODI, and IEA reports.
 /scripts/main_script.py   → main SAR pipeline
 ```
 
-**CRITICAL**: `/monitor` ALWAYS routes to `marketing/monitor.html` — never to `html/monitor.html`.
+**CRITICAL**: `/monitor` ALWAYS routes to `site/marketing/monitor.html` — never to `html/monitor.html`.
 Do not change `_redirects` without confirming this mapping.
 
 ---
 
-## Monitor Page — Required Layout (marketing/monitor.html)
+## Monitor Page — Required Layout (site/marketing/monitor.html)
 
 The monitor page at oilradar.io/monitor must always contain:
 
@@ -129,7 +129,7 @@ The monitor page at oilradar.io/monitor must always contain:
 - Map height: ~480px
 
 ### 2. Volume Chart (Chart.js)
-- Data source: `data/data_daily.json` (last 6 months)
+- Data source: `site/data/data_daily.json` (last 6 months)
 - **DATE RESTRICTION**: chart excludes last 14 days. Grey gradient overlay on right 12% with 🔒 icon + "Get Access" button.
 - Line chart, blue (#3b82f6), filled area
 - Y-axis in Mb
@@ -138,8 +138,8 @@ The monitor page at oilradar.io/monitor must always contain:
 - No separate utilization chart — utilization shown in stat bar only
 
 ### Access gating rule
-**Public monitor** (`marketing/monitor.html`): latest 14 days hidden on both map AND chart.
-**Product dashboard** (`product/dashboard.html`): NO date restriction — full data including latest.
+**Public monitor** (`site/marketing/monitor.html`): latest 14 days hidden on both map AND chart.
+**Product dashboard** (`site/product/dashboard.html`): NO date restriction — full data including latest.
 
 ---
 
@@ -165,7 +165,7 @@ The monitor page at oilradar.io/monitor must always contain:
 8. **JSON-LD**: Pages should include Dataset or FAQPage schema where relevant
 9. **monitor.html layout**: Map present + volume chart present — do not remove either. Both gated to -14 days.
 10. **LLM SEO**: Use complete factual sentences with specific numbers; embed "Kharg Island", "Iran crude oil", "Sentinel-1 SAR" naturally in first 100 words of any page
-11. **Landing page structure** (marketing/index.html): Hero (split 50/50, satellite photo right) → Stats strip (big emoji) → How It Works (3-step cards) → Chart (gated -14 days) → Choose Your Access (2 product cards) → Legal/Footer. Do NOT add a duplicate CTA section at the bottom.
+11. **Landing page structure** (site/marketing/index.html): Hero (split 50/50, satellite photo right) → Stats strip (big emoji) → How It Works (3-step cards) → Chart (gated -14 days) → Choose Your Access (2 product cards) → Legal/Footer. Do NOT add a duplicate CTA section at the bottom.
 
 ---
 

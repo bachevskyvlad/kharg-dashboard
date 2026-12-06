@@ -28,9 +28,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 from berth_pc_fetch import find_item_pc, fetch_s1_pc
 
 ROOT       = Path(__file__).parent.parent
-JSON_IN    = ROOT / "data" / "berth_occupancy.json"
-SNAPS_JSON = ROOT / "data" / "berth_snapshots.json"
-SNAPS_DIR  = ROOT / "data" / "berth_snapshots"
+JSON_IN    = ROOT / "site" / "data" / "berth_occupancy.json"
+SNAPS_JSON = ROOT / "site" / "data" / "berth_snapshots.json"
+SNAPS_DIR  = ROOT / "site" / "data" / "berth_snapshots"
 BUCKET     = "berth_snapshots"
 
 SNAP_AOI_LIST = [50.265, 29.198, 50.362, 29.252]   # [min_lon, min_lat, max_lon, max_lat]

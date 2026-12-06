@@ -41,7 +41,7 @@ TERMINAL_META = {
 }
 KHARG_MAX = 33.2
 
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "data", "terminals")
+OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "..", "site", "data", "terminals")
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 

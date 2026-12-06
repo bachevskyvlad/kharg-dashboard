@@ -10,7 +10,7 @@ on:
         required: false
         default: "all"
       full_recalc:
-        description: "berths: full v5 history recalculation (rewrites data/berth_occupancy.json)"
+        description: "berths: full v5 history recalculation (rewrites site/data/berth_occupancy.json)"
         required: false
         default: "false"
       hormuz_backfill_since:
@@ -270,14 +270,14 @@ jobs:
         run: python scripts/freshness_check.py --no-fail
 
       # ── step 8: commit + deploy + notify ──────────────────────────────────────
-      - name: Commit data/
+      - name: Commit data
         id: commit
         continue-on-error: true
         timeout-minutes: 5
         run: |
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          git add data/ public/
+          git add site/data/ site/public/
           if git diff --cached --quiet; then
             echo "data_changed=false" >> "$GITHUB_OUTPUT"
             echo "No data changes to commit."

@@ -15,7 +15,7 @@ import requests
 SB_URL = os.environ.get('SUPABASE_URL', '')
 SB_KEY = os.environ.get('SUPABASE_SERVICE_KEY', '')
 ROOT   = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-OUT    = os.path.join(ROOT, 'data', 'anchorage.json')
+OUT    = os.path.join(ROOT, 'site', 'data', 'anchorage.json')
 
 
 def fatal(msg):

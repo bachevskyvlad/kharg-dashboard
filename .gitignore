@@ -1,5 +1,5 @@
 # Bosphorus SAR snapshots — large PNGs uploaded as workflow artifacts, not tracked in git
-data/bosphorus_*.png
+site/data/bosphorus_*.png
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -97,11 +97,11 @@ venv.bak/
 
 # PyPI configuration file
 .pypirc
-data/dardanelles_aegean_entrance_*.png
-data/*.png
+site/data/dardanelles_aegean_entrance_*.png
+site/data/*.png
 
 # JODI bulk CSV — 271MB, cached in GHA actions/cache, not committed to git
-data/external/jodi/
+site/data/external/jodi/
 
 # oil_digest state
 .oil_digest/

@@ -1,0 +1,5 @@
+_worker.js
+product/functions/
+*.py
+*.yml
+*.md

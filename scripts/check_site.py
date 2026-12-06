@@ -7,7 +7,7 @@ import sys
 import subprocess
 import os
 
-DASHBOARD = os.path.join(os.path.dirname(__file__), "..", "product", "dashboard.html")
+DASHBOARD = os.path.join(os.path.dirname(__file__), "..", "site", "product", "dashboard.html")
 
 REQUIRED_MARKERS = [
     "config.js",
@@ -44,7 +44,7 @@ def run():
     # Compare line count vs HEAD (previous commit)
     try:
         prev = subprocess.check_output(
-            ["git", "show", "HEAD:product/dashboard.html"],
+            ["git", "show", "HEAD:site/product/dashboard.html"],
             cwd=os.path.dirname(path),
             stderr=subprocess.DEVNULL,
         ).decode()

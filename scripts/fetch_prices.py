@@ -9,7 +9,7 @@ import os
 from datetime import date, timedelta
 from pathlib import Path
 
-OUTPUT = Path(__file__).parent.parent / "data" / "prices.json"
+OUTPUT = Path(__file__).parent.parent / "site" / "data" / "prices.json"
 
 FALLBACK = {"brent_usd": 82.0, "dubai_usd": 79.95, "date": str(date.today()), "source": "fallback"}
 

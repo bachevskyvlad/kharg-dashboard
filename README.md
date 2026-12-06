@@ -5,23 +5,20 @@ Pipeline: `ingest.py` → `compute.py` → `export.py` (`.github/workflows/monit
 
 ## Repo layout
 
-Three parts: **product** (the app and its API), **marketing** (the public site), **scripts** (the data pipeline).
-
 | Path | What it is |
 |---|---|
-| `product/` | the app (`/dashboard`, `/app`, `/tutorial`); `product/functions/` = API and login, imported by `_worker.js` |
-| `marketing/` | the public site (`/`, `/monitor`, `/gas-storage`, `/team`, mobile and zh versions) |
-| `scripts/` | the pipeline: ingest, compute, export, berths v5, Hormuz queue, Gulf exit, anchorage |
-| `scripts/anchorage/`, `scripts/hormuz/`, `scripts/berth_v5_data/` | detector code, masks and working files the pipeline reads |
-| `scripts/oil_digest/`, `scripts/calibration/`, `scripts/tests/` | daily oil digest, Kharg calibration reference (read-only), pytest |
+| `site/` | everything Cloudflare serves (`wrangler.jsonc` → `assets.directory: "site"`) |
+| `site/product/` | the app: `/dashboard`, `/app`, `/tutorial`; `site/product/functions/` = API and login |
+| `site/marketing/` | the public site: `/`, `/monitor`, `/gas-storage`, `/team`, mobile and zh versions |
+| `site/data/` | JSON the pages read (`/data/...`), written by the pipeline |
+| `site/assets/`, `site/public/` | images, JS config, Chart.js, Leaflet |
+| `site/_worker.js`, `_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `llms.txt` | Worker routing and site-root files |
+| `scripts/` | the data pipeline: ingest, compute, export, berths v5, Hormuz queue, Gulf exit, anchorage |
+| `scripts/oil_digest/`, `calibration/`, `tests/`, `backups/` | daily oil digest, Kharg calibration (read-only), pytest, DB backup CSVs |
+| `docs/` | standards and research notes |
 | `.github/workflows/` | `pipeline.yml` (daily), `monitor.yml`, `deploy.yml`, `update_gas_storage.yml`, `oil_digest.yml`, manual tools |
 
-Shared by the app and the site, and served at fixed URLs, so they stay at the root:
-`assets/` (images, JS config), `public/` (Chart.js and Leaflet), `data/` (JSON written by the pipeline and read by the pages, `/data/...`).
-
-Also at the root: `backups/` (database backup CSVs taken before DB rewrites, not served), `docs/` (standards and research notes).
-`_worker.js`, `wrangler.jsonc`, `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` and `llms.txt` must stay in the
-root: Cloudflare and search engines read them from the site root, and the Worker serves the repo root as the site root.
+Workflows run from the repo root, so pipeline paths look like `site/data/...`. Public URLs do not include `site/`.
 
 ## Where the math lives
 
@@ -47,7 +44,7 @@ between the same two dates (±0.001 Mb from rounding).
 Both objects are dropped after 2026-11-20. The SQL for that was at the bottom of
 `dbt/migrations/2026-11-06_kharg_gross_flows_v2.sql` (the `dbt/` folder is removed; get it with
 `git show d42dfec:dbt/migrations/2026-11-06_kharg_gross_flows_v2.sql`). When they are dropped, also
-remove the fallback in `product/dashboard.html` / `product/zh-dashboard.html` (`loadFlows`).
+remove the fallback in `site/product/dashboard.html` / `site/product/zh-dashboard.html` (`loadFlows`).
 
 ## Gross flows: compare with the legacy matview
 

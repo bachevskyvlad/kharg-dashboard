@@ -43,7 +43,7 @@ CALIBRATION_START = {
     "jask": "2024-01-01",
 }
 
-os.makedirs("data", exist_ok=True)
+os.makedirs("site/data", exist_ok=True)
 
 
 # ── Kharg ─────────────────────────────────────────────────────────────────────
@@ -94,8 +94,8 @@ if RUN_KHARG:
         print(f"[compute] [!] weekly upsert failed: {e}")
 
     # Save for export step (same job, shared filesystem)
-    daily_total.to_parquet("data/_kharg_daily.parquet",   index=False)
-    weekly_total.to_parquet("data/_kharg_weekly.parquet", index=False)
+    daily_total.to_parquet("site/data/_kharg_daily.parquet",   index=False)
+    weekly_total.to_parquet("site/data/_kharg_weekly.parquet", index=False)
 
 
 # ── Terminals ─────────────────────────────────────────────────────────────────
@@ -261,7 +261,7 @@ for terminal in TERMINALS:
     except Exception as e:
         print(f"  [!] failed: {e}")
 
-with open("data/_terminal_daily.pkl", "wb") as f:
+with open("site/data/_terminal_daily.pkl", "wb") as f:
     pickle.dump(terminal_daily, f)
 
 print(f"\n[compute] Done. Terminals: {list(terminal_daily.keys())}")

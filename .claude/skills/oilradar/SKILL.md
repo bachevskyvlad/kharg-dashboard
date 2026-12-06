@@ -31,7 +31,7 @@ git push origin --delete <branch>
 
 ## A4. После правки сайта
 
-`product/` / `marketing/` / `assets/` / `_worker.js` →
+`site/product/` / `site/marketing/` / `site/assets/` / `site/_worker.js` →
 обязательно `deploy.yml` → дождаться success.
 
 ## A5. check_site.py
@@ -41,7 +41,7 @@ git push origin --delete <branch>
 python3 scripts/check_site.py
 ```
 
-Маркеры, которые должны быть в `product/dashboard.html`:
+Маркеры, которые должны быть в `site/product/dashboard.html`:
 - `assets/js/config.js`
 - `showSection('hormuz')`
 - `initGulfExit`
