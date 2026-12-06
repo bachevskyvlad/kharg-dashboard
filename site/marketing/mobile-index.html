@@ -2,333 +2,277 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Iran Oil Exports — Satellite Data & Kharg Island Storage | OilRadar</title>
 <meta name="description" content="How much oil is Iran exporting? Track Iranian crude exports using Kharg Island storage data from Sentinel-1 SAR. 47 tanks, updated every ~6 days.">
-<meta name="keywords" content="Kharg oil, Kharg Island oil, Iran crude oil, Iranian crude exports, SAR satellite oil, Kharg oil terminal, oil supply intelligence, Sentinel-1 oil storage, Iran oil exports live">
+<meta name="keywords" content="Kharg Island oil, Iran crude oil exports, Iran oil storage satellite, Iran oil sanctions tracker, Iranian crude oil intelligence, Kharg Island crude oil storage, SAR satellite Iran oil, shadow fleet Iran crude, Persian Gulf oil terminal, Sentinel-1 Iran crude, Iran oil supply signal, Kharg Island floating roof tanks, Iran crude export tracker, alternative data Iran oil, Malacca Strait oil, Shandong refinery crude oil, Iran crude Malacca, Shandong teapot refinery, Iran crude China, Persian Gulf oil flow">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://oilradar.io/">
+<link rel="alternate" hreflang="en" href="https://oilradar.io/">
+<link rel="alternate" hreflang="zh-CN" href="https://oilradar.io/zh">
+<link rel="alternate" hreflang="x-default" href="https://oilradar.io/">
 <link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/">
-<meta property="og:title" content="OilRadar — Iranian Crude Oil Intelligence via Satellite">
-<meta property="og:description" content="Satellite tracking of Kharg Island — ~90% of Iran's crude exports. 4–7 week lead over EIA and JODI.">
+<meta property="og:title" content="Iran Oil Exports — Satellite Data & Kharg Island Storage | OilRadar">
+<meta property="og:description" content="How much oil is Iran exporting? Track Iranian crude exports using Kharg Island storage data from Sentinel-1 SAR. 47 tanks, updated every ~6 days.">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="OilRadar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@IberianLobos">
+<meta name="twitter:title" content="Iran Oil Exports — Satellite Data & Kharg Island Storage | OilRadar">
+<meta name="twitter:description" content="How much oil is Iran exporting? Track Iranian crude exports using Kharg Island storage data from Sentinel-1 SAR. 47 tanks, updated every ~6 days.">
+<meta name="twitter:image" content="https://oilradar.io/assets/images/og-image.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"OilRadar","url":"https://oilradar.io","description":"Satellite intelligence platform tracking Iran crude oil exports from Kharg Island using Sentinel-1 SAR imagery. 4–7 week lead over EIA and JODI.","contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://calendly.com/bachevsky/intro"},"founders":[{"@type":"Person","name":"Vladislav Bachevsky","jobTitle":"Founder","sameAs":"https://www.linkedin.com/in/bachevsky/"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is OilRadar?","acceptedAnswer":{"@type":"Answer","text":"OilRadar tracks crude oil storage at Kharg Island, Iran using Sentinel-1 SAR satellite imagery. Kharg handles ~90% of Iranian crude exports. We deliver storage signals 4–7 weeks before EIA and JODI reports."}},{"@type":"Question","name":"What is Kharg Island?","acceptedAnswer":{"@type":"Answer","text":"Kharg Island handles approximately 90% of Iran's crude oil exports. Storage builds at Kharg signal export friction; drawdowns signal active VLCC loading."}},{"@type":"Question","name":"How does OilRadar track oil storage?","acceptedAnswer":{"@type":"Answer","text":"We use Sentinel-1 SAR radar. The signal bounces off the internal walls of floating-roof tanks. A low roof returns a brighter reflection. We invert this — inverse crescent radiometry — to calculate fill volume across all 47 tanks."}}]}
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQ5VH3GPY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <noscript></noscript>
+
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --black:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:#d9d9d9;
-  --accent:#7a2ff2;--gold:#b45309;--text:#1d1d1d;--muted:#767676;--white:#000000;
+:root{--ink:#000;--soft:#3a3a3a;--faint:#767676;--grid:#d9d9d9;--accent:#7a2ff2;--w:1180px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#fff;color:var(--ink);font-family:'Archivo',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
+
+/* masthead */
+.mast{border-bottom:3px solid var(--ink)}
+.mast .wrap{display:flex;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:12px}
+.logo{font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.01em;line-height:1;text-decoration:none}
+.nav{display:flex;gap:28px;align-items:baseline;font-size:15px;font-weight:600}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .date{color:var(--faint);font-weight:500}
+
+/* lead */
+.lead{padding-top:56px}
+h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.2vw,80px);line-height:1;letter-spacing:-.03em;max-width:19ch}
+.dek{margin-top:22px;font-family:'Source Serif 4',serif;font-size:clamp(19px,1.7vw,23px);line-height:1.42;color:var(--soft);max-width:52ch}
+.band{margin-top:44px;height:clamp(220px,28vw,360px);background:url('/assets/images/harg-satellite.webp') 50% 42%/cover no-repeat}
+.credit{margin-top:8px;font-size:13px;color:var(--faint)}
+
+/* multiples */
+.multiples{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px;row-gap:40px}
+.m{border-top:2px solid var(--ink);padding-top:12px}
+.m .lab{font-weight:800;font-size:17px;letter-spacing:-.005em}
+.m .st{margin-top:3px;font-size:15px;color:var(--soft);font-weight:500;min-height:1.3em}
+.m.key .st{color:var(--accent);font-weight:700}
+.m .val{margin-top:16px;font-weight:800;font-stretch:92%;font-size:56px;line-height:.9;letter-spacing:-.035em}
+.m .val small{font-size:15px;font-weight:600;font-stretch:100%;letter-spacing:0;margin-left:6px;color:var(--soft)}
+.m.key .val{color:var(--accent)}
+.chart{margin-top:18px;height:120px;position:relative}
+.chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chart text{font-family:'Archivo',sans-serif;font-size:12px;fill:var(--faint);stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.asof{margin-top:22px;font-size:14px;color:var(--faint)}
+.asof a{color:var(--ink);font-weight:600}
+
+/* text */
+.body{margin-top:56px;border-top:3px solid var(--ink);padding-top:28px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.body p{font-family:'Source Serif 4',serif;font-size:19px;line-height:1.55;color:#1d1d1d;margin-bottom:16px}
+.body p strong{font-weight:600;color:#000}
+.cta{margin-top:12px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px}
+.btn:hover{background:var(--accent)}
+.link{font-weight:700;font-size:16px;text-underline-offset:4px}
+
+/* pricing */
+.pricing{margin-top:72px;padding-bottom:16px}
+.h2{font-weight:800;font-stretch:84%;font-size:40px;letter-spacing:-.025em;line-height:1}
+.tiers{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
+.tier{border-top:2px solid var(--ink);padding-top:12px}
+.tier.key{border-top-color:var(--accent)}
+.tier .name{font-weight:800;font-size:17px}
+.tier .price{margin-top:12px;font-weight:800;font-stretch:92%;font-size:36px;letter-spacing:-.03em;line-height:1}
+.tier .price small{font-size:15px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--soft)}
+.tier ul{margin-top:14px;list-style:none;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.5;color:#1d1d1d}
+.tier li{padding:6px 0;border-bottom:1px solid #ececec}
+.tier .go{display:inline-block;margin-top:16px;font-weight:700;font-size:15px;text-underline-offset:4px}
+
+footer{margin-top:72px;border-top:1px solid var(--ink)}
+footer .wrap{padding-top:16px;padding-bottom:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--faint);line-height:1.6}
+footer .wrap div:last-child{text-align:right}
+
+@media (max-width:980px){.multiples{grid-template-columns:repeat(2,1fr)}.tiers{grid-template-columns:1fr;row-gap:28px}}
+@media (max-width:680px){
+  .wrap{padding:0 20px}
+  .nav a:not(.keep),.nav .date{display:none}
+  .lead{padding-top:32px}
+  .body{grid-template-columns:1fr}
+  .m .val{font-size:44px}
+  .multiples{column-gap:20px}
+  footer .wrap div:last-child{text-align:left}
 }
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{background:var(--black);color:var(--text);font-family:Archivo,sans-serif,sans-serif;overflow-x:hidden;min-height:100vh;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:56px;background:rgba(255,255,255,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
-.logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:20px;letter-spacing:0;color:var(--accent);text-decoration:none;}
-.nav-right{display:flex;align-items:center;gap:8px;}
-.btn-schedule{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:transparent;color:var(--accent);padding:8px 12px;border:1px solid var(--accent);text-decoration:none;white-space:nowrap;min-height:36px;display:flex;align-items:center;}
-.btn-dashboard{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#fff;padding:8px 12px;border:1px solid var(--accent);text-decoration:none;white-space:nowrap;min-height:36px;display:flex;align-items:center;}
-.burger{background:none;border:none;cursor:pointer;padding:8px;display:flex;flex-direction:column;gap:5px;}
-.burger span{display:block;width:22px;height:2px;background:var(--text);transition:all .25s;}
-.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-.burger.open span:nth-child(2){opacity:0;}
-.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-.drawer{position:fixed;top:56px;left:0;right:0;bottom:0;background:rgba(255,255,255,0.98);z-index:199;display:none;flex-direction:column;overflow-y:auto;}
-.drawer.open{display:flex;}
-.drawer-link{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;padding:16px 20px;border-bottom:1px solid var(--border);display:block;}
-.drawer-link:hover,.drawer-link.active{color:var(--accent);}
-.drawer-section{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--dim);padding:18px 20px 8px;border-bottom:1px solid var(--border);}
-.drawer-sub{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;padding:13px 28px;border-bottom:1px solid var(--border);display:block;}
-.drawer-sub:hover{color:var(--accent);}
-.drawer-soon{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--dim);padding:13px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;opacity:.45;}
-.drawer-badge{font-size:10px;background:rgba(118,118,118,.12);border:1px solid rgba(118,118,118,.2);padding:2px 6px;letter-spacing:0;}
-.drawer-ctas{display:flex;flex-direction:column;gap:8px;padding:20px 16px;border-top:1px solid var(--border);margin-top:auto;}
-.drawer-btn-primary{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#fff;padding:15px 20px;text-decoration:none;text-align:center;display:block;}
-.drawer-btn-outline{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:transparent;color:var(--accent);padding:14px 20px;border:1px solid var(--accent);text-decoration:none;text-align:center;display:block;}
-
-/* CONTENT */
-main{padding-top:56px;}
-
-/* HERO */
-.hero{padding:40px 16px 32px;border-bottom:1px solid var(--border);}
-.hero-label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:16px;}
-.hero-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(52px,15vw,80px);line-height:.92;color:var(--text);margin-bottom:20px;}
-.hero-title span{color:var(--accent);}
-.hero-sub{font-size:14px;font-weight:300;color:var(--muted);line-height:1.75;margin-bottom:28px;}
-.hero-sub strong{color:var(--text);font-weight:500;}
-.hero-ctas{display:flex;flex-direction:column;gap:10px;}
-.btn-primary{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:var(--accent);color:#fff;padding:15px 20px;text-decoration:none;display:block;text-align:center;transition:opacity .2s;min-height:44px;display:flex;align-items:center;justify-content:center;}
-.btn-outline{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;background:transparent;color:var(--accent);padding:14px 20px;border:1px solid var(--accent);text-decoration:none;display:block;text-align:center;transition:all .2s;min-height:44px;display:flex;align-items:center;justify-content:center;}
-
-/* STATS STRIP */
-.stats-strip{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--border);}
-.stat-item{padding:24px 12px;border-right:1px solid var(--border);text-align:center;}
-.stat-item:last-child{border-right:none;}
-.stat-emoji{font-size:24px;margin-bottom:8px;display:block;}
-.stat-val{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(28px,8vw,40px);color:var(--accent);line-height:1;margin-bottom:6px;}
-.stat-label{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);line-height:1.6;}
-
-/* SECTION */
-.section{padding:32px 16px;}
-.section-label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:10px;display:block;}
-.section-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(32px,10vw,48px);line-height:1;color:var(--text);margin-bottom:24px;}
-
-/* VALUE PROPS */
-.value-cards{display:flex;flex-direction:column;gap:2px;}
-.value-card{background:var(--panel);border:1px solid var(--border);padding:24px 20px;}
-.value-icon{font-size:28px;margin-bottom:12px;display:block;}
-.value-card h3{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--text);margin-bottom:8px;}
-.value-card p{font-size:13px;color:var(--muted);line-height:1.75;}
-
-/* CHART */
-.chart-section{padding:32px 16px;background:var(--deep);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-.chart-wrap{background:var(--panel);border:1px solid var(--border);padding:16px 14px;position:relative;}
-#chartStat{font-family:Archivo,sans-serif;font-size:11px;color:var(--text);margin-bottom:14px;padding:10px 12px;background:rgba(122,47,242,0.06);border-left:2px solid var(--accent);display:flex;flex-direction:column;gap:4px;}
-.chart-lock{margin-top:12px;padding:12px;background:rgba(122,47,242,0.06);border:1px dashed var(--border);text-align:center;}
-.chart-lock p{font-family:Archivo,sans-serif;font-size:11px;color:var(--muted);margin-bottom:8px;}
-
-/* PRODUCTS */
-.products-section{padding:32px 16px;}
-.product-cards{display:flex;flex-direction:column;gap:2px;}
-.product-card{background:var(--panel);border:1px solid var(--border);padding:24px 20px;}
-.product-card.featured{border-color:var(--accent);background:rgba(122,47,242,0.06);}
-.product-badge{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:12px;}
-.product-card.featured .product-badge{color:var(--accent);}
-.product-card h3{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:28px;color:var(--text);margin-bottom:12px;}
-.product-card p{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
-.product-card ul{list-style:none;margin-bottom:20px;display:flex;flex-direction:column;gap:8px;}
-.product-card ul li{font-family:Archivo,sans-serif;font-size:11px;color:var(--muted);display:flex;gap:8px;line-height:1.5;}
-.product-card ul li::before{content:'→';color:var(--accent);flex-shrink:0;}
-
-/* CTA BLOCK */
-.cta-block{padding:32px 16px;border-top:1px solid var(--border);text-align:center;}
-.cta-block h2{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(32px,10vw,48px);color:var(--text);margin-bottom:12px;line-height:1;}
-.cta-block p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px;}
-
-/* FOOTER */
-footer{background:var(--panel);border-top:1px solid var(--border);padding:28px 16px;padding-bottom:calc(28px + env(safe-area-inset-bottom));text-align:center;}
-.footer-logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:22px;letter-spacing:0;color:var(--accent);margin-bottom:8px;}
-.footer-copy{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;color:var(--muted);opacity:0.6;margin-top:4px;}
 </style>
-<link rel="stylesheet" href="/assets/css/report.css">
 </head>
 <body>
+<header class="mast"><div class="wrap">
+  <a class="logo" href="/">OILRADAR</a>
+  <nav class="nav">
+    <a href="/monitor">Monitor</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/team">Team</a>
+    <a class="keep" href="/app">Sign in</a>
+  </nav>
+</div></header>
 
-<nav>
-  <a href="/" class="logo">OilRadar</a>
-  <div class="nav-right">
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="btn-dashboard">Dashboard &rarr;</a>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<div class="drawer" id="drawer">
-  <a href="/monitor" class="drawer-link">Monitor</a>
-  <a href="/team" class="drawer-link">Team</a>
-  <div class="drawer-ctas">
-    <a href="https://calendly.com/bachevsky/intro" target="_blank" class="drawer-btn-outline">Request Access</a>
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="drawer-btn-primary">Dashboard &rarr;</a>
-  </div>
-</div>
-<script>
-var b=document.getElementById('burger'),d=document.getElementById('drawer');
-b.addEventListener('click',function(){b.classList.toggle('open');d.classList.toggle('open');});
-</script>
-
-<main>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-label">Kharg Island · Iran · Sentinel-1 SAR</div>
-    <h1 class="hero-title">See Kharg<br>Oil Movement<br><span>Before The Market</span></h1>
-    <p class="hero-sub">We track every crude oil tank at Kharg Island — the terminal that handles <strong>~90% of Iran's exports</strong> — using SAR satellite radar. Storage signals arrive <strong>4–7 weeks before EIA and JODI</strong> report them.</p>
-    <div class="hero-ctas">
-      <a href="https://calendly.com/bachevsky/intro" target="_blank" class="btn-primary">Request Data Access</a>
-      <a href="/monitor" class="btn-outline">View Live Monitor</a>
-    </div>
+<main class="wrap">
+  <section class="lead">
+    <h1>Iran’s oil storage and tanker loadings, measured from orbit</h1>
+    <p class="dek">OilRadar reads Sentinel-1 radar over Iran’s export terminals on every satellite pass and turns it into storage levels, berth loadings and tanker queues, four to seven weeks before EIA and JODI report them.</p>
   </section>
 
-  <!-- STATS -->
-  <div class="stats-strip">
-    <div class="stat-item">
-      <span class="stat-emoji">🛢️</span>
-      <div class="stat-val">~90%</div>
-      <div class="stat-label">Iran crude through Kharg</div>
-    </div>
-    <div class="stat-item">
-      <span class="stat-emoji">⚡</span>
-      <div class="stat-val">4–7wk</div>
-      <div class="stat-label">Lead over EIA &amp; JODI</div>
-    </div>
-    <div class="stat-item">
-      <span class="stat-emoji">🛰️</span>
-      <div class="stat-val">47</div>
-      <div class="stat-label">Tanks tracked continuously</div>
-    </div>
-  </div>
+  <div class="band" role="img" aria-label="Kharg Island oil terminal from orbit"></div>
+  <div class="credit">Kharg Island, Iran’s main crude export terminal. Sentinel-2.</div>
 
-  <!-- VALUE PROPS -->
-  <section class="section">
-    <span class="section-label">What You See</span>
-    <h2 class="section-title">Kharg Terminal.<br>Live Intelligence.</h2>
-    <div class="value-cards">
-      <div class="value-card">
-        <span class="value-icon">🛢️</span>
-        <h3>Terminal Operations</h3>
-        <p>Fill levels across all 47 storage tanks updated every satellite pass. Know whether Kharg is accumulating or drawing down — before anyone reports it.</p>
-      </div>
-      <div class="value-card">
-        <span class="value-icon">⚡</span>
-        <h3>Storage Velocity</h3>
-        <p>Rate of inflow and outflow in Mb/day. Export Pulse alerts when the drawdown pattern matches an active VLCC loading event.</p>
-      </div>
-      <div class="value-card">
-        <span class="value-icon">🚢</span>
-        <h3>Tanker Queue</h3>
-        <p>Weekly vessel counts at Kharg anchorage by class — VLCC, Suezmax, Aframax. Queue buildup is an early signal of constrained export flow.</p>
+  <section class="multiples" id="mult"></section>
+  <p class="asof" id="asof"></p>
+
+  <section class="body">
+    <div>
+      <p><strong>Every crude tank at Kharg is measured on each radar pass.</strong> Floating roofs sit high when a tank is full and low when it is empty; the radar return from the tank wall gives the fill level. The 47 tanks add up to the island’s stock in millions of barrels.</p>
+      <p>The same passes show which of Kharg’s three berths hold a tanker and how many ships wait at the anchorage, split by size. Jask and Goreh-Omid, the route that avoids the Strait of Hormuz, are tracked the same way.</p>
+    </div>
+    <div>
+      <p>The numbers are built for desks that trade or report on Iranian supply: a level, its change, and the series behind it. Clients see every new pass in the dashboard; this page shows data up to two weeks old.</p>
+      <div class="cta">
+        <a class="btn" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request access</a>
+        <a class="link" href="/monitor">See the live monitor</a>
       </div>
     </div>
   </section>
 
-  <!-- CHART -->
-  <section class="chart-section">
-    <span class="section-label">Kharg Island · SAR Extraction</span>
-    <h2 class="section-title">Storage Dynamics</h2>
-    <div class="chart-wrap">
-      <div id="chartStat">Loading data...</div>
-      <canvas id="landingChart" height="180"></canvas>
-      <div class="chart-lock">
-        <p>🔒 Latest 2 weeks gated for subscribers</p>
-        <a href="https://calendly.com/bachevsky/intro" target="_blank" class="btn-primary" style="font-size:11px;padding:12px 16px;">Get Access</a>
+  <section class="pricing" id="pricing">
+    <h2 class="h2">Pricing</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div class="name">Trial</div>
+        <div class="price">Free <small>for 7 days</small></div>
+        <ul><li>Kharg storage, loadings and tanker queue</li><li>Weekly signal</li><li>No card required</li></ul>
+        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request a trial</a>
+      </div>
+      <div class="tier key">
+        <div class="name">Pro</div>
+        <div class="price">$1,500 <small>a month, or $15,000 a year</small></div>
+        <ul><li>Kharg storage, loadings and queue, updated every pass</li><li>Dashboard access</li><li>Weekly signal and anomaly alerts</li><li>CSV export</li></ul>
+        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Get Pro</a>
+      </div>
+      <div class="tier">
+        <div class="name">Enterprise</div>
+        <div class="price">Let’s talk</div>
+        <ul><li>Everything in Pro</li><li>More terminals and custom research</li><li>API access</li><li>Direct analyst calls</li></ul>
+        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Contact us</a>
       </div>
     </div>
   </section>
-
-  <!-- PRODUCTS -->
-  <section class="products-section">
-    <span class="section-label">What You Get</span>
-    <h2 class="section-title">Choose Your Access</h2>
-    <div class="product-cards">
-      <div class="product-card">
-        <div class="product-badge">Free · Public</div>
-        <h3>Live Monitor</h3>
-        <p>Storage chart and per-tank fill map updated each satellite pass.</p>
-        <ul>
-          <li>Aggregate storage volume — last 6 months</li>
-          <li>BUILDING / DRAWDOWN regime signal</li>
-          <li>Fill Rate 7d · Utilization % · Days to capacity</li>
-        </ul>
-        <a href="/monitor" class="btn-outline">View Monitor →</a>
-      </div>
-      <div class="product-card featured">
-        <div class="product-badge">Data Access</div>
-        <h3>Full Intelligence Feed</h3>
-        <p>Operational intelligence on Kharg Island. Full history from 2017.</p>
-        <ul>
-          <li>Export Pulse detection — statistical signal of active VLCC loading</li>
-          <li>Storage Pressure Index — elevated SPI historically precedes forced price concessions within 4–8 weeks</li>
-          <li>Tanker Queue Index — vessel backlog at anchorage since 2017</li>
-          <li>REST API — full dataset, JSON &amp; CSV, date-range filtering</li>
-        </ul>
-        <a href="https://calendly.com/bachevsky/intro" target="_blank" class="btn-primary">Request Data Access</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="cta-block">
-    <h2>Track Iran<br>Crude Flow Now</h2>
-    <p>Schedule a call to discuss data access for your desk. We take on new clients selectively.</p>
-    <a href="https://calendly.com/bachevsky/intro" target="_blank" class="btn-primary">Schedule a Call</a>
-  </section>
-
 </main>
 
-<footer>
-  <div class="footer-logo">OilRadar</div>
-  <div style="display:flex;flex-wrap:wrap;gap:12px 20px;margin:16px 0;">
-    <a href="/monitor" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Monitor</a>
-    <a href="/gas-storage" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Gas Storage</a>
-    <a href="/team" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Team</a>
-  </div>
-  <div class="footer-copy">Kharg Island Crude Oil Intelligence · Sentinel-1 SAR · oilradar.io<br>© 2024–2026 OilRadar. All rights reserved.</div>
-</footer>
+<footer><div class="wrap">
+  <div>Storage, berths and anchorage: Sentinel-1 radar, processed by OilRadar.<br>Contains modified Copernicus Sentinel data. Not investment advice.</div>
+  <div><a href="/team">Team</a> · <a href="/gas-storage">EU gas storage</a> · <a href="/zh">中文</a></div>
+</div></footer>
 
-<script src="/public/vendor/chart.min.js"></script>
-<script src="/assets/js/chart-theme.js"></script>
 <script>
-async function loadLandingChart() {
-  try {
-    const res = await fetch('/data/data_daily.json?v=' + Date.now());
-    const d = await res.json();
-    const latestDate = new Date(d.dates[d.dates.length - 1]);
-    const cutoff = new Date(latestDate);
-    cutoff.setDate(cutoff.getDate() - 14);
-    const cutoffStr = cutoff.toISOString().slice(0, 10);
-    const filtered = d.dates.reduce((acc, dt, i) => {
-      if (dt >= '2026-01-01' && dt <= cutoffStr) {
-        acc.dates.push(dt);
-        acc.values.push(d.values[i]);
-      }
-      return acc;
-    }, { dates: [], values: [] });
-    const vals = filtered.values;
-    const latest = vals[vals.length - 1];
-    const prev = vals[vals.length - 2];
-    const diff = (latest - prev).toFixed(2);
-    const sign = diff > 0 ? '+' : '';
-    const trend = diff > 0
-      ? '<span style="color:#b45309">▲ BUILDING</span>'
-      : '<span style="color:#7a2ff2">▼ DRAWDOWN</span>';
-    document.getElementById('chartStat').innerHTML =
-      '<div>Storage: <strong style="color:#7a2ff2">' + latest.toFixed(2) + ' Mb</strong></div>' +
-      '<div>Day Δ: <strong style="color:' + (diff > 0 ? '#b45309' : '#7a2ff2') + '">' + sign + diff + ' Mb</strong></div>' +
-      '<div>Status: ' + trend + '</div>';
-    const ctx = document.getElementById('landingChart');
-    if (!ctx) return;
-    new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: filtered.dates,
-        datasets: [{
-          data: filtered.values,
-          borderColor: '#7a2ff2',
-          borderWidth: 2,
-          backgroundColor: 'rgba(122,47,242,0.10)',
-          fill: true,
-          pointRadius: 0,
-          tension: 0.1
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: true,
-        interaction: { intersect: false, mode: 'index' },
-        scales: {
-          x: { ticks: { color: '#767676', font: { family:'Archivo', size: 9 }, maxTicksLimit: 5 }, grid: { color: 'rgba(0,0,0,0.08)' } },
-          y: { ticks: { color: '#767676', font: { family:'Archivo', size: 9 }, callback: v => v.toFixed(0) + ' Mb' }, grid: { color: 'rgba(0,0,0,0.08)' } }
-        },
-        plugins: {
-          legend: { display: false },
-          tooltip: { backgroundColor: '#ffffff', borderColor: 'rgba(0,0,0,0.16)', borderWidth: 1, titleColor: '#767676', bodyColor: '#7a2ff2', callbacks: { label: ctx => ' ' + ctx.parsed.y.toFixed(2) + ' Mb' } }
-        }
-      }
+(async function(){
+  const GATE_DAYS = 14;
+  const get = u => fetch(u + '?v=' + Date.now()).then(r => r.json());
+  const iso = d => d.toISOString().slice(0,10);
+  const fmtDay = s => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'});
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const monOf = s => MON[+s.slice(5,7)-1];
+
+  let kh, ja, an, be;
+  try { [kh, ja, an, be] = await Promise.all([
+    get('/data/data_daily.json'), get('/data/terminals/jask_daily.json'),
+    get('/data/anchorage.json'), get('/data/berth_occupancy.json')]);
+  } catch(e) { return; }
+
+  const last = new Date(kh.dates[kh.dates.length-1] + 'T00:00:00Z');
+  const cut = new Date(last); cut.setUTCDate(cut.getUTCDate() - GATE_DAYS);
+  const cutS = iso(cut);
+  const upTo = (dates, vals) => { const d=[],v=[]; dates.forEach((x,i)=>{ if(x<=cutS && vals[i]!=null){d.push(x);v.push(vals[i]);} }); return {d,v}; };
+
+  const tail = (s, n) => ({ d: s.d.slice(-n), v: s.v.slice(-n) });
+  const change = (s, days) => {
+    const end = s.d[s.d.length-1]; const t = new Date(end+'T00:00:00Z'); t.setUTCDate(t.getUTCDate()-days);
+    let j = s.d.findIndex(x => x >= iso(t)); if (j < 0) j = 0;
+    return s.v[s.v.length-1] - s.v[j];
+  };
+  const word = (x, unit) => Math.abs(x) < 0.15 ? 'Little changed in four weeks'
+    : (x > 0 ? 'Up ' : 'Down ') + Math.abs(x).toFixed(1) + ' ' + unit + ' in four weeks';
+
+  const khS = upTo(kh.dates, kh.values);
+  const jaS = upTo(ja.dates, ja.values);
+  const recs = an.records.filter(r => r.date <= cutS);
+  const anS = { d: recs.map(r=>r.date), v: recs.map(r=>r.total) };
+
+  // loadings per month, last 9 months up to the gate
+  const loads = (be.loadings||[]).filter(l => l.date <= cutS);
+  const months = []; { const c = new Date(cutS+'T00:00:00Z'); c.setUTCDate(1); for(let i=8;i>=0;i--){ const m=new Date(c); m.setUTCMonth(c.getUTCMonth()-i); months.push(iso(m).slice(0,7)); } }
+  const perMonth = months.map(m => new Set(loads.filter(l=>l.date.slice(0,7)===m).map(l=>l.visit_id||l.date)).size);
+  const lastLoad = loads.length ? loads.map(l=>l.date).sort().pop() : null;
+
+  const K = tail(khS, 16), J = tail(jaS, 16), Q = tail(anS, 16);
+  const vlccNow = recs.length ? recs[recs.length-1].vlcc : null;
+
+  const M = [
+    {lab:'Kharg storage', val:K.v[K.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(khS,28),'mln bbl'), s:K},
+    {lab:'Jask storage', val:J.v[J.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(jaS,28),'mln bbl'), s:J, key:true},
+    {lab:'Kharg loadings', val:String(perMonth[perMonth.length-1]), unit:'in '+monOf(months[months.length-1]+'-01'), st: lastLoad ? 'Last seen '+fmtDay(lastLoad) : '', s:{d:months.map(m=>m+'-01'), v:perMonth}, bars:true},
+    {lab:'Tankers waiting at Kharg', val:String(Q.v[Q.v.length-1]), unit:'ships', st: vlccNow!=null ? vlccNow+' of them VLCC-size' : '', s:Q},
+  ];
+
+  const el = document.getElementById('mult');
+  M.forEach(c => {
+    const d = document.createElement('div'); d.className = 'm' + (c.key ? ' key' : '');
+    d.innerHTML = `<div class="lab">${c.lab}</div><div class="st">${c.st}</div><div class="val">${c.val}<small>${c.unit}</small></div><div class="chart"></div>`;
+    el.appendChild(d);
+    draw(d.querySelector('.chart'), c);
+  });
+  document.getElementById('asof').innerHTML = `Data to ${fmtDay(cutS)}. Newer passes are in the <a href="/app">client dashboard</a>.`;
+  window.addEventListener('resize', () => document.querySelectorAll('.m').forEach((d,i)=>draw(d.querySelector('.chart'), M[i])));
+
+  function nice(lo, hi){ const span = hi-lo || 1; const step = Math.pow(10, Math.floor(Math.log10(span))) ;
+    const s = span/step > 5 ? step*2 : span/step > 2 ? step : step/2; return [Math.floor(lo/s)*s, Math.ceil(hi/s)*s, s]; }
+  function draw(box, c){
+    const W = box.clientWidth, H = box.clientHeight, L = 0, R = W - 4, T = 8, B = H - 20;
+    const vals = c.s.v; let lo = c.bars ? 0 : Math.min(...vals), hi = Math.max(...vals, c.bars ? 1 : -Infinity);
+    let [y0, y1] = nice(lo, hi); if (y1 === y0) y1 = y0 + 1;
+    const ticks = [y0, (y0+y1)/2, y1];
+    const n = vals.length;
+    const x = i => c.bars ? L + (R-L)*(i+.5)/n : L + (R-L)*i/(n-1);
+    const y = v => B - (B-T)*(v-y0)/(y1-y0);
+    const col = c.key ? 'var(--accent)' : '#000';
+    const fmt = v => (Math.round(v*10)/10).toString();
+    let g = '', lbl = '';
+    ticks.forEach((t,i) => {
+      const base = i === 0;
+      g += `<line x1="0" x2="${W}" y1="${y(t)}" y2="${y(t)}" stroke="${base?'#000':'#d9d9d9'}" stroke-width="${base?1:.8}" ${base?'':'stroke-dasharray="1.5 2.5"'}/>`;
+      if (!(c.bars && t === 0)) lbl += `<text x="0" y="${y(t)-4}">${fmt(t)}</text>`;
     });
-  } catch(e) {
-    document.getElementById('chartStat').innerHTML = '<span style="color:#c4262e">Error loading data.</span>';
+    lbl += `<text x="${x(0)}" y="${B+16}" text-anchor="${c.bars?'middle':'start'}">${monOf(c.s.d[0])}</text>`;
+    lbl += `<text x="${x(n-1)}" y="${B+16}" text-anchor="${c.bars?'middle':'end'}">${monOf(c.s.d[n-1])}</text>`;
+    if (c.bars) {
+      const bw = (R-L)/n*.62;
+      vals.forEach((v,i) => { g += `<rect x="${(x(i)-bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(B-y(v)).toFixed(1)}" fill="#000" opacity="${i===n-1?1:.45}"/>`; });
+    } else {
+      const pts = vals.map((v,i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+      g += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="${c.key?2.8:2.2}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      g += `<circle cx="${x(n-1)}" cy="${y(vals[n-1])}" r="${c.key?3.6:3}" fill="${col}"/>`;
+    }
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${lbl}</svg>`;
   }
-}
-document.addEventListener('DOMContentLoaded', loadLandingChart);
+})();
 </script>
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 </body>
 </html>
