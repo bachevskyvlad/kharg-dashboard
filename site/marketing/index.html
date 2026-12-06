@@ -75,6 +75,11 @@ h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.6vw,84px);line-height
 .chart{margin-top:18px;height:120px;position:relative}
 .chart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .chart text{font-family:'Archivo',sans-serif;font-size:12px;fill:var(--faint);stroke:#fff;stroke-width:3px;paint-order:stroke;stroke-linejoin:round}
+.chart{touch-action:pan-y}
+.chart .tip{position:absolute;z-index:5;display:none;pointer-events:none;background:#fff;border:1px solid #000;padding:6px 10px;font-size:13px;line-height:1.4;color:var(--soft);white-space:nowrap}
+.chart .tip b{display:block;color:#000;font-size:16px;font-weight:800}
+.chart .guide{position:absolute;top:0;bottom:20px;width:0;border-left:1px dashed #000;display:none;pointer-events:none}
+.chart .hdot{position:absolute;width:9px;height:9px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);display:none;pointer-events:none}
 .asof{margin-top:22px;font-size:14px;color:var(--faint)}
 .asof a{color:var(--ink);font-weight:600}
 
@@ -232,10 +237,10 @@ footer .wrap div:last-child{text-align:right}
   const vlccNow = recs.length ? recs[recs.length-1].vlcc : null;
 
   const M = [
-    {lab:'Kharg storage', val:K.v[K.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(khS,28),'mln bbl'), s:K},
-    {lab:'Jask storage', val:J.v[J.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(jaS,28),'mln bbl'), s:J, key:true},
-    {lab:'Kharg loadings', val:String(perMonth[perMonth.length-1]), unit:'in '+monOf(months[months.length-1]+'-01'), st: lastLoad ? 'Last seen '+fmtDay(lastLoad) : '', s:{d:months.map(m=>m+'-01'), v:perMonth}, bars:true},
-    {lab:'Tankers waiting at Kharg', val:String(Q.v[Q.v.length-1]), unit:'ships', st: vlccNow!=null ? vlccNow+' of them VLCC-size' : '', s:Q},
+    {lab:'Kharg storage', val:K.v[K.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(khS,28),'mln bbl'), s:K, fmt:v=>v.toFixed(2)+' mln bbl'},
+    {lab:'Jask storage', val:J.v[J.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(jaS,28),'mln bbl'), s:J, key:true, fmt:v=>v.toFixed(2)+' mln bbl'},
+    {lab:'Kharg loadings', val:String(perMonth[perMonth.length-1]), unit:'in '+monOf(months[months.length-1]+'-01'), st: lastLoad ? 'Last seen '+fmtDay(lastLoad) : '', s:{d:months.map(m=>m+'-01'), v:perMonth}, bars:true, fmt:v=>v+(v===1?' loading':' loadings')},
+    {lab:'Tankers waiting at Kharg', val:String(Q.v[Q.v.length-1]), unit:'ships', st: vlccNow!=null ? vlccNow+' of them VLCC-size' : '', s:Q, fmt:v=>v+' tankers'},
   ];
 
   const el = document.getElementById('mult');
@@ -277,6 +282,26 @@ footer .wrap div:last-child{text-align:right}
       g += `<circle cx="${x(n-1)}" cy="${y(vals[n-1])}" r="${c.key?3.6:3}" fill="${col}"/>`;
     }
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${lbl}</svg>`;
+    const when = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB', c.bars ? {month:'long',year:'numeric',timeZone:'UTC'} : {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    hover(box, vals.map((v,i) => ({x:x(i), y:y(v), col: c.bars ? '#000' : col, html:`${when(c.s.d[i])}<b>${c.fmt(v)}</b>`})));
+  }
+  function hover(box, pts){
+    const tip=document.createElement('div'); tip.className='tip';
+    const guide=document.createElement('div'); guide.className='guide';
+    const dot=document.createElement('div'); dot.className='hdot';
+    box.append(guide, dot, tip);
+    box.onpointermove = e => {
+      const r=box.getBoundingClientRect(), mx=e.clientX-r.left;
+      let k=0; pts.forEach((p,i)=>{ if(Math.abs(p.x-mx)<Math.abs(pts[k].x-mx)) k=i; });
+      const p=pts[k];
+      guide.style.left=p.x+'px'; guide.style.display='block';
+      dot.style.left=p.x+'px'; dot.style.top=p.y+'px'; dot.style.background=p.col; dot.style.display='block';
+      tip.innerHTML=p.html; tip.style.display='block';
+      const tw=tip.offsetWidth, th=tip.offsetHeight;
+      tip.style.left=(p.x+12+tw>r.width ? p.x-tw-12 : p.x+12)+'px';
+      tip.style.top=Math.max(0,Math.min(r.height-th,p.y-th/2))+'px';
+    };
+    box.onpointerleave = () => { tip.style.display=guide.style.display=dot.style.display='none'; };
   }
 })();
 </script>

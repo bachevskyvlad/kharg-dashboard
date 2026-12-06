@@ -11,8 +11,8 @@ DASHBOARD = os.path.join(os.path.dirname(__file__), "..", "site", "product", "da
 
 REQUIRED_MARKERS = [
     "config.js",
-    "showSection('hormuz')",
-    "initGulfExit",
+    "showSection('berth')",
+    'id="sec-summary"',
     "bo2-",
     "kharg_gross_flows_v2",
     "anchorage.json",

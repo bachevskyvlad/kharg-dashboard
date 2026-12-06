@@ -12,372 +12,134 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQ5VH3GPY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #ffffff;
-    --sidebar: #ffffff;
-    --surface: #ffffff;
-    --border: rgba(0,0,0,0.112);
-    --muted: #3a3a3a;
-    --dim: #767676;
-    --text: #000000;
-    --accent: #7a2ff2;
-    --green: #1f7a3f;
-    --red: #c4262e;
-    --yellow: #b45309;
-  }
-  body { font-family:Archivo,sans-serif; background: var(--bg); color: var(--text); display: flex; min-height: 100vh; }
-
-  /* ── SIDEBAR ── */
-  .sidebar {
-    width: 200px; min-width: 200px;
-    background: var(--sidebar); border-right: 1px solid var(--border);
-    display: flex; flex-direction: column;
-    height: 100vh; position: fixed; top: 0; left: 0; z-index: 200;
-  }
-  .sidebar-logo { padding: 1.5rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
-  .logo-mark { font-family:Archivo,sans-serif; font-size: 0.9rem; font-weight: 700; letter-spacing:0; color: var(--accent); }
-  .logo-sub { font-size:0.66rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.04em; line-height: 1.5; }
-  .sidebar-nav { flex: 1; padding: 1rem 0; display: flex; flex-direction: column; }
-  .nav-item {
-    display: flex; align-items: center; gap: 0.7rem;
-    padding: 0.65rem 1.25rem; font-size: 0.78rem;
-    color: var(--dim); cursor: pointer; border-left: 2px solid transparent;
-    transition: all 0.15s; text-decoration: none;
-  }
-  .nav-item:hover { color: var(--text); background: rgba(0,0,0,0.064); }
-  .nav-item.active { color: var(--text); border-left-color: var(--accent); background: rgba(122,47,242,0.1); }
-  .nav-icon { font-size: 0.8rem; opacity: 0.7; }
-  .sidebar-footer {
-    padding: 1rem 1.25rem; border-top: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 0.5rem;
-  }
-  .back-btn {
-    background: transparent; border: 1px solid var(--border);
-    color: var(--dim); padding: 0.4rem 0.75rem; border-radius: 5px;
-    font-size: 0.72rem; cursor: pointer; font-family: inherit;
-    transition: all 0.15s; text-align: center; text-decoration: none; display: block;
-  }
-  .back-btn:hover { border-color: rgba(0,0,0,0.2); color: var(--text); }
-
-  /* ── MAIN ── */
-  .main { margin-left: 200px; flex: 1; overflow-y: auto; }
-  .content { max-width: 720px; padding: 3rem 2.5rem 5rem; }
-
-  /* Header */
-  .page-eyebrow {
-    font-size:0.64rem; letter-spacing:0; text-transform:none;
-    color: var(--accent); font-weight: 600; margin-bottom: 0.65rem;
-  }
-  .page-title { font-family:Archivo,sans-serif; font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.75rem; }
-  .page-subtitle { font-size: 0.85rem; color: var(--dim); line-height: 1.7; max-width: 560px; }
-  .page-subtitle strong { color: var(--text); font-weight: 600; }
-
-  /* Cadence banner */
-  .cadence-banner {
-    border-top:1.5px solid #000;padding:1rem 0 1rem; display: flex; align-items: center; gap: 1.25rem;
-    margin: 2rem 0;
-  }
-  .cadence-num { font-family:Archivo,sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--accent); white-space: nowrap; flex-shrink: 0; }
-  .cadence-text { font-size: 0.78rem; color: var(--dim); line-height: 1.6; }
-  .cadence-text strong { color: var(--text); }
-
-  /* Section label */
-  .section-label { font-size:0.64rem; letter-spacing:0; text-transform:none; color: var(--muted); font-weight: 600; margin-bottom: 1.1rem; }
-
-  /* Dashboard section cards */
-  .section-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin-bottom: 2.5rem; }
-  .section-card { border-top:1.5px solid #000; padding: 1.1rem; }
-  .sc-num { font-size: 0.52rem; letter-spacing:0; text-transform:none; color: var(--accent); font-weight: 600; margin-bottom: 0.35rem; }
-  .sc-name { font-family:Archivo,sans-serif; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
-  .sc-desc { font-size: 0.72rem; color: var(--dim); line-height: 1.55; }
-
-  /* Divider */
-  .divider { height: 1px; background: var(--border); margin: 2.5rem 0; }
-
-  /* Metric card */
-  .metric-card {
-    border-top:1.5px solid #000;
-    overflow: hidden; margin-bottom: 0.9rem;
-  }
-  .metric-inner { padding: 1.4rem 1.5rem 1.4rem 1.6rem; border-left: 3px solid; }
-  .metric-inner.blue  { border-left-color: var(--accent); }
-  .metric-inner.red   { border-left-color: var(--red); }
-  .metric-inner.green { border-left-color: var(--green); }
-  .metric-inner.amber { border-left-color: var(--yellow); }
-
-  .metric-tag { font-size: 0.52rem; letter-spacing:0; text-transform:none; color: var(--muted); font-weight: 600; margin-bottom: 0.4rem; }
-  .metric-title { font-family:Archivo,sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
-  .metric-body { font-size: 0.8rem; color: var(--dim); line-height: 1.7; margin-bottom: 1.1rem; }
-  .metric-body strong { color: var(--text); font-weight: 600; }
-
-  /* Interpretation columns */
-  .interp { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-  .interp-col { background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 0.85rem 1rem; }
-  .interp-arrow { font-size:0.64rem; letter-spacing:0; text-transform:none; font-weight: 700; margin-bottom: 0.4rem; }
-  .interp-arrow.up   { color: var(--red); }
-  .interp-arrow.down { color: var(--green); }
-  .interp-text { font-size: 0.75rem; color: var(--dim); line-height: 1.55; }
-  .interp-text strong { color: var(--text); font-weight: 600; }
-
-  /* Threshold chips */
-  .threshold-row { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
-  .threshold-chip { font-size:0.68rem; letter-spacing:0; padding: 0.3rem 0.65rem; border-radius: 3px; border: 1px solid; }
-  .threshold-chip.normal   { color: var(--green); border-color: rgba(31,122,63,0.3); background: rgba(31,122,63,0.06); }
-  .threshold-chip.elevated { color: var(--yellow); border-color: rgba(180,83,9,0.3); background: rgba(180,83,9,0.06); }
-  .threshold-chip.critical { color: var(--red); border-color: rgba(196,38,46,0.3); background: rgba(196,38,46,0.06); }
-
-  /* Footnote */
-  .footnote { font-size: 0.7rem; color: var(--muted); line-height: 1.7; }
-
-  /* Mobile */
-  @media (max-width: 820px) {
-    body { flex-direction: column; }
-    .sidebar { position: sticky; top: 0; width: 100%; min-width: 0; height: auto; flex-direction: row; align-items: center; border-right: none; border-bottom: 1px solid var(--border); overflow-x: auto; }
-    .sidebar-logo { padding: 0.7rem 1rem; border-bottom: none; border-right: 1px solid var(--border); white-space: nowrap; }
-    .logo-sub { display: none; }
-    .sidebar-nav { flex-direction: row; flex: 1; padding: 0; }
-    .nav-item { border-left: none; border-bottom: 2px solid transparent; padding: 0.85rem 0.9rem; white-space: nowrap; font-size: 0.72rem; }
-    .nav-item.active { border-left-color: transparent; border-bottom-color: var(--accent); }
-    .sidebar-footer { padding: 0.5rem 0.75rem; border-top: none; border-left: 1px solid var(--border); }
-    .main { margin-left: 0; }
-    .content { padding: 1.5rem 1.25rem 3rem; }
-    .section-cards { grid-template-columns: 1fr; }
-    .interp { grid-template-columns: 1fr; }
-  }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#000;--soft:#3a3a3a;--faint:#767676;--grid:#d9d9d9;--accent:#7a2ff2;--gut:40px}
+body{background:#fff;color:var(--ink);font-family:'Archivo',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mast{display:flex;align-items:flex-end;gap:16px;padding:20px var(--gut) 10px;border-bottom:3px solid var(--ink)}
+.logo{font-weight:900;font-stretch:112%;font-size:24px;letter-spacing:-.01em;line-height:1;text-decoration:none}
+.logo-sub{font-weight:600;font-size:14px;color:var(--faint);margin-left:2px}
+.back{margin-left:auto;font-size:14px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+main{padding:40px var(--gut) 72px;max-width:1500px}
+h1{font-weight:800;font-stretch:84%;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.03em}
+.dek{margin-top:16px;font-family:'Source Serif 4',serif;font-size:20px;line-height:1.5;color:#1d1d1d;max-width:68ch}
+.cadence{margin-top:36px;display:grid;grid-template-columns:repeat(2,minmax(0,360px));column-gap:32px}
+.cadence div{border-top:2px solid var(--ink);padding-top:12px}
+.cadence b{display:block;font-weight:800;font-stretch:92%;font-size:52px;line-height:.95;letter-spacing:-.03em}
+.cadence span{display:block;margin-top:8px;font-size:15px;color:var(--soft);line-height:1.45}
+h2{margin-top:64px;padding-top:14px;border-top:3px solid var(--ink);font-weight:800;font-stretch:88%;font-size:30px;letter-spacing:-.02em;line-height:1.05}
+.intro{margin-top:8px;font-family:'Source Serif 4',serif;font-size:18px;line-height:1.5;color:var(--soft);max-width:72ch}
+.sec{margin-top:28px;display:grid;grid-template-columns:220px 1fr;column-gap:40px;padding-top:14px;border-top:1px solid var(--grid)}
+.sec .num{font-weight:800;font-size:15px;color:var(--faint)}
+.sec h3{font-weight:800;font-size:24px;letter-spacing:-.015em;margin-top:2px}
+.sec .go{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;text-decoration:none}
+.sec .go:hover{text-decoration:underline}
+.sec p{font-family:'Source Serif 4',serif;font-size:17px;line-height:1.55;color:#1d1d1d;max-width:75ch}
+.sec dl{margin-top:12px;max-width:85ch}
+.sec dt{font-weight:800;font-size:15px;margin-top:12px}
+.sec dd{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.5;color:var(--soft);margin-top:2px}
+.how p{margin-top:12px;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.6;color:#1d1d1d;max-width:75ch}
+.foot{margin-top:64px;border-top:1px solid var(--ink);padding-top:14px;font-size:13px;color:var(--faint);line-height:1.6}
+@media (max-width:760px){:root{--gut:20px}.sec{grid-template-columns:1fr}.cadence{grid-template-columns:1fr 1fr}.cadence b{font-size:40px}.logo-sub{display:none}}
 </style>
-<link rel="stylesheet" href="/assets/css/report.css">
 </head>
 <body>
+<header class="mast">
+  <a class="logo" href="/dashboard">OILRADAR</a><span class="logo-sub">Client dashboard</span>
+  <a class="back" href="/dashboard">← Back to the dashboard</a>
+</header>
 
-<aside class="sidebar">
-  <div class="sidebar-logo">
-    <div class="logo-mark">OILRADAR</div>
-    <div class="logo-sub">Kharg Island<br>Iran Crude Terminal</div>
+<main>
+  <h1>How to read the dashboard</h1>
+  <p class="dek">OilRadar measures Iran’s crude along the route it takes to market: stored upstream, held at the export terminals, loaded onto tankers at the berths, and waiting at the anchorage. The dashboard tabs follow that order.</p>
+
+  <div class="cadence">
+    <div><b>6 days</b><span>Oil in the tanks at Kharg, Jask, Goreh-Omid and Bahregan, from Sentinel-1 radar.</span></div>
+    <div><b>3 days</b><span>Tankers at Kharg’s berths and anchorage, from radar and optical imagery.</span></div>
   </div>
-  <nav class="sidebar-nav">
-    <a class="nav-item" href="/dashboard"><span class="nav-icon">◎</span> Overview</a>
-    <a class="nav-item" href="/dashboard"><span class="nav-icon">⇅</span> Gross Flows</a>
-    <a class="nav-item" href="/dashboard"><span class="nav-icon">⊞</span> Per-Tank Map</a>
-    <a class="nav-item active" href="/tutorial"><span class="nav-icon">?</span> Tutorial</a>
-  </nav>
-  <div class="sidebar-footer">
-    <a class="back-btn" href="/dashboard">← Back to dashboard</a>
+
+  <h2>The sections</h2>
+  <p class="intro">Every chart shows the date and the value when you point at it. You get an email when a new pass is processed.</p>
+
+  <div class="sec">
+    <div><div class="num">01</div><h3>Overview</h3><a class="go" href="/dashboard">Open →</a></div>
+    <div>
+      <p>The whole chain on the latest passes, in five numbers: Goreh-Omid upstream, the Kharg and Jask terminals, loadings at Kharg’s berths and tankers waiting at the Kharg anchorage. Click a card’s title to open its section.</p>
+      <dl>
+        <dt>Last pass, 4 weeks</dt><dd>How much the number moved since the previous pass, and over the last four weeks.</dd>
+        <dt>Pace, kb/d</dt><dd>The four-week change spread over the days in between, in thousand barrels a day. A negative pace means the tanks are being drawn down.</dd>
+      </dl>
+    </div>
   </div>
-</aside>
 
-<div class="main">
-  <div class="content">
-
-    <div class="page-eyebrow">OilRadar · Kharg Island</div>
-    <h1 class="page-title">How to read the dashboard</h1>
-    <p class="page-subtitle">
-      OilRadar tracks crude oil storage at <strong>Kharg Island</strong> — the terminal handling
-      ~90% of Iran's crude exports — using Sentinel-1 radar satellite imagery.
-      This page explains what each metric means and how to interpret it.
-    </p>
-
-    <div class="cadence-banner">
-      <div class="cadence-num">~6d</div>
-      <div class="cadence-text">
-        <strong>Data updates every ~6 days</strong> — the Sentinel-1 satellite revisit cycle over Kharg Island.
-        Each new pass is processed automatically; you receive an email when new data is available.
-      </div>
+  <div class="sec">
+    <div><div class="num">02</div><h3>Upstream</h3></div>
+    <div>
+      <p>Storage at the inland terminals between the fields and the export coast: Goreh-Omid, which feeds Jask through the Goreh–Jask pipeline, and Bahregan.</p>
+      <dl>
+        <dt>Current storage and utilization</dt><dd>Crude held on the latest pass, in million barrels and as a share of the terminal’s capacity.</dd>
+        <dt>7-day change</dt><dd>How much storage rose (build) or fell (draw) over the last seven days.</dd>
+        <dt>Volume history, storage change</dt><dd>The level on every pass, and the change from one pass to the next.</dd>
+      </dl>
     </div>
-
-    <!-- Dashboard sections -->
-    <div class="section-label">Dashboard sections</div>
-    <div class="section-cards">
-      <div class="section-card">
-        <div class="sc-num">Section 01</div>
-        <div class="sc-name">Overview</div>
-        <div class="sc-desc">Storage level, fill rate, and current signal at a glance.</div>
-      </div>
-      <div class="section-card">
-        <div class="sc-num">Section 02</div>
-        <div class="sc-name">Gross Flows</div>
-        <div class="sc-desc">Inflow and outflow rates — how fast the terminal is building or drawing.</div>
-      </div>
-      <div class="section-card">
-        <div class="sc-num">Section 03</div>
-        <div class="sc-name">Per-Tank Map</div>
-        <div class="sc-desc">Individual fill level for all 47 tanks on any satellite pass date.</div>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- How it works -->
-    <div class="section-label">How it works</div>
-
-    <div class="metric-card">
-      <div class="metric-inner blue">
-        <div class="metric-tag">SAR physics</div>
-        <div class="metric-title">Why a radar satellite can measure oil levels</div>
-        <div class="metric-body">
-          Each tank at Kharg Island has a <strong>floating roof</strong> — a steel pontoon that rides directly
-          on the oil surface. When the tank is full, the roof sits near the top; when empty, near the bottom.
-          <br><br>
-          Sentinel-1 illuminates the tanks with <strong>microwave radar pulses</strong>. The floating roof casts
-          a shadow on the far wall of the tank. The satellite measures how strong the reflected signal is:
-          a high roof (full tank) casts a small shadow and returns little signal;
-          a low roof (empty tank) exposes more wall and returns a stronger signal.
-          <br><br>
-          This inverse relationship — <strong>lower radar return = more oil</strong> — is the physical
-          basis of every number on this dashboard. OilRadar converts the radar backscatter (dB) from
-          all 47 tanks into fill height, then into volume (Mb), on each satellite pass.
-        </div>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <!-- Metrics -->
-    <div class="section-label">Metrics</div>
-
-    <div class="metric-card">
-      <div class="metric-inner blue">
-        <div class="metric-tag">Primary signal</div>
-        <div class="metric-title">Storage Level</div>
-        <div class="metric-body">
-          The total volume of crude oil held across all 47 floating-roof tanks at Kharg Island,
-          expressed as a percentage of the terminal's <strong>31.78 Mb maximum capacity</strong>.
-          This is the headline number — everything else contextualises it.
-        </div>
-        <div class="threshold-row">
-          <span class="threshold-chip normal">&lt; 70% · Normal</span>
-          <span class="threshold-chip elevated">70–85% · Elevated</span>
-          <span class="threshold-chip critical">≥ 85% · Critical</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="metric-inner blue">
-        <div class="metric-tag">Rate of change</div>
-        <div class="metric-title">Fill Rate</div>
-        <div class="metric-body">
-          How fast storage is changing — measured in <strong>million barrels per day (Mb/d)</strong>
-          over a 7-day rolling window. A positive number means oil is accumulating;
-          negative means tanks are draining.
-        </div>
-        <div class="interp">
-          <div class="interp-col">
-            <div class="interp-arrow up">Rising ↑</div>
-            <div class="interp-text">Iran is <strong>accumulating</strong> oil faster than it's exporting. Exports are slowing — fewer ships loading or sanctions tightening.</div>
-          </div>
-          <div class="interp-col">
-            <div class="interp-arrow down">Falling ↓</div>
-            <div class="interp-text">Tanks are <strong>draining</strong> — export pace is picking up. Tankers are loading; Iran is pushing oil to market.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="metric-inner red">
-        <div class="metric-tag">Directional signal</div>
-        <div class="metric-title">Build / Draw</div>
-        <div class="metric-body">
-          A streak label that summarises the <strong>direction of storage over consecutive passes</strong>.
-          <strong>Build</strong> means storage has been rising across recent observations.
-          <strong>Draw</strong> means it has been falling.
-          The number next to the label counts how many consecutive passes the streak has held.
-        </div>
-        <div class="interp">
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:var(--red);">Build</div>
-            <div class="interp-text">Persistent accumulation. If sustained for weeks, Iran may be struggling to find buyers or vessels — <strong>bearish signal</strong> for oil price.</div>
-          </div>
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:var(--green);">Draw</div>
-            <div class="interp-text">Persistent export flow. Tanks clearing out suggests active loading — <strong>bullish signal</strong> consistent with export activity.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="metric-inner green">
-        <div class="metric-tag">Event detection</div>
-        <div class="metric-title">Export Pulse</div>
-        <div class="metric-body">
-          A discrete event flag triggered when storage drops by <strong>≥ 2 Mb within a 6–12 day window</strong>.
-          Each event corresponds to a probable <strong>VLCC tanker loading</strong> at the terminal.
-          AIS vessel tracking typically confirms the event 7–14 days later.
-        </div>
-        <div class="interp">
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:var(--dim);">High count</div>
-            <div class="interp-text">Multiple large loading events in a short period — <strong>elevated export activity</strong>, possible sustained drawdown cycle.</div>
-          </div>
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:var(--muted);">Zero / rare</div>
-            <div class="interp-text">No large discrete drops detected — suggests <strong>no major VLCC loadings</strong>, consistent with a build phase.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="metric-inner amber">
-        <div class="metric-tag">Per-tank</div>
-        <div class="metric-title">Tank Activity Index</div>
-        <div class="metric-body">
-          A per-tank measure of how much the radar backscatter is varying over a
-          <strong>30-day rolling window</strong>. High variability means the tank is actively
-          cycling (loading and refilling). Low variability means the tank is idle or at a fixed level.
-          Visible in the Per-Tank Map section.
-        </div>
-        <div class="interp">
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:var(--yellow);">High activity</div>
-            <div class="interp-text">Tank is <strong>cycling frequently</strong> — primary loading tank. Changes here often lead aggregate storage movements by 1–2 passes.</div>
-          </div>
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:var(--muted);">Low / zero</div>
-            <div class="interp-text">Tank is <strong>static</strong> — either chronically full (strategic reserve) or offline. Not contributing to current export flow.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="metric-card">
-      <div class="metric-inner" style="border-top-color:#7a2ff2">
-        <div class="metric-tag">Anchorage · Ships</div>
-        <div class="metric-title">Tanker Queue Index</div>
-        <div class="metric-body">
-          Weekly vessel count at Kharg anchorage derived from <strong>Sentinel-1 SAR ship detection</strong>.
-          Each weekly pass is classified by vessel length: VLCC ≥290m, Suezmax 260–290m, Aframax 220–260m, MR/Panamax 100–220m.
-          The <strong>Queue Index (TQI)</strong> = latest weekly count ÷ historical p95 × 100.
-          A TQI above 85 indicates the anchorage queue is near its historical maximum — a leading indicator of
-          export pressure and potential loading delays.
-        </div>
-        <div class="interp">
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:#c4262e;">TQI &gt; 85</div>
-            <div class="interp-text"><strong>High Pressure</strong> — queue near historical max. Tanker backlog building; probable loading delays or export surge imminent.</div>
-          </div>
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:#7a2ff2;">TQI &lt; 50</div>
-            <div class="interp-text"><strong>Low activity</strong> — anchorage below normal. Fewer tankers waiting; consistent with sanctions pressure on buyers or low export volumes.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="divider"></div>
-
-    <div class="footnote">
-      <span style="letter-spacing:0;font-size:0.68rem;text-transform:none;">Data source</span>
-      &nbsp;·&nbsp;
-      Sentinel-1 C-band SAR · ESA Copernicus · descending orbit · ~6-day revisit ·
-      47 floating-roof tanks · inverse crescent radiometry
-    </div>
-
   </div>
-</div>
 
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
+  <div class="sec">
+    <div><div class="num">03</div><h3>Terminals</h3></div>
+    <div>
+      <p>The export terminals, Kharg and Jask; switch between them with the buttons at the top. Period, granularity and CSV export apply to every chart in the section.</p>
+      <dl>
+        <dt>Current storage</dt><dd>Crude in all of the terminal’s tanks, against its capacity (31.78 million barrels at Kharg).</dd>
+        <dt>Export velocity</dt><dd>Oil leaving the tanks into tankers, million barrels a day, worked out tank by tank between passes. Inflow is the oil arriving from the fields over the same time.</dd>
+        <dt>7-day change</dt><dd>Build or draw over the last seven days.</dd>
+        <dt>Volume history</dt><dd>The level on every pass. The dashed line marks 85% of capacity, where a terminal starts to run short of room.</dd>
+        <dt>Storage change</dt><dd>Black bars are builds, purple bars are draws. A run of builds usually means exports are slowing; a run of draws means tankers are loading.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div><div class="num">04</div><h3>Tank map</h3></div>
+    <div>
+      <p>Each of Kharg’s 47 crude tanks on a satellite image. The darker the circle, the fuller the tank on the selected pass. Step through the passes with the slider to see which tanks are filling and which are being drawn down.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div><div class="num">05</div><h3>Berths</h3></div>
+    <div>
+      <p>Whether a tanker sits at each of Kharg’s three berths (Sea Island, East T-Head and the south-east pier) on each pass.</p>
+      <dl>
+        <dt>Loadings per month</dt><dd>Confirmed loadings, split into VLCC and smaller tankers.</dd>
+        <dt>Pass log</dt><dd>Every pass, newest first: which berths held a ship and an estimate of the oil loaded.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div><div class="num">06</div><h3>Tanker queue</h3></div>
+    <div>
+      <p>Tankers of 100 m and longer waiting at the Kharg anchorage, counted on every pass since 2017 and split by size: VLCC (290 m and longer), Suezmax and Aframax (220–290 m), and smaller ships.</p>
+      <dl>
+        <dt>Queue index</dt><dd>The latest count as a share of the busiest weeks on record (the 95th percentile). Above 85 the queue is near its historical high; below 50 it is quieter than usual.</dd>
+        <dt>Pass by pass</dt><dd>Tankers at anchor by size, and how many arrived and left since the previous pass.</dd>
+      </dl>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div><div class="num">07</div><h3>API</h3></div>
+    <div><p>Your API key and the endpoints for storage, tanks and the tanker queue, for pulling the same numbers into your own systems.</p></div>
+  </div>
+
+  <h2>How a radar satellite measures oil</h2>
+  <div class="how">
+    <p>Each crude tank has a floating roof that rides on the oil. When the tank is full the roof sits near the top; when it is empty, near the bottom. Sentinel-1 lights the tanks with radar pulses, and the roof casts a radar shadow on the far wall of the tank. A high roof leaves little wall exposed and sends back a weak signal; a low roof exposes more wall and sends back a strong one.</p>
+    <p>So a weaker return means more oil. OilRadar turns the return from each tank into a fill height and then into barrels, on every pass, and adds the tanks up to the terminal’s stock. Radar sees through cloud and at night, and none of it depends on AIS.</p>
+  </div>
+
+  <p class="foot">Sentinel-1 radar and Sentinel-2 optical imagery, processed by OilRadar. Contains modified Copernicus Sentinel data.</p>
+</main>
 </body>
 </html>
