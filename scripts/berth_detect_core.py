@@ -1,7 +1,7 @@
 """ 
 berth_detect_core.py — canonical geometry and ship detection.
 
-Shared by berth_ablation.py, berth_v4_history.py, berth_validate_optics_v4.py.
+Shared by berth_v5.py.
 No SHConfig initialisation — only data types from sentinelhub + pure numpy/shapely.
 """
 

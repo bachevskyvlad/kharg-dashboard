@@ -215,8 +215,7 @@ jobs:
         run: |
           git config user.name  "bot"
           git config user.email "bot@github.com"
-          [ -f public/volume_graph.png ] && cp public/volume_graph.png volume_graph.png || true
-          git add data/ volume_graph.png
+          git add data/
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "auto update kharg $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main
