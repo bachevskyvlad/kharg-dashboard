@@ -4,7 +4,7 @@
   var INK = '#000', FAINT = '#767676', GRID = '#e3e3e3';
   var d = Chart.defaults;
   d.font.family = "'Archivo', sans-serif";
-  d.font.size = 11;
+  d.font.size = 12;
   d.color = FAINT;
   d.borderColor = GRID;
   d.elements.line.borderWidth = 2;
@@ -25,8 +25,8 @@
   tt.borderWidth = 1;
   tt.cornerRadius = 0;
   tt.padding = 8;
-  tt.titleFont = { family: "'Archivo', sans-serif", weight: '700', size: 11 };
-  tt.bodyFont = { family: "'Archivo', sans-serif", size: 11 };
+  tt.titleFont = { family: "'Archivo', sans-serif", weight: '700', size: 12 };
+  tt.bodyFont = { family: "'Archivo', sans-serif", size: 12 };
   var lg = d.plugins.legend.labels;
   lg.boxWidth = 10; lg.boxHeight = 10; lg.color = '#3a3a3a';
 
@@ -87,10 +87,18 @@
       var sc = o.scales;
       if (!Object.keys(sc).length) { sc.x = {}; sc.y = {}; }
       var horiz = o.indexAxis === 'y';
+      var lgo = o.plugins && o.plugins.legend && o.plugins.legend.labels;
+      if (lgo && lgo.font && typeof lgo.font !== 'function' && lgo.font.size < 12) lgo.font = Object.assign({}, lgo.font, { size: 12 });
       Object.keys(sc).forEach(function (id) {
         var s = sc[id]; if (!s || s.display === false || s.type === 'radialLinear') return;
         var axis = s.axis || id.charAt(0);
         var isCat = horiz ? axis === 'y' : axis === 'x';
+        // Readable tick labels: never below 12px
+        s.ticks = s.ticks || {};
+        if (typeof s.ticks.font !== 'function') {
+          s.ticks.font = Object.assign({}, s.ticks.font);
+          if (!s.ticks.font.size || s.ticks.font.size < 12) s.ticks.font.size = 12;
+        }
         s.grid = s.grid || {};
         if (isCat) { s.grid.display = false; s.border = Object.assign({}, s.border, { display: true, color: INK, width: 1 }); }
         else if (s.grid.display !== false) { s.grid.color = GRID; s.border = Object.assign({}, s.border, { display: false, dash: [2, 3] }); }

@@ -486,70 +486,107 @@
     </style>
 <script src="/assets/js/anchorage_source.js"></script>
 <link rel="stylesheet" href="/assets/css/report.css">
+<style id="layout-v2">
+/* ── Report layout: masthead, section tabs, one centred column ── */
+:root { --gut: max(40px, calc((100vw - 1160px) / 2)); }
+html { font-size: 17px; }
+html, body { height: auto !important; overflow: visible !important; }
+body { display: block !important; }
+.sidebar { position: static !important; display: block !important; width: auto !important; min-width: 0 !important; height: auto !important; border: 0 !important; background: #fff !important; overflow: visible !important; }
+.sidebar .mast { display: flex; align-items: flex-end; gap: 16px; padding: 20px var(--gut) 10px; }
+.sidebar .logo-mark { font-size: 24px; line-height: 1; text-decoration: none; }
+.sidebar .logo-sub { display: inline; font-weight: 600; font-size: 14px; color: #767676; margin: 0 0 1px 2px; letter-spacing: 0; line-height: 1; }
+.sidebar .sidebar-footer { display: flex !important; align-items: baseline; gap: 18px; margin-left: auto; padding: 0; border: 0; }
+.sidebar .user-email { display: inline; margin: 0; font-size: 14px; color: #767676; max-width: 30ch; }
+.sidebar .mast-link { font-size: 14px; font-weight: 600; color: #000; text-decoration: none; }
+.sidebar .logout-btn { all: unset; cursor: pointer; font-size: 14px; font-weight: 600; color: #000; }
+.sidebar .mast-link:hover, .sidebar .logout-btn:hover { text-decoration: underline; }
+.sidebar-nav { display: flex !important; gap: 28px; overflow-x: auto; scrollbar-width: none; padding: 0 var(--gut) !important; border-top: 3px solid #000; border-bottom: 1px solid #000 !important; }
+.sidebar-nav::-webkit-scrollbar { display: none; }
+.sidebar-nav .nav-item { display: block; padding: 12px 0 10px; font-weight: 700; font-size: 15px; letter-spacing: 0; color: #3a3a3a; white-space: nowrap; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none !important; }
+.sidebar-nav .nav-item:hover { color: #000; }
+.sidebar-nav .nav-item.active { color: #000; border-bottom-color: #000; }
+.mob-menu-btn, .mob-dropdown { display: none !important; }
+.main { display: block !important; max-width: 1240px; margin: 0 auto !important; padding: 0 40px; height: auto !important; overflow: visible !important; }
+.alert-wrap { padding: 0 !important; }
+.section { padding: 32px 0 64px !important; }
+@media (max-width: 680px) {
+  :root { --gut: 20px; }
+  .main { padding: 0 20px; }
+  .sidebar .logo-sub, .sidebar .user-email, .sidebar .mast-link { display: none; }
+  .sidebar-nav { gap: 22px; }
+}
+
+/* ── Overview: report multiples ── */
+#sec-summary { --ink:#000; --soft:#3a3a3a; --faint:#767676; --grid:#d9d9d9; --acc:#7a2ff2; font-variant-numeric: tabular-nums; }
+#sec-summary .lead { display: grid; grid-template-columns: 1fr 300px; column-gap: 48px; align-items: end; }
+#sec-summary h1 { font-weight: 800; font-stretch: 84%; font-size: 52px; line-height: 1; letter-spacing: -.03em; }
+#sec-summary .dek { margin-top: 16px; font-family: 'Source Serif 4', serif; font-size: 20px; line-height: 1.5; color: #1d1d1d; max-width: 62ch; }
+#sec-summary .dek b { font-weight: 600; color: #000; }
+#sec-summary .pass { font-size: 14px; color: var(--faint); line-height: 1.6; border-left: 1px solid var(--grid); padding-left: 16px; }
+#sec-summary .pass b { display: block; color: var(--ink); font-size: 15px; }
+#sec-summary .multiples { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; row-gap: 36px; }
+#sec-summary .m { border-top: 2px solid var(--ink); padding-top: 12px; cursor: pointer; }
+#sec-summary .m .lab { font-weight: 800; font-size: 17px; }
+#sec-summary .m:hover .lab { text-decoration: underline; text-underline-offset: 3px; }
+#sec-summary .m .st { margin-top: 3px; font-size: 15px; color: var(--soft); font-weight: 500; min-height: 1.3em; }
+#sec-summary .m.key .st { color: var(--acc); font-weight: 700; }
+#sec-summary .m .val { margin-top: 14px; font-weight: 800; font-stretch: 92%; font-size: 54px; line-height: .9; letter-spacing: -.035em; }
+#sec-summary .m .val small { font-size: 15px; font-weight: 600; font-stretch: 100%; letter-spacing: 0; margin-left: 6px; color: var(--soft); }
+#sec-summary .m.key .val { color: var(--acc); }
+#sec-summary .pace { margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--faint); line-height: 1.3; }
+#sec-summary .pace b { display: block; font-size: 16px; font-weight: 700; color: var(--ink); }
+#sec-summary .chart { position: relative; }
+#sec-summary .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#sec-summary .chart text { font-family: 'Archivo', sans-serif; font-size: 12px; fill: var(--faint); stroke: #fff; stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; }
+#sec-summary .chart text.end { fill: var(--ink); font-weight: 700; font-size: 13px; }
+#sec-summary .m .chart { margin-top: 16px; height: 110px; }
+#sec-summary .fig { margin-top: 56px; border-top: 3px solid var(--ink); padding-top: 16px; }
+#sec-summary .fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+#sec-summary .fig h2 { font-weight: 800; font-stretch: 88%; font-size: 28px; letter-spacing: -.02em; line-height: 1.05; }
+#sec-summary .take { margin-top: 6px; font-family: 'Source Serif 4', serif; font-size: 18px; line-height: 1.45; color: var(--soft); max-width: 70ch; }
+#sec-summary .range { display: flex; gap: 16px; font-size: 15px; font-weight: 700; align-items: baseline; }
+#sec-summary .range button { all: unset; cursor: pointer; color: var(--faint); padding-bottom: 2px; border-bottom: 2px solid transparent; }
+#sec-summary .range button.on { color: var(--ink); border-bottom-color: var(--ink); }
+#sec-summary .go { font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; }
+#sec-summary .go:hover { text-decoration: underline; text-underline-offset: 3px; }
+#sec-summary .chart.big { margin-top: 22px; height: 340px; }
+#sec-summary .chart.mid { margin-top: 18px; height: 240px; }
+#sec-summary .src { margin-top: 14px; font-size: 13px; color: var(--faint); }
+#sec-summary .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+#sec-summary .pair .sub { margin-top: 18px; font-weight: 800; font-size: 17px; }
+#sec-summary .pair .sub span { font-weight: 500; color: var(--soft); margin-left: 8px; }
+#sec-summary .key-row { margin-top: 14px; display: flex; gap: 22px; font-size: 14px; color: var(--soft); flex-wrap: wrap; }
+#sec-summary .key-row i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
+#sec-summary .foot { margin-top: 64px; border-top: 1px solid #000; padding-top: 14px; font-size: 13px; color: var(--faint); line-height: 1.6; }
+@media (max-width: 980px) { #sec-summary .multiples { grid-template-columns: repeat(2, 1fr); } #sec-summary .lead { grid-template-columns: 1fr; } #sec-summary .pass { border-left: 0; padding-left: 0; margin-top: 16px; } }
+@media (max-width: 680px) { #sec-summary h1 { font-size: 38px; } #sec-summary .dek { font-size: 18px; } #sec-summary .m .val { font-size: 42px; } #sec-summary .multiples { column-gap: 20px; } #sec-summary .pair { grid-template-columns: 1fr; } #sec-summary .chart.big { height: 260px; } }
+</style>
 </head>
 <body>
 
-<!-- ── SIDEBAR ── -->
+<!-- ── MASTHEAD + SECTION TABS ── -->
 <aside class="sidebar">
-    <div class="sidebar-logo">
-        <div class="logo-mark">OILRADAR</div>
-        <div class="logo-sub">Kharg Island<br>Iran Crude Terminal</div>
+    <div class="mast">
+        <a class="logo-mark" href="/dashboard">OILRADAR</a><span class="logo-sub">Client dashboard</span>
+        <div class="sidebar-footer">
+            <span class="user-email" id="userEmail">Loading…</span>
+            <a class="mast-link" href="/tutorial" target="_blank">Tutorial</a>
+            <a class="mast-link" href="/zh/dashboard">中文</a>
+            <button class="logout-btn" onclick="logout()">Sign out</button>
+        </div>
     </div>
     <nav class="sidebar-nav">
-        <div class="nav-group-label">Oil</div>
-        <div class="nav-item active" onclick="showSection('overview')">
-            <span class="nav-icon">◎</span> Overview
-        </div>
-        <div class="nav-item" onclick="showSection('map')">
-            <span class="nav-icon">⊞</span> Per-Tank Map
-        </div>
-        <div class="nav-item" onclick="showSection('upstream')">
-            <span class="nav-icon">⬆</span> Upstream
-        </div>
-        <hr class="nav-divider">
-        <div class="nav-group-label">Ships</div>
-        <div class="nav-item" onclick="showSection('anchorage')">
-            <span class="nav-icon">⚓</span> Tanker Queue
-        </div>
-        <div class="nav-item" onclick="showSection('berth')">
-            <span class="nav-icon">🛳</span> Berth Occupancy
-        </div>
-        <div class="nav-item" onclick="showSection('hormuz')">
-            <span class="nav-icon">🛰</span> Hormuz Strait
-        </div>
-        <hr class="nav-divider">
-        <div class="nav-group-label">Docs</div>
-        <div class="nav-item" onclick="showSection('api')">
-            <span class="nav-icon">⌥</span> API
-        </div>
-        <div class="nav-item" onclick="window.open('/tutorial','_blank')" style="color:var(--muted);font-size:0.72rem;">
-            <span class="nav-icon">?</span> Tutorial
-        </div>
+        <div class="nav-item active" data-sec="summary" onclick="showSection('summary')">Overview</div>
+        <div class="nav-item" data-sec="overview" onclick="showSection('overview')">Storage</div>
+        <div class="nav-item" data-sec="map" onclick="showSection('map')">Tank map</div>
+        <div class="nav-item" data-sec="upstream" onclick="showSection('upstream')">Upstream</div>
+        <div class="nav-item" data-sec="berth" onclick="showSection('berth')">Berths</div>
+        <div class="nav-item" data-sec="anchorage" onclick="showSection('anchorage')">Tanker queue</div>
+        <div class="nav-item" data-sec="hormuz" onclick="showSection('hormuz')">Hormuz and Jask</div>
+        <div class="nav-item" data-sec="api" onclick="showSection('api')">API</div>
     </nav>
-    <div class="sidebar-footer">
-        <span class="user-email" id="userEmail">Loading…</span>
-        <button class="logout-btn" onclick="logout()">Logout</button>
-        <a href="/zh/dashboard" style="display:block;margin-top:0.5rem;font-size:0.69rem;color:var(--muted);text-decoration:none;text-align:center;padding:0.2rem 0.5rem;border:1px solid var(--border);border-radius:3px;transition:color 0.15s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">中文</a>
-    </div>
-
-    <!-- Mobile hamburger button (only visible on mobile via CSS) -->
-    <button class="mob-menu-btn" id="mobMenuBtn" onclick="toggleMobMenu()" aria-label="Menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-
-    <!-- Mobile dropdown -->
-    <div class="mob-dropdown" id="mobDropdown">
-        <div class="nav-item active" id="mob-nav-overview" onclick="showSection('overview');closeMobMenu()"><span class="nav-icon">◎</span> Overview</div>
-        <div class="nav-item" id="mob-nav-map" onclick="showSection('map');closeMobMenu()"><span class="nav-icon">⊞</span> Per-Tank Map</div>
-        <div class="nav-item" id="mob-nav-upstream" onclick="showSection('upstream');closeMobMenu()"><span class="nav-icon">⬆</span> Upstream</div>
-        <div class="nav-item" id="mob-nav-anchorage" onclick="showSection('anchorage');closeMobMenu()"><span class="nav-icon">⚓</span> Tanker Queue</div>
-        <div class="nav-item" id="mob-nav-berth" onclick="showSection('berth');closeMobMenu()"><span class="nav-icon">🛳</span> Berth Occupancy</div>
-        <div class="nav-item" id="mob-nav-hormuz" onclick="showSection('hormuz');closeMobMenu()"><span class="nav-icon">🛰</span> Hormuz Strait</div>
-        <div class="nav-item" id="mob-nav-api" onclick="showSection('api');closeMobMenu()"><span class="nav-icon">⌥</span> API</div>
-        <div class="mob-dropdown-footer">
-            <button class="logout-btn" onclick="logout()">Logout</button>
-        </div>
-    </div>
+    <div class="mob-dropdown" id="mobDropdown" hidden></div>
 </aside>
 
 <!-- ── MAIN ── -->
@@ -559,8 +596,53 @@
         <div class="alert-banner" id="alertBanner"><span>⚡</span><span id="alertText"></span></div>
     </div>
 
+    <!-- ── SECTION: SUMMARY (direction and pace) ── -->
+    <div class="section active" id="sec-summary">
+        <div class="lead">
+            <div>
+                <h1>On the latest radar passes</h1>
+                <p class="dek" id="sumDek">&nbsp;</p>
+            </div>
+            <div class="pass" id="sumPass"></div>
+        </div>
+
+        <div class="multiples" id="sumMult"></div>
+
+        <div class="fig">
+            <div class="fig-head">
+                <div><h2>Kharg storage</h2><p class="take" id="sumKhTake"></p></div>
+                <div class="range" id="sumKhRange">
+                    <button data-r="90">3M</button><button data-r="365" class="on">1Y</button><button data-r="1095">3Y</button><button data-r="0">All</button>
+                </div>
+            </div>
+            <div class="chart big" id="sumKhChart"></div>
+            <p class="src">All crude tanks on Kharg Island, million barrels. Sentinel-1 radar, every pass. <span class="go" onclick="showSection('overview')">Flows, granularity and CSV →</span></p>
+        </div>
+
+        <div class="fig">
+            <div class="fig-head">
+                <div><h2>Jask and Goreh-Omid</h2><p class="take">The route that avoids the Strait of Hormuz: Goreh-Omid feeds Jask through the Goreh–Jask pipeline.</p></div>
+            </div>
+            <div class="pair">
+                <div><div class="sub" id="sumJaSub">Jask</div><div class="chart mid" id="sumJaChart"></div></div>
+                <div><div class="sub" id="sumGoSub">Goreh-Omid</div><div class="chart mid" id="sumGoChart"></div></div>
+            </div>
+            <p class="src">Six months, million barrels. Sentinel-1 radar. <span class="go" onclick="showSection('hormuz')">Jask →</span> &nbsp; <span class="go" onclick="showSection('upstream')">Goreh-Omid →</span></p>
+        </div>
+
+        <div class="fig">
+            <div class="fig-head">
+                <div><h2>Tankers waiting at Kharg</h2><p class="take" id="sumQTake"></p></div>
+            </div>
+            <div class="chart mid" id="sumQChart"></div>
+            <div class="key-row"><span><i style="background:#000"></i>VLCC</span><span><i style="background:#767676"></i>Suezmax and Aframax</span><span><i style="background:#c9c9c9"></i>Smaller</span></div>
+            <p class="src">Ships at the Kharg anchorage on each pass. Sentinel-1 radar. <span class="go" onclick="showSection('anchorage')">Full queue →</span></p>
+        </div>
+
+    </div>
+
     <!-- ── SECTION: OVERVIEW ── -->
-    <div class="section active" id="sec-overview">
+    <div class="section" id="sec-overview">
         <div class="ctrl-row">
             <div class="ctrl-group">
                 <span class="ctrl-label">Period</span>
@@ -1208,7 +1290,6 @@
 <div style="padding:12px 0 4px;font-size:11px;color:var(--dim);border-top:1px solid var(--border);margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 
 </div><!-- /main -->
-<div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:0;position:fixed;bottom:0;left:200px;right:0;background:var(--bg,#ffffff);z-index:10">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 
 <script>
 // ── Auth ──────────────────────────────────────────────────────────────────
@@ -1464,7 +1545,12 @@ function showSection(id, callerEl) {
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     const sec = document.getElementById('sec-' + id);
     if (sec) sec.classList.add('active');
-    if (el) el.classList.add('active');
+    if (el && el.classList.contains('nav-item')) el.classList.add('active');
+    document.querySelectorAll('.nav-item[data-sec="' + id + '"]').forEach(n => n.classList.add('active'));
+    window.scrollTo(0, 0);
+    if (id === 'summary' && window._summaryRedraw) window._summaryRedraw();
+    // Charts built while their section was hidden have zero size: resize on show
+    requestAnimationFrame(() => { if (window.Chart && Chart.instances) Object.values(Chart.instances).forEach(c => { if (c.canvas && c.canvas.offsetParent) c.resize(); }); });
     // Sync mobile dropdown active state
     document.querySelectorAll('.mob-dropdown .nav-item').forEach(n => n.classList.remove('active'));
     const mobNav = document.getElementById('mob-nav-' + id);
@@ -3709,5 +3795,158 @@ document.addEventListener('DOMContentLoaded', function() {
 })();
 </script>
 <div id="hz-tip" style="position:fixed;display:none;background:rgba(255,255,255,0.95);border:1px solid rgba(118,118,118,0.3);border-radius:6px;padding:8px 12px;font-size:0.68rem;font-family:Archivo,sans-serif;color:#3a3a3a;pointer-events:none;z-index:999;min-width:140px"></div>
+<script>
+// ── Overview: direction and pace on the latest passes (report multiples, plain SVG) ──
+(function(){
+  const get = u => fetch(u + '?v=' + Date.now()).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
+  const iso = d => d.toISOString().slice(0,10);
+  const day = s => new Date(s + 'T00:00:00Z');
+  const fmtDay = s => day(s).toLocaleDateString('en-GB', {day:'numeric', month:'long', timeZone:'UTC'});
+  const fmtDayY = s => day(s).toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+  const fmtMon = s => day(s).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'});
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const monOf = s => MON[+s.slice(5,7) - 1];
+  const $ = id => document.getElementById(id);
+  const sgn = (x, dp) => { const r = +x.toFixed(dp); return r === 0 ? (0).toFixed(dp) : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(dp); };
+
+  async function run() {
+    const [kh, ja, go, an, be] = await Promise.all([
+      get('/data/data_daily.json'), get('/data/terminals/jask_daily.json'), get('/data/terminals/goreh_omid_daily.json'),
+      get('/data/anchorage.json'), get('/data/berth_occupancy.json').catch(() => ({loadings: []}))]);
+
+    const S = (dates, vals) => { const d = [], v = []; dates.forEach((x,i) => { if (vals[i] != null) { d.push(x); v.push(+vals[i]); } }); return {d, v}; };
+    const khS = S(kh.dates, kh.values), jaS = S(ja.dates, ja.values), goS = S(go.dates, go.values);
+    const recs = (an.records || []).filter(r => r.total != null);
+    const qS = {d: recs.map(r => r.date), v: recs.map(r => r.total)};
+    const since = (s, days) => { const t = day(s.d[s.d.length-1]); t.setUTCDate(t.getUTCDate() - days); const k = iso(t); const d = [], v = []; s.d.forEach((x,i) => { if (!days || x >= k) { d.push(x); v.push(s.v[i]); } }); return {d, v}; };
+    const tail = (s, n) => ({d: s.d.slice(-n), v: s.v.slice(-n)});
+    const last = s => s.v[s.v.length-1];
+    const prevPass = s => last(s) - s.v[s.v.length-2];
+    const change = (s, days) => { const w = since(s, days); return last(s) - w.v[0]; };
+    const perDayKb = (s, days) => { const w = since(s, days); const dd = (day(s.d[s.d.length-1]) - day(w.d[0])) / 864e5; return dd ? (last(s) - w.v[0]) / dd * 1000 : 0; };
+    const trend = s => { const c = change(s, 28); return Math.abs(c) < 0.15 ? 'Little changed over four weeks' : (c > 0 ? 'Building' : 'Drawing down') + ' over four weeks'; };
+    const highestSince = s => { const v = last(s); for (let i = s.v.length-2; i >= 0; i--) if (s.v[i] >= v) return s.d[i]; return null; };
+    const storagePace = s => [['Last pass', sgn(prevPass(s), 1)], ['4 weeks', sgn(change(s, 28), 1)], ['Pace', sgn(perDayKb(s, 28), 0) + ' kb/d']];
+
+    const loads = be.loadings || [];
+    const lastLoad = loads.length ? loads.map(l => l.date).sort().pop() : null;
+    const months = []; { const c = day(be.generated ? String(be.generated).slice(0,10) : khS.d[khS.d.length-1]); c.setUTCDate(1); for (let i = 8; i >= 0; i--) { const m = new Date(c); m.setUTCMonth(c.getUTCMonth() - i); months.push(iso(m).slice(0,7)); } }
+    const perMonth = months.map(m => new Set(loads.filter(l => l.date.slice(0,7) === m).map(l => l.visit_id || l.date)).size);
+    const q = recs[recs.length-1];
+    const q26 = recs.slice(-26);
+    const avg26 = q26.reduce((a, r) => a + r.total, 0) / q26.length;
+    const avg9 = perMonth.slice(0, 8).reduce((a, b) => a + b, 0) / 8;
+
+    // lead
+    const jaHi = highestSince(jaS);
+    const kc = change(khS, 28);
+    const parts = [];
+    parts.push(`Kharg holds <b>${last(khS).toFixed(1)} million barrels</b>, ${Math.abs(kc) < 0.15 ? 'little changed over four weeks' : (kc > 0 ? 'up ' : 'down ') + Math.abs(kc).toFixed(1) + ' million over four weeks'}.`);
+    parts.push(`Jask is at <b>${last(jaS).toFixed(1)} million</b>${jaHi ? ', its highest since ' + fmtMon(jaHi) : ''}; Goreh-Omid, which feeds it, is at ${last(goS).toFixed(1)} million.`);
+    if (lastLoad) parts.push(`The last tanker loading seen at Kharg’s berths was on ${fmtDay(lastLoad)}.`);
+    if (q) parts.push(`${q.total} tankers wait at the anchorage, ${q.vlcc} of them VLCC-size.`);
+    $('sumDek').innerHTML = parts.join(' ');
+    $('sumPass').innerHTML = `<b>Kharg ${fmtDayY(khS.d[khS.d.length-1])}</b>Jask ${fmtDay(jaS.d[jaS.d.length-1])} · Goreh-Omid ${fmtDay(goS.d[goS.d.length-1])}` + (q ? `<br>Anchorage ${fmtDay(q.date)}` : '');
+
+    // multiples
+    const M = [
+      {lab:'Kharg storage', sec:'overview', val:last(khS).toFixed(1), unit:'mln bbl', st:trend(khS), pace:storagePace(khS), s:tail(khS, 16)},
+      {lab:'Jask storage', sec:'hormuz', val:last(jaS).toFixed(1), unit:'mln bbl', st: jaHi ? 'Highest since ' + fmtMon(jaHi) : trend(jaS), pace:storagePace(jaS), s:tail(jaS, 16), key:true},
+      {lab:'Kharg loadings', sec:'berth', val:String(perMonth[8]), unit:'in ' + monOf(months[8] + '-01'), st: lastLoad ? 'Last seen ' + fmtDay(lastLoad) : 'None seen', pace:[['Last month', String(perMonth[7])], ['8-month average', avg9.toFixed(1)]], s:{d:months.map(m => m + '-01'), v:perMonth}, bars:true},
+      {lab:'Tankers waiting', sec:'anchorage', val: q ? String(q.total) : '–', unit:'at Kharg', st: q ? `${q.vlcc} of them VLCC-size` : '', pace: q ? [['Last pass', sgn(prevPass(qS), 0)], ['26-pass average', avg26.toFixed(0)]] : [], s:tail(qS, 16)},
+    ];
+    const mult = $('sumMult'); mult.innerHTML = '';
+    M.forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'm' + (c.key ? ' key' : '');
+      d.title = 'Open ' + c.lab.toLowerCase();
+      d.innerHTML = `<div class="lab">${c.lab} →</div><div class="st">${c.st}</div><div class="val">${c.val}<small>${c.unit}</small></div>`
+        + `<div class="pace">${c.pace.map(p => `<span>${p[0]}<b>${p[1]}</b></span>`).join('')}</div><div class="chart"></div>`;
+      d.addEventListener('click', () => showSection(c.sec));
+      mult.appendChild(d); c.box = d.querySelector('.chart');
+    });
+
+    // figures
+    let khDays = 365;
+    const draws = [];
+    draws.push(() => M.forEach(c => c.bars ? bars(c.box, c.s) : line(c.box, [{s:c.s, col: c.key ? '#7a2ff2' : '#000', w: c.key ? 2.8 : 2.2}], {small:true})));
+    draws.push(() => line($('sumKhChart'), [{s:since(khS, khDays), col:'#000', w:2.2}], {endLabel:true}));
+    draws.push(() => line($('sumJaChart'), [{s:since(jaS, 183), col:'#7a2ff2', w:2.6}], {endLabel:true}));
+    draws.push(() => line($('sumGoChart'), [{s:since(goS, 183), col:'#000', w:2.2}], {endLabel:true}));
+    draws.push(() => stacked($('sumQChart'), q26.map(r => r.date), [
+      {v:q26.map(r => r.vlcc || 0), col:'#000'}, {v:q26.map(r => r.suezaframax || 0), col:'#767676'}, {v:q26.map(r => r.small || 0), col:'#c9c9c9'}]));
+    const redraw = () => { if (!$('sec-summary').offsetWidth) return; draws.forEach(f => f()); };
+    window._summaryRedraw = redraw;
+    $('sumKhRange').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      khDays = +b.dataset.r; document.querySelectorAll('#sumKhRange button').forEach(x => x.classList.toggle('on', x === b)); redraw(); });
+
+    $('sumKhTake').textContent = `${last(khS).toFixed(1)} million barrels on ${fmtDay(khS.d[khS.d.length-1])}; ${Math.abs(kc) < 0.15 ? 'little changed' : (kc > 0 ? 'up ' : 'down ') + Math.abs(kc).toFixed(1) + ' million'} over four weeks, a pace of ${sgn(perDayKb(khS, 28), 0)} thousand barrels a day.`;
+    $('sumJaSub').innerHTML = `Jask<span>${last(jaS).toFixed(1)} mln bbl</span>`;
+    $('sumGoSub').innerHTML = `Goreh-Omid<span>${last(goS).toFixed(1)} mln bbl</span>`;
+    if (q) $('sumQTake').textContent = `${q.total} ships on ${fmtDay(q.date)}, against an average of ${avg26.toFixed(0)} over the last 26 passes.`;
+    redraw();
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redraw, 120); });
+  }
+
+  // ── charts ──
+  function nice(lo, hi, n) { const span = (hi - lo) || 1, raw = span / (n || 3), p = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1,2,2.5,5,10].map(k => k * p).find(s => s >= raw); return {lo: Math.floor(lo / step) * step, hi: Math.ceil(hi / step) * step, step}; }
+  function grid(x1, x2, yv, base) { return `<line x1="${x1}" x2="${x2}" y1="${yv}" y2="${yv}" stroke="${base ? '#000' : '#d9d9d9'}" stroke-width="${base ? 1 : .8}" ${base ? '' : 'stroke-dasharray="1.5 2.5"'}/>`; }
+  function axisX(s, n, x, B) {
+    let out = '', prev = '', k = 0; const spanDays = (day(s.d[n-1]) - day(s.d[0])) / 864e5;
+    const pick = spanDays > 1200 ? (d => d.slice(0,4)) : (d => d.slice(0,7));
+    const every = spanDays > 1200 ? 1 : spanDays > 300 ? 2 : 1;
+    s.d.forEach((d, i) => { const key = pick(d); if (key !== prev) { prev = key; if (k++ % every === 0 && i > 0) out += `<text x="${x(i)}" y="${B+17}" text-anchor="middle">${spanDays > 1200 ? key : monOf(d)}</text><line x1="${x(i)}" x2="${x(i)}" y1="${B}" y2="${B+4}" stroke="#000"/>`; } });
+    return out;
+  }
+  function line(box, series, o) {
+    const W = box.clientWidth, H = box.clientHeight, small = o.small; if (!W) return;
+    const L = small ? 0 : 36, R = W - (o.endLabel ? 46 : 4), T = 8, B = H - (small ? 20 : 26);
+    const all = series.flatMap(x => x.s.v); const {lo, hi, step} = nice(Math.min(...all), Math.max(...all), small ? 2 : 4);
+    const n = series[0].s.v.length;
+    const x = i => L + (R - L) * i / Math.max(n - 1, 1), y = v => B - (B - T) * (v - lo) / ((hi - lo) || 1);
+    let g = '', t = '';
+    for (let v = lo; v <= hi + 1e-9; v += step) {
+      g += grid(small ? 0 : L, R, y(v), Math.abs(v - lo) < 1e-9);
+      t += small ? `<text x="0" y="${y(v)-4}">${+v.toFixed(1)}</text>` : `<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${+v.toFixed(1)}</text>`;
+    }
+    if (small) t += `<text x="${x(0)}" y="${B+16}">${monOf(series[0].s.d[0])}</text><text x="${x(n-1)}" y="${B+16}" text-anchor="end">${monOf(series[0].s.d[n-1])}</text>`;
+    else t += axisX(series[0].s, n, x, B);
+    series.forEach(sr => {
+      g += `<polyline points="${sr.s.v.map((v,i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ')}" fill="none" stroke="${sr.col}" stroke-width="${sr.w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const lv = sr.s.v[n-1];
+      g += `<circle cx="${x(n-1)}" cy="${y(lv)}" r="3.4" fill="${sr.col}"/>`;
+      if (o.endLabel) t += `<text class="end" x="${x(n-1)+8}" y="${y(lv)+4}">${lv.toFixed(1)}</text>`;
+    });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${t}</svg>`;
+  }
+  function bars(box, s) {
+    const W = box.clientWidth, H = box.clientHeight; if (!W) return;
+    const L = 0, R = W - 4, T = 8, B = H - 20, n = s.v.length;
+    const {lo, hi, step} = nice(0, Math.max(...s.v, 1), 2);
+    const x = i => L + (R - L) * (i + .5) / n, y = v => B - (B - T) * (v - lo) / ((hi - lo) || 1), bw = (R - L) / n * .62;
+    let g = '', t = '';
+    for (let v = lo; v <= hi + 1e-9; v += step) { g += grid(0, W, y(v), v === 0); if (v !== 0) t += `<text x="0" y="${y(v)-4}">${v}</text>`; }
+    s.v.forEach((v, i) => g += `<rect x="${(x(i)-bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(B-y(v)).toFixed(1)}" fill="#000" opacity="${i === n-1 ? 1 : .45}"/>`);
+    t += `<text x="${x(0)}" y="${B+16}" text-anchor="middle">${monOf(s.d[0])}</text><text x="${x(n-1)}" y="${B+16}" text-anchor="middle">${monOf(s.d[n-1])}</text>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${t}</svg>`;
+  }
+  function stacked(box, dates, layers) {
+    const W = box.clientWidth, H = box.clientHeight; if (!W || !dates.length) return;
+    const L = 36, R = W - 4, T = 8, B = H - 26, n = dates.length;
+    const tot = dates.map((_, i) => layers.reduce((a, l) => a + (l.v[i] || 0), 0));
+    const {lo, hi, step} = nice(0, Math.max(...tot, 1), 4);
+    const x = i => L + (R - L) * (i + .5) / n, y = v => B - (B - T) * (v - lo) / ((hi - lo) || 1), bw = (R - L) / n * .66;
+    let g = '', t = '';
+    for (let v = lo; v <= hi + 1e-9; v += step) { g += grid(L, R, y(v), v === 0); t += `<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`; }
+    dates.forEach((d, i) => { let acc = 0; layers.forEach(l => { const v = l.v[i] || 0; if (!v) return; g += `<rect x="${(x(i)-bw/2).toFixed(1)}" y="${y(acc+v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(acc)-y(acc+v)).toFixed(1)}" fill="${l.col}"/>`; acc += v; }); });
+    let prev = ''; dates.forEach((d, i) => { const k = d.slice(0,7); if (k !== prev) { prev = k; if (i > 0) t += `<text x="${x(i)}" y="${B+17}" text-anchor="middle">${monOf(d)}</text>`; } });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${t}</svg>`;
+  }
+
+  const start = () => run().catch(e => { console.error('overview', e); const d = $('sumDek'); if (d) d.textContent = 'Overview data could not be loaded. The other sections still work.'; });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
 </body>
 </html>
