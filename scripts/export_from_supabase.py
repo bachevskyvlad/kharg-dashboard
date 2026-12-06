@@ -12,7 +12,7 @@ from supabase import create_client
 SUPABASE_URL = os.environ.get("SUPABASE_URL") or ""
 SUPABASE_KEY = os.environ.get("SUPABASE_KEY") or ""
 
-DATA_DIR = Path(__file__).parent.parent / "data"
+DATA_DIR = Path(__file__).parent.parent / "site" / "data"
 
 
 def fetch_all(sb, table, select="*", filters=None, order="date"):

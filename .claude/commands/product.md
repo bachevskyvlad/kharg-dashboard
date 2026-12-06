@@ -25,9 +25,9 @@ tracking crude oil storage at Kharg Island, Iran (47 floating-roof tanks,
 ### Data Files (served to frontend)
 | File | Content |
 |---|---|
-| `data/data.json` | Weekly smoothed + recent daily fill-in: {dates, values} |
-| `data/data_daily.json` | Daily granularity: {dates, values} |
-| `data/fragility.json` | LEGACY — multi-country Gulf data, no longer primary |
+| `site/data/data.json` | Weekly smoothed + recent daily fill-in: {dates, values} |
+| `site/data/data_daily.json` | Daily granularity: {dates, values} |
+| `site/data/fragility.json` | LEGACY — multi-country Gulf data, no longer primary |
 
 ---
 
@@ -182,9 +182,9 @@ ALERT when rolling_std_30d[date] > threshold
 
 ## Frontend Architecture
 
-- **Marketing site**: `marketing/index.html` (static, deployed to oilradar.io)
-- **App**: `product/dashboard.html` (auth-gated, app.oilradar.io/dashboard)
-- **Auth**: Cloudflare Workers in `product/functions/auth/`
+- **Marketing site**: `site/marketing/index.html` (static, deployed to oilradar.io)
+- **App**: `site/product/dashboard.html` (auth-gated, app.oilradar.io/dashboard)
+- **Auth**: Cloudflare Workers in `site/product/functions/auth/`
 - **Data pipeline**: `scripts/main_script.py` (Sentinel Hub → Supabase → JSON files)
 
 ### dashboard.html — Per-Tank Map
@@ -192,7 +192,7 @@ ALERT when rolling_std_30d[date] > threshold
 - ESRI World Imagery tiles
 - SVG `L.divIcon` markers, same rendering as monitor.html but **no date restriction**
 - Supabase credentials: `SUPABASE_URL`, `SUPABASE_KEY` (publishable key, same as monitor.html)
-- TANKS coordinates: identical to `marketing/monitor.html` — keep in sync if adding new tanks
+- TANKS coordinates: identical to `site/marketing/monitor.html` — keep in sync if adding new tanks
 - Slider shows all dates including latest 2 weeks — this is the paid product feature
 - Map section labelled "Per-Tank Storage Map — Full Access"
 
@@ -208,7 +208,7 @@ ALERT when rolling_std_30d[date] > threshold
 
 1. All Kharg metrics must use the canonical definitions above — do not invent alternative formulas
 2. Do not add countries to the main dashboard without explicit scope approval
-3. Multi-country code in `product/dashboard.html` is LEGACY — keep commented, never delete
+3. Multi-country code in `site/product/dashboard.html` is LEGACY — keep commented, never delete
 4. Max capacity is 31.78 Mn bbl — update only if new tanks are mapped and added to raw_tanks
 5. Always deduplicate raw_observations on (date, tank_id) before any aggregation
 6. **All UI text, chart labels, descriptions, and tooltips must be in English.** This is an English-only product. Never write Russian in any HTML, JS, or template file.
@@ -233,7 +233,7 @@ ALERT when rolling_std_30d[date] > threshold
 /scripts/main_script.py     → main SAR pipeline
 ```
 
-**CRITICAL**: `/monitor` ALWAYS routes to `marketing/monitor.html` — never `html/monitor.html`.
+**CRITICAL**: `/monitor` ALWAYS routes to `site/marketing/monitor.html` — never `html/monitor.html`.
 Do not change `_redirects` without confirming this mapping.
 
 ---

@@ -31,7 +31,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          LAST=$(python3 -c "import json;print(json.load(open('data/data_daily.json'))['dates'][-1])")
+          LAST=$(python3 -c "import json;print(json.load(open('site/data/data_daily.json'))['dates'][-1])")
           DAYS=$(( ( $(date -u +%s) - $(date -u -d "$LAST" +%s) ) / 86400 ))
           echo "Last data point: $LAST ($DAYS days ago); gate = ${REVISIT_GATE_DAYS}d"
           if [ "$DAYS" -ge "${REVISIT_GATE_DAYS}" ]; then
@@ -63,7 +63,7 @@ jobs:
         if: success()
         uses: actions/cache/save@v4
         with:
-          path: data/ingest_summary.json
+          path: site/data/ingest_summary.json
           key: ingest-summary-${{ github.run_id }}
       - name: Telegram — Ingest FAILED
         if: failure()
@@ -94,9 +94,9 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: |
-            data/_kharg_daily.parquet
-            data/_kharg_weekly.parquet
-            data/_terminal_daily.pkl
+            site/data/_kharg_daily.parquet
+            site/data/_kharg_weekly.parquet
+            site/data/_terminal_daily.pkl
           key: kharg-compute-${{ github.run_id }}
       - name: Telegram — Compute FAILED
         if: failure()
@@ -120,14 +120,14 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: |
-            data/_kharg_daily.parquet
-            data/_kharg_weekly.parquet
-            data/_terminal_daily.pkl
+            site/data/_kharg_daily.parquet
+            site/data/_kharg_weekly.parquet
+            site/data/_terminal_daily.pkl
           key: kharg-compute-${{ github.run_id }}
       - name: Restore ingest summary
         uses: actions/cache/restore@v4
         with:
-          path: data/ingest_summary.json
+          path: site/data/ingest_summary.json
           key: ingest-summary-${{ github.run_id }}
         continue-on-error: true
       - name: Count dates BEFORE
@@ -156,7 +156,7 @@ jobs:
       - name: Save volume graph
         uses: actions/cache/save@v4
         with:
-          path: public/volume_graph.png
+          path: site/public/volume_graph.png
           key: kharg-volume-graph-${{ github.run_id }}
       - name: Telegram — Export FAILED
         if: failure()
@@ -194,7 +194,7 @@ jobs:
       - name: Restore volume graph
         uses: actions/cache/restore@v4
         with:
-          path: public/volume_graph.png
+          path: site/public/volume_graph.png
           key: kharg-volume-graph-${{ github.run_id }}
         continue-on-error: true
       - name: Fetch crude prices
@@ -215,7 +215,7 @@ jobs:
         run: |
           git config user.name  "bot"
           git config user.email "bot@github.com"
-          git add data/
+          git add site/data/
           git diff --cached --quiet && echo "no changes" && exit 0
           git commit -m "auto update kharg $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main

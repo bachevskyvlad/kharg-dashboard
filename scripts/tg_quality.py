@@ -226,7 +226,7 @@ def main():
     parser.add_argument("--send", action="store_true")
     args = parser.parse_args()
 
-    summary_path = "data/ingest_summary.json"
+    summary_path = "site/data/ingest_summary.json"
     if not os.path.exists(summary_path):
         sys.exit(f"FATAL: {summary_path} not found")
 

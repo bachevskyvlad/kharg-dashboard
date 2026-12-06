@@ -15,7 +15,7 @@ COUNTRY_NAMES = {
 COUNTRY_ORDER = ["IR", "IQ", "SA", "AE", "QA", "KW", "BH", "RU"]
 
 try:
-    data = json.load(open("data/ingest_summary.json"))
+    data = json.load(open("site/data/ingest_summary.json"))
     by_country = defaultdict(list)
     for tid, info in data.items():
         country = info.get("country", "??")

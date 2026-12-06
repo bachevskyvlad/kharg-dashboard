@@ -65,7 +65,7 @@ def _last_date_in_table(table, date_col="date", filters=None):
 
 def _last_date_berths():
     """Read berth_occupancy.json and return the last pass date."""
-    for path in ["data/berth_occupancy.json", "product/data/berth_occupancy.json"]:
+    for path in ["site/data/berth_occupancy.json", "site/product/data/berth_occupancy.json"]:
         if os.path.exists(path):
             try:
                 with open(path) as f:

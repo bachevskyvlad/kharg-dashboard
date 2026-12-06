@@ -33,8 +33,8 @@ parser.add_argument("--terminal", default="all",
                     help="Terminal id, 'kharg', or 'all' (default)")
 args = parser.parse_args()
 
-os.makedirs("public", exist_ok=True)
-os.makedirs("data", exist_ok=True)
+os.makedirs("site/public", exist_ok=True)
+os.makedirs("site/data", exist_ok=True)
 
 summary = {}  # terminal_id → {name, new, country}
 
@@ -264,7 +264,7 @@ if run_terminals:
             ).execute()
             print(f"  upserted {len(all_raw)} rows total")
 
-with open("data/ingest_summary.json", "w") as f:
+with open("site/data/ingest_summary.json", "w") as f:
     json.dump(summary, f)
 
 print("\n[ingest] Done.")

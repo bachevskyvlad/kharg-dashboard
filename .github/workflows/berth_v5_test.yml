@@ -1,9 +1,9 @@
 name: Berth v5 — run (manual)
 
 # Manual only. Modes:
-#   full        whole history → data/berth_occupancy.json (+ passes.csv, profiles.npz); fills the crop store
-#   incremental extend the existing data/berth_occupancy.json with new dates
-#   selfcheck   prove incremental == full on the same dates (writes nothing to data/)
+#   full        whole history → site/data/berth_occupancy.json (+ passes.csv, profiles.npz); fills the crop store
+#   incremental extend the existing site/data/berth_occupancy.json with new dates
+#   selfcheck   prove incremental == full on the same dates (writes nothing to site/data/)
 #   db_backup   read-only dump of the live berth_occupancy table → scripts/berth_v5_data/backup/*.csv
 #   db_dryrun   read-only summary of what v5 would write → scripts/berth_v5_data/db_dryrun.md
 #   db_write    upsert v5 rows and delete rows v5 does not produce (go from K, 2026-12-05)
@@ -76,10 +76,10 @@ jobs:
           case "$MODE" in
             full)
               python scripts/berth_v5.py --full --from "$FROM" --cache-from "$CF" \
-                --out data/berth_occupancy.json --csv $R/passes.csv --profiles $R/profiles.npz ;;
+                --out site/data/berth_occupancy.json --csv $R/passes.csv --profiles $R/profiles.npz ;;
             incremental)
               python scripts/berth_v5.py --incremental --from "$FROM" --cache-from "$CF" \
-                --out data/berth_occupancy.json ;;
+                --out site/data/berth_occupancy.json ;;
             selfcheck)
               python scripts/berth_v5.py --selfcheck --from "$FROM" --cache-from "$CF" \
                 --out /tmp/berth_v5_selfcheck/part.json ;;
@@ -93,7 +93,7 @@ jobs:
         run: |
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          for p in data/berth_occupancy.json scripts/berth_v5_data/result/passes.csv \
+          for p in site/data/berth_occupancy.json scripts/berth_v5_data/result/passes.csv \
                    scripts/berth_v5_data/result/profiles.npz scripts/berth_v5_data/db_dryrun.md \
                    scripts/berth_v5_data/backup; do
             [ -e "$p" ] && git add -f "$p"

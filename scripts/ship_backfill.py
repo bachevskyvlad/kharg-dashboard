@@ -52,7 +52,7 @@ KHARG_ISLAND_BBOX = (50.285, 29.185, 50.375, 29.300)
 
 START_DATE = datetime(2017, 1, 1)
 OUT_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                        '..', 'data', 'anchorage.json')
+                        '..', 'site', 'data', 'anchorage.json')
 
 evalscript = """
 //VERSION=3
@@ -131,7 +131,7 @@ def detect_ships(arr):
 
 def get_sar_pass_dates(start, end):
     """Get SAR pass dates from data_daily.json (same dates as oil storage pipeline)."""
-    data_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'data_daily.json')
+    data_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'data', 'data_daily.json')
     try:
         with open(data_file) as f:
             data = json.load(f)

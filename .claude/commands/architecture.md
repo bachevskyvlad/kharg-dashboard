@@ -9,18 +9,18 @@
 | Что | Файл | Примечание |
 |---|---|---|
 | **Координаты и геометрия всех танков** | `scripts/tank_registry.py` | Единственный источник. `locations.py` и `locations.json` читают отсюда |
-| Brent / Dubai цена | `data/prices.json` | Генерируется `fetch_prices.py` в CI. Fallback $82/$79.95 |
-| Дневные объёмы Харга | `data/data_daily.json` | Из `export_from_supabase.py` → Supabase |
-| Недельные сглаженные | `data/data.json` | Из `export_from_supabase.py` |
-| Объёмы терминалов | `data/terminal_*.json` | Из `export_terminal_json.py` |
+| Brent / Dubai цена | `site/data/prices.json` | Генерируется `fetch_prices.py` в CI. Fallback $82/$79.95 |
+| Дневные объёмы Харга | `site/data/data_daily.json` | Из `export_from_supabase.py` → Supabase |
+| Недельные сглаженные | `site/data/data.json` | Из `export_from_supabase.py` |
+| Объёмы терминалов | `site/data/terminal_*.json` | Из `export_terminal_json.py` |
 | Сырые SAR наблюдения | Supabase `raw_observations` | Пишет `main_script.py` |
 | Gross Flows | Supabase `kharg_gross_flows_v2` | Пишет `scripts/gross_flows.py` (калибровка = `volume.py`). Старая matview `kharg_gross_flows` + RPC `refresh_gross_flows` — DEPRECATED, drop после 2026-11-20 |
 
 **НЕ источники правды:**
 - `scripts/locations.py` — только адаптер поверх `tank_registry.py`
-- `data/locations.json` — генерируется для фронтенда, не правится вручную
+- `site/data/locations.json` — генерируется для фронтенда, не правится вручную
 - Координаты танков в JS (monitor.html, dashboard.html) — дублируются вручную
-- `data/fragility.json` — LEGACY, не использовать
+- `site/data/fragility.json` — LEGACY, не использовать
 
 ---
 
@@ -151,18 +151,18 @@ gate ─────────────────────────
 
 kharg (needs: gate, if: run==true) ───────────────────────────────────────────
   1. pip install -r scripts/requirements.txt
-  2. Restore cache: public/data_raw_cache.json
+  2. Restore cache: site/public/data_raw_cache.json
   3. python scripts/main_script.py
      (Sentinel Hub → raw_observations в Supabase)
-  4. Save cache: public/volume_graph.png
+  4. Save cache: site/public/volume_graph.png
   5. Telegram notify SUCCESS / FAILED
 
 commit_data (needs: gate+kharg, if: always && run==true) ─────────────────────
   1. pip install supabase pandas yfinance
-  2. python scripts/fetch_prices.py    → data/prices.json
-  3. python scripts/export_from_supabase.py → data/data.json, data_daily.json
-  4. python scripts/export_terminal_json.py → data/terminal_*.json
-  5. git add data/ && git commit && git push
+  2. python scripts/fetch_prices.py    → site/data/prices.json
+  3. python scripts/export_from_supabase.py → site/data/data.json, data_daily.json
+  4. python scripts/export_terminal_json.py → site/data/terminal_*.json
+  5. git add site/data/ && git commit && git push
   6. Telegram notify FAILED (если упало)
 ```
 
@@ -175,15 +175,15 @@ commit_data (needs: gate+kharg, if: always && run==true) ───────�
 ### Карта файлов
 | Файл | URL | Назначение |
 |---|---|---|
-| `marketing/index.html` | oilradar.io/ | Лендинг |
-| `marketing/monitor.html` | oilradar.io/monitor | Публичный монитор (Leaflet + chart) |
-| `marketing/tanks.html` | oilradar.io/tanks | Per-tank Leaflet slider |
-| `marketing/gas-storage.html` | oilradar.io/gas-storage | — |
-| `marketing/team.html` | oilradar.io/team | — |
-| `product/index.html` | oilradar.io/app | Auth gate |
-| `product/dashboard.html` | oilradar.io/dashboard | Платный дашборд (полный доступ) |
+| `site/marketing/index.html` | oilradar.io/ | Лендинг |
+| `site/marketing/monitor.html` | oilradar.io/monitor | Публичный монитор (Leaflet + chart) |
+| `site/marketing/tanks.html` | oilradar.io/tanks | Per-tank Leaflet slider |
+| `site/marketing/gas-storage.html` | oilradar.io/gas-storage | — |
+| `site/marketing/team.html` | oilradar.io/team | — |
+| `site/product/index.html` | oilradar.io/app | Auth gate |
+| `site/product/dashboard.html` | oilradar.io/dashboard | Платный дашборд (полный доступ) |
 
-**Критично:** `/monitor` → `marketing/monitor.html`. Никогда не `html/monitor.html`. Не менять `_redirects` без проверки этого маппинга.
+**Критично:** `/monitor` → `site/marketing/monitor.html`. Никогда не `html/monitor.html`. Не менять `_redirects` без проверки этого маппинга.
 
 ### Обязательные элементы каждой HTML страницы
 
@@ -234,7 +234,7 @@ scripts/
   fetch_prices.py         ← prices.json (yfinance BZ=F)
   multi_terminal_pipeline.py ← SAR для не-Харга терминалов
 
-data/
+site/data/
   locations.json          ← генерируется из tank_registry.py (для фронтенда)
   data_daily.json         ← daily объёмы Харга
   data.json               ← недельные сглаженные
@@ -244,6 +244,6 @@ data/
 .github/workflows/
   monitor.yml             ← gate → kharg → commit_data (03:00 + 15:00 UTC)
 
-_redirects                ← Cloudflare Pages routing (/monitor → marketing/monitor.html)
+_redirects                ← Cloudflare Pages routing (/monitor → site/marketing/monitor.html)
 _headers                  ← Cache-Control: no-cache на /data/*
 ```

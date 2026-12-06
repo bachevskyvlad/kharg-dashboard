@@ -28,7 +28,7 @@ COUNTRIES = {
 
 AGGREGATE_KEYS = ["IT", "FR", "NL", "AT", "PL", "HU", "ES", "UA"]
 
-OUTPUT_PATH = Path(__file__).parent.parent / "data" / "gas_storage.json"
+OUTPUT_PATH = Path(__file__).parent.parent / "site" / "data" / "gas_storage.json"
 
 
 def fetch_country(country_code: str, date_from: str = None) -> list:

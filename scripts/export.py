@@ -45,16 +45,16 @@ TERMINAL_MAX_CAP = {
 
 TERMINALS_DIR = os.path.join(os.path.dirname(DAILY_PATH), "terminals")
 os.makedirs(TERMINALS_DIR, exist_ok=True)
-os.makedirs("public", exist_ok=True)
+os.makedirs("site/public", exist_ok=True)
 
 
 # ── Load computed aggregates ───────────────────────────────────────────────────
-daily_total  = pd.read_parquet("data/_kharg_daily.parquet")
-weekly_total = pd.read_parquet("data/_kharg_weekly.parquet")
+daily_total  = pd.read_parquet("site/data/_kharg_daily.parquet")
+weekly_total = pd.read_parquet("site/data/_kharg_weekly.parquet")
 daily_total["day"]        = pd.to_datetime(daily_total["day"])
 weekly_total["week_start"] = pd.to_datetime(weekly_total["week_start"])
 
-with open("data/_terminal_daily.pkl", "rb") as f:
+with open("site/data/_terminal_daily.pkl", "rb") as f:
     terminal_daily = pickle.load(f)
 
 print(f"[export] Kharg: {len(daily_total)} daily rows")
@@ -173,7 +173,7 @@ plt.savefig(PLOT_PATH)
 print(f"[export] Wrote {PLOT_PATH}")
 
 # Cleanup temp files
-for f in ["data/_kharg_daily.parquet", "data/_kharg_weekly.parquet", "data/_terminal_daily.pkl"]:
+for f in ["site/data/_kharg_daily.parquet", "site/data/_kharg_weekly.parquet", "site/data/_terminal_daily.pkl"]:
     try: os.remove(f)
     except: pass
 

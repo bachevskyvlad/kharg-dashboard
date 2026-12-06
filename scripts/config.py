@@ -85,7 +85,7 @@ EWMA_ALPHA     = 0.1
 PRODUCT_TERMINALS = ["goreh_omid", "bahregan", "jask"]
 
 # ── File paths ────────────────────────────────────────────────────────────────
-RAW_CACHE_PATH = "public/data_raw_cache.json"   # per-tank raw dB records
-DAILY_PATH     = "data/data_daily.json"         # served to frontend
-WEEKLY_PATH    = "data/data.json"               # served to frontend (smoothed)
-PLOT_PATH      = "public/volume_graph.png"      # uploaded as CI artifact
+RAW_CACHE_PATH = "site/public/data_raw_cache.json"   # per-tank raw dB records
+DAILY_PATH     = "site/data/data_daily.json"         # served to frontend
+WEEKLY_PATH    = "site/data/data.json"               # served to frontend (smoothed)
+PLOT_PATH      = "site/public/volume_graph.png"      # uploaded as CI artifact
