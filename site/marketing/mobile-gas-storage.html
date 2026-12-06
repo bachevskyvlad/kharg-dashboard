@@ -51,7 +51,7 @@ main{flex:1;padding-top:56px;}
 .hero{padding:28px 16px 24px;border-bottom:1px solid var(--border);}
 .hero-eyebrow{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:12px;display:block;}
 .hero-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(44px,13vw,64px);line-height:.92;color:var(--white);margin-bottom:12px;}
-.hero-title em{color:var(--accent);font-style:normal;}
+.hero-title em{color:inherit;font-style:normal;}
 .hero-sub{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:16px;}
 
 /* HERO STATS */
@@ -127,32 +127,23 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:24px 1
 .footer-copy{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;color:var(--muted);opacity:0.6;}
 </style>
 <link rel="stylesheet" href="/assets/css/report.css">
+<style id="or-mast-css">
+/* Same masthead as the landing page */
+.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
+.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
+.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
+.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
+</style>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="logo">OilRadar</a>
-  <div class="nav-right">
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="btn-dashboard">Dashboard &rarr;</a>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<div class="drawer" id="drawer">
-  <a href="/monitor" class="drawer-link">Live Monitor</a>
-  <div class="drawer-section">Straits</div>
-  <span class="drawer-soon">Bab-el-Mandeb <span class="drawer-badge">SOON</span></span>
-  <span class="drawer-soon">Hormuz <span class="drawer-badge">SOON</span></span>
-  <a href="/gas-storage" class="drawer-link active">Gas Storage</a>
-  <a href="/team" class="drawer-link">Team</a>
-  <div class="drawer-ctas">
-    <a href="https://calendly.com/bachevsky/intro" target="_blank" class="drawer-btn-outline">Request Access</a>
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="drawer-btn-primary">Dashboard &rarr;</a>
-  </div>
-</div>
-<script>
-var b=document.getElementById('burger'),d=document.getElementById('drawer');
-b.addEventListener('click',function(){b.classList.toggle('open');d.classList.toggle('open');});
-</script>
+<header class="or-mast"><div class="or-wrap">
+  <a class="or-logo" href="/">OILRADAR</a>
+  <div class="or-nav"><a href="/#pricing">Pricing</a><a href="/team">Team</a><a href="/app">Sign in</a></div>
+</div></header>
 
 <main>
 
