@@ -137,7 +137,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .hero{display:flex;align-items:flex-end;justify-content:space-between;padding:48px 0 40px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:24px;}
 .hero-eyebrow{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:16px;display:block;}
 .hero-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(48px,6vw,88px);line-height:.92;color:var(--white);}
-.hero-title em{color:var(--accent);font-style:normal;}
+.hero-title em{color:inherit;font-style:normal;}
 .hero-sub{margin-top:14px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.8;}
 .hero-right{display:flex;gap:2px;flex-shrink:0;flex-wrap:wrap;}
 .hero-stat{background:var(--panel);border:1px solid var(--border);padding:20px 28px;min-width:140px;}
@@ -196,18 +196,22 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 @media(max-width:960px){.page{padding:72px 20px 40px;}nav{padding:0 20px;}.grid-main{grid-template-columns:1fr;}.hero{flex-direction:column;align-items:flex-start;}.hero-right{flex-wrap:wrap;}footer{flex-direction:column;text-align:center;}.footer-center{flex-direction:column;gap:12px;}}
 </style>
 <link rel="stylesheet" href="/assets/css/report.css">
+<style id="or-mast-css">
+/* Same masthead as the landing page */
+.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
+.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
+.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
+.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
+</style>
 </head>
 <body>
-<nav>
-  <a class="nav-logo" href="https://oilradar.io">Oil<em>Radar</em></a>
-  <ul class="nav-links">
-    <li><a href="https://oilradar.io/monitor">Monitor</a></li>
-    <li><a href="/team">Team</a></li>
-    <li><a href="https://calendly.com/bachevsky/intro" target="_blank">Request Access</a></li>
-    <li><a href="https://app.oilradar.io/dashboard" target="_blank" style="background:var(--accent);color:#fff;padding:8px 16px;">Dashboard &rarr;</a></li>
-  </ul>
-  <div class="nav-live" id="liveStamp">Updating daily</div>
-</nav>
+<header class="or-mast"><div class="or-wrap">
+  <a class="or-logo" href="/">OILRADAR</a>
+  <div class="or-nav"><a href="/#pricing">Pricing</a><a href="/team">Team</a><a href="/app">Sign in</a></div>
+</div></header>
 <noscript>
 <div style="padding:32px;background:#ffffff;color:#3a3a3a;font-family:Archivo,sans-serif;font-size:13px;line-height:2;border:1px solid #d9d9d9;margin:80px 48px 0;">
   <h1 style="font-size:24px;color:#000000;margin-bottom:16px;">Europe Gas Storage Monitor — OilRadar</h1>
@@ -268,7 +272,6 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 <footer>
   <div class="footer-logo">Oil<em>Radar</em></div>
   <div class="footer-center">
-    <a href="/monitor" class="footer-nav">Monitor</a>
     <a href="/team" class="footer-nav">Team</a>
     <div class="footer-text">Data source: GIE AGSI+ · Updated daily at 08:00 UTC<br>Europe Gas Storage Monitor · oilradar.io/gas-storage<br><span style="opacity:0.7;">We take on new desks selectively.</span></div>
   </div>
@@ -307,7 +310,7 @@ const[sigText,sigClass]=signalText(euLast.full,parseFloat(yoyDiff));
 document.getElementById("statSignal").innerHTML=`<span class="signal-badge ${sigClass}">${sigText}</span>`;
 document.getElementById("statUpdated").textContent=fmt(euLast.date);
 document.getElementById("chartUpdated").textContent=fmt(euLast.date);
-document.getElementById("liveStamp").textContent="Updated "+fmt(raw.updated_at||euLast.date);
+{const ls=document.getElementById("liveStamp"); if(ls) ls.textContent="Updated "+fmt(raw.updated_at||euLast.date);}
 const wr=calcWinterReadiness(eu.data);
 if(wr){const ahead=wr.delta>=0;const block=document.getElementById("readinessBlock");block.classList.add(ahead?"ahead":"behind");const valEl=document.getElementById("readinessVal");valEl.textContent=(wr.delta>=0?"+":"")+wr.delta.toFixed(1)+"%";valEl.style.color=ahead?"var(--green)":"var(--red)";document.getElementById("readinessBadge").innerHTML=`<span class="readiness-badge ${ahead?'ahead':'behind'}">${ahead?'AHEAD OF SEASON':'BELOW AVERAGE'}</span>`;document.getElementById("readinessAvg").textContent=`3Y avg (${wr.years}): ${wr.avg3y.toFixed(1)}%`;}
 const wrRows=countryKeys.filter(c=>c!=="EU"&&parsed[c]&&parsed[c].data.length>=10).map(code=>{const d=parsed[code];const cwr=calcWinterReadiness(d.data);return cwr?{code,name:d.name,wr:cwr}:null;}).filter(Boolean).sort((a,b)=>b.wr.delta-a.wr.delta);

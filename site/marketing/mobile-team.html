@@ -82,28 +82,23 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:24px 1
 .footer-copy{font-family:Archivo,sans-serif;font-size:10.5px;color:var(--muted);opacity:0.6;text-align:right;}
 </style>
 <link rel="stylesheet" href="/assets/css/report.css">
+<style id="or-mast-css">
+/* Same masthead as the landing page */
+.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
+.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
+.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
+.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
+</style>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="logo">OilRadar</a>
-  <div class="nav-right">
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="btn-dashboard">Dashboard &rarr;</a>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </div>
-</nav>
-<div class="drawer" id="drawer">
-  <a href="/monitor" class="drawer-link">Monitor</a>
-  <a href="/team" class="drawer-link active">Team</a>
-  <div class="drawer-ctas">
-    <a href="https://calendly.com/bachevsky/intro" target="_blank" class="drawer-btn-outline">Request Access</a>
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="drawer-btn-primary">Dashboard &rarr;</a>
-  </div>
-</div>
-<script>
-var b=document.getElementById('burger'),d=document.getElementById('drawer');
-b.addEventListener('click',function(){b.classList.toggle('open');d.classList.toggle('open');});
-</script>
+<header class="or-mast"><div class="or-wrap">
+  <a class="or-logo" href="/">OILRADAR</a>
+  <div class="or-nav"><a href="/#pricing">Pricing</a><a href="/team">Team</a><a href="/app">Sign in</a></div>
+</div></header>
 
 <main>
 
@@ -112,14 +107,14 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
       <img src="/assets/images/vlad.jpeg" alt="Vladislav Bachevsky — Founder OilRadar">
     </div>
     <div class="section-label">About</div>
-    <div class="about-name">Vlad Bachevsky</div>
+    <div class="about-name">Lado Bachevsky</div>
     <div class="about-role">Founder &amp; Analyst</div>
   </div>
 
   <section class="bio-section">
-    <p class="about-text">OilRadar is built and run by one person. SAR signal processing, pipeline engineering, market interpretation — all in-house. No committee, no consensus view.</p>
-    <p class="about-text">The focus is narrow by design: <strong>47 floating-roof tanks at Kharg Island</strong>, Iran's primary crude export terminal. Sentinel-1 radar passes weekly. The signal arrives <strong>4–7 weeks before EIA or JODI</strong> publish their numbers.</p>
-    <p class="about-text">The methodology is physical — inverse crescent radiometry on SAR backscatter. Not survey-based. Not AIS-dependent. The tanks don't lie.</p>
+    <p class="about-text">I built OilRadar on my own and still run it that way. I write the satellite processing, keep the data pipeline running and work out what the numbers mean for the market, so every figure you see has been checked by the person who made it.</p>
+    <p class="about-text">I started with the 47 crude tanks on Kharg, because that is where most of Iran’s export barrels wait before they leave. The tanks only tell half of it, though, so OilRadar now follows the tankers as well: how many sit at Kharg’s berths and at the anchorage, how many leave the Gulf through Hormuz, and how much crude changes hands <strong>ship to ship in Iranian waters</strong>.</p>
+    <p class="about-text">Storage comes from Sentinel-1 radar, which sees the floating roofs through cloud and at night, every six days. Ships come from radar and optical imagery every three days. None of this depends on AIS, which much of the fleet carrying Iranian crude switches off, and the numbers reach clients <strong>four to seven weeks before EIA and JODI</strong> publish theirs.</p>
   </section>
 
   <section class="tags-section">
@@ -158,7 +153,6 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
 <footer>
   <div class="footer-logo">OilRadar</div>
   <div style="display:flex;flex-wrap:wrap;gap:10px 18px;margin:14px 0;">
-    <a href="/monitor" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Monitor</a>
     <a href="/gas-storage" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;">Gas Storage</a>
   </div>
   <div class="footer-copy">Satellite Intelligence<br>© 2024–2026</div>

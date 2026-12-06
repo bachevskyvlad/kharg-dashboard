@@ -33,6 +33,10 @@ export default {
     if (path === '/api/v1/storage/metrics')   return apiStorageMetricsFn.onRequest(context);
     if (path === '/api/v1/tanks')             return apiTanksFn.onRequest(context);
 
+    // The public monitor page was retired: send old links to the landing page
+    if (path === '/monitor')    return Response.redirect(url.origin + '/', 301);
+    if (path === '/zh/monitor') return Response.redirect(url.origin + '/zh', 301);
+
     const ua = request.headers.get('User-Agent') || '';
     const forceDesktop = url.searchParams.get('desktop') === '1';
     const isMobile = !forceDesktop && /Mobi|Android|iPhone|iPad/i.test(ua);
@@ -50,7 +54,6 @@ export default {
       const mobileMap = {
         '/dashboard':     '/product/dashboard.html',
         '/':              '/marketing/mobile-index.html',
-        '/monitor':       '/marketing/mobile-monitor.html',
         '/gas-storage':   '/marketing/mobile-gas-storage.html',
         '/team':          '/marketing/mobile-team.html',
         '/tanks':         '/marketing/mobile-tanks.html',
@@ -58,7 +61,6 @@ export default {
         '/dardanelles':   '/marketing/mobile-dardanelles.html',
         '/bab-el-mandeb':  '/marketing/mobile-bab-el-mandeb.html',
         '/zh':            '/marketing/zh-index.html',
-        '/zh/monitor':    '/marketing/zh-monitor.html',
         '/zh/gas-storage':'/marketing/zh-gas-storage.html',
         '/zh/team':       '/marketing/zh-team.html',
         '/zh/dashboard':  '/product/zh-dashboard.html',
@@ -74,7 +76,6 @@ export default {
     // Desktop routing
     const desktopMap = {
       '/':              '/marketing/index.html',
-      '/monitor':       '/marketing/monitor.html',
       '/gas-storage':   '/marketing/gas-storage.html',
       '/team':          '/marketing/team.html',
       '/tanks':         '/marketing/tanks.html',
@@ -86,7 +87,6 @@ export default {
       '/app':           '/product/index.html',
       '/tutorial':      '/product/tutorial.html',
       '/zh':            '/marketing/zh-index.html',
-      '/zh/monitor':    '/marketing/zh-monitor.html',
       '/zh/gas-storage':'/marketing/zh-gas-storage.html',
       '/zh/team':       '/marketing/zh-team.html',
       '/zh/dashboard':  '/product/zh-dashboard.html',

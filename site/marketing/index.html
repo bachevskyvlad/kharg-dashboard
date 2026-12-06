@@ -51,14 +51,15 @@ a{color:inherit}
 .mast .wrap{display:flex;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:12px}
 .logo{font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.01em;line-height:1;text-decoration:none}
 .nav{display:flex;gap:28px;align-items:baseline;font-size:15px;font-weight:600}
+.br{display:inline}
 .nav a{text-decoration:none}
 .nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .nav .date{color:var(--faint);font-weight:500}
 
 /* lead */
 .lead{padding-top:56px}
-h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.2vw,80px);line-height:1;letter-spacing:-.03em;max-width:19ch}
-.dek{margin-top:22px;font-family:'Source Serif 4',serif;font-size:clamp(19px,1.7vw,23px);line-height:1.42;color:var(--soft);max-width:52ch}
+h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.6vw,84px);line-height:1;letter-spacing:-.03em;max-width:none}
+.dek{margin-top:24px;font-family:'Source Serif 4',serif;font-size:clamp(19px,1.7vw,23px);line-height:1.42;color:var(--soft);max-width:60ch}
 .band{margin-top:44px;height:clamp(220px,28vw,360px);background:url('/assets/images/harg-satellite.webp') 50% 42%/cover no-repeat}
 .credit{margin-top:8px;font-size:13px;color:var(--faint)}
 
@@ -81,10 +82,10 @@ h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.2vw,80px);line-height
 .body{margin-top:56px;border-top:3px solid var(--ink);padding-top:28px;display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
 .body p{font-family:'Source Serif 4',serif;font-size:19px;line-height:1.55;color:#1d1d1d;margin-bottom:16px}
 .body p strong{font-weight:600;color:#000}
-.cta{margin-top:12px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:16px;padding:15px 26px}
+.cta{margin-top:40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.01em;padding:22px 44px}
 .btn:hover{background:var(--accent)}
-.link{font-weight:700;font-size:16px;text-underline-offset:4px}
+.cta p{font-family:'Source Serif 4',serif;font-size:19px;color:var(--soft)}
 
 /* pricing */
 .pricing{margin-top:72px;padding-bottom:16px}
@@ -92,10 +93,10 @@ h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.2vw,80px);line-height
 .tiers{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
 .tier{border-top:2px solid var(--ink);padding-top:12px}
 .tier.key{border-top-color:var(--accent)}
-.tier .name{font-weight:800;font-size:17px}
-.tier .price{margin-top:12px;font-weight:800;font-stretch:92%;font-size:36px;letter-spacing:-.03em;line-height:1}
-.tier .price small{font-size:15px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--soft)}
-.tier ul{margin-top:14px;list-style:none;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.5;color:#1d1d1d}
+.tier .name{font-weight:800;font-size:19px}
+.tier .price{margin-top:14px;font-weight:800;font-stretch:88%;font-size:clamp(48px,5.4vw,68px);letter-spacing:-.035em;line-height:.95}
+.tier .price small{display:block;margin-top:8px;font-size:16px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--soft)}
+.tier ul{margin-top:18px;list-style:none;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.5;color:#1d1d1d}
 .tier li{padding:6px 0;border-bottom:1px solid #ececec}
 .tier .go{display:inline-block;margin-top:16px;font-weight:700;font-size:15px;text-underline-offset:4px}
 
@@ -106,7 +107,12 @@ footer .wrap div:last-child{text-align:right}
 @media (max-width:980px){.multiples{grid-template-columns:repeat(2,1fr)}.tiers{grid-template-columns:1fr;row-gap:28px}}
 @media (max-width:680px){
   .wrap{padding:0 20px}
-  .nav a:not(.keep),.nav .date{display:none}
+  .nav{gap:14px;font-size:14px}
+  .nav a{white-space:nowrap}
+  .logo{font-size:21px}
+  .mast .wrap{padding-top:20px}
+  .nav .date{display:none}
+  .br{display:none}
   .lead{padding-top:32px}
   .body{grid-template-columns:1fr}
   .m .val{font-size:44px}
@@ -119,7 +125,6 @@ footer .wrap div:last-child{text-align:right}
 <header class="mast"><div class="wrap">
   <a class="logo" href="/">OILRADAR</a>
   <nav class="nav">
-    <a href="/monitor">Monitor</a>
     <a href="#pricing">Pricing</a>
     <a href="/team">Team</a>
     <a class="keep" href="/app">Sign in</a>
@@ -128,8 +133,8 @@ footer .wrap div:last-child{text-align:right}
 
 <main class="wrap">
   <section class="lead">
-    <h1>Iran’s oil storage and tanker loadings, measured from orbit</h1>
-    <p class="dek">OilRadar reads Sentinel-1 radar over Iran’s export terminals on every satellite pass and turns it into storage levels, berth loadings and tanker queues, four to seven weeks before EIA and JODI report them.</p>
+    <h1>Iran’s oil exports, seen weeks<br class="br"> before the official numbers</h1>
+    <p class="dek">OilRadar reads radar and optical satellite imagery over Iran’s terminals and waters. Oil in the tanks is measured every six days, tankers every three, and the numbers reach clients four to seven weeks before EIA and JODI report them.</p>
   </section>
 
   <div class="band" role="img" aria-label="Kharg Island oil terminal from orbit"></div>
@@ -140,16 +145,17 @@ footer .wrap div:last-child{text-align:right}
 
   <section class="body">
     <div>
-      <p><strong>Every crude tank at Kharg is measured on each radar pass.</strong> Floating roofs sit high when a tank is full and low when it is empty; the radar return from the tank wall gives the fill level. The 47 tanks add up to the island’s stock in millions of barrels.</p>
-      <p>The same passes show which of Kharg’s three berths hold a tanker and how many ships wait at the anchorage, split by size. Jask and Goreh-Omid, the route that avoids the Strait of Hormuz, are tracked the same way.</p>
+      <p><strong>Every crude tank at Kharg is measured on each radar pass.</strong> Floating roofs sit high when a tank is full and low when it is empty, and the radar return from the tank wall gives the fill level. The 47 tanks add up to the island’s stock in millions of barrels. Jask and Goreh-Omid, the route that avoids the Strait of Hormuz, are measured the same way.</p>
+      <p>Tankers are counted from radar and optical images every three days: which of Kharg’s berths hold a ship, how many wait at the anchorage and of what size, how many leave the Gulf through Hormuz, and how often crude moves ship to ship in Iranian waters, with the volume of each transfer.</p>
     </div>
     <div>
-      <p>The numbers are built for desks that trade or report on Iranian supply: a level, its change, and the series behind it. Clients see every new pass in the dashboard; this page shows data up to two weeks old.</p>
-      <div class="cta">
-        <a class="btn" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request access</a>
-        <a class="link" href="/monitor">See the live monitor</a>
-      </div>
+      <p>The numbers are built for desks that trade or report on Iranian supply: a level, its change, and the series behind it. Clients see every new pass in the dashboard and can pull it by API; this page shows data up to two weeks old.</p>
     </div>
+  </section>
+
+  <section class="cta">
+    <a class="btn" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request access</a>
+    <p>A short call with the analyst, then a free seven-day trial.</p>
   </section>
 
   <section class="pricing" id="pricing">
@@ -158,19 +164,19 @@ footer .wrap div:last-child{text-align:right}
       <div class="tier">
         <div class="name">Trial</div>
         <div class="price">Free <small>for 7 days</small></div>
-        <ul><li>Kharg storage, loadings and tanker queue</li><li>Weekly signal</li><li>No card required</li></ul>
+        <ul><li>Kharg storage, berths and tanker queue in the dashboard</li><li>Weekly signal</li><li>No card required</li></ul>
         <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request a trial</a>
       </div>
       <div class="tier key">
         <div class="name">Pro</div>
         <div class="price">$1,500 <small>a month, or $15,000 a year</small></div>
-        <ul><li>Kharg storage, loadings and queue, updated every pass</li><li>Dashboard access</li><li>Weekly signal and anomaly alerts</li><li>CSV export</li></ul>
+        <ul><li>Oil in the tanks at Kharg, Jask and Goreh-Omid, every six days</li><li>Tankers at Kharg’s berths and at the anchorage, every three days</li><li>Tankers leaving the Gulf through Hormuz</li><li>Ship-to-ship transfers in Iranian waters and their volumes</li><li>Dashboard, CSV export and API</li><li>Weekly signal and anomaly alerts</li></ul>
         <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Get Pro</a>
       </div>
       <div class="tier">
         <div class="name">Enterprise</div>
-        <div class="price">Let’s talk</div>
-        <ul><li>Everything in Pro</li><li>More terminals and custom research</li><li>API access</li><li>Direct analyst calls</li></ul>
+        <div class="price">Let’s talk<small>for a team or a firm</small></div>
+        <ul><li>Everything in Pro</li><li>More terminals and custom research</li><li>Data delivered to your own systems</li><li>Direct analyst calls</li></ul>
         <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Contact us</a>
       </div>
     </div>
@@ -178,7 +184,7 @@ footer .wrap div:last-child{text-align:right}
 </main>
 
 <footer><div class="wrap">
-  <div>Storage, berths and anchorage: Sentinel-1 radar, processed by OilRadar.<br>Contains modified Copernicus Sentinel data. Not investment advice.</div>
+  <div>Sentinel-1 radar and Sentinel-2 optical imagery, processed by OilRadar.<br>Contains modified Copernicus Sentinel data. Not investment advice.</div>
   <div><a href="/team">Team</a> · <a href="/gas-storage">EU gas storage</a> · <a href="/zh">中文</a></div>
 </div></footer>
 

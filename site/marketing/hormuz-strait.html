@@ -92,18 +92,23 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
 @media(max-width:900px){nav{padding:16px;}main{padding:90px 16px 60px;}footer{flex-direction:column;gap:16px;}.footer-right{flex-direction:column;gap:12px;}}
 </style>
 <link rel="stylesheet" href="/assets/css/report.css">
+<style id="or-mast-css">
+/* Same masthead as the landing page */
+.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
+.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
+.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
+.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
+</style>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="logo">OILRADAR</a>
-  <div class="nav-links">
-    <a href="/monitor" class="nav-link">Monitor</a>
-    <a href="/team" class="nav-link">Team</a>
-    <a href="https://calendly.com/bachevsky/60min" target="_blank" class="nav-cta">Request Access</a>
-    <a href="https://app.oilradar.io/dashboard" target="_blank" class="nav-cta nav-cta-solid">Dashboard &rarr;</a>
-  </div>
-</nav>
+<header class="or-mast"><div class="or-wrap">
+  <a class="or-logo" href="/">OILRADAR</a>
+  <div class="or-nav"><a href="/#pricing">Pricing</a><a href="/team">Team</a><a href="/app">Sign in</a></div>
+</div></header>
 
 <main>
   <div class="section-label">Sentinel-1 SAR · Hormuz Strait · Orbit 93 / 57</div>
@@ -212,7 +217,6 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
 <footer>
   <div class="footer-logo">OILRADAR</div>
   <div class="footer-right">
-    <a href="/monitor" class="footer-link">Monitor</a>
     <a href="/team" class="footer-link">Team</a>
     <span class="footer-text">&copy; 2025 OilRadar</span>
   </div>
@@ -220,6 +224,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="/assets/js/chart-theme.js"></script>
+<script src="/assets/js/config.js"></script>
 <script>
 const SUPABASE_URL = window.SUPABASE_URL;
 const SUPABASE_KEY = window.SUPABASE_KEY;
