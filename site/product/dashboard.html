@@ -488,7 +488,7 @@
 <link rel="stylesheet" href="/assets/css/report.css">
 <style id="layout-v2">
 /* ── Report layout: masthead, section tabs, one centred column ── */
-:root { --gut: max(40px, calc((100vw - 1160px) / 2)); }
+:root { --gut: 40px; }
 html { font-size: 17px; }
 html, body { height: auto !important; overflow: visible !important; }
 body { display: block !important; }
@@ -507,12 +507,20 @@ body { display: block !important; }
 .sidebar-nav .nav-item:hover { color: #000; }
 .sidebar-nav .nav-item.active { color: #000; border-bottom-color: #000; }
 .mob-menu-btn, .mob-dropdown { display: none !important; }
-.main { display: block !important; max-width: 1240px; margin: 0 auto !important; padding: 0 40px; height: auto !important; overflow: visible !important; }
+.main { display: block !important; max-width: none; margin: 0 !important; padding: 0 var(--gut); height: auto !important; overflow: visible !important; }
 .alert-wrap { padding: 0 !important; }
 .section { padding: 32px 0 64px !important; }
+/* Section headings and chart headings with a one-line description */
+.section .sec-title { font-size: 34px !important; font-weight: 800 !important; font-stretch: 86%; letter-spacing: -.025em; line-height: 1.05; color: #000 !important; margin-bottom: 8px !important; }
+.section .sec-desc { font-family: 'Source Serif 4', serif; font-size: 18px; line-height: 1.5; color: #3a3a3a; max-width: 75ch; margin-bottom: 22px; }
+.section .chart-head { align-items: flex-start !important; }
+.section .chart-ttl { font-size: 22px !important; font-weight: 800 !important; font-stretch: 92%; letter-spacing: -.015em !important; color: #000 !important; }
+.section .chart-desc { font-family: 'Source Serif 4', serif; font-size: 16px; line-height: 1.45; color: #3a3a3a; margin-top: 4px; max-width: 80ch; }
+#tankMap { height: calc(100vh - 300px) !important; min-height: 520px !important; border-radius: 0 !important; }
+.map-legend { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 14px; color: #3a3a3a; }
+.map-legend .ramp { width: 160px; height: 10px; background: linear-gradient(90deg, #e6e6e6, #000); }
 @media (max-width: 680px) {
   :root { --gut: 20px; }
-  .main { padding: 0 20px; }
   .sidebar .logo-sub, .sidebar .user-email, .sidebar .mast-link { display: none; }
   .sidebar-nav { gap: 22px; }
 }
@@ -525,10 +533,11 @@ body { display: block !important; }
 #sec-summary .dek b { font-weight: 600; color: #000; }
 #sec-summary .pass { font-size: 14px; color: var(--faint); line-height: 1.6; border-left: 1px solid var(--grid); padding-left: 16px; }
 #sec-summary .pass b { display: block; color: var(--ink); font-size: 15px; }
-#sec-summary .multiples { margin-top: 36px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 32px; row-gap: 36px; }
-#sec-summary .m { border-top: 2px solid var(--ink); padding-top: 12px; cursor: pointer; }
+#sec-summary .multiples { margin-top: 36px; display: grid; grid-template-columns: repeat(5, 1fr); column-gap: 32px; row-gap: 36px; }
+#sec-summary .m { border-top: 2px solid var(--ink); padding-top: 12px; }
+#sec-summary .m .lab { cursor: pointer; }
 #sec-summary .m .lab { font-weight: 800; font-size: 17px; }
-#sec-summary .m:hover .lab { text-decoration: underline; text-underline-offset: 3px; }
+#sec-summary .m .lab:hover { text-decoration: underline; text-underline-offset: 3px; }
 #sec-summary .m .st { margin-top: 3px; font-size: 15px; color: var(--soft); font-weight: 500; min-height: 1.3em; }
 #sec-summary .m.key .st { color: var(--acc); font-weight: 700; }
 #sec-summary .m .val { margin-top: 14px; font-weight: 800; font-stretch: 92%; font-size: 54px; line-height: .9; letter-spacing: -.035em; }
@@ -543,6 +552,7 @@ body { display: block !important; }
 #sec-summary .m .chart { margin-top: 16px; height: 110px; }
 #sec-summary .fig { margin-top: 56px; border-top: 3px solid var(--ink); padding-top: 16px; }
 #sec-summary .fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+#sec-summary .fig-head > .go { align-self: flex-start; margin-top: 6px; }
 #sec-summary .fig h2 { font-weight: 800; font-stretch: 88%; font-size: 28px; letter-spacing: -.02em; line-height: 1.05; }
 #sec-summary .take { margin-top: 6px; font-family: 'Source Serif 4', serif; font-size: 18px; line-height: 1.45; color: var(--soft); max-width: 70ch; }
 #sec-summary .range { display: flex; gap: 16px; font-size: 15px; font-weight: 700; align-items: baseline; }
@@ -554,11 +564,19 @@ body { display: block !important; }
 #sec-summary .chart.mid { margin-top: 18px; height: 240px; }
 #sec-summary .src { margin-top: 14px; font-size: 13px; color: var(--faint); }
 #sec-summary .pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
-#sec-summary .pair .sub { margin-top: 18px; font-weight: 800; font-size: 17px; }
-#sec-summary .pair .sub span { font-weight: 500; color: var(--soft); margin-left: 8px; }
+#sec-summary .sub { margin-top: 22px; font-weight: 800; font-size: 17px; }
+#sec-summary .sub span { font-weight: 500; color: var(--soft); margin-left: 8px; }
+#sec-summary .chart .tip { position: absolute; z-index: 5; display: none; pointer-events: none; background: #fff; border: 1px solid #000; padding: 6px 10px; font-size: 13px; line-height: 1.4; color: #3a3a3a; white-space: nowrap; }
+#sec-summary .chart .tip b { display: block; color: #000; font-size: 16px; font-weight: 800; }
+#sec-summary .chart .tip .row { display: block; }
+#sec-summary .chart .tip i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; }
+#sec-summary .chart .guide { position: absolute; top: 0; bottom: 20px; width: 0; border-left: 1px dashed #000; display: none; pointer-events: none; }
+#sec-summary .chart .hdot { position: absolute; width: 9px; height: 9px; border-radius: 50%; border: 2px solid #fff; transform: translate(-50%, -50%); display: none; pointer-events: none; }
+#sec-summary .chart { touch-action: pan-y; }
 #sec-summary .key-row { margin-top: 14px; display: flex; gap: 22px; font-size: 14px; color: var(--soft); flex-wrap: wrap; }
 #sec-summary .key-row i { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; }
 #sec-summary .foot { margin-top: 64px; border-top: 1px solid #000; padding-top: 14px; font-size: 13px; color: var(--faint); line-height: 1.6; }
+@media (max-width: 1400px) { #sec-summary .multiples { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 980px) { #sec-summary .multiples { grid-template-columns: repeat(2, 1fr); } #sec-summary .lead { grid-template-columns: 1fr; } #sec-summary .pass { border-left: 0; padding-left: 0; margin-top: 16px; } }
 @media (max-width: 680px) { #sec-summary h1 { font-size: 38px; } #sec-summary .dek { font-size: 18px; } #sec-summary .m .val { font-size: 42px; } #sec-summary .multiples { column-gap: 20px; } #sec-summary .pair { grid-template-columns: 1fr; } #sec-summary .chart.big { height: 260px; } }
 </style>
@@ -578,12 +596,11 @@ body { display: block !important; }
     </div>
     <nav class="sidebar-nav">
         <div class="nav-item active" data-sec="summary" onclick="showSection('summary')">Overview</div>
-        <div class="nav-item" data-sec="overview" onclick="showSection('overview')">Storage</div>
-        <div class="nav-item" data-sec="map" onclick="showSection('map')">Tank map</div>
         <div class="nav-item" data-sec="upstream" onclick="showSection('upstream')">Upstream</div>
+        <div class="nav-item" data-sec="overview" onclick="showSection('overview')">Terminals</div>
+        <div class="nav-item" data-sec="map" onclick="showSection('map')">Tank map</div>
         <div class="nav-item" data-sec="berth" onclick="showSection('berth')">Berths</div>
         <div class="nav-item" data-sec="anchorage" onclick="showSection('anchorage')">Tanker queue</div>
-        <div class="nav-item" data-sec="hormuz" onclick="showSection('hormuz')">Hormuz and Jask</div>
         <div class="nav-item" data-sec="api" onclick="showSection('api')">API</div>
     </nav>
     <div class="mob-dropdown" id="mobDropdown" hidden></div>
@@ -596,7 +613,7 @@ body { display: block !important; }
         <div class="alert-banner" id="alertBanner"><span>⚡</span><span id="alertText"></span></div>
     </div>
 
-    <!-- ── SECTION: SUMMARY (direction and pace) ── -->
+    <!-- ── SECTION: SUMMARY (the chain in the order oil moves: upstream → terminals → berths → anchorage) ── -->
     <div class="section active" id="sec-summary">
         <div class="lead">
             <div>
@@ -610,35 +627,48 @@ body { display: block !important; }
 
         <div class="fig">
             <div class="fig-head">
-                <div><h2>Kharg storage</h2><p class="take" id="sumKhTake"></p></div>
+                <div><h2>Upstream</h2><p class="take">Storage at the inland terminals that sit between the fields and the export coast. Goreh-Omid feeds Jask through the Goreh–Jask pipeline.</p></div>
+                <span class="go" onclick="showSection('upstream')">Upstream section →</span>
+            </div>
+            <div class="pair">
+                <div><div class="sub" id="sumGoSub">Goreh-Omid</div><div class="chart mid" id="sumGoChart"></div></div>
+                <div><div class="sub" id="sumBaSub">Bahregan</div><div class="chart mid" id="sumBaChart"></div></div>
+            </div>
+            <p class="src">Six months, million barrels. Sentinel-1 radar.</p>
+        </div>
+
+        <div class="fig">
+            <div class="fig-head">
+                <div><h2>Export terminals</h2><p class="take" id="sumKhTake"></p></div>
                 <div class="range" id="sumKhRange">
                     <button data-r="90">3M</button><button data-r="365" class="on">1Y</button><button data-r="1095">3Y</button><button data-r="0">All</button>
                 </div>
             </div>
+            <div class="sub">Kharg</div>
             <div class="chart big" id="sumKhChart"></div>
-            <p class="src">All crude tanks on Kharg Island, million barrels. Sentinel-1 radar, every pass. <span class="go" onclick="showSection('overview')">Flows, granularity and CSV →</span></p>
+            <div class="sub" id="sumJaSub">Jask</div>
+            <div class="chart mid" id="sumJaChart"></div>
+            <p class="src">All crude tanks at each terminal, million barrels. Sentinel-1 radar, every pass. <span class="go" onclick="goTerminal('kharg')">Terminals section →</span></p>
         </div>
 
         <div class="fig">
             <div class="fig-head">
-                <div><h2>Jask and Goreh-Omid</h2><p class="take">The route that avoids the Strait of Hormuz: Goreh-Omid feeds Jask through the Goreh–Jask pipeline.</p></div>
+                <div><h2>Tankers at Kharg</h2><p class="take" id="sumQTake"></p></div>
             </div>
             <div class="pair">
-                <div><div class="sub" id="sumJaSub">Jask</div><div class="chart mid" id="sumJaChart"></div></div>
-                <div><div class="sub" id="sumGoSub">Goreh-Omid</div><div class="chart mid" id="sumGoChart"></div></div>
+                <div>
+                    <div class="sub">Loadings at the berths<span>per month</span></div>
+                    <div class="chart mid" id="sumLoChart"></div>
+                    <p class="src"><span class="go" onclick="showSection('berth')">Berths section →</span></p>
+                </div>
+                <div>
+                    <div class="sub">Waiting at the anchorage<span>last 26 passes</span></div>
+                    <div class="chart mid" id="sumQChart"></div>
+                    <div class="key-row"><span><i style="background:#000"></i>VLCC</span><span><i style="background:#767676"></i>Suezmax and Aframax</span><span><i style="background:#c9c9c9"></i>Smaller</span></div>
+                    <p class="src"><span class="go" onclick="showSection('anchorage')">Tanker queue section →</span></p>
+                </div>
             </div>
-            <p class="src">Six months, million barrels. Sentinel-1 radar. <span class="go" onclick="showSection('hormuz')">Jask →</span> &nbsp; <span class="go" onclick="showSection('upstream')">Goreh-Omid →</span></p>
         </div>
-
-        <div class="fig">
-            <div class="fig-head">
-                <div><h2>Tankers waiting at Kharg</h2><p class="take" id="sumQTake"></p></div>
-            </div>
-            <div class="chart mid" id="sumQChart"></div>
-            <div class="key-row"><span><i style="background:#000"></i>VLCC</span><span><i style="background:#767676"></i>Suezmax and Aframax</span><span><i style="background:#c9c9c9"></i>Smaller</span></div>
-            <p class="src">Ships at the Kharg anchorage on each pass. Sentinel-1 radar. <span class="go" onclick="showSection('anchorage')">Full queue →</span></p>
-        </div>
-
     </div>
 
     <!-- ── SECTION: OVERVIEW ── -->
@@ -667,20 +697,21 @@ body { display: block !important; }
         </div>
 
         <!-- Country filter — visible only for admin -->
-        <div id="country-filter-wrap" style="display:none;margin-bottom:1rem">
+        <div id="country-filter-wrap" style="margin-bottom:1rem">
             <div class="ctrl-group">
-                <span class="ctrl-label">Country</span>
+                <span class="ctrl-label">Terminal</span>
                 <div class="btn-group">
-                    <button class="tbtn tbtn-country active" data-terminal="kharg" onclick="setTerminal('kharg')">🇮🇷 Iran</button>
-                    <button class="tbtn tbtn-country"        data-terminal="jask"  onclick="setTerminal('jask')">🇮🇷 Jask</button>
+                    <button class="tbtn tbtn-country active" data-terminal="kharg" onclick="setTerminal('kharg')">Kharg</button>
+                    <button class="tbtn tbtn-country"        data-terminal="jask"  onclick="setTerminal('jask')">Jask</button>
                 </div>
             </div>
         </div>
 
-        <div class="sec-title" id="overviewTitle">Inventory Level &amp; Velocity</div>
+        <div class="sec-title" id="overviewTitle">Kharg terminal</div>
+        <p class="sec-desc">Crude held in the export terminal’s tanks on each radar pass, how fast it leaves into tankers and how fast it arrives from the fields.</p>
         <div class="signal" id="sig1">Loading…</div>
 
-        <div class="cards c4">
+        <div class="cards c3">
             <div class="card" id="cVol">
                 <div class="card-label">Current Storage</div>
                 <div class="card-val" id="mVol">--<span class="cu"> Mb</span></div>
@@ -696,33 +727,20 @@ body { display: block !important; }
                 <div class="card-val" id="mRate">--<span class="cu"> Mb</span></div>
                 <div class="card-sub" id="mRateSub"></div>
             </div>
-            <div class="card" id="cDays">
-                <div class="card-label" id="mDaysLabel">Days to Capacity</div>
-                <div class="card-val" id="mDays">--<span class="cu"> d</span></div>
-                <div class="card-sub" id="mDaysSub"></div>
-            </div>
         </div>
 
         <div class="chart-card">
-            <div class="chart-head">
-                <div class="chart-ttl">Volume History</div>
-            </div>
+            <div class="chart-head"><div><div class="chart-ttl">Volume History</div><p class="chart-desc">Crude in all of the terminal’s tanks on each radar pass, million barrels. The dashed line marks 85% of capacity.</p></div></div>
             <div class="ch ch-300"><canvas id="mainChart"></canvas></div>
         </div>
 
         <div class="chart-card">
-            <div class="chart-head">
-                <div class="chart-ttl">Storage Change</div>
-                <div class="chart-meta">black = build · purple = draw</div>
-            </div>
+            <div class="chart-head"><div><div class="chart-ttl">Storage Change</div><p class="chart-desc">How much storage rose or fell over seven days, million barrels.</p></div><div class="chart-meta">black = build · purple = draw</div></div>
             <div class="ch ch-240"><canvas id="fillRateChart"></canvas></div>
         </div>
 
         <div class="chart-card">
-            <div class="chart-head">
-                <div class="chart-ttl">Export Velocity &amp; Production Inflow</div>
-                <div class="chart-meta">Mb/d per SAR pass · export below zero · inflow above zero</div>
-            </div>
+            <div class="chart-head"><div><div class="chart-ttl">Export Velocity &amp; Production Inflow</div><p class="chart-desc">Oil leaving into tankers (below zero) and oil arriving from the fields (above zero), million barrels a day, from tank-by-tank changes between passes.</p></div></div>
             <div class="ch ch-240"><canvas id="overviewVelocityChart"></canvas></div>
             <div style="font-size:0.7rem;color:var(--muted);padding:0.75rem 0 0.25rem;line-height:1.6">
                 <b style="color:#7a2ff2">Export Velocity</b> — oil leaving into tankers, Mb/d. &nbsp;
@@ -866,7 +884,9 @@ body { display: block !important; }
 
     <!-- ── SECTION: PER-TANK MAP ── -->
     <div class="section" id="sec-map">
-        <div class="sec-title" style="margin-bottom:0.4rem">Per-Tank Storage</div>
+        <div class="sec-title">Tank map</div>
+        <p class="sec-desc">Each circle is one of the 47 crude tanks on Kharg Island, sized by the tank. The filled part of each circle shows how full the tank was on the selected radar pass, and the darker the fill, the fuller the tank. Move the slider to step through the passes and see which tanks are filling and which are being drawn down.</p>
+        <div class="map-legend">Empty <span class="ramp"></span> Full &nbsp;·&nbsp; a plain grey circle means no reading on that pass</div>
         <div class="map-card">
             <div id="tankMap">
                 <div id="mapLoading" style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:0.85rem;">Loading satellite data…</div>
@@ -911,6 +931,7 @@ body { display: block !important; }
         </div>
 
         <div class="sec-title" id="upstreamTitle">Upstream Storage — Goreh-Omid</div>
+        <p class="sec-desc">Inland storage between the fields and the export terminals. Goreh-Omid feeds Jask through the Goreh–Jask pipeline; switch to Bahregan with the buttons above.</p>
         <div class="signal" id="upstreamSig">Loading…</div>
 
         <div class="cards c4">
@@ -921,11 +942,11 @@ body { display: block !important; }
         </div>
 
         <div class="chart-card">
-            <div class="chart-head"><div class="chart-ttl">Volume History</div></div>
+            <div class="chart-head"><div><div class="chart-ttl">Volume History</div><p class="chart-desc">Crude held at the selected upstream terminal on each radar pass, million barrels.</p></div></div>
             <div class="ch ch-300"><canvas id="upMainChart"></canvas></div>
         </div>
         <div class="chart-card">
-            <div class="chart-head"><div class="chart-ttl">Storage Change</div><div class="chart-meta">black = build · purple = draw</div></div>
+            <div class="chart-head"><div><div class="chart-ttl">Storage Change</div><p class="chart-desc">How much storage rose or fell between one pass and the next, million barrels.</p></div><div class="chart-meta">black = build · purple = draw</div></div>
             <div class="ch ch-240"><canvas id="upDeltaChart"></canvas></div>
         </div>
     </div>
@@ -1007,7 +1028,8 @@ body { display: block !important; }
     -->
 
     <div class="section" id="sec-anchorage">
-        <div class="sec-title" style="margin-bottom:0.4rem">Tanker Queue — Kharg Anchorage · Full History 2017–Present</div>
+        <div class="sec-title">Tanker queue at Kharg</div>
+        <p class="sec-desc">How many tankers wait at the Kharg anchorage for a berth or a buyer, counted on every pass since 2017. A long queue means ships are arriving faster than they load.</p>
 
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="display:flex;gap:2rem;flex-wrap:wrap;">
@@ -1031,7 +1053,7 @@ body { display: block !important; }
 
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                <div style="font-size:0.85rem;font-weight:800;color:#000">Weekly Export Vessel Count</div>
+                <div><div class="chart-ttl">Tankers at the anchorage</div><p class="chart-desc">Tankers of 100 m and longer waiting at anchor off Kharg on each pass, by size.</p></div>
                 <div style="display:flex;gap:4px" id="aq-range-btns">
                     <button class="aq-rbtn" data-r="1m">1M</button>
                     <button class="aq-rbtn aq-rbtn-active" data-r="3m">3M</button>
@@ -1054,7 +1076,7 @@ body { display: block !important; }
 
         <div style="position:relative;" id="aq-table-wrap">
             <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
-                <div style="font-size:0.85rem;font-weight:800;color:#000;margin-bottom:1rem">Weekly Breakdown</div>
+                <div style="margin-bottom:1rem"><div class="chart-ttl">Pass by pass</div><p class="chart-desc">Each pass: tankers at anchor by size, and how many arrived and left since the pass before.</p></div>
                 <div style="overflow-x:auto;">
                     <table id="aq-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
                         <thead>
@@ -1081,7 +1103,8 @@ body { display: block !important; }
         </div>
     </div>
     <div class="section" id="sec-berth">
-        <div class="sec-title" style="margin-bottom:1rem">Berth Occupancy — Kharg Island Terminal · 2024–Present</div>
+        <div class="sec-title">Berths at Kharg</div>
+        <p class="sec-desc">Whether a tanker sits at each of Kharg’s three berths (Sea Island, East T-Head and the south-east pier) on each pass since 2024, and how many loadings that adds up to.</p>
 
         <!-- Cards -->
         <div id="bo2-cards" style="margin-bottom:1.25rem">
@@ -1101,8 +1124,8 @@ body { display: block !important; }
         <!-- Loadings per Month chart -->
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;display:none" id="bo2-chart-wrap">
             <div style="margin-bottom:1rem">
-                <div style="font-size:0.85rem;font-weight:800;color:#000">Loadings per Month</div>
-                <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem">VLCC and smaller vessels · confirmed loadings only</div>
+                <div class="chart-ttl">Loadings per Month</div>
+                <p class="chart-desc">Tankers seen loading at Kharg’s berths each month, VLCC and smaller. Confirmed loadings only.</p>
             </div>
             <div style="position:relative;height:200px"><canvas id="bo2-chart" style="width:100%;height:100%;display:block"></canvas></div>
             <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px">
@@ -1115,8 +1138,8 @@ body { display: block !important; }
         <!-- Pass log -->
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;display:none" id="bo2-passlog-wrap">
             <div style="margin-bottom:0.75rem">
-                <div style="font-size:0.85rem;font-weight:800;color:#000">Pass Log</div>
-                <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem">Every Sentinel-1 pass · newest first</div>
+                <div class="chart-ttl">Pass Log</div>
+                <p class="chart-desc">Every radar pass, newest first: which berths held a tanker, and an estimate of the oil loaded.</p>
             </div>
             <div style="overflow-x:auto">
                 <table style="width:100%;border-collapse:collapse;font-size:0.75rem">
@@ -1149,143 +1172,6 @@ body { display: block !important; }
     </div>
 
 
-    <!-- ── Hormuz Strait Traffic ──────────────────────────────────────── -->
-    <div class="section" id="sec-hormuz">
-        <div class="sec-title" style="margin-bottom:0.4rem">Hormuz Strait Traffic — SAR Larak Anchorage · 2024–Present</div>
-
-        <!-- KPI row -->
-        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
-            <div style="display:flex;gap:2rem;flex-wrap:wrap;">
-                <div>
-                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Large Ships On-Scene</div>
-                    <div style="font-size:2rem;font-weight:700;color:#b45309;font-family:Archivo,sans-serif" id="hz-large">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)">avg last week (≥250 m)</div>
-                </div>
-                <div>
-                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Departure Rate</div>
-                    <div style="font-size:2rem;font-weight:700;color:#c4262e;font-family:Archivo,sans-serif" id="hz-gpd">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)">ships/day leaving</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Global range selector for all Hormuz charts -->
-        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem">
-            <div style="display:flex;gap:4px" id="hz-range-global">
-                <button class="aq-rbtn" data-r="3m">3M</button>
-                <button class="aq-rbtn aq-rbtn-active" data-r="6m">6M</button>
-                <button class="aq-rbtn" data-r="1y">1Y</button>
-                <button class="aq-rbtn" data-r="all">ALL</button>
-            </div>
-        </div>
-
-        <!-- Chart B: Departure rate -->
-        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                <div>
-                    <div style="font-size:0.85rem;font-weight:800;color:#000">Departure Rate</div>
-                    <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem">Ships/day leaving Larak staging area · SAR tracking v1.1</div>
-                </div>
-            </div>
-            <canvas id="hzChartB" style="width:100%;display:block;height:200px"></canvas>
-        </div>
-
-        <div style="font-size:0.72rem;color:var(--dim);font-family:Archivo,sans-serif;padding:0.5rem 0">
-            Source: Sentinel-1 SAR · Microsoft Planetary Computer · orbits 57 &amp; 166 · AOI: 56.30–56.60°E, 26.84–27.03°N
-        </div>
-
-        <!-- ── Gulf Exit (beta) ──────────────────────────────────────────── -->
-        <div style="margin-top:2rem;">
-            <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.75rem;">
-                <div style="font-size:0.75rem;letter-spacing:0;text-transform:none;color:var(--accent)">Gulf Exit</div>
-                <span style="font-size:0.68rem;font-family:Archivo,sans-serif;background:#92400e;color:#fde68a;padding:1px 6px;border-radius:2px;letter-spacing:0">BETA</span>
-            </div>
-
-            <!-- Gulf Exit KPI row -->
-            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">
-                <div style="border-top:1.5px solid #000;padding:0.9rem 0 0.9rem;min-width:160px;">
-                    <div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.2rem">Large ships exiting, radar</div>
-                    <div style="font-size:1.6rem;font-weight:700;color:#7a2ff2;font-family:Archivo,sans-serif" id="ge-kpi-radar">—</div>
-                    <div style="font-size:0.72rem;color:var(--muted)" id="ge-kpi-radar-sub">last 4 wks vs 2025 avg</div>
-                </div>
-                <div style="border-top:1.5px solid #000;padding:0.9rem 0 0.9rem;min-width:160px;">
-                    <div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.2rem">Iranian-lane share</div>
-                    <div style="font-size:1.6rem;font-weight:700;color:#1f7a3f;font-family:Archivo,sans-serif" id="ge-kpi-ir">—</div>
-                    <div style="font-size:0.72rem;color:var(--muted)" id="ge-kpi-ir-sub">irlane / (corr+ir) · 4 wks vs 2025</div>
-                </div>
-            </div>
-
-            <!-- Gulf Exit chart -->
-            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                    <div>
-                        <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem">Large ships (≥ 220 m) per satellite pass · corridor + IR lane · orbit 93</div>
-                    </div>
-                    <div style="display:flex;gap:4px" id="ge-range">
-                        <button class="aq-rbtn" data-r="3m">3M</button>
-                        <button class="aq-rbtn" data-r="6m">6M</button>
-                        <button class="aq-rbtn aq-rbtn-active" data-r="1y">1Y</button>
-                        <button class="aq-rbtn" data-r="all">ALL</button>
-                    </div>
-                </div>
-                <canvas id="geChart" style="width:100%;display:block;height:200px"></canvas>
-                <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
-                    <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted);font-family:Archivo,sans-serif"><span style="width:12px;height:12px;background:#7a2ff2;flex-shrink:0"></span>Corridor</span>
-                    <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted);font-family:Archivo,sans-serif"><span style="width:12px;height:12px;background:#000;flex-shrink:0"></span>IR Lane</span>
-                </div>
-            </div>
-            <div style="font-size:0.72rem;color:var(--dim);font-family:Archivo,sans-serif;padding:0.25rem 0;margin-top:0.25rem">
-                Sentinel-1 radar · all flags · ships ≥220 m. Radar cannot see flag or cargo. Counts per satellite pass — trends, not exact volumes.
-            </div>
-        </div>
-
-        <!-- ── Jask Terminal ──────────────────────────────────────────────── -->
-        <div style="margin-top:1.5rem;">
-            <div style="font-size:0.75rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:0.75rem;">Jask Terminal</div>
-
-            <!-- Jask KPI row -->
-            <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem;">
-                <div style="border-top:1.5px solid #000;padding:0.9rem 0 0.9rem;min-width:130px;">
-                    <div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.2rem">Terminal Ships</div>
-                    <div style="font-size:1.6rem;font-weight:700;color:#b45309;font-family:Archivo,sans-serif" id="jk-term-n">—</div>
-                    <div style="font-size:0.72rem;color:var(--muted)">latest pass</div>
-                </div>
-                <div style="border-top:1.5px solid #000;padding:0.9rem 0 0.9rem;min-width:130px;">
-                    <div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.2rem">Anchorage Ships</div>
-                    <div style="font-size:1.6rem;font-weight:700;color:#b39af5;font-family:Archivo,sans-serif" id="jk-anch-n">—</div>
-                    <div style="font-size:0.72rem;color:var(--muted)">latest pass</div>
-                </div>
-            </div>
-
-            <!-- Jask chart -->
-            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                    <div>
-                        <div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem">Monthly avg ships per pass · terminal + anchorage · orbit 57</div>
-                    </div>
-                    <div style="display:flex;gap:4px" id="jk-range">
-                        <button class="aq-rbtn" data-r="3m">3M</button>
-                        <button class="aq-rbtn" data-r="6m">6M</button>
-                        <button class="aq-rbtn aq-rbtn-active" data-r="1y">1Y</button>
-                        <button class="aq-rbtn" data-r="all">ALL</button>
-                    </div>
-                </div>
-                <canvas id="jkChart" style="width:100%;display:block;height:200px"></canvas>
-                <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;">
-                    <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted);font-family:Archivo,sans-serif"><span style="width:12px;height:12px;background:#000;flex-shrink:0"></span>Terminal</span>
-                    <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted);font-family:Archivo,sans-serif"><span style="width:12px;height:12px;background:#7a2ff2;flex-shrink:0"></span>Anchorage</span>
-                </div>
-            </div>
-
-            <div style="font-size:0.72rem;color:var(--dim);font-family:Archivo,sans-serif;padding:0.25rem 0">
-                Sentinel-1 radar · all flags · ships ≥ 220 m. Radar cannot see flag or cargo. Counts per satellite pass — trends, not exact volumes.
-            </div>
-        </div>
-
-        <div style="font-size:0.72rem;color:var(--dim);font-family:Archivo,sans-serif;padding:0.5rem 0">
-            Source: Sentinel-1 SAR · Microsoft Planetary Computer · orbits 57 &amp; 166 · AOI: 56.30–56.60°E, 26.84–27.03°N
-        </div>
-    </div>
 
 <div style="padding:12px 0 4px;font-size:11px;color:var(--dim);border-top:1px solid var(--border);margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 
@@ -1326,6 +1212,13 @@ function enableCountryFilter() {
 async function setTerminal(id) {
     if (id === _activeTerminal) return;
     _activeTerminal = id;
+    { const tt = document.getElementById('overviewTitle'); if (tt) tt.textContent = id === 'jask' ? 'Jask terminal' : 'Kharg terminal'; }
+    // Export velocity and inflow are worked out tank by tank for Kharg only
+    { const ev = document.getElementById('cEV'), vc = document.getElementById('overviewVelocityChart');
+      const show = id !== 'jask';
+      if (ev) ev.style.display = show ? '' : 'none';
+      if (vc && vc.closest('.chart-card')) vc.closest('.chart-card').style.display = show ? '' : 'none';
+      document.querySelectorAll('#sec-overview .cards').forEach(c => c.className = show ? 'cards c3' : 'cards c2'); }
     document.querySelectorAll('.tbtn-country').forEach(b =>
         b.classList.toggle('active', b.dataset.terminal === id));
 
@@ -1557,7 +1450,6 @@ function showSection(id, callerEl) {
     if (mobNav) mobNav.classList.add('active');
     if (id === 'map' && !window._mapInited) { initTankMap(); window._mapInited = true; }
     if (id === 'anchorage') { initAnchorage(); }
-    if (id === 'hormuz') { initHormuz().then(() => initGulfExit()); }
     if (id === 'upstream' && !window._upstreamInited) { window._upstreamInited = true; loadUpstream(); }
 }
 
@@ -1804,13 +1696,13 @@ function render() {
         document.getElementById('cRate').className = latestFR >= 0 ? 'card red' : 'card green';
     }
 
-    document.getElementById('mDaysLabel').textContent = daysLabel;
+    if (document.getElementById('mDays')) { document.getElementById('mDaysLabel').textContent = daysLabel;
     if (daysVal !== null) {
         document.getElementById('mDays').innerHTML = daysVal + '<span class="cu"> d</span>';
         document.getElementById('mDays').style.color = daysVal < 30 ? '#c4262e' : daysVal < 60 ? '#b45309' : '#000000';
         document.getElementById('cDays').className = daysVal < 30 ? 'card orange' : daysVal < 60 ? 'card yellow' : 'card';
     } else { document.getElementById('mDays').innerHTML = '—'; }
-    document.getElementById('mDaysSub').textContent = daysSub;
+    document.getElementById('mDaysSub').textContent = daysSub; }
 
     // ── ALERT ──
     const banner = document.getElementById('alertBanner');
@@ -1824,7 +1716,7 @@ function render() {
     const utilWord = util > 85 ? hl('critical', 'bad') : util > 70 ? hl('elevated', 'warn') : hl('normal', 'good');
     const rateWord = latestFR !== null && latestFR >= 0 ? hl('building', 'bad') : hl('drawing', 'good');
     const capNote = daysVal !== null && latestFR > 0
-        ? (daysVal < 30 ? ` Terminal fills in ${hl(daysVal + 'd', 'bad')} — ${hl('forced sell risk imminent.', 'bad')}` : daysVal < 60 ? ` Capacity hit in ~${hl(daysVal + 'd', 'warn')}.` : '')
+        ? ''
         : '';
     document.getElementById('sig1').innerHTML = `Storage at ${hl(latest.toFixed(2) + ' Mb', 'hl')} (${hl(util.toFixed(0) + '%', 'hl')} utilization) — ${utilWord}. Terminal ${rateWord} ${hl(Math.abs(fr7d !== null ? fr7d : 0).toFixed(2) + ' Mb over 7d', 'hl')}.${capNote}`;
 
@@ -2410,8 +2302,8 @@ const TANKS = {
 function tankColor(r) {
     if (r === null) return '#d9d9d9';
     r = Math.max(0, Math.min(1, r));
-    if (r < 0.5) { const t = r*2; return `rgb(${Math.round(255+(240-255)*t)},${Math.round(71+(165-71)*t)},${Math.round(87-87*t)})`; }
-    const t = (r-0.5)*2; return `rgb(${Math.round(240+(59-240)*t)},${Math.round(165+(130-165)*t)},${Math.round(246*t)})`;
+    const c = Math.round(230 * (1 - r));   // empty = light grey, full = black
+    return `rgb(${c},${c},${c})`;
 }
 function calcRatio(db, p5, p95) { return p95 === p5 ? 0.5 : Math.max(0, Math.min(1, (p95-db)/(p95-p5))); }
 function calcMb(ratio, rm, hm) { return Math.PI*rm*rm*(H_MIN+ratio*(hm-H_MIN))*BBL/1e6; }
@@ -2423,7 +2315,7 @@ function makeTankSVG(id, info, ratio) {
 }
 
 async function initTankMap() {
-    const map = L.map('tankMap', { center:[29.228,50.312], zoom:14, zoomControl:true, attributionControl:false }); window._map = map;
+    const map = L.map('tankMap', { center:[29.2285,50.3135], zoom:15, zoomControl:true, attributionControl:false }); window._map = map;
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom:19 }).addTo(map);
     const markers = {};
     Object.entries(TANKS).forEach(([id, info]) => {
@@ -2487,7 +2379,7 @@ async function initTankMap() {
       <div class="ob-visual">
         <div class="ob-sar-rows">
           <div class="ob-sar-row">
-            <div class="ob-sar-dot" style="background:#7a2ff2;"></div>
+            <div class="ob-sar-dot" style="background:#000;"></div>
             <div class="ob-sar-text"><strong>Full tank</strong> — roof is high, small shadow → low radar return</div>
           </div>
           <div class="ob-sar-row">
@@ -2495,7 +2387,7 @@ async function initTankMap() {
             <div class="ob-sar-text"><strong>Empty tank</strong> — roof is low, large shadow → high radar return</div>
           </div>
           <div class="ob-sar-row">
-            <div class="ob-sar-dot" style="background:#1f7a3f;"></div>
+            <div class="ob-sar-dot" style="background:#7a2ff2;"></div>
             <div class="ob-sar-text"><strong>Lower dB = more oil.</strong> OilRadar converts this to Mb across all 47 tanks.</div>
           </div>
         </div>
@@ -2504,19 +2396,25 @@ async function initTankMap() {
 
     <div class="ob-step" id="ob-step-2">
       <div class="ob-eyebrow">Step 2 of 4</div>
-      <div class="ob-title">Data updates every ~6 days</div>
+      <div class="ob-title">How often the numbers update</div>
       <div class="ob-body">
-        OilRadar processes a new <strong>Sentinel-1 SAR satellite pass</strong> over Kharg Island
-        roughly every 6 days. Each pass refreshes all storage figures —
-        you receive an email the moment new data is processed.
+        <strong>Oil in the tanks</strong> is measured on each Sentinel-1 radar pass, about <strong>every six days</strong>.
+        <strong>Tankers</strong> at the berths and at the anchorage are counted from radar and optical images about <strong>every three days</strong>.
+        You get an email when a new pass is processed.
       </div>
       <div class="ob-visual">
         <div class="ob-cadence">
-          <div class="ob-cadence-num">~6d</div>
+          <div class="ob-cadence-num">6d</div>
           <div>
-            <div class="ob-cadence-label">Revisit cycle</div>
-            <div class="ob-cadence-desc">Sentinel-1 C-band SAR · descending orbit<br>47 floating-roof tanks · Kharg Island</div>
-            <div class="ob-cadence-sub">You get an email on every new pass</div>
+            <div class="ob-cadence-label">Tanks</div>
+            <div class="ob-cadence-desc">Kharg, Jask, Goreh-Omid and Bahregan · Sentinel-1 radar</div>
+          </div>
+        </div>
+        <div class="ob-cadence" style="margin-top:12px">
+          <div class="ob-cadence-num">3d</div>
+          <div>
+            <div class="ob-cadence-label">Tankers</div>
+            <div class="ob-cadence-desc">Kharg berths and anchorage · radar and optical imagery</div>
           </div>
         </div>
       </div>
@@ -2546,9 +2444,9 @@ async function initTankMap() {
 
     <div class="ob-step" id="ob-step-4">
       <div class="ob-eyebrow">Step 4 of 4</div>
-      <div class="ob-title">Three sections to explore</div>
+      <div class="ob-title">The sections follow the oil</div>
       <div class="ob-body">
-        The dashboard is split into three views — each showing the same data at a different level of detail.
+        Tabs run in the order crude moves: from upstream storage to the export terminals, onto tankers at the berths, and out to the anchorage.
       </div>
       <div class="ob-visual">
         <div class="ob-section-list">
@@ -2556,21 +2454,42 @@ async function initTankMap() {
             <div class="ob-section-num">01</div>
             <div>
               <div class="ob-section-name">Overview</div>
-              <div class="ob-section-desc">Storage level, fill rate, and current signal at a glance</div>
+              <div class="ob-section-desc">The whole chain on the latest passes: upstream, terminals, berths, anchorage</div>
             </div>
           </div>
           <div class="ob-section-row">
             <div class="ob-section-num">02</div>
             <div>
-              <div class="ob-section-name">Gross Flows</div>
-              <div class="ob-section-desc">Inflow and outflow rates — how fast the terminal is building or drawing</div>
+              <div class="ob-section-name">Upstream</div>
+              <div class="ob-section-desc">Storage at Goreh-Omid and Bahregan, between the fields and the coast</div>
             </div>
           </div>
           <div class="ob-section-row">
             <div class="ob-section-num">03</div>
             <div>
-              <div class="ob-section-name">Per-Tank Map</div>
-              <div class="ob-section-desc">Individual fill level for all 47 tanks on any satellite pass date</div>
+              <div class="ob-section-name">Terminals</div>
+              <div class="ob-section-desc">Storage at Kharg and Jask, export velocity and inflow, CSV export</div>
+            </div>
+          </div>
+          <div class="ob-section-row">
+            <div class="ob-section-num">04</div>
+            <div>
+              <div class="ob-section-name">Tank map</div>
+              <div class="ob-section-desc">Fill level of each of Kharg’s 47 tanks on any pass</div>
+            </div>
+          </div>
+          <div class="ob-section-row">
+            <div class="ob-section-num">05</div>
+            <div>
+              <div class="ob-section-name">Berths</div>
+              <div class="ob-section-desc">Tankers at Kharg’s three berths and loadings per month</div>
+            </div>
+          </div>
+          <div class="ob-section-row">
+            <div class="ob-section-num">06</div>
+            <div>
+              <div class="ob-section-name">Tanker queue</div>
+              <div class="ob-section-desc">Tankers waiting at the Kharg anchorage, by size, since 2017</div>
             </div>
           </div>
         </div>
@@ -2594,7 +2513,7 @@ async function initTankMap() {
 
 <script>
 (function() {
-  const OB_KEY = 'oilradar_v1_onboarded';
+  const OB_KEY = 'oilradar_v2_onboarded';
   if (localStorage.getItem(OB_KEY)) {
     document.getElementById('obOverlay').style.display = 'none';
     return;
@@ -2625,14 +2544,6 @@ async function initTankMap() {
     if (obCurrent < obTotal) obGoTo(obCurrent + 1);
     else obDismiss();
   };
-
-  // onboarding sections list — add Tanker Queue
-  const obSections = document.querySelector('.ob-section-list');
-  if (obSections) {
-    const row = document.createElement('div'); row.className = 'ob-section-row';
-    row.innerHTML = '<div class="ob-section-num">04</div><div><div class="ob-section-name">Tanker Queue</div><div class="ob-section-desc">Weekly vessel count at Kharg anchorage — full SAR history since 2017</div></div>';
-    obSections.appendChild(row);
-  }
 
   // API section init
   if (document.getElementById('sec-api')) {
@@ -3011,406 +2922,6 @@ async function initAnchorage() {
   aqDraw();
 }
 
-// ── Hormuz Strait Traffic ─────────────────────────────────────────────────
-const SB_URL_HZ = 'https://yoekhkczwdeyauwarsyy.supabase.co';
-const SB_KEY_HZ = 'sb_publishable_7j07_zzdqTGM1LXf7-o9Tg_JJRbJQSM';
-let _hzRows = [], _hzInited = false;
-
-function hzFilter(months) {
-    if (!months) return _hzRows;
-    const cut = new Date(); cut.setMonth(cut.getMonth() - months);
-    const cs = cut.toISOString().slice(0,10);
-    return _hzRows.filter(r => r.week >= cs);
-}
-
-function hzNiceMax(v, step) {
-    if (!v || v <= 0) return step;
-    return Math.ceil(v / step) * step;
-}
-
-function hzDrawLine(ctx, w, h, pad, labels, series) {
-    // series: [{vals, color, dashed}]
-    if (!labels.length) return;
-    const allVals = series.flatMap(s => s.vals.filter(v => v != null));
-    if (!allVals.length) return;
-    const yMax = hzNiceMax(Math.max(...allVals, 0), series[0].step || 1);
-    const x0 = pad.l, x1 = w - pad.r, y0 = pad.t, y1 = h - pad.b;
-    const xw = x1 - x0, yh = y1 - y0;
-    const xStep = xw / Math.max(labels.length - 1, 1);
-
-    ctx.clearRect(0, 0, w, h);
-
-    // grid
-    ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-        const y = y1 - (i / 4) * yh;
-        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
-        ctx.fillStyle = 'rgba(118,118,118,0.8)';
-        ctx.font = '10px Archivo'; ctx.textAlign = 'right';
-        ctx.fillText((yMax * i / 4).toFixed(yMax < 2 ? 2 : 1), x0 - 4, y + 3);
-    }
-
-    // x labels — show ~6
-    const step = Math.max(1, Math.round(labels.length / 6));
-    ctx.fillStyle = 'rgba(118,118,118,0.8)'; ctx.font = '10px Archivo'; ctx.textAlign = 'center';
-    labels.forEach((lbl, i) => {
-        if (i % step !== 0 && i !== labels.length - 1) return;
-        const x = x0 + i * xStep;
-        ctx.fillText(lbl.slice(2, 7), x, y1 + 14);
-    });
-
-    // lines
-    series.forEach(s => {
-        ctx.save();
-        ctx.strokeStyle = s.color; ctx.lineWidth = s.dashed ? 1.5 : 2;
-        if (s.dashed) ctx.setLineDash([4, 3]);
-        ctx.beginPath();
-        let started = false;
-        s.vals.forEach((v, i) => {
-            if (v == null) { started = false; return; }
-            const x = x0 + i * xStep;
-            const y = y1 - (v / yMax) * yh;
-            if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y);
-        });
-        ctx.stroke(); ctx.restore();
-
-        // fill under first series
-        if (s.fill) {
-            ctx.save(); ctx.globalAlpha = 0.08;
-            ctx.fillStyle = s.color;
-            ctx.beginPath();
-            let fx0 = x0, lastY = y1;
-            s.vals.forEach((v, i) => {
-                const x = x0 + i * xStep;
-                const y = v != null ? y1 - (v / yMax) * yh : y1;
-                if (i === 0) { ctx.moveTo(x, y); fx0 = x; }
-                else ctx.lineTo(x, y);
-                lastY = y;
-            });
-            ctx.lineTo(x0 + (s.vals.length - 1) * xStep, y1);
-            ctx.lineTo(fx0, y1); ctx.closePath(); ctx.fill(); ctx.restore();
-        }
-    });
-}
-
-function hzDrawBar(ctx, w, h, pad, labels, vals, color) {
-    if (!labels.length) return;
-    const yMax = hzNiceMax(Math.max(...vals.filter(v => v != null), 0), 0.5);
-    const x0 = pad.l, x1 = w - pad.r, y0 = pad.t, y1 = h - pad.b;
-    const xw = x1 - x0, yh = y1 - y0;
-    const barW = Math.max(2, xw / labels.length - 2);
-
-    ctx.clearRect(0, 0, w, h);
-    ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-        const y = y1 - (i / 4) * yh;
-        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
-        ctx.fillStyle = 'rgba(118,118,118,0.8)'; ctx.font = '10px Archivo'; ctx.textAlign = 'right';
-        ctx.fillText((yMax * i / 4).toFixed(2), x0 - 4, y + 3);
-    }
-    const step = Math.max(1, Math.round(labels.length / 6));
-    ctx.fillStyle = 'rgba(118,118,118,0.8)'; ctx.font = '10px Archivo'; ctx.textAlign = 'center';
-    labels.forEach((lbl, i) => {
-        if (i % step !== 0 && i !== labels.length - 1) return;
-        ctx.fillText(lbl.slice(2,7), x0 + i * (xw / labels.length) + barW / 2, y1 + 14);
-    });
-    vals.forEach((v, i) => {
-        if (v == null) return;
-        const x = x0 + i * (xw / labels.length);
-        const bh = (v / yMax) * yh;
-        ctx.fillStyle = color + 'cc';
-        ctx.fillRect(x, y1 - bh, barW, bh);
-    });
-}
-
-function hzRedrawAll() {
-    hzRedraw('b', _hzRangeGlobal);
-}
-
-let _hzRangeGlobal = '6m';
-const _hzPlotRows = {};
-function hzCurrentRange() { return _hzRangeGlobal; }
-
-function hzRedraw(k, r) {
-    _hzRangeGlobal = r;
-    document.querySelectorAll('#hz-range-global .aq-rbtn').forEach(b => {
-        b.classList.toggle('aq-rbtn-active', b.dataset.r === r);
-    });
-    const months = r === 'all' ? null : r === '1y' ? 12 : r === '6m' ? 6 : 3;
-    const rows = hzFilter(months);
-    _hzPlotRows[k] = rows;
-    const labels = rows.map(r => r.week);
-    const PAD = {l:42, r:16, t:12, b:22};
-
-    if (k === 'b') {
-        const c = document.getElementById('hzChartB');
-        const ctx = c.getContext('2d');
-        const dpr = window.devicePixelRatio || 1;
-        c.width = c.offsetWidth * dpr; c.height = c.offsetHeight * dpr;
-        ctx.scale(dpr, dpr);
-        hzDrawBar(ctx, c.offsetWidth, c.offsetHeight, PAD, labels,
-            rows.map(r => r.gone_per_day != null ? +r.gone_per_day : null), '#c4262e');
-    }
-}
-
-async function initHormuz() {
-    if (_hzInited && _hzRows.length) { hzRedrawAll(); return; }
-    try {
-        const resp = await fetch(
-            SB_URL_HZ + '/rest/v1/hormuz_weekly?select=week,passes,pairs,large_avg,all_avg,stay_share,gone_per_day,dwell_days,n_tanker&order=week&limit=5000',
-            { headers: { apikey: SB_KEY_HZ, Authorization: 'Bearer ' + SB_KEY_HZ } }
-        );
-        if (!resp.ok) throw new Error(resp.status);
-        _hzRows = await resp.json();
-        console.log('[hz] rows:', _hzRows.length, 'dwell non-null:', _hzRows.filter(r=>r.dwell_days!=null).length, 'sample:', JSON.stringify(_hzRows.slice(-3)));
-        if (!Array.isArray(_hzRows) || !_hzRows.length) {
-            return;
-        }
-        // KPIs: last row for large/gpd/stay; last 4 weeks with dwell_days != null for dwell
-        const last = _hzRows[_hzRows.length - 1];
-        document.getElementById('hz-large').textContent  = last.large_avg  != null ? (+last.large_avg).toFixed(1) : '—';
-        document.getElementById('hz-gpd').textContent    = last.gone_per_day != null ? (+last.gone_per_day).toFixed(2) : '—';
-        _hzInited = true;
-        hzRedrawAll();
-    } catch(e) {
-        console.error('[hz] load error:', e);
-    }
-}
-
-function hzTooltip(k, canvas, e) {
-    const rows = _hzPlotRows[k];
-    const tip = document.getElementById('hz-tip');
-    if (!tip || !rows || !rows.length) { if (tip) tip.style.display = 'none'; return; }
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const PAD = {l:42, r:16, t:12, b:22};
-    const xw = canvas.offsetWidth - PAD.l - PAD.r;
-    const n = rows.length;
-    let idx = Math.round((mx - PAD.l) / (xw / Math.max(n - 1, 1)));
-    idx = Math.max(0, Math.min(n - 1, idx));
-    const row = rows[idx];
-    if (!row) { tip.style.display = 'none'; return; }
-    let html = '<div style="color:#3a3a3a;margin-bottom:4px;font-weight:600">' + row.week + '</div>';
-    html += '<div>Departure rate: <span style="color:#c4262e">' + (row.gone_per_day != null ? (+row.gone_per_day).toFixed(2) : '—') + '</span> ships/day</div>';
-    tip.innerHTML = html;
-    tip.style.display = 'block';
-    const tw = tip.offsetWidth || 160;
-    const th = tip.offsetHeight || 80;
-    const x = Math.max(4, e.clientX - tw - 12);
-    const y = Math.max(4, Math.min(window.innerHeight - th - 4, e.clientY - th / 2));
-    tip.style.left = x + 'px';
-    tip.style.top = y + 'px';
-}
-
-// range button wiring + hover handlers
-document.addEventListener('DOMContentLoaded', function() {
-    const globalWrap = document.getElementById('hz-range-global');
-    if (globalWrap) {
-        globalWrap.querySelectorAll('.aq-rbtn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                _hzRangeGlobal = btn.dataset.r;
-                hzRedrawAll();
-            });
-        });
-    }
-    const hzB = document.getElementById('hzChartB');
-    if (hzB) {
-        hzB.style.cursor = 'crosshair';
-        hzB.addEventListener('mousemove', e => hzTooltip('b', hzB, e));
-        hzB.addEventListener('mouseleave', () => {
-            const tip = document.getElementById('hz-tip');
-            if (tip) tip.style.display = 'none';
-        });
-    }
-});
-
-// ── Gulf Exit + Jask (gulf_exit_passes) ───────────────────────────────────
-let _geRows = [], _jkRows = [], _geInited = false;
-let _geChart = null, _jkChart = null;
-const _geRange = {ge:'1y', jk:'1y'};
-
-function geMonths(r) { return r==='all'?null : r==='1y'?12 : r==='6m'?6 : 3; }
-
-function geFilter(rows, months) {
-    if (!months) return rows;
-    const cut = new Date(); cut.setMonth(cut.getMonth() - months);
-    const cs = cut.toISOString().slice(0,10);
-    return rows.filter(r => r.date >= cs);
-}
-
-function geGroupMonthly(rows, field) {
-    const map = {};
-    rows.forEach(r => {
-        const m = r.date.slice(0,7);
-        if (r[field] == null) return;
-        if (!map[m]) map[m] = {sum:0, n:0};
-        map[m].sum += +r[field]; map[m].n++;
-    });
-    const months = Object.keys(map).sort();
-    return { labels: months, vals: months.map(m => map[m].sum / map[m].n) };
-}
-
-function geRedraw(key, r) {
-    _geRange[key] = r;
-    document.querySelectorAll(`#${key}-range .aq-rbtn`).forEach(b =>
-        b.classList.toggle('aq-rbtn-active', b.dataset.r === r));
-    const months = geMonths(r);
-
-    if (key === 'ge') {
-        const corrRows = geFilter(_geRows, months);
-        const irRows   = geFilter(_jkRows.filter(x => x.zone === 'irlane'), months);
-        const corr = geGroupMonthly(corrRows, 'large');
-        const ir   = geGroupMonthly(irRows, 'large');
-        const allM = [...new Set([...corr.labels, ...ir.labels])].sort();
-        const corrVals = allM.map(m => { const i = corr.labels.indexOf(m); return i>=0 ? corr.vals[i] : null; });
-        const irVals   = allM.map(m => { const i = ir.labels.indexOf(m);   return i>=0 ? ir.vals[i]   : null; });
-
-        const c = document.getElementById('geChart');
-        if (!c) return;
-        const dpr = window.devicePixelRatio||1;
-        c.width = c.offsetWidth*dpr; c.height = c.offsetHeight*dpr;
-        if (_geChart) { _geChart.destroy(); _geChart = null; }
-        const datasets = [
-            { label:'Corridor', data: corrVals, backgroundColor:'rgba(122,47,242,0.75)', borderRadius:3, barPercentage:0.6 },
-            { label:'IR Lane',  data: irVals,   backgroundColor:'rgba(0,0,0,0.85)',  borderRadius:3, barPercentage:0.6 }
-        ];
-        _geChart = new Chart(c, {
-            type: 'bar',
-            data: { labels: allM, datasets },
-            options: {
-                responsive:false, maintainAspectRatio:false, interaction:{intersect:false,mode:'index'},
-                plugins:{ legend:{display:false}, tooltip:{callbacks:{label: ctx=>`${ctx.dataset.label}: ${ctx.parsed.y!=null?ctx.parsed.y.toFixed(1):'—'}`}} },
-                scales:{
-                    x:{ ticks:{color:'rgba(118,118,118,0.8)',font:{size:10},maxRotation:0}, grid:{color:'rgba(0,0,0,0.08)'} },
-                    y:{ ticks:{color:'rgba(118,118,118,0.8)',font:{size:10}}, grid:{color:'rgba(0,0,0,0.08)'}, beginAtZero:true }
-                }
-            }
-        });
-    } else {
-        const jk = geFilter(_jkRows.filter(x => x.zone==='jask'), months);
-        const term = geGroupMonthly(jk, 'terminal_n');
-        const anch = geGroupMonthly(jk, 'anchorage_n');
-        const allM = [...new Set([...term.labels, ...anch.labels])].sort();
-        const termVals = allM.map(m => { const i=term.labels.indexOf(m); return i>=0?term.vals[i]:null; });
-        const anchVals = allM.map(m => { const i=anch.labels.indexOf(m); return i>=0?anch.vals[i]:null; });
-
-        const c = document.getElementById('jkChart');
-        if (!c) return;
-        const dpr = window.devicePixelRatio||1;
-        c.width = c.offsetWidth*dpr; c.height = c.offsetHeight*dpr;
-        if (_jkChart) { _jkChart.destroy(); _jkChart = null; }
-        _jkChart = new Chart(c, {
-            type: 'bar',
-            data: {
-                labels: allM,
-                datasets: [
-                    { label:'Terminal',  data: termVals, backgroundColor:'rgba(0,0,0,0.85)', borderRadius:3, barPercentage:0.6 },
-                    { label:'Anchorage', data: anchVals, backgroundColor:'rgba(122,47,242,0.75)',borderRadius:3, barPercentage:0.6 }
-                ]
-            },
-            options: {
-                responsive:false, maintainAspectRatio:false, interaction:{intersect:false,mode:'index'},
-                plugins:{ legend:{display:false}, tooltip:{callbacks:{label: ctx=>`${ctx.dataset.label}: ${ctx.parsed.y!=null?ctx.parsed.y.toFixed(1):'—'}`}} },
-                scales:{
-                    x:{ ticks:{color:'rgba(118,118,118,0.8)',font:{size:10},maxRotation:0}, grid:{color:'rgba(0,0,0,0.08)'} },
-                    y:{ ticks:{color:'rgba(118,118,118,0.8)',font:{size:10}}, grid:{color:'rgba(0,0,0,0.08)'}, beginAtZero:true }
-                }
-            }
-        });
-    }
-}
-
-function geWeeklyAvg(rows, field, startIso, endIso) {
-    const vals = rows.filter(r => r.date >= startIso && r.date <= endIso && r[field] != null).map(r => +r[field]);
-    return vals.length ? vals.reduce((a,b)=>a+b,0)/vals.length : null;
-}
-
-function geKpiPct(curr, base) {
-    if (curr == null || base == null || base === 0) return null;
-    return ((curr - base) / base * 100);
-}
-
-function geKpiText(val, suffix) {
-    if (val == null) return '—';
-    return (val >= 0 ? '+' : '') + val.toFixed(0) + (suffix||'%');
-}
-
-async function initGulfExit() {
-    if (_geInited) { geRedraw('ge', _geRange.ge); geRedraw('jk', _geRange.jk); return; }
-    try {
-        const resp = await fetch(
-            SB_URL_HZ + '/rest/v1/gulf_exit_passes?select=date,zone,large,vlcc,moving,stay,terminal_n,terminal_vlcc,anchorage_n,anchorage_vlcc&order=date&limit=5000',
-            { headers: { apikey: SB_KEY_HZ, Authorization: 'Bearer ' + SB_KEY_HZ } }
-        );
-        if (!resp.ok) throw new Error(resp.status);
-        const all = await resp.json();
-        if (!Array.isArray(all)) return;
-
-        _geRows = all.filter(r => r.zone === 'corridor');
-        const irRows = all.filter(r => r.zone === 'irlane');
-        _jkRows = all.filter(r => r.zone === 'irlane' || r.zone === 'jask');
-
-        // KPI: last 4 weeks
-        const now = new Date();
-        const w4ago = new Date(now); w4ago.setDate(w4ago.getDate() - 28);
-        const w4s = w4ago.toISOString().slice(0,10);
-        const w4e = now.toISOString().slice(0,10);
-        // 2025 baseline: 2025-01-01 → 2025-12-31
-        const y25s = '2025-01-01', y25e = '2025-12-31';
-
-        // Radar KPI: (corridor.large + irlane.large) avg last 4 wks vs 2025
-        const radarCurr = (() => {
-            const c = geWeeklyAvg(_geRows, 'large', w4s, w4e);
-            const i = geWeeklyAvg(irRows, 'large', w4s, w4e);
-            return (c != null && i != null) ? (c+i)/2 : (c ?? i);
-        })();
-        const radarBase = (() => {
-            const c = geWeeklyAvg(_geRows, 'large', y25s, y25e);
-            const i = geWeeklyAvg(irRows, 'large', y25s, y25e);
-            return (c != null && i != null) ? (c+i)/2 : (c ?? i);
-        })();
-        const radarPct = geKpiPct(radarCurr, radarBase);
-        document.getElementById('ge-kpi-radar').textContent = geKpiText(radarPct);
-        document.getElementById('ge-kpi-radar-sub').textContent =
-            radarCurr != null ? `${radarCurr.toFixed(1)} ships/pass · vs 2025 avg` : 'last 4 wks vs 2025 avg';
-
-        // IR share KPI
-        const irCurr4 = geWeeklyAvg(irRows, 'large', w4s, w4e);
-        const corrCurr4 = geWeeklyAvg(_geRows, 'large', w4s, w4e);
-        const irShare4 = (irCurr4 != null && corrCurr4 != null && (irCurr4+corrCurr4) > 0)
-            ? irCurr4/(irCurr4+corrCurr4)*100 : null;
-        const irCurr25 = geWeeklyAvg(irRows, 'large', y25s, y25e);
-        const corrCurr25 = geWeeklyAvg(_geRows, 'large', y25s, y25e);
-        const irShare25 = (irCurr25 != null && corrCurr25 != null && (irCurr25+corrCurr25) > 0)
-            ? irCurr25/(irCurr25+corrCurr25)*100 : null;
-        document.getElementById('ge-kpi-ir').textContent =
-            irShare4 != null ? irShare4.toFixed(0)+'%' : '—';
-        document.getElementById('ge-kpi-ir-sub').textContent =
-            (irShare4 != null && irShare25 != null)
-                ? `${irShare4.toFixed(0)}% now vs ${irShare25.toFixed(0)}% (2025)`
-                : 'irlane / (corr+ir) · 4 wks vs 2025';
-
-        // Jask KPIs
-        const jkLast = all.filter(r => r.zone==='jask').slice(-1)[0];
-        if (jkLast) {
-            document.getElementById('jk-term-n').textContent = jkLast.terminal_n  ?? '—';
-            document.getElementById('jk-anch-n').textContent = jkLast.anchorage_n ?? '—';
-        }
-        _geInited = true;
-        geRedraw('ge', _geRange.ge);
-        geRedraw('jk', _geRange.jk);
-    } catch(e) { console.error('gulf_exit_passes:', e); }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    ['ge','jk'].forEach(key => {
-        const wrap = document.getElementById(key + '-range');
-        if (!wrap) return;
-        wrap.querySelectorAll('.aq-rbtn').forEach(btn => {
-            btn.addEventListener('click', () => geRedraw(key, btn.dataset.r));
-        });
-    });
-});
 </script>
 <script>
 (function(){
@@ -3794,9 +3305,13 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 })();
 </script>
-<div id="hz-tip" style="position:fixed;display:none;background:rgba(255,255,255,0.95);border:1px solid rgba(118,118,118,0.3);border-radius:6px;padding:8px 12px;font-size:0.68rem;font-family:Archivo,sans-serif;color:#3a3a3a;pointer-events:none;z-index:999;min-width:140px"></div>
 <script>
-// ── Overview: direction and pace on the latest passes (report multiples, plain SVG) ──
+// Open the Terminals section on a given terminal (Kharg or Jask)
+function goTerminal(id) {
+  showSection('overview');
+  if (typeof setTerminal === 'function') setTerminal(id);
+}
+// ── Overview: the chain in the order oil moves, with values on hover (plain SVG) ──
 (function(){
   const get = u => fetch(u + '?v=' + Date.now()).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
   const iso = d => d.toISOString().slice(0,10);
@@ -3808,84 +3323,115 @@ document.addEventListener('DOMContentLoaded', function() {
   const monOf = s => MON[+s.slice(5,7) - 1];
   const $ = id => document.getElementById(id);
   const sgn = (x, dp) => { const r = +x.toFixed(dp); return r === 0 ? (0).toFixed(dp) : (r > 0 ? '+' : '−') + Math.abs(r).toFixed(dp); };
+  const mb = v => v.toFixed(2) + ' mln bbl';
 
   async function run() {
-    const [kh, ja, go, an, be] = await Promise.all([
+    const [kh, ja, go, ba, an, be] = await Promise.all([
       get('/data/data_daily.json'), get('/data/terminals/jask_daily.json'), get('/data/terminals/goreh_omid_daily.json'),
+      get('/data/terminals/bahregan_daily.json').catch(() => ({dates: [], values: []})),
       get('/data/anchorage.json'), get('/data/berth_occupancy.json').catch(() => ({loadings: []}))]);
 
     const S = (dates, vals) => { const d = [], v = []; dates.forEach((x,i) => { if (vals[i] != null) { d.push(x); v.push(+vals[i]); } }); return {d, v}; };
-    const khS = S(kh.dates, kh.values), jaS = S(ja.dates, ja.values), goS = S(go.dates, go.values);
+    const khS = S(kh.dates, kh.values), jaS = S(ja.dates, ja.values), goS = S(go.dates, go.values), baS = S(ba.dates, ba.values);
     const recs = (an.records || []).filter(r => r.total != null);
     const qS = {d: recs.map(r => r.date), v: recs.map(r => r.total)};
     const since = (s, days) => { const t = day(s.d[s.d.length-1]); t.setUTCDate(t.getUTCDate() - days); const k = iso(t); const d = [], v = []; s.d.forEach((x,i) => { if (!days || x >= k) { d.push(x); v.push(s.v[i]); } }); return {d, v}; };
     const tail = (s, n) => ({d: s.d.slice(-n), v: s.v.slice(-n)});
     const last = s => s.v[s.v.length-1];
+    const lastD = s => s.d[s.d.length-1];
     const prevPass = s => last(s) - s.v[s.v.length-2];
     const change = (s, days) => { const w = since(s, days); return last(s) - w.v[0]; };
-    const perDayKb = (s, days) => { const w = since(s, days); const dd = (day(s.d[s.d.length-1]) - day(w.d[0])) / 864e5; return dd ? (last(s) - w.v[0]) / dd * 1000 : 0; };
+    const perDayKb = (s, days) => { const w = since(s, days); const dd = (day(lastD(s)) - day(w.d[0])) / 864e5; return dd ? (last(s) - w.v[0]) / dd * 1000 : 0; };
     const trend = s => { const c = change(s, 28); return Math.abs(c) < 0.15 ? 'Little changed over four weeks' : (c > 0 ? 'Building' : 'Drawing down') + ' over four weeks'; };
     const highestSince = s => { const v = last(s); for (let i = s.v.length-2; i >= 0; i--) if (s.v[i] >= v) return s.d[i]; return null; };
     const storagePace = s => [['Last pass', sgn(prevPass(s), 1)], ['4 weeks', sgn(change(s, 28), 1)], ['Pace', sgn(perDayKb(s, 28), 0) + ' kb/d']];
+    const moved = c => Math.abs(c) < 0.15 ? 'little changed over four weeks' : (c > 0 ? 'up ' : 'down ') + Math.abs(c).toFixed(1) + ' million over four weeks';
 
+    // loadings per month, last 12 months
     const loads = be.loadings || [];
     const lastLoad = loads.length ? loads.map(l => l.date).sort().pop() : null;
-    const months = []; { const c = day(be.generated ? String(be.generated).slice(0,10) : khS.d[khS.d.length-1]); c.setUTCDate(1); for (let i = 8; i >= 0; i--) { const m = new Date(c); m.setUTCMonth(c.getUTCMonth() - i); months.push(iso(m).slice(0,7)); } }
+    const months = []; { const c = day(be.generated ? String(be.generated).slice(0,10) : lastD(khS)); c.setUTCDate(1); for (let i = 11; i >= 0; i--) { const m = new Date(c); m.setUTCMonth(c.getUTCMonth() - i); months.push(iso(m).slice(0,7)); } }
     const perMonth = months.map(m => new Set(loads.filter(l => l.date.slice(0,7) === m).map(l => l.visit_id || l.date)).size);
+    const loS = {d: months.map(m => m + '-01'), v: perMonth};
+    const avg8 = perMonth.slice(-9, -1).reduce((a, b) => a + b, 0) / 8;
     const q = recs[recs.length-1];
     const q26 = recs.slice(-26);
-    const avg26 = q26.reduce((a, r) => a + r.total, 0) / q26.length;
-    const avg9 = perMonth.slice(0, 8).reduce((a, b) => a + b, 0) / 8;
-
-    // lead
+    const avg26 = q26.length ? q26.reduce((a, r) => a + r.total, 0) / q26.length : 0;
     const jaHi = highestSince(jaS);
-    const kc = change(khS, 28);
-    const parts = [];
-    parts.push(`Kharg holds <b>${last(khS).toFixed(1)} million barrels</b>, ${Math.abs(kc) < 0.15 ? 'little changed over four weeks' : (kc > 0 ? 'up ' : 'down ') + Math.abs(kc).toFixed(1) + ' million over four weeks'}.`);
-    parts.push(`Jask is at <b>${last(jaS).toFixed(1)} million</b>${jaHi ? ', its highest since ' + fmtMon(jaHi) : ''}; Goreh-Omid, which feeds it, is at ${last(goS).toFixed(1)} million.`);
-    if (lastLoad) parts.push(`The last tanker loading seen at Kharg’s berths was on ${fmtDay(lastLoad)}.`);
-    if (q) parts.push(`${q.total} tankers wait at the anchorage, ${q.vlcc} of them VLCC-size.`);
-    $('sumDek').innerHTML = parts.join(' ');
-    $('sumPass').innerHTML = `<b>Kharg ${fmtDayY(khS.d[khS.d.length-1])}</b>Jask ${fmtDay(jaS.d[jaS.d.length-1])} · Goreh-Omid ${fmtDay(goS.d[goS.d.length-1])}` + (q ? `<br>Anchorage ${fmtDay(q.date)}` : '');
+    const hasBa = baS.v.length > 1;
 
-    // multiples
+    // lead, in the same order as the cards
+    const parts = [];
+    parts.push(`Upstream, Goreh-Omid holds <b>${last(goS).toFixed(1)} million barrels</b>, ${moved(change(goS, 28))}.`);
+    parts.push(`Kharg holds <b>${last(khS).toFixed(1)} million</b>, ${moved(change(khS, 28))}; Jask is at <b>${last(jaS).toFixed(1)} million</b>${jaHi ? ', its highest since ' + fmtMon(jaHi) : ''}.`);
+    if (lastLoad) parts.push(`The last tanker loading seen at Kharg’s berths was on ${fmtDay(lastLoad)}.`);
+    if (q) parts.push(`${q.total} tankers wait at the Kharg anchorage, ${q.vlcc} of them VLCC-size.`);
+    $('sumDek').innerHTML = parts.join(' ');
+    $('sumPass').innerHTML = `<b>Kharg ${fmtDayY(lastD(khS))}</b>Goreh-Omid ${fmtDay(lastD(goS))}${hasBa ? ' · Bahregan ' + fmtDay(lastD(baS)) : ''}<br>Jask ${fmtDay(lastD(jaS))}` + (q ? ` · Anchorage ${fmtDay(q.date)}` : '');
+
+    // multiples: upstream → terminals → berths → anchorage
     const M = [
-      {lab:'Kharg storage', sec:'overview', val:last(khS).toFixed(1), unit:'mln bbl', st:trend(khS), pace:storagePace(khS), s:tail(khS, 16)},
-      {lab:'Jask storage', sec:'hormuz', val:last(jaS).toFixed(1), unit:'mln bbl', st: jaHi ? 'Highest since ' + fmtMon(jaHi) : trend(jaS), pace:storagePace(jaS), s:tail(jaS, 16), key:true},
-      {lab:'Kharg loadings', sec:'berth', val:String(perMonth[8]), unit:'in ' + monOf(months[8] + '-01'), st: lastLoad ? 'Last seen ' + fmtDay(lastLoad) : 'None seen', pace:[['Last month', String(perMonth[7])], ['8-month average', avg9.toFixed(1)]], s:{d:months.map(m => m + '-01'), v:perMonth}, bars:true},
-      {lab:'Tankers waiting', sec:'anchorage', val: q ? String(q.total) : '–', unit:'at Kharg', st: q ? `${q.vlcc} of them VLCC-size` : '', pace: q ? [['Last pass', sgn(prevPass(qS), 0)], ['26-pass average', avg26.toFixed(0)]] : [], s:tail(qS, 16)},
+      {lab:'Goreh-Omid upstream', go:() => showSection('upstream'), val:last(goS).toFixed(1), unit:'mln bbl', st:trend(goS), pace:storagePace(goS), s:tail(goS, 16), fmt:mb},
+      {lab:'Kharg terminal', go:() => goTerminal('kharg'), val:last(khS).toFixed(1), unit:'mln bbl', st:trend(khS), pace:storagePace(khS), s:tail(khS, 16), fmt:mb},
+      {lab:'Jask terminal', go:() => goTerminal('jask'), val:last(jaS).toFixed(1), unit:'mln bbl', st: jaHi ? 'Highest since ' + fmtMon(jaHi) : trend(jaS), pace:storagePace(jaS), s:tail(jaS, 16), key:true, fmt:mb},
+      {lab:'Kharg berths', go:() => showSection('berth'), val:String(perMonth[11]), unit:'loadings in ' + monOf(months[11] + '-01'), st: lastLoad ? 'Last loading ' + fmtDay(lastLoad) : 'No loadings seen', pace:[['Last month', String(perMonth[10])], ['8-month average', avg8.toFixed(1)]], s:{d: loS.d.slice(-9), v: loS.v.slice(-9)}, bars:true},
+      {lab:'Kharg anchorage', go:() => showSection('anchorage'), val: q ? String(q.total) : '–', unit:'tankers waiting', st: q ? `${q.vlcc} of them VLCC-size` : '', pace: q ? [['Last pass', sgn(prevPass(qS), 0)], ['26-pass average', avg26.toFixed(0)]] : [], s:tail(qS, 16), fmt: v => v + ' tankers'},
     ];
     const mult = $('sumMult'); mult.innerHTML = '';
     M.forEach(c => {
       const d = document.createElement('div');
       d.className = 'm' + (c.key ? ' key' : '');
-      d.title = 'Open ' + c.lab.toLowerCase();
-      d.innerHTML = `<div class="lab">${c.lab} →</div><div class="st">${c.st}</div><div class="val">${c.val}<small>${c.unit}</small></div>`
+      d.innerHTML = `<div class="lab" title="Open the section">${c.lab} →</div><div class="st">${c.st}</div><div class="val">${c.val}<small>${c.unit}</small></div>`
         + `<div class="pace">${c.pace.map(p => `<span>${p[0]}<b>${p[1]}</b></span>`).join('')}</div><div class="chart"></div>`;
-      d.addEventListener('click', () => showSection(c.sec));
+      d.querySelector('.lab').addEventListener('click', c.go);
       mult.appendChild(d); c.box = d.querySelector('.chart');
     });
 
     // figures
     let khDays = 365;
+    const tankers = r => `${r.total} tankers`;
     const draws = [];
-    draws.push(() => M.forEach(c => c.bars ? bars(c.box, c.s) : line(c.box, [{s:c.s, col: c.key ? '#7a2ff2' : '#000', w: c.key ? 2.8 : 2.2}], {small:true})));
-    draws.push(() => line($('sumKhChart'), [{s:since(khS, khDays), col:'#000', w:2.2}], {endLabel:true}));
-    draws.push(() => line($('sumJaChart'), [{s:since(jaS, 183), col:'#7a2ff2', w:2.6}], {endLabel:true}));
-    draws.push(() => line($('sumGoChart'), [{s:since(goS, 183), col:'#000', w:2.2}], {endLabel:true}));
+    draws.push(() => M.forEach(c => c.bars ? bars(c.box, c.s, {small:true}) : line(c.box, [{s:c.s, col: c.key ? '#7a2ff2' : '#000', w: c.key ? 2.8 : 2.2}], {small:true, fmt:c.fmt})));
+    draws.push(() => line($('sumGoChart'), [{s:since(goS, 183), col:'#000', w:2.2}], {endLabel:true, fmt:mb}));
+    if (hasBa) draws.push(() => line($('sumBaChart'), [{s:since(baS, 183), col:'#000', w:2.2}], {endLabel:true, fmt:mb}));
+    draws.push(() => line($('sumKhChart'), [{s:since(khS, khDays), col:'#000', w:2.2}], {endLabel:true, fmt:mb}));
+    draws.push(() => line($('sumJaChart'), [{s:since(jaS, khDays), col:'#7a2ff2', w:2.6}], {endLabel:true, fmt:mb}));
+    draws.push(() => bars($('sumLoChart'), loS, {}));
     draws.push(() => stacked($('sumQChart'), q26.map(r => r.date), [
-      {v:q26.map(r => r.vlcc || 0), col:'#000'}, {v:q26.map(r => r.suezaframax || 0), col:'#767676'}, {v:q26.map(r => r.small || 0), col:'#c9c9c9'}]));
+      {name:'VLCC', v:q26.map(r => r.vlcc || 0), col:'#000'}, {name:'Suezmax and Aframax', v:q26.map(r => r.suezaframax || 0), col:'#767676'}, {name:'Smaller', v:q26.map(r => r.small || 0), col:'#c9c9c9'}]));
     const redraw = () => { if (!$('sec-summary').offsetWidth) return; draws.forEach(f => f()); };
     window._summaryRedraw = redraw;
     $('sumKhRange').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
       khDays = +b.dataset.r; document.querySelectorAll('#sumKhRange button').forEach(x => x.classList.toggle('on', x === b)); redraw(); });
 
-    $('sumKhTake').textContent = `${last(khS).toFixed(1)} million barrels on ${fmtDay(khS.d[khS.d.length-1])}; ${Math.abs(kc) < 0.15 ? 'little changed' : (kc > 0 ? 'up ' : 'down ') + Math.abs(kc).toFixed(1) + ' million'} over four weeks, a pace of ${sgn(perDayKb(khS, 28), 0)} thousand barrels a day.`;
-    $('sumJaSub').innerHTML = `Jask<span>${last(jaS).toFixed(1)} mln bbl</span>`;
+    const kc = change(khS, 28);
+    $('sumKhTake').textContent = `Kharg holds ${last(khS).toFixed(1)} million barrels on ${fmtDay(lastD(khS))}, ${moved(kc)}, a pace of ${sgn(perDayKb(khS, 28), 0)} thousand barrels a day. Jask is at ${last(jaS).toFixed(1)} million.`;
     $('sumGoSub').innerHTML = `Goreh-Omid<span>${last(goS).toFixed(1)} mln bbl</span>`;
-    if (q) $('sumQTake').textContent = `${q.total} ships on ${fmtDay(q.date)}, against an average of ${avg26.toFixed(0)} over the last 26 passes.`;
+    if (hasBa) $('sumBaSub').innerHTML = `Bahregan<span>${last(baS).toFixed(1)} mln bbl</span>`; else $('sumBaSub').parentElement.style.display = 'none';
+    $('sumJaSub').innerHTML = `Jask<span>${last(jaS).toFixed(1)} mln bbl</span>`;
+    if (q) $('sumQTake').textContent = `${lastLoad ? 'The last loading at the berths was on ' + fmtDay(lastLoad) + '. ' : ''}${q.total} tankers wait at the anchorage on ${fmtDay(q.date)}, against an average of ${avg26.toFixed(0)} over the last 26 passes.`;
     redraw();
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redraw, 120); });
+  }
+
+  // ── hover: a guide line, a dot and the value for the nearest point ──
+  function hover(box, pts) {
+    const tip = document.createElement('div'); tip.className = 'tip';
+    const guide = document.createElement('div'); guide.className = 'guide';
+    const dot = document.createElement('div'); dot.className = 'hdot';
+    box.append(guide, dot, tip);
+    box.onpointermove = e => {
+      const r = box.getBoundingClientRect(), mx = e.clientX - r.left;
+      let k = 0; pts.forEach((p, i) => { if (Math.abs(p.x - mx) < Math.abs(pts[k].x - mx)) k = i; });
+      const p = pts[k]; if (!p) return;
+      guide.style.left = p.x + 'px'; guide.style.display = 'block';
+      if (p.y != null) { dot.style.left = p.x + 'px'; dot.style.top = p.y + 'px'; dot.style.background = p.col || '#000'; dot.style.display = 'block'; } else dot.style.display = 'none';
+      tip.innerHTML = p.html; tip.style.display = 'block';
+      const tw = tip.offsetWidth, th = tip.offsetHeight;
+      tip.style.left = (p.x + 12 + tw > r.width ? p.x - tw - 12 : p.x + 12) + 'px';
+      tip.style.top = Math.max(0, Math.min(r.height - th, (p.y != null ? p.y : 20) - th / 2)) + 'px';
+    };
+    box.onpointerleave = () => { tip.style.display = guide.style.display = dot.style.display = 'none'; };
   }
 
   // ── charts ──
@@ -3900,7 +3446,7 @@ document.addEventListener('DOMContentLoaded', function() {
     return out;
   }
   function line(box, series, o) {
-    const W = box.clientWidth, H = box.clientHeight, small = o.small; if (!W) return;
+    const W = box.clientWidth, H = box.clientHeight, small = o.small; if (!W || !series[0].s.v.length) return;
     const L = small ? 0 : 36, R = W - (o.endLabel ? 46 : 4), T = 8, B = H - (small ? 20 : 26);
     const all = series.flatMap(x => x.s.v); const {lo, hi, step} = nice(Math.min(...all), Math.max(...all), small ? 2 : 4);
     const n = series[0].s.v.length;
@@ -3919,17 +3465,21 @@ document.addEventListener('DOMContentLoaded', function() {
       if (o.endLabel) t += `<text class="end" x="${x(n-1)+8}" y="${y(lv)+4}">${lv.toFixed(1)}</text>`;
     });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${t}</svg>`;
+    const sr = series[0], fmt = o.fmt || (v => v.toFixed(2));
+    hover(box, sr.s.v.map((v, i) => ({x: x(i), y: y(v), col: sr.col, html: `${fmtDayY(sr.s.d[i])}<b>${fmt(v)}</b>`})));
   }
-  function bars(box, s) {
+  function bars(box, s, o) {
     const W = box.clientWidth, H = box.clientHeight; if (!W) return;
-    const L = 0, R = W - 4, T = 8, B = H - 20, n = s.v.length;
-    const {lo, hi, step} = nice(0, Math.max(...s.v, 1), 2);
+    const small = o && o.small, L = small ? 0 : 28, R = W - 4, T = 8, B = H - (small ? 20 : 26), n = s.v.length;
+    const {lo, hi, step} = nice(0, Math.max(...s.v, 1), small ? 2 : 4);
     const x = i => L + (R - L) * (i + .5) / n, y = v => B - (B - T) * (v - lo) / ((hi - lo) || 1), bw = (R - L) / n * .62;
     let g = '', t = '';
-    for (let v = lo; v <= hi + 1e-9; v += step) { g += grid(0, W, y(v), v === 0); if (v !== 0) t += `<text x="0" y="${y(v)-4}">${v}</text>`; }
+    for (let v = lo; v <= hi + 1e-9; v += step) { g += grid(small ? 0 : L, R, y(v), v === 0); if (small) { if (v !== 0) t += `<text x="0" y="${y(v)-4}">${v}</text>`; } else t += `<text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`; }
     s.v.forEach((v, i) => g += `<rect x="${(x(i)-bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(B-y(v)).toFixed(1)}" fill="#000" opacity="${i === n-1 ? 1 : .45}"/>`);
-    t += `<text x="${x(0)}" y="${B+16}" text-anchor="middle">${monOf(s.d[0])}</text><text x="${x(n-1)}" y="${B+16}" text-anchor="middle">${monOf(s.d[n-1])}</text>`;
+    if (small) t += `<text x="${x(0)}" y="${B+16}" text-anchor="middle">${monOf(s.d[0])}</text><text x="${x(n-1)}" y="${B+16}" text-anchor="middle">${monOf(s.d[n-1])}</text>`;
+    else s.d.forEach((d, i) => { if (i % 2 === (n - 1) % 2) t += `<text x="${x(i)}" y="${B+17}" text-anchor="middle">${monOf(d)}</text>`; });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${t}</svg>`;
+    hover(box, s.v.map((v, i) => ({x: x(i), y: y(v), html: `${fmtMon(s.d[i])}<b>${v} loading${v === 1 ? '' : 's'}</b>`})));
   }
   function stacked(box, dates, layers) {
     const W = box.clientWidth, H = box.clientHeight; if (!W || !dates.length) return;
@@ -3942,6 +3492,7 @@ document.addEventListener('DOMContentLoaded', function() {
     dates.forEach((d, i) => { let acc = 0; layers.forEach(l => { const v = l.v[i] || 0; if (!v) return; g += `<rect x="${(x(i)-bw/2).toFixed(1)}" y="${y(acc+v).toFixed(1)}" width="${bw.toFixed(1)}" height="${(y(acc)-y(acc+v)).toFixed(1)}" fill="${l.col}"/>`; acc += v; }); });
     let prev = ''; dates.forEach((d, i) => { const k = d.slice(0,7); if (k !== prev) { prev = k; if (i > 0) t += `<text x="${x(i)}" y="${B+17}" text-anchor="middle">${monOf(d)}</text>`; } });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${t}</svg>`;
+    hover(box, dates.map((d, i) => ({x: x(i), y: y(tot[i]), html: `${fmtDayY(d)}<b>${tot[i]} tankers</b>` + layers.map(l => `<span class="row"><i style="background:${l.col}"></i>${l.name} ${l.v[i] || 0}</span>`).join('')})));
   }
 
   const start = () => run().catch(e => { console.error('overview', e); const d = $('sumDek'); if (d) d.textContent = 'Overview data could not be loaded. The other sections still work.'; });
