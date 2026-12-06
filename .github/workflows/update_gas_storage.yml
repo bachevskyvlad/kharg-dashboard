@@ -23,6 +23,8 @@ jobs:
         run: pip install requests -q
 
       - name: Fetch EU gas storage
+        env:
+          GIE_KEY: ${{ secrets.GIE_KEY }}
         run: python scripts/fetch_gas_storage.py
 
       - name: Commit and push

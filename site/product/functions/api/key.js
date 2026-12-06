@@ -1,4 +1,5 @@
 import { generateApiKey } from './_auth.js';
+import { verifySession } from '../lib/session.js';
 
 const TRIAL_USERS = [];
 
@@ -26,9 +27,9 @@ export async function onRequest(context) {
   const session = parseCookies(request.headers.get('Cookie') || '').session;
   if (!session) return json({ error: 'Not authenticated' }, 401);
 
-  let email;
-  try { email = JSON.parse(atob(session)).email; } catch { return json({ error: 'Invalid session' }, 401); }
-  if (!email) return json({ error: 'Invalid session' }, 401);
+  const sessionData = await verifySession(session, context.env);
+  if (!sessionData) return json({ error: 'Invalid session' }, 401);
+  const email = sessionData.email;
 
   if (TRIAL_USERS.map(e => e.toLowerCase()).includes(email.toLowerCase()))
     return json({ error: 'API access requires a paid plan' }, 403);
