@@ -1223,7 +1223,7 @@ async function checkAuth() {
         const label = _userTier === 'trial' ? `${d.email} · Trial` : d.email;
         document.getElementById('userEmail').textContent = label;
         applyTierRestrictions();
-        if (_userEmail === 'vladislav.bachevsky@gmail.com') enableCountryFilter();
+        if (d.admin === true) enableCountryFilter();
     } catch { window.location.href = '/app'; }
 }
 

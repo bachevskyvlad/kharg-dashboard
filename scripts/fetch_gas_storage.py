@@ -6,11 +6,15 @@ fetch_gas_storage.py
 """
 
 import json
+import os
+import sys
 import requests
 from datetime import datetime, timedelta
 from pathlib import Path
 
-API_KEY  = "d8821dab5251273a95455e0228842254"
+API_KEY  = os.environ.get("GIE_KEY", "")
+if not API_KEY:
+    sys.exit("FATAL: GIE_KEY secret is not set")
 BASE_URL = "https://agsi.gie.eu/api"
 HEADERS  = {"x-key": API_KEY}
 

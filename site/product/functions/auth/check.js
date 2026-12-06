@@ -1,4 +1,8 @@
 import { getUserByEmail } from '../lib/sheets.js';
+import { verifySession } from '../lib/session.js';
+
+// Server-side only: never shipped to the browser.
+const ADMIN_EMAILS = ['vladislav.bachevsky@gmail.com'];
 
 const ALLOWED_ORIGINS = [
   'https://oilradar.io',
@@ -20,8 +24,8 @@ export async function onRequest(context) {
   if (!sessionToken) return jsonResponse({ authenticated: false }, origin);
 
   try {
-    const sessionData = JSON.parse(atob(sessionToken));
-    if (sessionData.exp && sessionData.exp < Date.now()) return jsonResponse({ authenticated: false }, origin);
+    const sessionData = await verifySession(sessionToken, env);
+    if (!sessionData) return jsonResponse({ authenticated: false }, origin);
 
     const TRIAL_LIST = [
       'asaljuhani@energyera.sa',
@@ -38,7 +42,8 @@ export async function onRequest(context) {
       }
     }
 
-    return jsonResponse({ authenticated: true, email: sessionData.email, name: sessionData.name, tier }, origin);
+    const admin = ADMIN_EMAILS.includes(sessionData.email.toLowerCase());
+    return jsonResponse({ authenticated: true, email: sessionData.email, name: sessionData.name, tier, admin }, origin);
   } catch (e) {
     return jsonResponse({ authenticated: false }, origin);
   }

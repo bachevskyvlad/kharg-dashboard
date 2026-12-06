@@ -1,5 +1,6 @@
 import { getUserByEmail, upsertUser } from '../lib/sheets.js';
 import { tgNotify, tgTime } from '../lib/telegram.js';
+import { signSession } from '../lib/session.js';
 
 const APP_URL = "https://app.oilradar.io";
 
@@ -58,7 +59,7 @@ export async function onRequest(context) {
   }
 
   const sessionData = { email, name: email, tier, exp: Date.now() + (7 * 24 * 60 * 60 * 1000) };
-  const sessionToken = btoa(JSON.stringify(sessionData));
+  const sessionToken = await signSession(sessionData, env);
 
   context.ctx.waitUntil(tgNotify(`✅ OTP login\n${email}\n${tgTime()}`));
 
