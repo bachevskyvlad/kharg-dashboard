@@ -3,6 +3,24 @@
 SAR (Sentinel-1) tank-level estimates for Kharg Island and other terminals.
 Pipeline: `ingest.py` → `compute.py` → `export.py` (`.github/workflows/monitor.yml`).
 
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `.github/workflows/` | `pipeline.yml` (daily), `monitor.yml`, `deploy.yml`, `update_gas_storage.yml`, `oil_digest.yml`, manual tools |
+| `scripts/` | production pipeline code (ingest, compute, export, berths v5, Hormuz queue, Gulf exit, anchorage) |
+| `diagnostics/` | only what the pipeline still reads: anchorage detector, Hormuz masks, berth v5 cache |
+| `oil_digest/` | daily oil digest to Telegram |
+| `product/`, `marketing/`, `assets/`, `public/`, `functions/`, `_worker.js` | the website (Cloudflare Worker) |
+| `data/` | JSON the website reads; written by the pipeline |
+| `backups/` | database backup CSVs taken before DB rewrites (not served by the site) |
+| `calibration/` | Kharg calibration reference (read-only) |
+| `docs/` | standards and research notes |
+| `tests/` | pytest for the production modules |
+
+`_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `llms.txt` and `wrangler.jsonc` must stay in the
+repo root: the Worker serves the repo root as the site root.
+
 ## Where the math lives
 
 Everything that turns radar backscatter (dB) into barrels runs in Python, in two files:
@@ -24,8 +42,9 @@ between the same two dates (±0.001 Mb from rounding).
 | Supabase RPC `refresh_gross_flows()` | **DEPRECATED.** The pipeline no longer calls it (`export_data.refresh_gross_flows` raises) | `scripts/gross_flows.py` |
 | Supabase matview `kharg_gross_flows` | **DEPRECATED.** It is frozen at the last refresh and used a different calibration: p5/p95 per tank. The dashboard reads it only as a fallback while `kharg_gross_flows_v2` is empty | table `kharg_gross_flows_v2` |
 
-Both objects are dropped after 2026-11-20. The SQL for that is at the bottom of
-`dbt/migrations/2026-11-06_kharg_gross_flows_v2.sql`. When they are dropped, also
+Both objects are dropped after 2026-11-20. The SQL for that was at the bottom of
+`dbt/migrations/2026-11-06_kharg_gross_flows_v2.sql` (the `dbt/` folder is removed; get it with
+`git show d42dfec:dbt/migrations/2026-11-06_kharg_gross_flows_v2.sql`). When they are dropped, also
 remove the fallback in `product/dashboard.html` / `product/zh-dashboard.html` (`loadFlows`).
 
 ## Gross flows: compare with the legacy matview

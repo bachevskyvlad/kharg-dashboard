@@ -162,7 +162,7 @@ commit_data (needs: gate+kharg, if: always && run==true) ───────�
   2. python scripts/fetch_prices.py    → data/prices.json
   3. python scripts/export_from_supabase.py → data/data.json, data_daily.json
   4. python scripts/export_terminal_json.py → data/terminal_*.json
-  5. git add data/ volume_graph.png && git commit && git push
+  5. git add data/ && git commit && git push
   6. Telegram notify FAILED (если упало)
 ```
 
@@ -244,7 +244,6 @@ data/
 .github/workflows/
   monitor.yml             ← gate → kharg → commit_data (03:00 + 15:00 UTC)
 
-dbt/                      ← трансформации на Supabase
 _redirects                ← Cloudflare Pages routing (/monitor → marketing/monitor.html)
 _headers                  ← Cache-Control: no-cache на /data/*
 ```

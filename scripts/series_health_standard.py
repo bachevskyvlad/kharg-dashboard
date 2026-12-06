@@ -29,7 +29,7 @@ Corridor rule: union of [Kharg, Yanbu] × [0.5, 2.0] factor.
 Corridors are FIXED at generation time. Do not adjust post-hoc.
 
 Usage:
-  python series_health_standard.py [--out diagnostics/SERIES_HEALTH_STANDARD.md]
+  python series_health_standard.py [--out docs/SERIES_HEALTH_STANDARD.md]
   python series_health_standard.py --orbit 35 --terminal ras_tanura  # filter by orbit
 
 Requires: SUPABASE_URL, SUPABASE_KEY env vars (or defaults from config.py).
@@ -46,7 +46,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from config import sb
 
-OUT_DEFAULT = Path(__file__).parent.parent / "diagnostics" / "SERIES_HEALTH_STANDARD.md"
+OUT_DEFAULT = Path(__file__).parent.parent / "docs" / "SERIES_HEALTH_STANDARD.md"
 
 # ─── fetch helpers ────────────────────────────────────────────────────────────
 

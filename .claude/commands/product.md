@@ -67,7 +67,7 @@ Known structural outliers:
 
 ## Series Health Standard (§3)
 
-Reference health corridors computed from Kharg + Yanbu. See `diagnostics/SERIES_HEALTH_STANDARD.md` for current numbers.
+Reference health corridors computed from Kharg + Yanbu. See `docs/SERIES_HEALTH_STANDARD.md` for current numbers.
 
 | Metric | Description | Corridor |
 |---|---|---|
@@ -91,7 +91,7 @@ Reference health corridors computed from Kharg + Yanbu. See `diagnostics/SERIES_
 Corridors = union(Kharg, Yanbu) × [0.5, 2.0]. **Fixed at generation time — do not adjust post-hoc.**
 
 Script: `scripts/series_health.py --terminal X` → PASS / FLAG (exit 0 / 1)
-Standard: `scripts/series_health_standard.py` → `diagnostics/SERIES_HEALTH_STANDARD.md`
+Standard: `scripts/series_health_standard.py` → `docs/SERIES_HEALTH_STANDARD.md`
 
 ---
 
@@ -164,7 +164,7 @@ ALERT when rolling_std_30d[date] > threshold
    - **Min-radius rule**: r_fit_m < 20 m → `uncertain: True` in registry, excluded from ingest. At 5 m/px Sentinel-1 resolution, r < 20 m gives < 4-px radius — crescent annulus degenerates below reliable detection threshold.
    - **Dome-suspect rule**: ESRI 16-ray fit rms_m > 8 m → `uncertain: True, note: "dome_suspect_rmsX.X"`. High rms indicates a non-flat roof (cone/dome) where gradient signal is roof geometry, not shadow crescent. Run center-gate before final decision.
    - **Center-gate flag**: `center_gate: True` in registry marks tanks where A/B center comparison (eye-placed vs ESRI) is pending before the uncertain tag is finalized.
-6. **Series health check** (§5.1, step 6.5): run `scripts/series_health.py --terminal X` after Stage-1 ingest and before any events analysis. A FLAG result (DEAD or WILD) stops the pipeline — do not compute events or publish a terminal passport until the FLAG is diagnosed and resolved. Corridors are defined in `diagnostics/SERIES_HEALTH_STANDARD.md`.
+6. **Series health check** (§5.1, step 6.5): run `scripts/series_health.py --terminal X` after Stage-1 ingest and before any events analysis. A FLAG result (DEAD or WILD) stops the pipeline — do not compute events or publish a terminal passport until the FLAG is diagnosed and resolved. Corridors are defined in `docs/SERIES_HEALTH_STANDARD.md`.
 
 ---
 
@@ -186,7 +186,6 @@ ALERT when rolling_std_30d[date] > threshold
 - **App**: `product/dashboard.html` (auth-gated, app.oilradar.io/dashboard)
 - **Auth**: Cloudflare Workers in `functions/auth/`
 - **Data pipeline**: `scripts/main_script.py` (Sentinel Hub → Supabase → JSON files)
-- **dbt**: `dbt/` folder — staging + marts on top of raw_observations
 
 ### dashboard.html — Per-Tank Map
 - Leaflet 1.9.4 (`unpkg.com/leaflet@1.9.4`)

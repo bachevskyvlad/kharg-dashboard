@@ -1,7 +1,7 @@
 """
 series_health.py — Stage 2: run health gate on a terminal's SAR series.
 
-Loads corridors from diagnostics/SERIES_HEALTH_STANDARD.md (must exist — run
+Loads corridors from docs/SERIES_HEALTH_STANDARD.md (must exist — run
 series_health_standard.py first), fetches the terminal's observations, applies
 the same normalization as series_health_standard.py, and compares against corridors.
 
@@ -36,7 +36,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from config import sb
 
-STANDARD_PATH = Path(__file__).parent.parent / "diagnostics" / "SERIES_HEALTH_STANDARD.md"
+STANDARD_PATH = Path(__file__).parent.parent / "docs" / "SERIES_HEALTH_STANDARD.md"
 
 # ─── metric keys & labels ─────────────────────────────────────────────────────
 
