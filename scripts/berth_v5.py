@@ -578,7 +578,7 @@ def main():
     ap.add_argument("--cache-from", default="2023-07-01")
     ap.add_argument("--until", default=None)
     ap.add_argument("--dates-file", default=str(ROOT / "data" / "data_daily.json"))
-    ap.add_argument("--cache-dir", default=str(ROOT / "diagnostics" / "berth_v5" / "cache"))
+    ap.add_argument("--cache-dir", default=str(ROOT / "scripts" / "berth_v5_data" / "cache"))
     ap.add_argument("--csv", default=None)
     ap.add_argument("--profiles", default=None)
     a = ap.parse_args()

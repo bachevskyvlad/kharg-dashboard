@@ -5,21 +5,23 @@ Pipeline: `ingest.py` → `compute.py` → `export.py` (`.github/workflows/monit
 
 ## Repo layout
 
+Three parts: **product** (the app and its API), **marketing** (the public site), **scripts** (the data pipeline).
+
 | Path | What it is |
 |---|---|
+| `product/` | the app (`/dashboard`, `/app`, `/tutorial`); `product/functions/` = API and login, imported by `_worker.js` |
+| `marketing/` | the public site (`/`, `/monitor`, `/gas-storage`, `/team`, mobile and zh versions) |
+| `scripts/` | the pipeline: ingest, compute, export, berths v5, Hormuz queue, Gulf exit, anchorage |
+| `scripts/anchorage/`, `scripts/hormuz/`, `scripts/berth_v5_data/` | detector code, masks and working files the pipeline reads |
+| `scripts/oil_digest/`, `scripts/calibration/`, `scripts/tests/` | daily oil digest, Kharg calibration reference (read-only), pytest |
 | `.github/workflows/` | `pipeline.yml` (daily), `monitor.yml`, `deploy.yml`, `update_gas_storage.yml`, `oil_digest.yml`, manual tools |
-| `scripts/` | production pipeline code (ingest, compute, export, berths v5, Hormuz queue, Gulf exit, anchorage) |
-| `diagnostics/` | only what the pipeline still reads: anchorage detector, Hormuz masks, berth v5 cache |
-| `oil_digest/` | daily oil digest to Telegram |
-| `product/`, `marketing/`, `assets/`, `public/`, `functions/`, `_worker.js` | the website (Cloudflare Worker) |
-| `data/` | JSON the website reads; written by the pipeline |
-| `backups/` | database backup CSVs taken before DB rewrites (not served by the site) |
-| `calibration/` | Kharg calibration reference (read-only) |
-| `docs/` | standards and research notes |
-| `tests/` | pytest for the production modules |
 
-`_headers`, `_redirects`, `robots.txt`, `sitemap.xml`, `llms.txt` and `wrangler.jsonc` must stay in the
-repo root: the Worker serves the repo root as the site root.
+Shared by the app and the site, and served at fixed URLs, so they stay at the root:
+`assets/` (images, JS config), `public/` (Chart.js and Leaflet), `data/` (JSON written by the pipeline and read by the pages, `/data/...`).
+
+Also at the root: `backups/` (database backup CSVs taken before DB rewrites, not served), `docs/` (standards and research notes).
+`_worker.js`, `wrangler.jsonc`, `_headers`, `_redirects`, `robots.txt`, `sitemap.xml` and `llms.txt` must stay in the
+root: Cloudflare and search engines read them from the site root, and the Worker serves the repo root as the site root.
 
 ## Where the math lives
 

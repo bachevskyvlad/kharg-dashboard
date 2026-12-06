@@ -36,7 +36,7 @@ jobs:
           SUPABASE_URL:       ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_KEY }}
           RUN_ID:             gha-${{ github.run_id }}
-        run: python diagnostics/anchorage_hist/hist_backfill.py --update
+        run: python scripts/anchorage/anchorage_hist/hist_backfill.py --update
 
       - name: Update anchorage.json (resume backfill)
         env:

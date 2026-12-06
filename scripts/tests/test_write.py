@@ -10,7 +10,7 @@ import pytest
 import pandas as pd
 from unittest.mock import MagicMock, call, patch
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 
 def _mock_sb():

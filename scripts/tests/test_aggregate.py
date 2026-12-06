@@ -8,7 +8,7 @@ import pytest
 import pandas as pd
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from volume import aggregate_daily, aggregate_weekly, compute_volumes
 

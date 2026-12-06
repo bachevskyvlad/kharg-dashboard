@@ -6,5 +6,5 @@ scripts/
 *.py
 *.yml
 *.md
-diagnostics/
 backups/
+product/functions/

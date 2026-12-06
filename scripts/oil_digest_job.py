@@ -74,9 +74,8 @@ def main():
     if os.environ.get("OD_USE_SCHEDULE") == "0":
         use_schedule = False
 
-    # import from repo root (oil_digest/ package is at repo root)
-    repo_root = Path(__file__).resolve().parent.parent
-    sys.path.insert(0, str(repo_root))
+    # oil_digest/ package lives next to this script (scripts/oil_digest/)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from oil_digest import Digest
 
     log.info("state dir: %s", STATE_DIR)

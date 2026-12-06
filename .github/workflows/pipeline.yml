@@ -51,7 +51,7 @@ jobs:
           pip install \
             sentinelhub scipy numpy Pillow matplotlib \
             rasterio shapely requests supabase pandas \
-            pystac-client planetary-computer pyproj scikit-image \
+            pystac-client planetary-computer pyproj scikit-image pyarrow \
             --quiet
 
       # ── step 1: tanks ─────────────────────────────────────────────────────────
@@ -114,7 +114,7 @@ jobs:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           RUN_ID:               gha-${{ github.run_id }}
-        run: python diagnostics/anchorage_hist/hist_backfill.py --update
+        run: python scripts/anchorage/anchorage_hist/hist_backfill.py --update
 
       - name: Sync anchorage_queue from anchorage_daily
         id: anchorage_queue_sync

@@ -57,7 +57,7 @@ _sb = types.ModuleType("supabase")
 _sb.create_client = mock.MagicMock(return_value=mock.MagicMock())
 sys.modules.setdefault("supabase", _sb)
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 
 def _captured_other_args(monkeypatch, orbit_cfg):

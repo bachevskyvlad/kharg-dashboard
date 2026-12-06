@@ -184,7 +184,7 @@ ALERT when rolling_std_30d[date] > threshold
 
 - **Marketing site**: `marketing/index.html` (static, deployed to oilradar.io)
 - **App**: `product/dashboard.html` (auth-gated, app.oilradar.io/dashboard)
-- **Auth**: Cloudflare Workers in `functions/auth/`
+- **Auth**: Cloudflare Workers in `product/functions/auth/`
 - **Data pipeline**: `scripts/main_script.py` (Sentinel Hub → Supabase → JSON files)
 
 ### dashboard.html — Per-Tank Map

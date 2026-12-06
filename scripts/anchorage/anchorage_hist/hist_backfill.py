@@ -1,16 +1,16 @@
 """ТЗ-12.3: Kharg anchorage history on the ТЗ-12.2 pipeline -> Supabase.
 
-Pipeline (unchanged, imported): diagnostics/anchorage_test/tz12_2_test.py
+Pipeline (unchanged, imported): scripts/anchorage/anchorage_test/tz12_2_test.py
   frame 50.25–50.52 / 29.08–29.33, 4.17 m/px, masks data/exclusion_zones.geojson v2,
-  prod threshold / blob / class logic. PNG renderer: diagnostics/anchorage_blind/blind_pack.py
+  prod threshold / blob / class logic. PNG renderer: scripts/anchorage/anchorage_blind/blind_pack.py
   (full PNG, downscaled to 2048 px width).
 
 Modes:
   --recon            Phase 0a: orbit-35 dates with full frame coverage, 2017-01-01 -> today
-                     -> diagnostics/anchorage_hist/dates.csv
+                     -> scripts/anchorage/anchorage_hist/dates.csv
   --year YYYY        Phase 2: one batch = one year. Resume (skip dates already in
                      anchorage_daily or in local daily.csv). After EACH date: upsert both
-                     tables + append local CSVs + write PNG to diagnostics/anchorage_hist/YYYY/.
+                     tables + append local CSVs + write PNG to scripts/anchorage/anchorage_hist/YYYY/.
                      ТЗ-12.1a dates are not recomputed: taken from anchorage_blind/detections.csv
                      and full.zip.
   --sync             push local daily.csv / ships.csv to Supabase (idempotent upsert)
@@ -30,9 +30,9 @@ import requests
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-sys.path.insert(0, os.path.join(ROOT, 'diagnostics', 'anchorage_test'))
-sys.path.insert(0, os.path.join(ROOT, 'diagnostics', 'anchorage_blind'))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+sys.path.insert(0, os.path.join(HERE, '..', 'anchorage_test'))
+sys.path.insert(0, os.path.join(HERE, '..', 'anchorage_blind'))
 import tz12_2_test as t          # ТЗ-12.2 pipeline
 import blind_pack as bp          # full-PNG renderer (2048 px)
 
@@ -41,7 +41,7 @@ RUN_ID = os.environ.get('RUN_ID') or datetime.utcnow().strftime('local-%Y%m%dT%H
 DATES_CSV = os.path.join(HERE, 'dates.csv')
 DAILY_CSV = os.path.join(HERE, 'daily.csv')
 SHIPS_CSV = os.path.join(HERE, 'ships.csv')
-BLIND_DIR = os.path.join(ROOT, 'diagnostics', 'anchorage_blind')
+BLIND_DIR = os.path.join(HERE, '..', 'anchorage_blind')
 TZ121A_RUN = 'gha-42322619253'
 TZ121A_THR = 0.55                 # all 30 dates logged thr=0.5500 in gha-42322619253
 DAILY_FIELDS = ['date', 'orbit', 'threshold', 'total', 'total_no_small', 'vlcc', 'suezmax',

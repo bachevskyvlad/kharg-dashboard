@@ -4,8 +4,8 @@ name: Berth v5 — run (manual)
 #   full        whole history → data/berth_occupancy.json (+ passes.csv, profiles.npz); fills the crop store
 #   incremental extend the existing data/berth_occupancy.json with new dates
 #   selfcheck   prove incremental == full on the same dates (writes nothing to data/)
-#   db_backup   read-only dump of the live berth_occupancy table → diagnostics/berth_v5/backup/*.csv
-#   db_dryrun   read-only summary of what v5 would write → diagnostics/berth_v5/db_dryrun.md
+#   db_backup   read-only dump of the live berth_occupancy table → scripts/berth_v5_data/backup/*.csv
+#   db_dryrun   read-only summary of what v5 would write → scripts/berth_v5_data/db_dryrun.md
 #   db_write    upsert v5 rows and delete rows v5 does not produce (go from K, 2026-12-05)
 # Only db_write touches the table (go from K 2026-12-05: backup CSV and dry-run are committed).
 
@@ -56,7 +56,7 @@ jobs:
         if: inputs.use_actions_cache != 'false'
         uses: actions/cache/restore@v4
         with:
-          path: diagnostics/berth_v5/cache
+          path: scripts/berth_v5_data/cache
           key: berth-v5-cache-${{ github.run_id }}
           restore-keys: berth-v5-cache-
 
@@ -72,7 +72,7 @@ jobs:
           MODE="${{ inputs.mode }}"
           FROM="${{ inputs.date_from }}"
           CF="${{ inputs.cache_from }}"
-          R=diagnostics/berth_v5/result
+          R=scripts/berth_v5_data/result
           case "$MODE" in
             full)
               python scripts/berth_v5.py --full --from "$FROM" --cache-from "$CF" \
@@ -93,9 +93,9 @@ jobs:
         run: |
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          for p in data/berth_occupancy.json diagnostics/berth_v5/result/passes.csv \
-                   diagnostics/berth_v5/result/profiles.npz diagnostics/berth_v5/db_dryrun.md \
-                   diagnostics/berth_v5/backup; do
+          for p in data/berth_occupancy.json scripts/berth_v5_data/result/passes.csv \
+                   scripts/berth_v5_data/result/profiles.npz scripts/berth_v5_data/db_dryrun.md \
+                   scripts/berth_v5_data/backup; do
             [ -e "$p" ] && git add -f "$p"
           done
           git diff --cached --quiet && { echo "no output changes"; exit 0; }
