@@ -100,46 +100,26 @@ jobs:
           SUPABASE_KEY:  ${{ secrets.SUPABASE_KEY }}
         run: python scripts/export.py
 
-      # ── step 2: anchorage + anchorage_tracks ──────────────────────────────────
-      - name: Anchorage update
+      # ── step 2: anchorage — tankers at anchor, 4 roadsteads ──────────────────
+      # Kharg, Bandar Abbas (Larak, Hormuz), Jask, Chabahar. Sentinel-1 + Sentinel-2 from Planetary Computer.
+      # Applies the analyst's OK/FIX replies in TG_CHAT (lines from Claude go via anchorage_review.yml), counts new scenes,
+      # writes rv_anchorage_obs / rv_anchorage_ships (status auto), Telegram summary, site/data/anchorage.json.
+      # The review page is built in Claude (skill .claude/skills/oilradar-tankers-at-anchor), never here.
+      # ─────────────────────────────────────────────────────────────────────────
+      - name: Anchorage — tankers at anchor (4 roadsteads)
         id: anchorage
         continue-on-error: true
-        timeout-minutes: 120
-        if: >
-          (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'anchorage')
-        env:
-          CLIENT_ID:          ${{ secrets.CLIENT_ID }}
-          CLIENT_SECRET:      ${{ secrets.CLIENT_SECRET }}
-          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          RUN_ID:               gha-${{ github.run_id }}
-        run: python scripts/anchorage/anchorage_hist/hist_backfill.py --update
-
-      - name: Sync anchorage_queue from anchorage_daily
-        id: anchorage_queue_sync
-        continue-on-error: true
-        timeout-minutes: 10
+        timeout-minutes: 60
         if: >
           (inputs.steps || 'all') == 'all' ||
           contains(inputs.steps || 'all', 'anchorage')
         env:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python scripts/anchorage/daily_to_queue.py
-
-      - name: Anchorage tracks + snapshots
-        id: anchorage_tracks
-        continue-on-error: true
-        timeout-minutes: 30
-        if: >
-          (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'anchorage')
-        env:
-          SUPABASE_URL:            ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_KEY:    ${{ secrets.SUPABASE_SERVICE_KEY }}
-          PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
-        run: python scripts/anchorage/tracks.py
+          TG_BOT:               ${{ secrets.TG_BOT }}
+          TG_CHAT:              ${{ secrets.TG_CHAT }}
+          ANCHORAGE_WORK:       ${{ runner.temp }}/anchorage
+        run: python scripts/anchorage/run.py
 
       # ── step 3: berths (v5: CDSE crops from the Storage cache, only new dates hit the API) ──
       - name: Berths — v5 detect (incremental)
@@ -255,10 +235,10 @@ jobs:
         env:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python scripts/anchorage/export_static.py
+        run: python scripts/anchorage/export_site.py
 
       # ── step 7: freshness ─────────────────────────────────────────────────────
-      - name: Freshness check (9 sources vs SLA)
+      - name: Freshness check (sources vs SLA)
         id: freshness
         continue-on-error: true
         timeout-minutes: 5
@@ -277,7 +257,7 @@ jobs:
         run: |
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          git add site/data/ site/public/
+          git add site/data/ site/public/ scripts/backups/anchorage/ 2>/dev/null || git add site/data/ site/public/
           if git diff --cached --quiet; then
             echo "data_changed=false" >> "$GITHUB_OUTPUT"
             echo "No data changes to commit."

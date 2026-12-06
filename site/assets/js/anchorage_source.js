@@ -1,5 +1,5 @@
 /* ТЗ-12.3 — Kharg anchorage series + snapshots.
- * Series: /data/anchorage.json (3-class schema: vlcc, suezaframax, small).
+ * Series: /data/anchorage.json (series[port]: vlcc, suezmax, aframax, panamax; records = Kharg, old field names).
  * Snapshots: Supabase Storage bucket anchorage_snapshots/{previous,latest}.png
  * described by snapshots.json; rendered into any element with id="aq-snaps".
  */

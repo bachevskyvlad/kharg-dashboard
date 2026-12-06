@@ -11,13 +11,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/anchorage">
-<meta property="og:title" content="Kharg Island Tanker Queue — SAR Ship Detection | OilRadar">
-<meta property="og:description" content="Live tanker queue at Kharg Island — VLCC, Suezmax, Aframax counts from weekly Sentinel-1 SAR passes since 2017.">
+<meta property="og:title" content="Kharg Island Tanker Queue — Satellite Tanker Count | OilRadar">
+<meta property="og:description" content="Live tanker queue at Kharg Island — VLCC, Suezmax, Aframax and Panamax counts from Sentinel-1 radar and Sentinel-2 optical images since 2017.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@IberianLobos">
 <meta name="twitter:creator" content="@IberianLobos">
 <meta name="twitter:title" content="Kharg Island Tanker Queue Monitor | OilRadar">
-<meta name="twitter:description" content="Live VLCC, Suezmax, Aframax counts at Kharg Island from Sentinel-1 SAR. Iranian crude export signal since 2017.">
+<meta name="twitter:description" content="Live VLCC, Suezmax, Aframax counts at Kharg Island from Sentinel-1 radar and Sentinel-2 optical images. Iranian crude export signal since 2017.">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <meta name="keywords" content="Kharg Island tanker queue, Iran tanker queue, VLCC Kharg Island, Iranian crude exports tanker, SAR vessel detection, Sentinel-1 ship detection">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image-v2.png">
@@ -119,9 +119,9 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
 <main>
 
   <div class="page-header">
-    <div class="section-label">Sentinel-1 SAR · Kharg Island · Iran</div>
+    <div class="section-label">Sentinel-1 radar · Sentinel-2 optical · Kharg Island · Iran</div>
     <div class="page-title">Tanker Queue</div>
-    <div class="page-sub" id="subtitle">Loading — weekly SAR passes 2017–present · Sentinel-1 IW</div>
+    <div class="page-sub" id="subtitle">Loading — tankers 220 m and longer at anchor · Sentinel-1 and Sentinel-2</div>
   </div>
 
   <!-- KPI GRID -->
@@ -144,15 +144,15 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
     <div class="kpi-card">
       <div class="kpi-label">Historical Avg</div>
       <div class="kpi-value green" id="kpi-avg">—</div>
-      <div class="kpi-sub">vessels/week since 2017</div>
+      <div class="kpi-sub" id="kpi-avg-sub">tankers, average of all counts</div>
     </div>
   </div>
 
   <!-- CHART -->
   <section class="chart-section">
     <div class="monitor-wrap">
-      <div class="monitor-title">Weekly Export Vessel Count</div>
-      <div class="monitor-sub">Kharg anchorage — VLCC · Suezmax · Aframax · MR/Panamax</div>
+      <div class="monitor-title">Tankers at Anchor</div>
+      <div class="monitor-sub">Kharg anchorage — tankers 220 m and longer</div>
       <div class="range-btns">
         <button class="range-btn" data-range="1m">1M</button>
         <button class="range-btn" data-range="3m">3M</button>
@@ -162,10 +162,10 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
       </div>
       <canvas id="queueChart"></canvas>
       <div class="legend-row">
-        <div class="leg"><div class="leg-dot" style="background:var(--vlcc)"></div>VLCC</div>
-        <div class="leg"><div class="leg-dot" style="background:var(--suezmax)"></div>Suezmax</div>
-        <div class="leg"><div class="leg-dot" style="background:var(--aframax)"></div>Aframax</div>
-        <div class="leg"><div class="leg-dot" style="background:var(--mr)"></div>MR/Panamax</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--vlcc)"></div>VLCC ≥300 m</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--suezmax)"></div>Suezmax 260–290 m</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--aframax)"></div>Aframax 240–250 m</div>
+        <div class="leg"><div class="leg-dot" style="background:var(--mr)"></div>Panamax 220–230 m</div>
       </div>
     </div>
   </section>
@@ -173,13 +173,14 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
   <!-- SNAPSHOTS (ТЗ-12.3) -->
   <section class="breakdown-section">
 <div id="aq-snaps" style="display:none;margin-bottom:1.25rem;">
+  <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;line-height:1.5">Kharg, latest numbered overview. Yellow: already at anchor on the image before. Red: new since then.</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
     <div data-snap="previous" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">Previous SAR pass · <span class="aq-snap-date">—</span></div>
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">Image before · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
     <div data-snap="latest" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">Latest SAR pass · <span class="aq-snap-date">—</span></div>
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">Latest image · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
   </div>
@@ -188,12 +189,12 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
 
   <!-- BREAKDOWN -->
   <section class="breakdown-section">
-    <div class="section-label" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:14px;">Latest SAR Pass</div>
+    <div class="section-label" style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:14px;">Latest count</div>
     <div class="breakdown-grid">
       <div><div class="breakdown-cls">VLCC</div><div class="breakdown-n" id="l-vlcc" style="color:var(--vlcc)">—</div></div>
       <div><div class="breakdown-cls">Suezmax</div><div class="breakdown-n" id="l-suezmax" style="color:var(--suezmax)">—</div></div>
       <div><div class="breakdown-cls">Aframax</div><div class="breakdown-n" id="l-aframax" style="color:var(--aframax)">—</div></div>
-      <div><div class="breakdown-cls">MR/Panamax</div><div class="breakdown-n" id="l-mr" style="color:var(--mr)">—</div></div>
+      <div><div class="breakdown-cls">Panamax</div><div class="breakdown-n" id="l-mr" style="color:var(--mr)">—</div></div>
       <div><div class="breakdown-cls">Total</div><div class="breakdown-n" id="l-total" style="color:var(--accent)">—</div></div>
     </div>
   </section>
@@ -201,9 +202,9 @@ b.addEventListener('click',function(){b.classList.toggle('open');d.classList.tog
   <!-- NOTE -->
   <section class="note-section">
     <div class="data-note" id="note">
-      Detection via Sentinel-1 IW VV backscatter. Per-pass adaptive threshold. Kharg Island and known offshore platforms masked.
-      Small vessels (&lt;100m) excluded. Last 2 weeks hidden (SAR processing lag).
-      Queue Index = current 4-week avg / historical 95th percentile × 100.
+      Tankers 220 m and longer at anchor off Kharg, counted on Sentinel-1 radar and Sentinel-2 optical images; length rounded up to the next 10 m. Ships under 220 m are not counted.
+      Counts are automatic; some days are checked by an analyst. The client dashboard also covers the Bandar Abbas, Jask and Chabahar anchorages.
+      Queue Index = latest count / 95th percentile of all counts × 100.
     </div>
   </section>
 
@@ -234,9 +235,7 @@ async function loadData() {
 }
 
 function filterRecords(records, range) {
-  const cutEnd = new Date();
-  cutEnd.setDate(cutEnd.getDate() - 14);
-  const endStr = cutEnd.toISOString().slice(0, 10);
+  const endStr = new Date().toISOString().slice(0, 10);
   let data = records.filter(r => r.date >= '2026-01-01' && r.date <= endStr);
   if (range === 'all') return data;
   const now = new Date(endStr);
@@ -263,14 +262,15 @@ function computeStats(records) {
 }
 
 function updateKPIs(records) {
-  const cutEnd = new Date(); cutEnd.setDate(cutEnd.getDate() - 14);
-  const endStr = cutEnd.toISOString().slice(0, 10);
+  const endStr = new Date().toISOString().slice(0, 10);
   const fullData = records.filter(r => r.date <= endStr);
   const visible = fullData.filter(r => r.date >= '2026-01-01');
   const { mean, p95, latest, tqi } = computeStats(fullData);
   if (!latest) return;
   const first2026 = visible[0] || fullData[0], last2026 = visible[visible.length - 1] || fullData[fullData.length - 1];
-  document.getElementById('subtitle').textContent = visible.length + ' weekly SAR passes · ' + first2026.date + ' – ' + last2026.date + ' · Sentinel-1 IW';
+  document.getElementById('subtitle').textContent = visible.length + ' counts · ' + first2026.date + ' – ' + last2026.date + ' · Sentinel-1 radar and Sentinel-2 optical';
+  const avgSub = document.getElementById('kpi-avg-sub');
+  if (avgSub && fullData[0]) avgSub.textContent = 'tankers, average of all counts since ' + fullData[0].date.slice(0, 4);
   document.getElementById('tqi').textContent = tqi;
   document.getElementById('kpi-total').textContent = latest.total;
   document.getElementById('kpi-date').textContent = latest.date;
@@ -286,7 +286,7 @@ function updateKPIs(records) {
   document.getElementById('l-vlcc').textContent = latest.vlcc;
   document.getElementById('l-suezmax').textContent = latest.suezmax;
   document.getElementById('l-aframax').textContent = latest.aframax;
-  document.getElementById('l-mr').textContent = latest.mr;
+  document.getElementById('l-mr').textContent = latest.panamax;
   document.getElementById('l-total').textContent = latest.total;
 }
 
@@ -301,7 +301,7 @@ function drawChart(records) {
     data: {
       labels: data.map(r => r.date.slice(5)),
       datasets: [
-        { label: 'MR/Panamax', data: data.map(r => r.mr || 0), backgroundColor: COLORS.mr + '99', borderColor: COLORS.mr, borderWidth: 1, stack: 'vessels' },
+        { label: 'Panamax', data: data.map(r => r.panamax || 0), backgroundColor: COLORS.mr + '99', borderColor: COLORS.mr, borderWidth: 1, stack: 'vessels' },
         { label: 'Aframax', data: data.map(r => r.aframax || 0), backgroundColor: COLORS.aframax + '99', borderColor: COLORS.aframax, borderWidth: 1, stack: 'vessels' },
         { label: 'Suezmax', data: data.map(r => r.suezmax || 0), backgroundColor: COLORS.suezmax + '99', borderColor: COLORS.suezmax, borderWidth: 1, stack: 'vessels' },
         { label: 'VLCC', data: data.map(r => r.vlcc || 0), backgroundColor: COLORS.vlcc + '99', borderColor: COLORS.vlcc, borderWidth: 1, stack: 'vessels' }
@@ -338,7 +338,7 @@ document.querySelectorAll('.range-btn').forEach(btn => {
     document.getElementById('subtitle').textContent = 'Backfill in progress — check back shortly';
     return;
   }
-  ALL_RECORDS = result.records.filter(r => r.total !== undefined);
+  ALL_RECORDS = result.records.filter(r => r.total !== undefined).map(r => Object.assign({}, r, { panamax: r.panamax ?? r.mr ?? r.small ?? 0 }));
   updateKPIs(ALL_RECORDS);
   drawChart(ALL_RECORDS);
   if (result.updated && result.updated !== '2017-01-01T00:00:00Z') {
