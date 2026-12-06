@@ -1,16 +1,16 @@
-import * as loginFn from './functions/auth/login.js';
-import * as logoutFn from './functions/auth/logout.js';
-import * as checkFn from './functions/auth/check.js';
-import * as callbackFn from './functions/auth/callback.js';
-import * as sendOtpFn from './functions/auth/send-otp.js';
-import * as verifyOtpFn from './functions/auth/verify-otp.js';
-import * as notifySarFn from './functions/auth/notify-sar.js';
-import * as apiKeyFn from './functions/api/key.js';
-import * as apiTankerQueueFn from './functions/api/v1/tanker-queue.js';
-import * as apiStorageDailyFn from './functions/api/v1/storage/daily.js';
-import * as apiStorageWeeklyFn from './functions/api/v1/storage/weekly.js';
-import * as apiStorageMetricsFn from './functions/api/v1/storage/metrics.js';
-import * as apiTanksFn from './functions/api/v1/tanks.js';
+import * as loginFn from './product/functions/auth/login.js';
+import * as logoutFn from './product/functions/auth/logout.js';
+import * as checkFn from './product/functions/auth/check.js';
+import * as callbackFn from './product/functions/auth/callback.js';
+import * as sendOtpFn from './product/functions/auth/send-otp.js';
+import * as verifyOtpFn from './product/functions/auth/verify-otp.js';
+import * as notifySarFn from './product/functions/auth/notify-sar.js';
+import * as apiKeyFn from './product/functions/api/key.js';
+import * as apiTankerQueueFn from './product/functions/api/v1/tanker-queue.js';
+import * as apiStorageDailyFn from './product/functions/api/v1/storage/daily.js';
+import * as apiStorageWeeklyFn from './product/functions/api/v1/storage/weekly.js';
+import * as apiStorageMetricsFn from './product/functions/api/v1/storage/metrics.js';
+import * as apiTanksFn from './product/functions/api/v1/tanks.js';
 
 export default {
   async fetch(request, env, ctx) {

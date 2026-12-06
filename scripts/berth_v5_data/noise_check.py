@@ -1,5 +1,5 @@
 """Noise-floor check for the v5 detector: how large is (db - P20 background) on water with no ship?
-Reads the crop cache only. Prints stats; writes diagnostics/berth_v5/result/noise_check.txt."""
+Reads the crop cache only. Prints stats; writes scripts/berth_v5_data/result/noise_check.txt."""
 import sys, glob
 from pathlib import Path
 from collections import deque
@@ -15,7 +15,7 @@ def log(s):
 
 for berth in BERTH_COORDS:
     g = v5_grid(berth)
-    files = sorted((ROOT / "diagnostics/berth_v5/cache").glob(f"*_{berth}.npy"))
+    files = sorted((ROOT / "scripts/berth_v5_data/cache").glob(f"*_{berth}.npy"))
     crops = [np.load(f) for f in files]
     ref = np.median(np.stack(crops[:15]), axis=0)
     hist = deque(maxlen=30)
@@ -36,5 +36,5 @@ for berth in BERTH_COORDS:
     log(f"{berth}: n={len(gm)} passes | band median(resid vs P20): median={np.median(gm):.1f} dB "
         f"[p10 {np.percentile(gm,10):.1f}, p90 {np.percentile(gm,90):.1f}] | band p80(resid): median={np.median(p80):.1f} dB "
         f"| bias P20 vs median-bg: {np.median(d_med):.1f} dB")
-(ROOT / "diagnostics/berth_v5/result").mkdir(parents=True, exist_ok=True)
-(ROOT / "diagnostics/berth_v5/result/noise_check.txt").write_text("\n".join(out) + "\n")
+(ROOT / "scripts/berth_v5_data/result").mkdir(parents=True, exist_ok=True)
+(ROOT / "scripts/berth_v5_data/result/noise_check.txt").write_text("\n".join(out) + "\n")

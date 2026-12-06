@@ -63,5 +63,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: hormuz-backfill-${{ github.run_id }}
-          path: diagnostics/hormuz/
+          path: scripts/hormuz/
           retention-days: 90

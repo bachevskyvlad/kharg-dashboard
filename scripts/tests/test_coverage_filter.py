@@ -7,7 +7,7 @@ import os
 import pytest
 import pandas as pd
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from coverage_filter import apply_coverage_filter
 

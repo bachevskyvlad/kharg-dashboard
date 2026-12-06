@@ -9,7 +9,7 @@ import pytest
 import pandas as pd
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from volume import compute_volumes, aggregate_daily, aggregate_weekly
 from config import BARREL_PER_M3, TANK_HEIGHT_MIN

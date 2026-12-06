@@ -1,6 +1,6 @@
 """ТЗ-12.1a: blind-validation pack, 30 dates.
 
-Pipeline = ТЗ-12.2 unchanged (imported from diagnostics/anchorage_test/tz12_2_test.py):
+Pipeline = ТЗ-12.2 unchanged (imported from scripts/anchorage/anchorage_test/tz12_2_test.py):
 frame 50.25–50.52 / 29.08–29.33, 4.17 m/px (6301x6672), 10 m S1 VV request (tiled),
 masks data/exclusion_zones.geojson (v2), prod threshold/blob/class logic.
 
@@ -11,7 +11,7 @@ One fetch per date -> two PNGs downscaled to 2048 px width:
   blind_NN.png  SAR + green land contours + blue point-mask circles with id, nothing else
   full_DATE.png as ТЗ-12.2 (ship boxes, header with date/orbit/threshold/counts)
 blind numbers: random.Random(21) permutation of 1..30 over chronologically sorted dates.
-Outputs (diagnostics/anchorage_blind/): blind.zip, full.zip, detections.csv, key.csv.
+Outputs (scripts/anchorage/anchorage_blind/): blind.zip, full.zip, detections.csv, key.csv.
 403 ACCESS_INSUFFICIENT_PROCESSING_UNITS -> stop, write nothing.
 """
 import os, sys, csv, random, zipfile, tempfile, shutil

@@ -11,7 +11,7 @@ import os, sys, json
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", ".."))
 
 from volume import compute_volumes, aggregate_daily
 

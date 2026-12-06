@@ -31,7 +31,7 @@ from collections import Counter, defaultdict
 ROOT   = Path(__file__).parent.parent
 TABLE  = "berth_occupancy"
 BERTHS = ["sea_island", "east_t_head", "southeast_pier"]
-DIR    = ROOT / "diagnostics" / "berth_v5"
+DIR    = ROOT / "scripts" / "berth_v5_data"
 COLS   = ["date", "orbit", "berth", "det", "length_m", "aspect"]
 
 

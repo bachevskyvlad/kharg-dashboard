@@ -41,7 +41,7 @@ SB_SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_KEY") or os.environ.get("SUPAB
 TG_BOT          = os.environ.get("TG_BOT", "")
 TG_CHAT         = os.environ.get("TG_CHAT", "")
 
-DIAG = os.path.join(os.path.dirname(__file__), "..", "diagnostics", "hormuz")
+DIAG = os.path.join(os.path.dirname(__file__), "hormuz")
 
 # ── SAR geometry (from hormuz_detect.py) ──────────────────────────────────────
 AOI   = (56.30, 26.84, 56.60, 27.03)

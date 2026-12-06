@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from gross_flows import compute_gross_flows, COLS  # noqa: E402
 from volume import compute_volumes, aggregate_daily  # noqa: E402
