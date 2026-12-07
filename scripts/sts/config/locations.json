@@ -1,0 +1,481 @@
+{
+ "_note": "STS zones in Iranian waters (gwatr stops at the Iran-Pakistan border ~61.61E). count = whole zone; pairs are labelled with the nearest place.",
+ "locations": {
+  "kharg": {
+   "name": "Харк",
+   "bbox": [
+    50.1,
+    28.95,
+    50.6,
+    29.45
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      50.1,
+      29.45
+     ],
+     [
+      50.6,
+      29.45
+     ],
+     [
+      50.6,
+      28.95
+     ],
+     [
+      50.1,
+      28.95
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Харк",
+     "lat": 29.24,
+     "lon": 50.31
+    }
+   ],
+   "exclusions": "kharg_exclusions.geojson",
+   "len_cal_from": "kharg"
+  },
+  "assaluyeh": {
+   "name": "Асалуйе",
+   "bbox": [
+    52.0,
+    27.3,
+    52.6,
+    27.9
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      52.0,
+      27.9
+     ],
+     [
+      52.6,
+      27.9
+     ],
+     [
+      52.6,
+      27.3
+     ],
+     [
+      52.0,
+      27.3
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Асалуйе",
+     "lat": 27.48,
+     "lon": 52.6
+    },
+    {
+     "name": "Камбаран",
+     "lat": 27.58,
+     "lon": 52.35
+    }
+   ]
+  },
+  "lavan": {
+   "name": "Лаван",
+   "bbox": [
+    53.05,
+    26.6,
+    53.65,
+    26.95
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      53.05,
+      26.95
+     ],
+     [
+      53.65,
+      26.95
+     ],
+     [
+      53.65,
+      26.6
+     ],
+     [
+      53.05,
+      26.6
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Лаван",
+     "lat": 26.8,
+     "lon": 53.35
+    }
+   ]
+  },
+  "sirri": {
+   "name": "Сирри",
+   "bbox": [
+    54.3,
+    25.75,
+    54.75,
+    26.05
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      54.3,
+      26.05
+     ],
+     [
+      54.75,
+      26.05
+     ],
+     [
+      54.75,
+      25.75
+     ],
+     [
+      54.3,
+      25.75
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Сирри",
+     "lat": 25.91,
+     "lon": 54.54
+    }
+   ]
+  },
+  "qeshm": {
+   "name": "Кешм · Хенгам",
+   "bbox": [
+    55.55,
+    26.5,
+    56.1,
+    27.05
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      55.55,
+      27.05
+     ],
+     [
+      56.1,
+      27.05
+     ],
+     [
+      56.1,
+      26.5
+     ],
+     [
+      55.55,
+      26.5
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Хенгам",
+     "lat": 26.65,
+     "lon": 55.88
+    },
+    {
+     "name": "Кешм",
+     "lat": 26.75,
+     "lon": 55.75
+    },
+    {
+     "name": "Бандар-Пол",
+     "lat": 26.95,
+     "lon": 55.6
+    }
+   ]
+  },
+  "bandar_abbas": {
+   "name": "Бандар-Аббас · Ларак · Ормуз",
+   "bbox": [
+    56.1,
+    26.55,
+    56.65,
+    27.2
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      56.1,
+      27.2
+     ],
+     [
+      56.65,
+      27.2
+     ],
+     [
+      56.65,
+      26.55
+     ],
+     [
+      56.1,
+      26.55
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Бандар-Аббас",
+     "lat": 27.12,
+     "lon": 56.25
+    },
+    {
+     "name": "Ларак",
+     "lat": 26.86,
+     "lon": 56.36
+    },
+    {
+     "name": "Ормуз",
+     "lat": 27.06,
+     "lon": 56.46
+    }
+   ],
+   "len_cal_from": "bandar_abbas"
+  },
+  "jask": {
+   "name": "Джаск",
+   "bbox": [
+    57.1,
+    25.35,
+    58.1,
+    25.9
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      57.1,
+      25.9
+     ],
+     [
+      58.1,
+      25.9
+     ],
+     [
+      58.1,
+      25.35
+     ],
+     [
+      57.1,
+      25.35
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Джаск",
+     "lat": 25.64,
+     "lon": 57.77
+    },
+    {
+     "name": "Гуре-Джаск",
+     "lat": 25.7,
+     "lon": 57.3
+    }
+   ],
+   "len_cal_from": "jask"
+  },
+  "chabahar": {
+   "name": "Чабахар",
+   "bbox": [
+    60.3,
+    24.9,
+    60.95,
+    25.45
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      60.3,
+      25.45
+     ],
+     [
+      60.95,
+      25.45
+     ],
+     [
+      60.95,
+      24.9
+     ],
+     [
+      60.3,
+      24.9
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Чабахар",
+     "lat": 25.3,
+     "lon": 60.62
+    }
+   ]
+  },
+  "gwatr": {
+   "name": "Гватр (иранская часть)",
+   "bbox": [
+    60.95,
+    24.8,
+    61.61,
+    25.3
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      60.95,
+      25.3
+     ],
+     [
+      61.61,
+      25.3
+     ],
+     [
+      61.61,
+      24.8
+     ],
+     [
+      60.95,
+      24.8
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "places": [
+    {
+     "name": "Гватр",
+     "lat": 25.15,
+     "lon": 61.5
+    }
+   ]
+  }
+ },
+ "detector": {
+  "res_deg": 0.0001,
+  "len_min": 150,
+  "len_max": 420,
+  "wid_max": 115,
+  "keep_len_min": 100,
+  "classes": [
+   [
+    "VLCC",
+    300
+   ],
+   [
+    "Suezmax/Aframax",
+    220
+   ],
+   [
+    "малое 150–220 м",
+    150
+   ]
+  ],
+  "same_ship_m": 1000,
+  "cloud_classes": [
+   3,
+   8,
+   9,
+   10
+  ],
+  "cloud_min_px": 2500,
+  "date_ok": {
+   "cov": 0.9,
+   "clear": 0.9
+  },
+  "date_partial": {
+   "clear": 0.5
+  },
+  "contrast_min": 45,
+  "core_frac": 0.4,
+  "dedupe_m": 250,
+  "ratio_min": 3.0,
+  "field_radius_m": 1000,
+  "field_max": 4,
+  "pair": {
+   "len": [
+    230,
+    400
+   ],
+   "wid": [
+    95,
+    185
+   ],
+   "ratio": [
+    2.0,
+    3.6
+   ],
+   "contrast_min": 60
+  },
+  "tanker_min": 220,
+  "cumulus_box_m": 1000,
+  "cumulus_frac": 0.01,
+  "event_radius_m": 700,
+  "event_gap_days": 7
+ },
+ "detector_s1": {
+  "thr_db": 10.0,
+  "thr_sigma": 5.0,
+  "core_db": 10.0,
+  "min_px": 6,
+  "dedupe_m": 250,
+  "len_min": 150,
+  "len_max": 420,
+  "static_radius_m": 50,
+  "static_frac": 0.8,
+  "len_cal": {
+   "kharg": [
+    0.805,
+    13.4
+   ],
+   "bandar_abbas": [
+    0.861,
+    -11.1
+   ],
+   "jask": [
+    0.894,
+    -7.4
+   ],
+   "default": [
+    0.859,
+    -8.4
+   ]
+  },
+  "status_cov": 0.8,
+  "note": "Thresholds as the old DB family (median + max(10 dB, 5 sigma)); len_cal = per location [a, b]: S2-length = a * S1-raw-length + b, fitted by count.py --calibrate on S1/S2 ships within +-1 day and 700 m; pair = non-static blob with raw length >= 280 m and raw width 120-220 m (two hulls side by side)",
+  "pair": {
+   "len_raw_min": 280,
+   "wid_raw": [
+    120,
+    220
+   ]
+  }
+ }
+}

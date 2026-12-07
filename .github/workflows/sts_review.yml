@@ -1,0 +1,57 @@
+name: STS review (STS OK/FIX lines)
+
+# The analyst's decisions from the review page built in Claude (skill oilradar-sts).
+# Claude sends them with: gh workflow run sts_review.yml -f lines="STS OK bandar_abbas 2026-11-28 s2 0703 ..."
+# STS OK -> status approved (pairs unchanged); STS FIX -> pair decisions written, status corrected. Backup CSV is committed first.
+# The site picks up the new numbers at the next pipeline run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: "STS OK/FIX lines, one per line"
+        required: true
+
+concurrency:
+  group: sts-review
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Backup the rows these lines touch
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          LINES:                ${{ inputs.lines }}
+        run: printf '%s\n' "$LINES" | python scripts/sts/apply_review.py --backup-only -
+
+      - name: Commit backup (before any write, CLAUDE.md §C)
+        run: |
+          git config user.name  "OilRadar Pipeline"
+          git config user.email "pipeline@oilradar.io"
+          git add scripts/backups/sts/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "backup: STS rows before review [run ${{ github.run_id }}]"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Apply lines
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          LINES:                ${{ inputs.lines }}
+        run: printf '%s\n' "$LINES" | python scripts/sts/apply_review.py -

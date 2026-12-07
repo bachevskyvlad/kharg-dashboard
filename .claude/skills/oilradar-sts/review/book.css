@@ -1,0 +1,38 @@
+body{margin:0;background:#0e0e0e;color:#eee;font-family:-apple-system,Helvetica,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid #333;display:flex;align-items:center;gap:20px;padding:10px 24px}
+.brand{font-weight:700;color:#ffd200;font-size:18px;white-space:nowrap}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:#1a1a1a;color:#ccc;border:1px solid #333;border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer;text-align:left}
+.tab small{display:block;color:#777;font-size:11px}.tab.cur{border-color:#ffd200;color:#fff}.tab.done{background:#163016;border-color:#3c3}
+.tab.done::after{content:" ✓";color:#6f6}
+section{display:none;padding:10px 0 120px}section.on{display:block}
+.intro{padding:30px 0 120px}.intro h1{margin:0 24px 12px;font-size:30px}
+h2{margin:18px 24px 8px;font-size:26px;color:#ffd200}
+p.lead{margin:6px 24px 12px;font-size:19px;line-height:1.5;max-width:1300px}
+p.t{margin:6px 24px 10px;color:#bbb;font-size:15px;max-width:1300px;line-height:1.45}
+.red{color:#ff6b6b}.mut{color:#888;font-size:12px}
+table.sum{margin:14px 24px;border-collapse:collapse;font-size:18px}table.sum td,table.sum th{border:1px solid #333;padding:8px 16px}table.sum th{color:#ffd200;text-align:left;font-weight:500}
+button.go{margin:16px 24px;font-size:20px;padding:14px 24px;background:#ffd200;color:#000;border:0;border-radius:6px;cursor:pointer}
+.ovw{position:relative;margin:0 24px 10px;max-width:calc(100% - 48px)}.ov{display:block;width:100%;border:1px solid #333;cursor:crosshair}
+.addm{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border:3px solid #00e6ff;border-radius:50%;pointer-events:none;color:#00e6ff;font-size:13px;line-height:18px;text-indent:26px;white-space:nowrap}
+.addl{margin:0 24px 10px;color:#00e6ff;font-size:15px}.addl span{margin-right:16px}.addl select{background:#222;color:#eee;border:1px solid #444;padding:3px}
+table.g{margin:10px 24px;border-collapse:collapse}
+table.g th{font-size:15px;color:#ffd200;padding:6px 12px;text-align:left;vertical-align:middle;min-width:150px;font-weight:400}table.g th b{font-size:28px}
+table.g td{padding:3px;vertical-align:top}table.g img{width:300px;height:300px;display:block}.dw{color:#7fd4ff;font-weight:600}
+table.g thead td{color:#999;font-size:14px;text-align:center;padding-bottom:6px}table.g thead td.nowh{color:#ffd200}
+td.now img{outline:3px solid #ffd200;outline-offset:-3px}.cap{font-size:12px;color:#999;text-align:center;padding:3px 0 8px}
+tr.sel{outline:2px solid #ffd200}tr.rej img{opacity:.25}tr.rej th{color:#777}
+.act button,.act select{display:block;width:180px;margin:6px 10px;padding:9px;font-size:15px;background:#222;color:#eee;border:1px solid #444;border-radius:5px;cursor:pointer}
+.act .ok.on{background:#1f4d1f;border-color:#3c3}.act .no.on{background:#5a1d1d;border-color:#e44}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#000;border-top:1px solid #333;padding:12px 24px;font-size:17px;display:flex;align-items:center;gap:14px}
+#bar span{flex:1}#bar button{font-size:17px;padding:11px 20px;border:0;border-radius:5px;cursor:pointer}#prev{background:#333;color:#eee}#next{background:#ffd200;color:#000}
+pre.line{margin:10px 24px;font-size:17px;background:#000;border:1px solid #3c3;color:#9f9;padding:14px 18px;white-space:pre-wrap;user-select:all;max-width:1300px}
+.verdict{margin:4px 24px 14px;display:flex;gap:10px;align-items:center;font-size:16px}.verdict span{color:#bbb}
+.verdict .q{padding:9px 14px;font-size:15px;background:#222;color:#eee;border:1px solid #444;border-radius:5px;cursor:pointer}
+.verdict .q.on[data-q=ok]{background:#1f4d1f;border-color:#3c3}.verdict .q.on[data-q=skip]{background:#4d401f;border-color:#fc3}
+section.skip .ovw,section.skip table.g{opacity:.3}
+p.empty{margin:10px 24px;font-size:18px;color:#ffd200;max-width:1300px;line-height:1.45}
+.addl button{background:#222;color:#eee;border:1px solid #666;border-radius:4px;padding:2px 9px;font-size:15px;cursor:pointer}.addl button:hover{border-color:#e44;color:#ff6b6b}
+.act .sts.on{background:#1f4d1f;border-color:#3c3}.act .uns.on{background:#4d401f;border-color:#fc3}
+tr.uns img{opacity:.6}.cloud{color:#fc3}
+.zero{margin:10px 24px;color:#bbb;font-size:15px;max-width:1300px;line-height:1.6}

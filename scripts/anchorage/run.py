@@ -8,7 +8,7 @@
   6. Telegram: numbers per port; the review page itself is built in Claude, not here (skill oilradar-tankers-at-anchor);
   7. export site/data/anchorage.json from rv_anchorage_daily (export_site.py).
 usage: python scripts/anchorage/run.py [--ports kharg,...] [--to YYYY-MM-DD] [--no-telegram] [--dry-run]"""
-import os, sys, json, argparse, subprocess, datetime as dt
+import os, sys, re, json, argparse, subprocess, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import apply_review, export_site
@@ -28,9 +28,11 @@ applied = []
 if tg:
     msgs, mark_read = C.tg_replies()
     lines = [l for m in msgs for l in apply_review.decision_lines(m)]
+    sts = [l.strip() for m in msgs for l in m.splitlines() if re.match(r'\s*STS\s+(OK|FIX)\s', l, re.I)]   # skill oilradar-sts
     berth = lambda l: l.split()[1].lower() in BERTHS          # berth lines (skill oilradar-berths) go to berths_review.yml
     ok = True
-    for part, wf in (([l for l in lines if not berth(l)], 'anchorage_review.yml'), ([l for l in lines if berth(l)], 'berths_review.yml')):
+    for part, wf in (([l for l in lines if not berth(l)], 'anchorage_review.yml'), ([l for l in lines if berth(l)], 'berths_review.yml'),
+                     (sts, 'sts_review.yml')):
         if not part: continue
         ok_, info = C.dispatch_review(part, wf); ok &= ok_; applied.append(info)
     if ok: mark_read()

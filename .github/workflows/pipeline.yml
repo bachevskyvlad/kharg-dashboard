@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: "Steps to run: comma-separated or 'all'. Options: tanks,anchorage,berths,hormuz_queue,gulf_exit,export_static,freshness"
+        description: "Steps to run: comma-separated or 'all'. Options: tanks,anchorage,berths,sts,hormuz_queue,gulf_exit,export_static,freshness"
         required: false
         default: "all"
       hormuz_backfill_since:
@@ -139,6 +139,27 @@ jobs:
           BERTHS_WORK:          ${{ runner.temp }}/berths
         run: python scripts/berths/run.py
 
+      # ── step 3b: sts — ship-to-ship pairs, 9 Iranian zones ───────────────────
+      # Kharg, Assaluyeh, Lavan, Sirri, Qeshm/Hengam, Bandar Abbas/Larak/Hormuz, Jask, Chabahar, Gwatr. Sentinel-1 + Sentinel-2.
+      # Counts new scenes, writes rv_sts_obs / rv_sts_pairs (status auto = candidates, not facts), Telegram when there are pairs.
+      # The analyst's 'STS OK/FIX' lines reach sts_review.yml through the anchorage step (it reads the bot for all skills).
+      # The review page is built in Claude (skill .claude/skills/oilradar-sts), never here. Skips itself until the history is loaded.
+      # ─────────────────────────────────────────────────────────────────────────
+      - name: STS — ship-to-ship pairs (9 zones)
+        id: sts
+        continue-on-error: true
+        timeout-minutes: 60
+        if: >
+          (inputs.steps || 'all') == 'all' ||
+          contains(inputs.steps || 'all', 'sts')
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          TG_BOT:               ${{ secrets.TG_BOT }}
+          TG_CHAT:              ${{ secrets.TG_CHAT }}
+          STS_WORK:             ${{ runner.temp }}/sts
+        run: python scripts/sts/run.py
+
       # ── step 4: hormuz_queue ──────────────────────────────────────────────────
       - name: Hormuz queue — 35-day window
         id: hormuz_queue
@@ -238,7 +259,7 @@ jobs:
         run: |
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          git add site/data/ site/public/ scripts/backups/anchorage/ scripts/backups/berths/ 2>/dev/null || git add site/data/ site/public/
+          git add site/data/ site/public/ scripts/backups/anchorage/ scripts/backups/berths/ scripts/backups/sts/ 2>/dev/null || git add site/data/ site/public/
           if git diff --cached --quiet; then
             echo "data_changed=false" >> "$GITHUB_OUTPUT"
             echo "No data changes to commit."
