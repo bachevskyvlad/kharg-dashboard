@@ -1116,64 +1116,76 @@ body { display: block !important; }
     </div>
     <div class="section" id="sec-berth">
         <div class="sec-title">Tankers loaded at Iran’s oil terminals</div>
-        <p class="sec-desc">How many tankers loaded at Kharg, Lavan, Assaluyeh and Jask, how much oil they took and what it is worth at today’s Brent price. Counted on satellite images: a tanker seen at a berth on several images in a row is one loading.</p>
+        <p class="sec-desc">How many tankers loaded at Kharg, Lavan, Assaluyeh and Jask each week, counted from satellite images, with the oil they took and its value at today’s Brent price.</p>
 
-        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1rem" id="bl-site-btns">
-            <button class="aq-rbtn aq-rbtn-active" data-s="kharg">Kharg</button>
-            <button class="aq-rbtn" data-s="lavan">Lavan</button>
-            <button class="aq-rbtn" data-s="assaluyeh">Assaluyeh</button>
-            <button class="aq-rbtn" data-s="jask">Jask</button>
-            <button class="aq-rbtn" data-s="all">All four</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;gap:4px;flex-wrap:wrap" id="bl-site-btns">
+                <button class="aq-rbtn aq-rbtn-active" data-s="kharg">Kharg</button>
+                <button class="aq-rbtn" data-s="lavan">Lavan</button>
+                <button class="aq-rbtn" data-s="assaluyeh">Assaluyeh</button>
+                <button class="aq-rbtn" data-s="jask">Jask</button>
+                <button class="aq-rbtn" data-s="all">All four</button>
+            </div>
         </div>
 
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
-            <p id="bl-take" style="font-family:'Source Serif 4',serif;font-size:18px;line-height:1.45;color:var(--text);max-width:70ch;margin:0 0 1.1rem"></p>
             <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem" id="bl-tiles-head"></div>
-            <div style="display:flex;gap:2.5rem;flex-wrap:wrap;">
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;">
                 <div>
-                    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.25rem">Tankers loaded</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Tankers loaded</div>
                     <div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:Archivo,sans-serif" id="bl-n">—</div>
                     <div style="font-size:0.7rem;color:var(--muted)" id="bl-n-sub"></div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.25rem">Million barrels</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">VLCC</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="bl-vlcc">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="bl-vlcc-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Million barrels</div>
                     <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="bl-mb">—</div>
                     <div style="font-size:0.7rem;color:var(--muted)" id="bl-mb-sub"></div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.25rem">Value at today’s Brent</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Value at today’s Brent</div>
                     <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="bl-usd">—</div>
                     <div style="font-size:0.7rem;color:var(--muted)" id="bl-usd-sub"></div>
-                </div>
-                <div>
-                    <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.25rem">Last 4 weeks, tankers</div>
-                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="bl-4w">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)" id="bl-4w-sub"></div>
                 </div>
             </div>
         </div>
 
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
                 <div><div class="chart-ttl" id="bl-chart-ttl"></div><p class="chart-desc" id="bl-chart-desc"></p></div>
-                <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
-                    <div style="display:flex;gap:4px" id="bl-unit">
-                        <button class="aq-rbtn aq-rbtn-active" data-u="n">Tankers</button>
-                        <button class="aq-rbtn" data-u="mb">Barrels</button>
-                        <button class="aq-rbtn" data-u="usd">$ value</button>
-                    </div>
-                    <div style="display:flex;gap:4px" id="bl-range">
-                        <button class="aq-rbtn" data-r="6m">6M</button>
-                        <button class="aq-rbtn aq-rbtn-active" data-r="1y">1Y</button>
-                        <button class="aq-rbtn" data-r="3y">3Y</button>
-                        <button class="aq-rbtn" data-r="all">ALL</button>
-                    </div>
+                <div style="display:flex;gap:4px" id="bl-range">
+                    <button class="aq-rbtn" data-r="3m">3M</button>
+                    <button class="aq-rbtn" data-r="6m">6M</button>
+                    <button class="aq-rbtn aq-rbtn-active" data-r="1y">1Y</button>
+                    <button class="aq-rbtn" data-r="3y">3Y</button>
+                    <button class="aq-rbtn" data-r="all">ALL</button>
                 </div>
             </div>
             <div style="position:relative;height:300px"><canvas id="bl-chart"></canvas></div>
+            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="bl-note"></div>
         </div>
 
-        <div style="font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border);padding-top:0.75rem;line-height:1.6" id="bl-note"></div>
+        <div style="position:relative;" id="bl-table-wrap">
+            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
+                <div style="margin-bottom:1rem"><div class="chart-ttl">Loading by loading</div><p class="chart-desc">Each tanker seen loading, newest first: first and last image at the berth, size class, number of images, typical cargo and its value at today’s Brent.</p></div>
+                <div style="overflow-x:auto;">
+                    <table id="bl-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
+                        <thead></thead>
+                        <tbody id="bl-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="bl-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
+                <div style="font-size:1.1rem">🔒</div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text)">Loading-by-loading list — paid plan only</div>
+                <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">Every loading by terminal and size class is available on the full plan.</div>
+                <a href="https://calendly.com/bachevsky/intro" target="_blank" style="background:var(--accent);color:#fff;padding:0.5rem 1.25rem;font-size:0.75rem;text-decoration:none;margin-top:0.25rem">Request full access →</a>
+            </div>
+        </div>
     </div>
 
 
@@ -2916,113 +2928,102 @@ async function initAnchorage() {
 
 </script>
 <script>
-// ── Berths: tankers loaded at Iran's oil terminals ─────────────────────────
+// ── Berths: tankers loaded at Iran's oil terminals (same layout as the Tanker queue) ──
 // Data: /data/berths.json (scripts/berths/export_site.py). loadings = [[first day, last day, site, class, images], ...]:
-// one row per loading (the same tanker at one berth on consecutive images counts once). cargo_mb = typical cargo by class.
+// one row per loading (the same tanker at one berth on consecutive images counts once); cargo_mb = typical cargo by class.
 // Value = barrels × the latest Brent price (/data/prices.json).
 const BL_T = {
-  sites: { kharg:'Kharg', lavan:'Lavan', assaluyeh:'Assaluyeh', jask:'Jask', all:'Iran’s four terminals' },
+  sites: { kharg:'Kharg', lavan:'Lavan', assaluyeh:'Assaluyeh', jask:'Jask', all:'All four' },
   cls: { VLCC:'VLCC', SUEZ:'Suezmax', AFRA:'Aframax', PMAX:'Panamax', SMALL:'150–210 m', UNK:'Class not known' },
-  mn: ' m', bn: ' bn', failed: 'Loading data could not be loaded.',
-  weekHead: (a, b) => 'Last week, ' + a + ' – ' + b,
-  yearAgoWeek: v => 'a year ago: ' + v + ' a week',
-  atBrent: (p, d) => 'Brent $' + p + (d ? ', ' + d : ''),
-  fourWeeks: (mb, usd, yn) => mb + ' mn bbl, ' + usd + ' · a year ago: ' + yn,
-  take: (name, n, ya, c4, y4, usd4, usdY) => name + ': ' + (n === 0 ? 'no tanker' : n + (n === 1 ? ' tanker' : ' tankers')) + ' loaded last week, against ' + ya.toFixed(1) + ' a week a year ago. In the last four weeks ' + c4.n + ' tankers took about ' + c4.mb.toFixed(1) + ' million barrels, worth ' + usd4 + ' at today’s Brent; in the same weeks a year ago, ' + y4.n + ' tankers and ' + y4.mb.toFixed(1) + ' million barrels (' + usdY + ').',
-  chartTtl: (name, u, monthly) => ({ n: 'Tankers loaded', mb: 'Oil loaded, million barrels', usd: 'Value of oil loaded at today’s Brent' })[u] + ', ' + name + (monthly ? ', by month' : ', by week'),
-  chartDesc: (u, p) => u === 'n' ? 'Each tanker counts once, in the week (or month) it was first seen at the berth. Shade shows the size class.'
-    : 'Cargo by size class: VLCC 2 million barrels, Suezmax 1, Aframax 0.7, Panamax 0.5, 150–210 m 0.3.' + (u === 'usd' ? ' Brent $' + p + ' a barrel.' : ''),
-  monthLbl: (k, full) => blDay(k).toLocaleDateString('en-GB', { month: full ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }),
-  weekOf: d => 'Week of ' + d,
-  tipFoot: (n, mb, usd) => 'Total: ' + n + (n === 1 ? ' tanker' : ' tankers') + ' · ' + mb + ' mn bbl · ' + usd,
-  note: (first, upd) => 'Sentinel-1 radar and Sentinel-2 optical images (Copernicus) of the six loading points: Kharg Sea Island, the Kharg T-head and south-east pier, the Lavan jetty, and the Assaluyeh and Jask buoys. A tanker 150 m or longer at a berth or buoy is loading; the same tanker at the same berth on images up to four days apart is one loading. Cargo is the typical load for the size class. Satellites pass every two to five days, so a tanker that came and left between two images is missed: the figures are a floor. Value uses the latest Brent price; Iranian crude sells at a discount. Counts are automatic until checked by the analyst.' + (first ? ' Series from ' + first + '.' : '') + (upd ? ' Updated ' + upd + '.' : ''),
+  mn: ' m', bn: ' bn', mbUnit: 'mn bbl', failed: 'Loading data could not be loaded.',
+  lastWeek: 'Last week', vlccSub: '300 m and longer, 2 mn bbl each', mbSub: 'typical cargo by size class',
+  chartTtl: s => 'Tankers loaded' + (s === 'all' ? ' at the four terminals' : ' at ' + BL_T.sites[s]) + ', by week',
+  chartDesc: 'Each tanker counts once, in the week it was first seen at the berth, by size class.',
+  weekOf: d => 'Week of ' + d, total: 'Total',
+  th: { first:'First image', last:'Last image', site:'Terminal', cls:'Class', imgs:'Images', mb:'Mn bbl', usd:'Value' },
+  note: (first, upd) => 'Tankers 150 m and longer at the six loading points (Kharg Sea Island, Kharg T-head and south-east pier, Lavan jetty, Assaluyeh and Jask buoys), counted on Sentinel-1 radar and Sentinel-2 optical images. The same tanker at the same berth on images up to four days apart is one loading. Cargo by size class: VLCC 2 million barrels, Suezmax 1, Aframax 0.7, Panamax 0.5, 150–210 m 0.3. Satellites pass every two to five days, so a tanker that came and left between two images is missed. Value at the latest Brent price; Iranian crude sells at a discount. Counts are automatic until checked by the analyst.' + (first ? ' Series from ' + first + '.' : '') + (upd ? ' Updated ' + upd + '.' : ''),
 };
 const BL_CLS = ['VLCC','SUEZ','AFRA','PMAX','SMALL','UNK'];
 const BL_COLORS = { VLCC:'#000000', SUEZ:'#3d3d3d', AFRA:'#707070', PMAX:'#a3a3a3', SMALL:'#cfcfcf', UNK:'#e6e6e6' };
 const BL_MB0 = { VLCC:2.0, SUEZ:1.0, AFRA:0.7, PMAX:0.5, SMALL:0.3, UNK:0.7 };
-let _blInited = false, _blD = null, _blP = null, _blSite = 'kharg', _blRange = '1y', _blUnit = 'n', _blChart = null;
+let _blInited = false, _blD = null, _blP = null, _blSite = 'kharg', _blRange = '1y', _blChart = null;
 
-const blDay = s => new Date(s + 'T00:00:00Z');
-const blIso = d => d.toISOString().slice(0, 10);
-const blAdd = (s, n) => { const d = blDay(s); d.setUTCDate(d.getUTCDate() + n); return blIso(d); };
-const blMon = s => { const d = blDay(s); d.setUTCDate(1); return blIso(d); };
+const blAdd = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 function blSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
 function blUsd(m) { return m >= 1000 ? '$' + (m / 1000).toFixed(1) + BL_T.bn : '$' + Math.round(m) + BL_T.mn; }
-function blMb() { return Object.assign({}, BL_MB0, _blD.cargo_mb || {}); }
-function blLoads(site) { return _blD.loadings.filter(l => site === 'all' || l[2] === site); }
+function blMb(c) { return (_blD.cargo_mb || {})[c] || BL_MB0[c] || BL_MB0.UNK; }
+function blCls(c) { return BL_CLS.includes(c) ? c : 'UNK'; }
+function blLoads() { return _blD.loadings.filter(l => _blSite === 'all' || l[2] === _blSite); }
 // Last complete ISO week (Monday–Sunday) before the file was written.
-function blLastWeek() { const u = String(_blD.updated || '').slice(0, 10) || blIso(new Date()); const m = aqWeekStart(u); return blAdd(m, -7); }
-function blSum(loads, a, b) {   // loadings that started in [a, b]
-  const MB = blMb(); let n = 0, mb = 0;
-  loads.forEach(l => { if (l[0] >= a && l[0] <= b) { n++; mb += MB[l[3]] || MB.UNK; } });
-  return { n, mb };
-}
+function blLastWeek() { const u = String(_blD.updated || '').slice(0, 10) || new Date().toISOString().slice(0, 10); return blAdd(aqWeekStart(u), -7); }
 
 function blRenderTiles() {
-  const L = blLoads(_blSite), w = blLastWeek(), we = blAdd(w, 6), P = _blP.brent_usd;
-  const cur = blSum(L, w, we), c4 = blSum(L, blAdd(w, -21), we);
-  const y4 = blSum(L, blAdd(w, -21 - 364), blAdd(we, -364));      // the same four weeks a year earlier
-  const yAvgN = y4.n / 4, yAvgMb = y4.mb / 4;
-  const name = BL_T.sites[_blSite];
-  blSet('bl-tiles-head', BL_T.weekHead(aqFmtDate(w, false), aqFmtDate(we)));
-  blSet('bl-n', String(cur.n));             blSet('bl-n-sub', BL_T.yearAgoWeek(yAvgN.toFixed(1)));
-  blSet('bl-mb', cur.mb.toFixed(1));        blSet('bl-mb-sub', BL_T.yearAgoWeek(yAvgMb.toFixed(1)));
-  blSet('bl-usd', blUsd(cur.mb * P));       blSet('bl-usd-sub', BL_T.atBrent(P.toFixed(2), aqFmtDate(_blP.date)));
-  blSet('bl-4w', String(c4.n));             blSet('bl-4w-sub', BL_T.fourWeeks(c4.mb.toFixed(1), blUsd(c4.mb * P), y4.n));
-  blSet('bl-take', BL_T.take(name, cur.n, yAvgN, c4, y4, blUsd(c4.mb * P), blUsd(y4.mb * P)));
+  const w = blLastWeek(), we = blAdd(w, 6), P = _blP.brent_usd;
+  const L = blLoads().filter(l => l[0] >= w && l[0] <= we);
+  const mb = L.reduce((s, l) => s + blMb(blCls(l[3])), 0);
+  blSet('bl-tiles-head', BL_T.lastWeek + ' · ' + BL_T.sites[_blSite]);
+  blSet('bl-n', String(L.length));   blSet('bl-n-sub', aqFmtDate(w, false) + ' – ' + aqFmtDate(we));
+  blSet('bl-vlcc', String(L.filter(l => l[3] === 'VLCC').length)); blSet('bl-vlcc-sub', BL_T.vlccSub);
+  blSet('bl-mb', mb.toFixed(1));     blSet('bl-mb-sub', BL_T.mbSub);
+  blSet('bl-usd', blUsd(mb * P));    blSet('bl-usd-sub', 'Brent $' + P.toFixed(2) + (_blP.date ? ' · ' + aqFmtDate(_blP.date) : ''));
 }
 
-function blBuckets() {
-  const monthly = _blRange === '3y' || _blRange === 'all', w = blLastWeek(), we = blAdd(w, 6);
-  const endB = monthly ? blAdd(blMon(blAdd(we, 1)), -1) : we;   // last complete month / week
-  const first = _blD.loadings.length ? _blD.loadings[0][0] : endB;
-  const start = { '6m': blAdd(w, -7 * 25), '1y': blAdd(w, -7 * 51), '3y': blMon(blAdd(endB, -365 * 3 + 1)), 'all': blMon(first) }[_blRange];
-  const keys = [];
-  if (monthly) { for (let d = blDay(start); blIso(d) <= endB; d.setUTCMonth(d.getUTCMonth() + 1)) keys.push(blIso(d)); }
-  else { for (let k = start; k <= w; k = blAdd(k, 7)) keys.push(k); }
-  const idx = new Map(keys.map((k, i) => [k, i])), MB = blMb();
-  const rows = keys.map(k => { const r = { k, n: 0, mb: 0 }; BL_CLS.forEach(c => { r[c] = 0; }); return r; });
-  blLoads(_blSite).forEach(l => {
-    if (l[0] < start || l[0] > endB) return;
-    const i = idx.get(monthly ? blMon(l[0]) : aqWeekStart(l[0])); if (i === undefined) return;
-    const c = BL_CLS.includes(l[3]) ? l[3] : 'UNK'; rows[i][c]++; rows[i].n++; rows[i].mb += MB[c];
-  });
-  return { rows, monthly };
+function blWeeks() {
+  const end = blLastWeek(), first = _blD.loadings.length ? aqWeekStart(_blD.loadings[0][0]) : end;
+  const days = { '3m': 91, '6m': 182, '1y': 364, '3y': 1092 }[_blRange];
+  let start = days ? aqWeekStart(blAdd(end, -days + 7)) : first;
+  if (start < first) start = first;
+  const rows = [], idx = new Map();
+  for (let k = start; k <= end; k = blAdd(k, 7)) { const r = { week: k, n: 0, mb: 0 }; BL_CLS.forEach(c => { r[c] = 0; }); idx.set(k, rows.length); rows.push(r); }
+  blLoads().forEach(l => { const i = idx.get(aqWeekStart(l[0])); if (i === undefined) return; const c = blCls(l[3]); rows[i][c]++; rows[i].n++; rows[i].mb += blMb(c); });
+  return rows;
 }
 
 function blDraw() {
   if (!_blD || typeof Chart === 'undefined') return;
   const canvas = document.getElementById('bl-chart'); if (!canvas) return;
-  const { rows, monthly } = blBuckets(), MB = blMb(), P = _blP.brent_usd;
-  const f = { n: 1, mb: null, usd: null }[_blUnit];
-  const val = (r, c) => _blUnit === 'n' ? r[c] : _blUnit === 'mb' ? r[c] * MB[c] : r[c] * MB[c] * P;
-  blSet('bl-chart-ttl', BL_T.chartTtl(BL_T.sites[_blSite], _blUnit, monthly));
-  blSet('bl-chart-desc', BL_T.chartDesc(_blUnit, P.toFixed(2)));
+  const weeks = blWeeks(), P = _blP.brent_usd, cls = BL_CLS.filter(c => c !== 'UNK' || weeks.some(w => w.UNK));
+  blSet('bl-chart-ttl', BL_T.chartTtl(_blSite));
+  blSet('bl-chart-desc', BL_T.chartDesc);
   if (_blChart) { _blChart.destroy(); _blChart = null; }
   _blChart = new Chart(canvas.getContext('2d'), {
     type: 'bar',
-    data: { labels: rows.map(r => r.k),
-      datasets: BL_CLS.filter(c => c !== 'UNK' || rows.some(r => r.UNK)).map(c => ({ label: BL_T.cls[c], data: rows.map(r => val(r, c)), backgroundColor: BL_COLORS[c], stack: 'l', barPercentage: 0.9, categoryPercentage: 0.9 })) },
+    data: { labels: weeks.map(w => w.week),
+      datasets: cls.map(c => ({ label: BL_T.cls[c], data: weeks.map(w => w[c]), backgroundColor: BL_COLORS[c], stack: 'l', barPercentage: 0.92, categoryPercentage: 0.92 })) },
     options: {
       responsive: true, maintainAspectRatio: false, animation: false,
       interaction: { mode: 'index', intersect: false },
       scales: {
-        x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { const k = this.getLabelForValue(v); return monthly ? BL_T.monthLbl(k) : aqFmtDate(k, rows.length > 30); } } },
-        y: { stacked: true, beginAtZero: true, ticks: { precision: f || undefined, callback: v => _blUnit === 'usd' ? blUsd(v) : v } },
+        x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return aqFmtDate(this.getLabelForValue(v), weeks.length > 30); } } },
+        y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
       },
       plugins: {
         legend: { position: 'top', align: 'start' },
         tooltip: { filter: c => c.raw > 0, callbacks: {
-          title: items => items.length ? (monthly ? BL_T.monthLbl(rows[items[0].dataIndex].k, true) : BL_T.weekOf(aqFmtDate(rows[items[0].dataIndex].k, true))) : '',
-          label: c => ' ' + c.dataset.label + ': ' + rows[c.dataIndex][BL_CLS.filter(x => x !== 'UNK' || rows.some(r => r.UNK))[c.datasetIndex]],
-          footer: items => { if (!items.length) return ''; const r = rows[items[0].dataIndex]; return BL_T.tipFoot(r.n, r.mb.toFixed(1), blUsd(r.mb * P)); },
+          title: items => items.length ? BL_T.weekOf(aqFmtDate(weeks[items[0].dataIndex].week)) : '',
+          label: c => ' ' + c.dataset.label + ': ' + c.raw,
+          footer: items => { if (!items.length) return ''; const w = weeks[items[0].dataIndex]; return [BL_T.total + ': ' + w.n, w.mb.toFixed(1) + ' ' + BL_T.mbUnit + ' · ' + blUsd(w.mb * P)]; },
         } },
       },
     },
   });
 }
 
-function blRenderAll() { blRenderTiles(); blDraw(); }
+function blRenderTable() {
+  const table = document.getElementById('bl-table'); if (!table) return;
+  const all = _blSite === 'all', P = _blP.brent_usd, T = BL_T.th;
+  const rows = blLoads().slice().reverse().slice(0, all ? 120 : 60);
+  const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;text-align:right';
+  table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
+    <th style="text-align:left;${th}">${T.first}</th><th style="text-align:left;${th}">${T.last}</th>` + (all ? `<th style="text-align:left;${th}">${T.site}</th>` : '') +
+    `<th style="text-align:left;${th}">${T.cls}</th><th style="${th}">${T.imgs}</th><th style="${th}">${T.mb}</th><th style="${th}">${T.usd}</th></tr>`;
+  document.getElementById('bl-table-body').innerHTML = rows.map(l => { const c = blCls(l[3]), mb = blMb(c); return `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
+      <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${l[0]}</td><td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${l[1]}</td>` +
+    (all ? `<td style="padding:0.35rem 0.6rem;white-space:nowrap">${BL_T.sites[l[2]] || l[2]}</td>` : '') +
+    `<td style="padding:0.35rem 0.6rem;font-weight:600">${BL_T.cls[c]}</td><td style="${td}">${l[4]}</td><td style="${td}">${mb.toFixed(1)}</td><td style="${td}">${blUsd(mb * P)}</td></tr>`; }).join('');
+}
+
+function blRenderAll() { blRenderTiles(); blDraw(); blRenderTable(); }
 
 async function initBerths() {
   if (_blInited) return;
@@ -3032,16 +3033,16 @@ async function initBerths() {
                                       fetch('/data/prices.json?v=' + Date.now()).then(r => r.json()).catch(() => null)]);
     b.loadings = (b.loadings || []).filter(l => l && l[0]).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
     _blD = b; _blP = p && p.brent_usd ? p : { brent_usd: 0, date: '' };
-  } catch (e) { _blInited = false; blSet('bl-take', BL_T.failed); return; }
+  } catch (e) { _blInited = false; blSet('bl-tiles-head', BL_T.failed); return; }
   const bind = (id, attr, fn) => { const box = document.getElementById(id); if (!box) return;
     box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
       box.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); fn(b.dataset[attr]); }); };
   bind('bl-site-btns', 's', v => { _blSite = v; blRenderAll(); });
-  bind('bl-unit', 'u', v => { _blUnit = v; blDraw(); });
   bind('bl-range', 'r', v => { _blRange = v; blDraw(); });
-  const first = [_blD.first_date, _blD.loadings.length ? _blD.loadings[0][0] : null].filter(Boolean).sort()[0];
-  blSet('bl-note', BL_T.note(first ? aqFmtDate(first, true) : '', _blD.updated ? aqFmtDate(String(_blD.updated).slice(0, 10), true) : ''));
+  const first = _blD.loadings.length ? _blD.loadings[0][0] : _blD.first_date;
+  blSet('bl-note', BL_T.note(first ? aqFmtDate(first) : '', _blD.updated ? aqFmtDate(String(_blD.updated).slice(0, 10)) : ''));
   blRenderAll();
+  if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('bl-paywall'); if (pw) pw.style.display = 'flex'; }
 }
 </script>
 <script>
