@@ -176,6 +176,9 @@ jobs:
       - name: Fetch crude prices
         run: pip install yfinance --quiet && python scripts/fetch_prices.py
         continue-on-error: true
+      - name: Remember last Kharg date
+        id: kharg_prev
+        run: echo "date=$(python3 -c "import json;print(json.load(open('site/data/data_daily.json'))['dates'][-1])")" >> "$GITHUB_OUTPUT"
       - name: Export Kharg data from Supabase
         run: python scripts/export_from_supabase.py
         env:
@@ -196,6 +199,10 @@ jobs:
           git commit -m "auto update kharg $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main
           git push
+      - name: Telegram — new Kharg reading
+        if: success()
+        continue-on-error: true
+        run: python3 scripts/tg_kharg.py --prev "${{ steps.kharg_prev.outputs.date }}" --send
       - name: Telegram — Commit FAILED
         if: failure()
         run: |
