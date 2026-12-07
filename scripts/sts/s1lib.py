@@ -151,8 +151,13 @@ def detect_s1(L, q, excl, regs):
             Ln = 4 * math.sqrt(max(wv[1], 0)) + mx; Wd = 4 * math.sqrt(max(wv[0], 0)) + mx
             pr = ev[:, 1] @ (P - P.mean(1, keepdims=True)); Lp = float(pr.max() - pr.min()) + mx
         else: Ln = Wd = Lp = mx
+        dv = d[ys, xs]; hi = dv >= np.nanmax(dv) - c.get('core_db', 10.0)   # sidelobe cross of a bright hull is >10 dB below its peak
+        if hi.sum() >= 3:
+            Ph = np.vstack([xs[hi] * mx, ys[hi] * my]); wh, _ = np.linalg.eigh(np.cov(Ph))
+            Lc = 4 * math.sqrt(max(wh[1], 0)) + mx; Wc = 4 * math.sqrt(max(wh[0], 0)) + mx
+        else: Lc = Wc = mx
         cy, cx = int(ys.mean()), int(xs.mean()); lat, lon = px2ll(L, cx, cy)
-        out.append(dict(lat=round(lat, 5), lon=round(lon, 5), len_raw=round(Ln), len_ptp=round(Lp), wid_raw=round(Wd), px=int((lab[sl] == i).sum()),
+        out.append(dict(lat=round(lat, 5), lon=round(lon, 5), len_raw=round(Ln), len_ptp=round(Lp), wid_raw=round(Wd), len_core=round(Lc), wid_core=round(Wc), px=int((lab[sl] == i).sum()),
                         peak_db=round(pk, 1), cx=cx, cy=cy, regions=[k for k, m in regs.items() if m[cy, cx]]))
     out.sort(key=lambda s: -s['px']); keep = []
     for s in out:                                                       # sidelobes / split hulls

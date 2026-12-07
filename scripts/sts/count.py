@@ -146,7 +146,8 @@ def finalize_s1(loc, out, start=None):
         for b in r['blobs']:
             s = dict(b); s['static'] = any(s2lib.dist_m(s, p) <= c['static_radius_m'] for p in static)
             s['len'] = int(round(s1lib.calibrate(L, b['len_raw']))); s['wid'] = b['wid_raw']
-            pc = c['pair']; s['pair'] = (not s['static']) and b['len_raw'] >= pc['len_raw_min'] and pc['wid_raw'][0] <= b['wid_raw'] <= pc['wid_raw'][1]
+            pc = c['pair']; s['pair'] = (not s['static']) and b['len_raw'] >= pc['len_raw_min'] and pc['wid_raw'][0] <= b['wid_raw'] <= pc['wid_raw'][1] \
+                and b.get('len_core', 10 ** 4) >= pc.get('len_core_min', 0)
             s['cloud_near'] = False
             s['counted'] = bool(c['len_min'] <= s['len'] <= c['len_max']) and not s['static'] and not s['pair']
             s['cls'] = 'неподвижная цель' if s['static'] else ('STS-пара?' if s['pair'] else s2lib.cls(L, s['len']))
@@ -264,7 +265,8 @@ def states(loc, out, start=None, first=None):
             if r['sensor'] == 's2' and 'contrast' in s:                             # pair test from the stored shape (re-tunable)
                 P_ = d['pair']; Ln, Wd = s['len'], s['wid']
                 s['pair'] = bool(P_['len'][0] <= Ln <= P_['len'][1] and P_['wid'][0] <= Wd <= P_['wid'][1]
-                                 and P_['ratio'][0] <= Ln / max(Wd, 1) <= P_['ratio'][1] and s['contrast'] >= P_['contrast_min'])
+                                 and P_['ratio'][0] <= Ln / max(Wd, 1) <= P_['ratio'][1] and s['contrast'] >= P_['contrast_min']
+                                 and s2lib.pair_texture_ok(d, s))
             if s.get('pair'):
                 s['static_pair'] = any(s2lib.dist_m(s, p) <= 150 for p in st2)       # jetty / platform (S1 has its own static mask)
                 if part: s['cloud_near'] = True                                     # cloud-broken image: cumulus mimics pairs

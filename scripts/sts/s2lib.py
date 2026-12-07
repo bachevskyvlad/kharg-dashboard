@@ -162,6 +162,14 @@ def cls(L, length):
     return 'меньше 150 м'
 
 
+def pair_texture_ok(d, ft):
+    """Pair-shaped blob that looks like hulls: sharp edges (cumulus puffs are soft) on uniform water (sand banks, reefs,
+    sediment plumes and breakwaters sit in patchy surroundings). Thresholds in detector.pair_texture."""
+    t = d.get('pair_texture') or {}
+    if not t or 'sharp' not in ft: return True
+    return ft['sharp'] >= t['sharp_min'] and ft['ringdev'] <= t['ringdev_max'] and ft['white'] >= t.get('white_min', 0)
+
+
 def detect(L, S):
     """Bright compact blobs over the local water background inside the counting regions.
     Returns ships (len >= keep_len_min) with lat/lon/len/wid/px/contrast/regions; 'counted' = len_min <= len <= len_max."""
@@ -188,6 +196,7 @@ def detect(L, S):
         if pk < d['contrast_min']: continue                                # faint: slick edges, glint, haze
         bright.append((cx * mx, cy * my))
         if len(ys) < 8 or not anyreg[cy, cx]: continue
+        ys0, xs0 = ys, xs
         core = dv > max(22.0, d['core_frac'] * pk)                          # shed the glint halo around bright hulls
         if core.sum() >= 8:
             ys, xs = ys[core], xs[core]
@@ -199,12 +208,23 @@ def detect(L, S):
         single = (not pair) and d['keep_len_min'] <= Ln <= d['len_max'] and Wd <= d['wid_max'] and Ln / Wd >= d['ratio_min']
         loose = 200 <= Ln <= 450 and 70 <= Wd <= 230 and 1.5 <= Ln / Wd <= 4.5   # kept in the JSON so pair thresholds can be
         if not (single or pair or loose): continue                                 # re-tuned later without the deleted images
+        ft = {}
+        if pair or loose:                     # texture: a pair has sharp edges on uniform water; cumulus is soft, sand/reef is patchy
+            y0, y1, x0, x1 = max(0, ys0.min() - 30), min(h, ys0.max() + 31), max(0, xs0.min() - 30), min(w, xs0.max() + 31)
+            gw = g[y0:y1, x0:x1]; dw = diff[y0:y1, x0:x1]; mk = np.zeros(gw.shape, bool); mk[ys0 - y0, xs0 - x0] = True
+            edge = mk & ~ndi.binary_erosion(mk); gy, gx = np.gradient(gw)
+            ring = ndi.binary_dilation(mk, iterations=25) & ~ndi.binary_dilation(mk, iterations=3)
+            rgb = img[ys0, xs0].astype(np.float32)
+            ft = dict(sharp=round(float(np.hypot(gx, gy)[edge].mean() / max(pk, 1.0)), 3),
+                      ringdev=round(float((np.abs(dw[ring]) > 15).mean()) if ring.any() else 1.0, 3),
+                      white=round(float((rgb.min(1) / np.maximum(rgb.max(1), 1)).mean()), 3))
+            if pair: pair = pair_texture_ok(d, ft)
         cy, cx = int(ys.mean()), int(xs.mean())
         lat, lon = px2ll(L, cx, cy)
         red = float((img[ys, xs, 0].astype(int) - img[ys, xs, 2].astype(int)).mean())
         out.append(dict(lat=round(lat, 5), lon=round(lon, 5), len=round(Ln), wid=round(Wd), px=len(ys), contrast=round(pk),
                         red=round(red), cx=cx, cy=cy, regions=[k for k, m in S['regs'].items() if m[cy, cx]],
-                        counted=bool(single and d['len_min'] <= Ln), cls='STS-пара?' if pair else cls(L, Ln), pair=bool(pair)))
+                        counted=bool(single and d['len_min'] <= Ln), cls='STS-пара?' if pair else cls(L, Ln), pair=bool(pair), **ft))
     # small cumulus fields: SCL often calls them water; many bright specks within 1 km = cloud field, not an anchorage
     field = np.zeros((h // 10 + 1, w // 10 + 1), bool)                    # 100 m grid
     if bright:

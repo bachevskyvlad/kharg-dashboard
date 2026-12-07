@@ -438,7 +438,13 @@
   "cumulus_box_m": 1000,
   "cumulus_frac": 0.01,
   "event_radius_m": 700,
-  "event_gap_days": 7
+  "event_gap_days": 7,
+  "pair_texture": {
+   "sharp_min": 0.22,
+   "ringdev_max": 0.2,
+   "white_min": 0.8,
+   "note": "fitted 2026-12-08 on 6 confirmed Bandar Abbas pairs (sharp 0.25-0.44, ringdev 0, white 0.83-0.91) vs cumulus / sand / reef / breakwater false alarms in Jask, Gwatr, Chabahar, Kharg (sharp 0.01-0.22, ringdev up to 0.65)"
+  }
  },
  "detector_s1": {
   "thr_db": 10.0,
@@ -469,13 +475,14 @@
    ]
   },
   "status_cov": 0.8,
-  "note": "Thresholds as the old DB family (median + max(10 dB, 5 sigma)); len_cal = per location [a, b]: S2-length = a * S1-raw-length + b, fitted by count.py --calibrate on S1/S2 ships within +-1 day and 700 m; pair = non-static blob with raw length >= 280 m and raw width 120-220 m (two hulls side by side)",
+  "note": "Thresholds as the old DB family (median + max(10 dB, 5 sigma)); len_cal = per location [a, b]: S2-length = a * S1-raw-length + b, fitted by count.py --calibrate on S1/S2 ships within +-1 day and 700 m; pair = non-static blob with raw length >= 280 m and raw width 120-220 m (two hulls side by side); len_core = length of the pixels within core_db (10 dB) of the blob peak: a single bright hull with its sidelobe cross has a short core (<150 m), two hulls alongside keep a long one",
   "pair": {
    "len_raw_min": 280,
    "wid_raw": [
     120,
     220
-   ]
+   ],
+   "len_core_min": 160
   }
  }
 }
