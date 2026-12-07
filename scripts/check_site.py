@@ -13,7 +13,7 @@ REQUIRED_MARKERS = [
     "config.js",
     "showSection('berth')",
     'id="sec-summary"',
-    "bo2-",
+    "bl-chart",
     "kharg_gross_flows_v2",
     "anchorage.json",
 ]

@@ -250,3 +250,41 @@ def dispatch_review(lines):
         urllib.request.urlopen(r, timeout=60).read(); return True, f'строки аналитика ({len(lines)}) отправлены в berths_review.yml'
     except urllib.error.HTTPError as e:
         return False, f'строки аналитика не отправлены: HTTP {e.code} (останутся в Telegram до следующего запуска, но не дольше суток)'
+
+
+# ---------- loadings (visits) for the site ----------
+VISIT_GAP_DAYS = 4        # a tanker loads in 1-3 days: seen again within 4 days, same place (400 m) and length (+-40 m) = the same loading
+TCLS_LEN = (('VLCC', 300), ('SUEZ', 260), ('AFRA', 240), ('PMAX', 220), ('SMALL', 150))
+
+
+def visits(obs, ships, gap=VISIT_GAP_DAYS):
+    """Loadings = visits: chains of the same tanker on consecutive observations of one berth. A berth image without the tanker,
+    a gap over `gap` days, or another length ends the chain. Rejected ships (analyst) are dropped, added ones count.
+    Returns [{site, berth, start, last, n_obs, length_m, cls}]."""
+    import math
+    by = {}
+    for s in ships:
+        if s.get('decision') != 'rejected' and s.get('counted', True) is not False: by.setdefault(s['obs_id'], []).append(s)
+    D = lambda a, b: math.hypot((a['lat'] - b['lat']) * 111320, (a['lon'] - b['lon']) * 111320 * math.cos(math.radians(a['lat'])))
+    out, ids = [], set()
+    for berth in PORTS:
+        O = sorted((o for o in obs if o['berth'] == berth), key=lambda o: (o['date'], o.get('time_utc') or ''))
+        live = []                                   # [visit, last ship, last date]
+        for o in O:
+            d = dt.date.fromisoformat(o['date']); live = [x for x in live if (d - x[2]).days <= gap]; seen = []
+            for s in by.get(o['obs_id'], []):
+                m = next((x for x in live if x not in seen and D(s, x[1]) <= 400
+                          and (s.get('length_m') is None or x[1].get('length_m') is None or abs(s['length_m'] - x[1]['length_m']) <= 40)), None)
+                if m is None:
+                    m = [dict(site=SITE[berth], berth=berth, start=o['date'], last=o['date'], n_obs=0, length_m=None, cls=None), s, d]; live.append(m)
+                v = m[0]; v['last'] = o['date']; v['n_obs'] += 1; m[1] = s; m[2] = d
+                if s.get('length_m') and (v['length_m'] or 0) < s['length_m']: v['length_m'] = s['length_m']
+                if s.get('cls') in ('STS', 'UNK') or s.get('source') == 'added': v['cls'] = v['cls'] or s['cls']
+                seen.append(m)
+            live = seen                              # not on this image: that loading is over
+            for x in seen:
+                if id(x[0]) not in ids: ids.add(id(x[0])); out.append(x[0])
+    for v in out:
+        if v['length_m']: v['cls'] = next((c for c, lo in TCLS_LEN if v['length_m'] >= lo), v['cls'])
+        v['cls'] = v['cls'] or 'UNK'
+    return sorted(out, key=lambda v: (v['start'], v['berth']))
