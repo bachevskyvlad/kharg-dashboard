@@ -16,6 +16,8 @@ def lab(r): return f"{fd(r['date'])}, {r.get('time_utc') or ''} · {'радар'
 def b64(im, q=84):
     bio = io.BytesIO(); im.save(bio, 'JPEG', quality=q); return base64.b64encode(bio.getvalue()).decode()
 def ru(n, a, b, c): return a if n % 10 == 1 and n % 100 != 11 else (b if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else c)
+SHORT = dict(kharg='Харк', assaluyeh='Асалуйе', lavan='Лаван', sirri='Сирри', qeshm='Кешм', bandar_abbas='Бандар-Аббас', jask='Джаск',
+             chabahar='Чабахар', gwatr='Гватр')
 HALF, SIZE = 60, 300            # chip = 1.2 x 1.2 km at 300 px: a 330 m pair fills about a quarter of it, neighbours stay visible
 
 
@@ -34,18 +36,24 @@ def step(loc, r, hist, cache, idx):
     L = s2lib.location(loc); R_ = L['det']['event_radius_m']
     pairs = sorted([s for s in r['ships'] if s.get('n')], key=lambda s: s['n'])
     imgs = [count.scene_image(loc, x, cache) for x in hist + [r]]
-    # overview: whole zone, numbered pairs
+    # overview: the area around the candidates (+4 km), numbered pairs; a missed pair nearby is added by a click
     im = imgs[-1].copy() if imgs[-1] is not None else Image.new('RGB', (2000, 2000)); dr = ImageDraw.Draw(im)
-    W_ = 1800; sc = W_ / im.width; R = int(22 / sc); lw = max(2, int(3 / sc)); F = count.font(int(26 / sc))
+    pts = [(s['cx'], s['cy']) for s in pairs] or [(im.width // 2, im.height // 2)]
+    xs_, ys_ = [p[0] for p in pts], [p[1] for p in pts]; M_ = 400; W_ = 1800
+    x0, x1, y0, y1 = max(0, min(xs_) - M_), min(im.width, max(xs_) + M_), max(0, min(ys_) - M_), min(im.height, max(ys_) + M_)
+    if x1 - x0 < 1000: c_ = (x0 + x1) // 2; x0, x1 = max(0, c_ - 500), min(im.width, c_ + 500)
+    if y1 - y0 < 700: c_ = (y0 + y1) // 2; y0, y1 = max(0, c_ - 350), min(im.height, c_ + 350)
+    box = (x0, y0, x1, y1); sc2 = W_ / (x1 - x0)
+    R = max(14, int(30 / sc2)); lw = max(3, int(3 / sc2)); F = count.font(max(14, int(28 / sc2)))
     for g in r.get('ended', []):
         x, y = s2lib.ll2px(L, g['lon'], g['lat']); dr.rectangle([x - R, y - R, x + R, y + R], outline=(170, 170, 170), width=lw)
     for s in pairs:
         col = (255, 60, 60) if s.get('state') == 'новая' else (255, 210, 0)
         dr.ellipse([s['cx'] - R, s['cy'] - R, s['cx'] + R, s['cy'] + R], outline=col, width=lw)
         dr.text((s['cx'] + R + 4, s['cy'] - R - 6), str(s['n']), fill=col, font=F)
-    ov = im.resize((W_, int(im.height * sc)), Image.LANCZOS)
+    ov = im.crop(box).resize((W_, int((y1 - y0) * sc2)), Image.LANCZOS)
     W, S, E, N, res, w, h = s2lib.grid(L)
-    geo = dict(W=W, N=N, dlon=E - W, dlat=N - S)
+    geo = dict(W=W + x0 * res, N=N - y0 * res, dlon=(x1 - x0) * res, dlat=(y1 - y0) * res)
     rows = []
     for s in pairs:
         cells = []
@@ -70,12 +78,12 @@ def step(loc, r, hist, cache, idx):
 <h2>{C.PORT_RU[loc]} · {'радар Sentinel-1' if r['sensor'] == 's1' else 'оптика Sentinel-2'} · {fd(r['date'])}, {r.get('time_utc') or ''} UTC</h2>
 <p class="lead">{text}</p>
 <div class="verdict"><span>Снимок:</span><button class="q on" data-q="ok">✓ виден, проверяю</button><button class="q" data-q="skip">? не видно (облака, шум) — не проверять</button></div>
-<p class="t">Вся зона. Красный круг — новая пара (на прошлых снимках здесь её не было), жёлтый — пара стоит с прошлого снимка, серый квадрат — пара с прошлого снимка, которой больше нет. Пропущенную пару добавьте кликом по обзору (голубой круг); убрать — повторный клик или «×» под снимком.</p>
+<p class="t">Район вокруг кандидатов (±4 км). Красный круг — новая пара (на прошлых снимках здесь её не было), жёлтый — пара стоит с прошлого снимка, серый квадрат — пара с прошлого снимка, которой больше нет. Пропущенную пару добавьте кликом по обзору (голубой круг); убрать — повторный клик или «×» под снимком.</p>
 <div class="ovw" style="width:{W_}px"><img class="ov" src="data:image/jpeg;base64,{b64(ov, 85)}"></div>
 <p class="t">Ниже каждый кандидат крупно (квадрат 1,2 км): слева три прошлых снимка зоны в той же точке, справа сегодняшний. STS — два корпуса вплотную, параллельно, часто разной длины. Не STS — одно широкое судно, облако, платформа, судно у причала. Если не понять — «? не видно». Клавиши: ↓/↑ кандидат, 1 STS, 2 не STS, 3 не видно.</p>
 <table class="g"><thead><tr><td></td>{"".join(f"<td>{lab(x)}</td>" for x in hist)}<td class="nowh">{lab(r)} · сейчас</td><td></td></tr></thead>{"".join(rows)}</table>
 </section>'''
-    return sec, dict(zone=C.PORT_RU[loc], lab=lab(r), n=n, nc=nc, new=nn)
+    return sec, dict(zone=C.PORT_RU[loc], short=SHORT.get(loc, loc), lab=lab(r), n=n, nc=nc, new=nn)
 
 
 def build(entries, zero, cache, out):
@@ -85,7 +93,7 @@ def build(entries, zero, cache, out):
         s, m = step(loc, r, hist, cache, k); secs.append(s); summ.append(m)
     today = dt.date.today().isoformat()
     srows = ''.join(f"<tr><td>{m['zone']}</td><td><b>{m['n']}</b></td><td>{m['nc']}</td><td>{m['new']}</td><td class='mut'>{m['lab']}</td></tr>" for m in summ)
-    tabs = ''.join(f'<button class="tab" data-i="{k}">{m["zone"]}<small>{m["lab"]}</small></button>' for k, m in enumerate(summ))
+    tabs = ''.join(f'<button class="tab" data-i="{k}">{m["short"]}<small>{m["lab"]}</small></button>' for k, m in enumerate(summ))
     key = hashlib.sha1(','.join([C.obs_id(r) for _, r, _ in entries] + list(zero)).encode()).hexdigest()[:12]
     zero_html = ('' if not zero else
         f'<p class="zero"><label><input type="checkbox" id="oldok"> Ещё {len(zero)} {ru(len(zero), "снимок", "снимка", "снимков")} без кандидатов '
