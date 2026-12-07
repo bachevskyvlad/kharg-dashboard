@@ -125,7 +125,7 @@ def days_in_month(y: int, m: int) -> int:
 # ---------------------------------------------------------------- message and state
 @dataclass
 class Message:
-    source: str                    # "uani", "china", "opec", "jodi", "iea", "system"
+    source: str                    # "uani_monthly", "uani_updates", "system"
     key: str                       # unique per source: what this message is about (e.g. "2026-10")
     text: str                      # Telegram HTML (parse_mode="HTML")
     url: str | None = None

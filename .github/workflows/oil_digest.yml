@@ -36,7 +36,7 @@ jobs:
             oil-digest-state-
 
       - name: Install dependencies
-        run: pip install --quiet requests beautifulsoup4 pandas pdfplumber
+        run: pip install --quiet requests beautifulsoup4
 
       - name: Run digest
         env:

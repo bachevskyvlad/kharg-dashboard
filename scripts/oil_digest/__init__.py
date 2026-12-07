@@ -1,4 +1,4 @@
-"""Oil digest: collects short Telegram-ready summaries from UANI, China Customs, OPEC MOMR, JODI and the IEA OMR.
+"""Oil digest: collects short Telegram-ready summaries from UANI (monthly Tanker Tracker and Iran shipping updates).
 
     from oil_digest import Digest
     d = Digest(state_path="oil_digest_state.sqlite", inbox_dir="inbox")

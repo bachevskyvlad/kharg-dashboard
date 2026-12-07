@@ -43,7 +43,7 @@ export async function onRequest(context) {
   ]);
 
   if (!validCodes.includes(code)) {
-    context.ctx.waitUntil(tgNotify(`❌ OTP failed\n${email}\nWrong code\n${tgTime()}`));
+    context.ctx.waitUntil(tgNotify(`❌ OTP failed\n${email}\nWrong code\n${tgTime()}`, env));
     return jsonErr('Invalid or expired code. Please request a new one.');
   }
 
@@ -61,7 +61,7 @@ export async function onRequest(context) {
   const sessionData = { email, name: email, tier, exp: Date.now() + (7 * 24 * 60 * 60 * 1000) };
   const sessionToken = await signSession(sessionData, env);
 
-  context.ctx.waitUntil(tgNotify(`✅ OTP login\n${email}\n${tgTime()}`));
+  context.ctx.waitUntil(tgNotify(`✅ OTP login\n${email}\n${tgTime()}`, env));
 
   return new Response(JSON.stringify({ ok: true }), {
     status: 200,
