@@ -1,4 +1,4 @@
-"""Local test run: python -m oil_digest [--only uani,china] [--state PATH] [--inbox DIR] [--out DIR] [--commit]
+"""Local test run: python -m oil_digest [--only uani_monthly,uani_updates] [--state PATH] [--inbox DIR] [--out DIR] [--commit]
                                       [--today YYYY-MM-DD] [--all-days] [--plan]
 
 Prints the messages that would be sent. Nothing is sent anywhere. --commit marks them as sent in the state file.

@@ -246,8 +246,6 @@ jobs:
         env:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-          TG_BOT:               ${{ secrets.TG_BOT }}
-          TG_CHAT:              ${{ secrets.TG_CHAT }}
         run: python scripts/freshness_check.py --no-fail
 
       # ── step 8: commit + deploy + notify ──────────────────────────────────────
@@ -304,33 +302,3 @@ jobs:
           NOTIFY_SECRET:        ${{ secrets.NOTIFY_SECRET }}
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY:         ${{ secrets.SUPABASE_KEY }}
-
-      - name: Notify Telegram
-        id: notify
-        if: always()
-        timeout-minutes: 5
-        env:
-          TG_BOT:  ${{ secrets.TG_BOT }}
-          TG_CHAT: ${{ secrets.TG_CHAT }}
-        run: |
-          icon() {
-            case "$1" in
-              success)   printf "✅" ;;
-              skipped)   printf "➖" ;;
-              *)         printf "❌" ;;
-            esac
-          }
-          TEXT=$(printf '%s ingest  %s compute  %s anchorage  %s berths\n%s hormuz_queue  %s gulf_exit  %s deploy\n\n%s\n%s' \
-            "$(icon "${{ steps.ingest.outcome }}")" \
-            "$(icon "${{ steps.compute.outcome }}")" \
-            "$(icon "${{ steps.anchorage.outcome }}")" \
-            "$(icon "${{ steps.berths_dbwrite.outcome }}")" \
-            "$(icon "${{ steps.hormuz_queue.outcome }}")" \
-            "$(icon "${{ steps.gulf_exit.outcome }}")" \
-            "$(icon "${{ steps.deploy.outcome }}")" \
-            "$(date -u +'%Y-%m-%d %H:%M UTC')" \
-            "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}")
-          curl -s -X POST "https://api.telegram.org/bot${TG_BOT}/sendMessage" \
-            -d chat_id="$TG_CHAT" \
-            -d parse_mode="HTML" \
-            --data-urlencode text="$TEXT"

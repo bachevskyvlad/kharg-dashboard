@@ -40,23 +40,23 @@ export async function onRequest(context) {
     try {
       const existing = await getUserByEmail(env.GOOGLE_SA_KEY, email);
       if (!existing && !FALLBACK_WHITELIST.includes(email)) {
-        context.ctx.waitUntil(tgNotify(`⛔ OTP blocked\n${email}\nNot in CRM or whitelist\n${tgTime()}`));
+        context.ctx.waitUntil(tgNotify(`⛔ OTP blocked\n${email}\nNot in CRM or whitelist\n${tgTime()}`, env));
         return jsonErr('This email is not on the authorized list. Contact us to request access.');
       }
     } catch (err) {
       console.error('Sheets check failed, using fallback:', err?.message);
       if (!FALLBACK_WHITELIST.includes(email)) {
-        context.ctx.waitUntil(tgNotify(`⛔ OTP blocked\n${email}\nNot in whitelist (CRM unavailable)\n${tgTime()}`));
+        context.ctx.waitUntil(tgNotify(`⛔ OTP blocked\n${email}\nNot in whitelist (CRM unavailable)\n${tgTime()}`, env));
         return jsonErr('This email is not on the authorized list. Contact us to request access.');
       }
     }
   } else if (!FALLBACK_WHITELIST.includes(email)) {
-    context.ctx.waitUntil(tgNotify(`⛔ OTP blocked\n${email}\nNot in whitelist\n${tgTime()}`));
+    context.ctx.waitUntil(tgNotify(`⛔ OTP blocked\n${email}\nNot in whitelist\n${tgTime()}`, env));
     return jsonErr('This email is not on the authorized list. Contact us to request access.');
   }
 
   // Authorized — notify that OTP was requested
-  context.ctx.waitUntil(tgNotify(`📨 OTP sent\n${email}\n${tgTime()}`));
+  context.ctx.waitUntil(tgNotify(`📨 OTP sent\n${email}\n${tgTime()}`, env));
 
   const secret = env.OTP_SECRET;
   const resendKey = env.RESEND_API_KEY;

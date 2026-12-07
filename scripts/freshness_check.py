@@ -11,7 +11,7 @@ Sources and SLAs (§B2):
   hormuz_queue        hormuz_passes                   ≤5 days
   gulf_exit           gulf_exit_passes (all zones)    ≤8 days
 
-Sends a Markdown table to Telegram on completion.
+Prints the table to the job log (no Telegram).
 Exits with code 1 if any source exceeds its SLA.
 
 Usage:
@@ -29,8 +29,6 @@ from datetime import date, datetime
 
 SB_URL  = os.environ.get("SUPABASE_URL") or ""
 SB_KEY  = os.environ.get("SUPABASE_SERVICE_KEY") or os.environ.get("SUPABASE_KEY") or ""
-TG_BOT  = os.environ.get("TG_BOT", "")
-TG_CHAT = os.environ.get("TG_CHAT", "")
 
 TODAY   = date.today()
 
@@ -88,23 +86,6 @@ def _days_ago(date_str):
         return (TODAY - d).days
     except Exception:
         return None
-
-
-def _tg_send(text):
-    if not TG_BOT or not TG_CHAT:
-        print("[TG-SKIP]", text[:80])
-        return
-    payload = json.dumps({"chat_id": TG_CHAT, "text": text, "parse_mode": "HTML"}).encode()
-    req = urllib.request.Request(
-        f"https://api.telegram.org/bot{TG_BOT}/sendMessage",
-        data=payload,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-    try:
-        urllib.request.urlopen(req, timeout=10)
-    except Exception as e:
-        print(f"[TG-ERR] {e}")
 
 
 def main():
@@ -174,10 +155,8 @@ def main():
         },
     ]
 
-    lines_tg  = [f"<b>Freshness check {TODAY}</b>"]
-    lines_tg.append("")
-    lines_tg.append(f"{'Source':<20} {'Last date':<12} {'Age':>5}  SLA  Status")
-    lines_tg.append("─" * 58)
+    print(f"Freshness check {TODAY}")
+    print(f"{'Source':<20} {'Last date':<12} {'Age':>5}  SLA  Status")
 
     any_breach = False
     for src in sources:
@@ -191,14 +170,9 @@ def main():
 
         line = f"{src['name']:<20} {last:<12} {age_str:>5}d / {src['sla']}d {status}"
         print(line)
-        lines_tg.append(line)
 
     summary = "✅ All sources within SLA" if not any_breach else "❌ SLA breach detected"
     print(summary)
-    lines_tg.append("")
-    lines_tg.append(summary)
-
-    _tg_send("\n".join(lines_tg))
 
     if any_breach and not args.no_fail:
         sys.exit(1)

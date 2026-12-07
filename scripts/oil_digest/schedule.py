@@ -6,13 +6,6 @@ the dates actually observed, so a slightly early or late release is still caught
 
 Observed release dates (checked 23.11.2026 on the sources themselves):
   UANI Tanker Tracker (month M-1)   03.06, 10.07, 07.08, 08.09, 07.10, 10.11.2026          -> days 1-14
-  China Customs preliminary (M-1)   06.03 (Jan-Feb), 08.04, 08.05, 10.06, 15.07, 10.08,
-                                    09.09, 15.10, 10.11.2026                               -> days 5-18
-  IEA Oil Market Report             11.09, 14.10, 13.11.2026 (2025: 11-17 of each month)   -> days 9-18
-  OPEC MOMR                         usually the 10th-16th; the PDF is dropped into inbox/ by hand,
-                                    so the inbox is read every day from the 9th            -> days 9-31
-  JODI World Database CSV           last change 22.11.2026; updated about once a month,
-                                    the check is a cheap conditional request (HTTP 304)    -> days 14-28
   UANI Iran Shipping Update         published on US working days                          -> Mon-Fri
 Change WINDOWS or pass Digest(config={"schedule": {...}}) to override.
 """
@@ -24,10 +17,6 @@ import datetime as dt
 WINDOWS: dict[str, dict] = {
     "uani_monthly": {"days": (1, 14)},
     "uani_updates": {"weekdays": {0, 1, 2, 3, 4}},
-    "china": {"days": (5, 18)},
-    "iea": {"days": (9, 18)},
-    "opec": {"days": (9, 31)},
-    "jodi": {"days": (14, 28)},
 }
 SAFETY_NET_WEEKDAY = 0   # outside its window every source is still checked on Mondays
 

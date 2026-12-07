@@ -59,12 +59,6 @@ jobs:
           CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-      - name: Save ingest summary
-        if: success()
-        uses: actions/cache/save@v4
-        with:
-          path: site/data/ingest_summary.json
-          key: ingest-summary-${{ github.run_id }}
       - name: Telegram — Ingest FAILED
         if: failure()
         run: |
@@ -124,12 +118,6 @@ jobs:
             site/data/_kharg_weekly.parquet
             site/data/_terminal_daily.pkl
           key: kharg-compute-${{ github.run_id }}
-      - name: Restore ingest summary
-        uses: actions/cache/restore@v4
-        with:
-          path: site/data/ingest_summary.json
-          key: ingest-summary-${{ github.run_id }}
-        continue-on-error: true
       - name: Count dates BEFORE
         id: before
         run: |
@@ -165,18 +153,6 @@ jobs:
             --data-urlencode text="&#10060; <b>Export FAILED</b>
           &#128197; <code>$(date -u +'%Y-%m-%d %H:%M UTC')</code>
           &#128279; <a href='https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}'>Run #${{ github.run_number }}</a>"
-      - name: Telegram — Pipeline SUCCESS
-        if: success()
-        run: |
-          LINES=$(python3 scripts/tg_summary.py)
-          TEXT="$(printf '&#9989; <b>OilRadar SAR &#8212; SUCCESS</b>\n\n%s\n\n&#128197; <code>%s</code>\n&#128279; <a href="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}">Run #${{ github.run_number }}</a>' "$LINES" "$(date -u +'%Y-%m-%d %H:%M UTC')")"
-          curl -s -X POST "https://api.telegram.org/bot${TG_BOT}/sendMessage" -d chat_id="$TG_CHAT" -d parse_mode="HTML" --data-urlencode text="$TEXT"
-      - name: Telegram — Signal Quality
-        if: success()
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-        run: python3 scripts/tg_quality.py --send
 
   commit_data:
     runs-on: ubuntu-latest
