@@ -1,5 +1,5 @@
-"""STS history recount on the analyst's Mac (repo is private: Actions minutes cost money). Newest year first, so recent years are
-ready early; each zone-year is a count.py call (both sensors, no overview), run twice so transient download errors are retried.
+"""STS history recount on the analyst's Mac (repo is private: Actions minutes cost money). Newest quarter first, so recent years are
+ready early; each zone-quarter is a count.py call (one process per zone can run in parallel) (both sensors, no overview), run twice so transient download errors are retried.
 After each zone-year the scene images are deleted (a full history of images would take ~200 GB); only observation JSON stays,
 plus static_land.png and the last 3 SCL masks per zone (the S1 land mask). Observation JSON keeps every pair-shaped blob with
 its shape, so pair thresholds can be re-tuned later without images (count.states re-tests them).
@@ -18,6 +18,7 @@ ap.add_argument('--out', required=True); ap.add_argument('--cache', required=Tru
 ap.add_argument('--from', dest='start', default='2017-01-01'); ap.add_argument('--to', default=dt.date.today().isoformat())
 ap.add_argument('--zones', default=','.join(C.PORTS)); ap.add_argument('--workers', default='4')
 ap.add_argument('--final-only', action='store_true')
+ap.add_argument('--chunk-months', type=int, default=3, help='months per count.py call; images are deleted after each chunk (disk)')
 a = ap.parse_args()
 out, cache = os.path.expanduser(a.out), os.path.expanduser(a.cache)
 zones = [z for z in C.PORTS if z in a.zones.split(',')]
@@ -43,17 +44,28 @@ def run(z, frm, to, extra=()):
     return r.returncode, err, (r.stderr.strip().splitlines() or [''])[-1][:200]
 
 
+def chunks(start, end, months):
+    """(from, to) windows of `months` calendar months, newest first."""
+    y, m = int(end[:4]), (int(end[5:7]) - 1) // months * months + 1
+    while True:
+        a0 = f'{y}-{m:02d}-01'; m2, y2 = m + months, y
+        if m2 > 12: m2 -= 12; y2 += 1
+        b0 = (dt.date(y2, m2, 1) - dt.timedelta(days=1)).isoformat()
+        yield max(start, a0), min(end, b0)
+        if a0 <= start: return
+        m -= months
+        if m < 1: m += 12; y -= 1
+
+
 if not a.final_only:
-    y0, y1 = int(a.start[:4]), int(a.to[:4])
-    for y in range(y1, y0 - 1, -1):
-        frm, to = max(a.start, f'{y}-01-01'), min(a.to, f'{y}-12-31')
+    for frm, to in chunks(a.start, a.to, a.chunk_months):
         for z in zones:
             t = time.time()
             for attempt in (1, 2):
                 rc, err, tail = run(z, frm, to)
                 if rc == 0 and err == 0: break
-            n = len([f for f in C.obs_files(z, out) if os.path.basename(f)[:4] == str(y)])
-            log(f'{z} {y}: {n} снимков, ошибок {err}, {"OK" if rc == 0 else "СБОЙ " + tail}, {int(time.time() - t) // 60} мин')
+            n = len([f for f in C.obs_files(z, out) if frm <= os.path.basename(f)[:10] <= to])
+            log(f'{z} {frm[:7]}..{to[:7]}: {n} снимков, ошибок {err}, {"OK" if rc == 0 else "СБОЙ " + tail}, {int(time.time() - t) // 60} мин')
             prune(z)
 log('финальный проход: маски неподвижных целей и цепочка событий')
 for z in zones:
