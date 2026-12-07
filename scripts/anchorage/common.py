@@ -236,12 +236,12 @@ def tg_replies():
 
 
 # ---------- review lines -> workflow anchorage_review.yml (backup is committed there before any write) ----------
-def dispatch_review(lines):
+def dispatch_review(lines, wf='anchorage_review.yml'):
     tok, repo = env('GITHUB_TOKEN'), env('GITHUB_REPOSITORY')
     body = json.dumps({'ref': 'main', 'inputs': {'lines': '\n'.join(lines)}}).encode()
-    r = urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/workflows/anchorage_review.yml/dispatches', data=body,
+    r = urllib.request.Request(f'https://api.github.com/repos/{repo}/actions/workflows/{wf}/dispatches', data=body,
                                method='POST', headers={'Authorization': f'Bearer {tok}', 'Accept': 'application/vnd.github+json'})
     try:
-        urllib.request.urlopen(r, timeout=60).read(); return True, f'строки аналитика ({len(lines)}) отправлены в anchorage_review.yml'
+        urllib.request.urlopen(r, timeout=60).read(); return True, f'строки аналитика ({len(lines)}) отправлены в {wf}'
     except urllib.error.HTTPError as e:
         return False, f'строки аналитика не отправлены: HTTP {e.code} (останутся в Telegram до следующего запуска, но не дольше суток)'

@@ -12,6 +12,7 @@ import os, sys, json, argparse, subprocess, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
 import apply_review, export_site
+BERTHS = {'kharg_sea_island', 'kharg_east_t_head', 'kharg_southeast_pier', 'lavan_jetty', 'jask_spm', 'assaluyeh_spm'}
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--ports', default=','.join(C.PORTS)); ap.add_argument('--to'); ap.add_argument('--no-telegram', action='store_true')
@@ -27,9 +28,12 @@ applied = []
 if tg:
     msgs, mark_read = C.tg_replies()
     lines = [l for m in msgs for l in apply_review.decision_lines(m)]
-    ok, info = C.dispatch_review(lines) if lines else (True, '')
+    berth = lambda l: l.split()[1].lower() in BERTHS          # berth lines (skill oilradar-berths) go to berths_review.yml
+    ok = True
+    for part, wf in (([l for l in lines if not berth(l)], 'anchorage_review.yml'), ([l for l in lines if berth(l)], 'berths_review.yml')):
+        if not part: continue
+        ok_, info = C.dispatch_review(part, wf); ok &= ok_; applied.append(info)
     if ok: mark_read()
-    if lines: applied.append(info)
 log += applied
 
 # 2. restore the observation window

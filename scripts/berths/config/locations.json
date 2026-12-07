@@ -1,0 +1,461 @@
+{
+ "_note": "Loading points (berths and buoys), same counter as the anchorage skill. Kharg berth boxes from atlas kharg_berth; Jask SPM from atlas persist.py; Lavan jetty and Assaluyeh SPM found 2026-12-07 on 2025 S1 occupancy-frequency maps and checked on S2 2018-2025. Sirri, Larak: no loading point found.",
+ "locations": {
+  "kharg_sea_island": {
+   "name": "Харг, Sea Island",
+   "site": "kharg",
+   "bbox": [
+    50.2616,
+    29.2065,
+    50.3104,
+    29.2515
+   ],
+   "daily": true,
+   "land_buffer_m": 30,
+   "regions": {
+    "count": [
+     [
+      50.277,
+      29.238
+     ],
+     [
+      50.29,
+      29.238
+     ],
+     [
+      50.295,
+      29.22
+     ],
+     [
+      50.281,
+      29.22
+     ]
+    ]
+   },
+   "berth": "sea_island"
+  },
+  "kharg_east_t_head": {
+   "name": "Харг, T-head (восточный причал)",
+   "site": "kharg",
+   "bbox": [
+    50.3186,
+    29.2075,
+    50.3634,
+    29.2555
+   ],
+   "daily": true,
+   "land_buffer_m": 30,
+   "regions": {
+    "count": [
+     [
+      50.334,
+      29.242
+     ],
+     [
+      50.348,
+      29.242
+     ],
+     [
+      50.348,
+      29.221
+     ],
+     [
+      50.334,
+      29.221
+     ]
+    ]
+   },
+   "berth": "east_t_head"
+  },
+  "kharg_southeast_pier": {
+   "name": "Харг, юго-восточный пирс",
+   "site": "kharg",
+   "bbox": [
+    50.3136,
+    29.1965,
+    50.3574,
+    29.2345
+   ],
+   "daily": true,
+   "land_buffer_m": 30,
+   "regions": {
+    "count": [
+     [
+      50.329,
+      29.221
+     ],
+     [
+      50.342,
+      29.221
+     ],
+     [
+      50.342,
+      29.21
+     ],
+     [
+      50.329,
+      29.21
+     ]
+    ]
+   },
+   "berth": "southeast_pier"
+  },
+  "lavan_jetty": {
+   "name": "Лаван, нефтяной причал",
+   "bbox": [
+    53.3244,
+    26.7718,
+    53.3594,
+    26.803
+   ],
+   "daily": true,
+   "land_buffer_m": 30,
+   "regions": {
+    "count": [
+     [
+      53.34164,
+      26.78956
+     ],
+     [
+      53.34426,
+      26.78762
+     ],
+     [
+      53.34208,
+      26.78526
+     ],
+     [
+      53.33946,
+      26.7872
+     ]
+    ]
+   },
+   "note": "Lavan crude jetty (T-head ~600 m offshore)",
+   "site": "lavan",
+   "berth": "lavan_jetty",
+   "detector": {
+    "ratio_min": 1.4,
+    "wid_max": 150,
+    "_note": "hull alongside the platform and its dolphins measures wide (W 130 m): shape test relaxed inside the small berth polygon"
+   }
+  },
+  "jask_spm": {
+   "name": "Джаск, буй SPM",
+   "bbox": [
+    57.2174,
+    25.8234,
+    57.2674,
+    25.8684
+   ],
+   "daily": true,
+   "land_buffer_m": 30,
+   "regions": {
+    "count": [
+     [
+      57.24689,
+      25.8459
+     ],
+     [
+      57.24674,
+      25.84695
+     ],
+     [
+      57.24629,
+      25.84792
+     ],
+     [
+      57.24558,
+      25.84876
+     ],
+     [
+      57.24465,
+      25.8494
+     ],
+     [
+      57.24356,
+      25.8498
+     ],
+     [
+      57.2424,
+      25.84994
+     ],
+     [
+      57.24124,
+      25.8498
+     ],
+     [
+      57.24015,
+      25.8494
+     ],
+     [
+      57.23922,
+      25.84876
+     ],
+     [
+      57.23851,
+      25.84792
+     ],
+     [
+      57.23806,
+      25.84695
+     ],
+     [
+      57.23791,
+      25.8459
+     ],
+     [
+      57.23806,
+      25.84485
+     ],
+     [
+      57.23851,
+      25.84388
+     ],
+     [
+      57.23922,
+      25.84304
+     ],
+     [
+      57.24015,
+      25.8424
+     ],
+     [
+      57.24124,
+      25.842
+     ],
+     [
+      57.2424,
+      25.84186
+     ],
+     [
+      57.24356,
+      25.842
+     ],
+     [
+      57.24465,
+      25.8424
+     ],
+     [
+      57.24558,
+      25.84304
+     ],
+     [
+      57.24629,
+      25.84388
+     ],
+     [
+      57.24674,
+      25.84485
+     ]
+    ]
+   },
+   "spm": [
+    57.2424,
+    25.8459
+   ],
+   "note": "SPM buoy: a tanker moored to it swings around; counted within 450 m of the buoy",
+   "site": "jask",
+   "berth": "jask_spm"
+  },
+  "assaluyeh_spm": {
+   "name": "Асалуйе, буй SPM",
+   "bbox": [
+    52.5012,
+    27.5008,
+    52.5518,
+    27.5458
+   ],
+   "daily": true,
+   "land_buffer_m": 30,
+   "regions": {
+    "count": [
+     [
+      52.53106,
+      27.5233
+     ],
+     [
+      52.5309,
+      27.52435
+     ],
+     [
+      52.53045,
+      27.52532
+     ],
+     [
+      52.52972,
+      27.52616
+     ],
+     [
+      52.52878,
+      27.5268
+     ],
+     [
+      52.52768,
+      27.5272
+     ],
+     [
+      52.5265,
+      27.52734
+     ],
+     [
+      52.52532,
+      27.5272
+     ],
+     [
+      52.52422,
+      27.5268
+     ],
+     [
+      52.52328,
+      27.52616
+     ],
+     [
+      52.52255,
+      27.52532
+     ],
+     [
+      52.5221,
+      27.52435
+     ],
+     [
+      52.52194,
+      27.5233
+     ],
+     [
+      52.5221,
+      27.52225
+     ],
+     [
+      52.52255,
+      27.52128
+     ],
+     [
+      52.52328,
+      27.52044
+     ],
+     [
+      52.52422,
+      27.5198
+     ],
+     [
+      52.52532,
+      27.5194
+     ],
+     [
+      52.5265,
+      27.51926
+     ],
+     [
+      52.52768,
+      27.5194
+     ],
+     [
+      52.52878,
+      27.5198
+     ],
+     [
+      52.52972,
+      27.52044
+     ],
+     [
+      52.53045,
+      27.52128
+     ],
+     [
+      52.5309,
+      27.52225
+     ]
+    ]
+   },
+   "spm": [
+    52.5265,
+    27.5233
+   ],
+   "note": "SPM buoy: a tanker moored to it swings around; counted within 450 m of the buoy",
+   "site": "assaluyeh",
+   "berth": "assaluyeh_spm"
+  }
+ },
+ "detector": {
+  "res_deg": 0.0001,
+  "len_min": 150,
+  "len_max": 420,
+  "wid_max": 115,
+  "keep_len_min": 100,
+  "classes": [
+   [
+    "VLCC",
+    300
+   ],
+   [
+    "Suezmax/Aframax",
+    220
+   ],
+   [
+    "малое 150–220 м",
+    150
+   ]
+  ],
+  "same_ship_m": 1000,
+  "cloud_classes": [
+   3,
+   8,
+   9,
+   10
+  ],
+  "cloud_min_px": 2500,
+  "date_ok": {
+   "cov": 0.95,
+   "clear": 0.9
+  },
+  "date_partial": {
+   "clear": 0.8
+  },
+  "contrast_min": 45,
+  "core_frac": 0.4,
+  "dedupe_m": 250,
+  "ratio_min": 2.5,
+  "field_radius_m": 1000,
+  "field_max": 99,
+  "pair": {
+   "len": [
+    230,
+    420
+   ],
+   "wid": [
+    85,
+    160
+   ],
+   "ratio": [
+    2.0,
+    3.6
+   ],
+   "contrast_min": 60
+  },
+  "tanker_min": 150,
+  "open_px": 1,
+  "fill_wid_min": 22,
+  "static_px_frac": 0.85
+ },
+ "detector_s1": {
+  "thr_db": 10.0,
+  "thr_sigma": 5.0,
+  "core_db": 10.0,
+  "min_px": 6,
+  "dedupe_m": 250,
+  "len_min": 150,
+  "len_max": 420,
+  "static_radius_m": 50,
+  "static_frac": 0.9,
+  "len_cal": {
+   "default": [
+    0.859,
+    -8.4
+   ]
+  },
+  "status_cov": 0.95,
+  "note": "Thresholds as the old DB family (median + max(10 dB, 5 sigma)); len_cal = per location [a, b]: S2-length = a * S1-raw-length + b, fitted by count.py --calibrate on S1/S2 ships within +-1 day and 700 m",
+  "static_px_frac": 0.9,
+  "static_px_db": -6.0
+ }
+}

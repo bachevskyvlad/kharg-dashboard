@@ -492,6 +492,9 @@
         </div>
         <hr class="nav-divider">
         <div class="nav-group-label">船舶</div>
+        <div class="nav-item" onclick="showSection('berth')">
+            <span class="nav-icon">⊥</span> 泊位
+        </div>
         <div class="nav-item" onclick="showSection('anchorage')">
             <span class="nav-icon">⚓</span> 油轮队列
         </div>
@@ -520,6 +523,7 @@
         <div class="nav-item active" id="mob-nav-overview" onclick="showSection('overview');closeMobMenu()"><span class="nav-icon">◎</span> 概览</div>
         <div class="nav-item" id="mob-nav-flows" onclick="showSection('flows');closeMobMenu()"><span class="nav-icon">⇅</span> 总流量</div>
         <div class="nav-item" id="mob-nav-map" onclick="showSection('map');closeMobMenu()"><span class="nav-icon">⊞</span> 单罐地图</div>
+        <div class="nav-item" id="mob-nav-berth" onclick="showSection('berth');closeMobMenu()"><span class="nav-icon">⊥</span> 泊位</div>
         <div class="nav-item" id="mob-nav-anchorage" onclick="showSection('anchorage');closeMobMenu()"><span class="nav-icon">⚓</span> 油轮队列</div>
         <div class="nav-item" id="mob-nav-api" onclick="showSection('api');closeMobMenu()"><span class="nav-icon">⌥</span> API</div>
         <div class="mob-dropdown-footer">
@@ -811,6 +815,54 @@
     LEGACY: Multi-country Gulf coverage — disabled 2026-06-24
     -->
 
+    <div class="section" id="sec-berth">
+        <div class="sec-title" style="margin-bottom:0.4rem">装货泊位上的油轮</div>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.5rem;line-height:1.6">伊朗六个石油装货点的油轮：哈尔格海岛码头、哈尔格T型码头和东南码头、拉万栈桥，以及贾斯克和阿萨卢耶的单点系泊浮筒。停在泊位上的油轮正在装货；离开的油轮已完成装货。</div>
+        <div style="font-size:0.72rem;color:var(--dim);margin-bottom:1.25rem;line-height:1.6" id="bo2-method">Sentinel-1雷达 + Sentinel-2光学；统计泊位或浮筒处150米及以上的油轮；分析师核对前为自动计数。</div>
+
+        <!-- Latest image at each berth -->
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="margin-bottom:1rem"><div style="font-size:0.85rem;font-weight:800;color:#000" id="bo2-latest-ttl">各泊位最新图像</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem">各泊位或浮筒最新图像上的油轮数量（按船型），以及与上一张图像相比新到和离开的数量。分析师尚未核对的行为自动计数。</div></div>
+            <div style="overflow-x:auto;">
+                <table id="bo2-latest" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
+                    <thead></thead>
+                    <tbody id="bo2-latest-body"><tr><td style="padding:1rem 0.6rem;color:var(--muted)">加载中…</td></tr></tbody>
+                    <tfoot id="bo2-latest-foot"></tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Site switch + period, shared by both charts -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;gap:4px;flex-wrap:wrap" id="bo2-site-btns">
+                <button class="aq-rbtn aq-rbtn-active" data-s="all">全部站点</button>
+            </div>
+            <div style="display:flex;gap:4px" id="bo2-range">
+                <button class="aq-rbtn aq-rbtn-active" data-r="3m">3M</button>
+                <button class="aq-rbtn" data-r="6m">6M</button>
+                <button class="aq-rbtn" data-r="1y">1Y</button>
+                <button class="aq-rbtn" data-r="3y">3Y</button>
+                <button class="aq-rbtn" data-r="all">ALL</button>
+            </div>
+        </div>
+
+        <!-- Tankers at the berths over time -->
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="margin-bottom:1rem"><div style="font-size:0.85rem;font-weight:800;color:#000" id="bo2-chart-ttl">泊位油轮数量（按图像日期）</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem" id="bo2-chart-desc">每个站点在有图像的日期各一个点。哈尔格为其三个泊位之和。</div></div>
+            <div style="position:relative;height:280px"><canvas id="bo2-chart"></canvas></div>
+        </div>
+
+        <!-- Departures = completed loadings -->
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="margin-bottom:1rem"><div style="font-size:0.85rem;font-weight:800;color:#000" id="bo2-gone-ttl">每周离开泊位的油轮</div><div style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem">已完成的装货：在一张图像上停在泊位、在下一张图像上已离开的油轮，按ISO周（周一至周日）合计，按船型分列。船型取自上一张图像上的该油轮。</div></div>
+            <div style="position:relative;height:240px"><canvas id="bo2-gone-chart"></canvas></div>
+        </div>
+
+        <div style="font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border);padding-top:0.75rem;line-height:1.6" id="bo2-note">
+            数据来自Sentinel-1雷达和Sentinel-2光学图像（哥白尼计划）。统计泊位或浮筒处150米及以上的油轮。计数为自动结果，经分析师核对后标注。
+        </div>
+    </div>
+
     <div class="section" id="sec-anchorage">
         <div class="sec-title" style="margin-bottom:0.4rem">油轮队列 — 伊朗四处锚地</div>
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6">哈尔格、阿巴斯港、贾斯克和恰巴哈尔锚地上等待的大型油轮数量，根据卫星图像统计。队列变长意味着油轮到港的速度快于装货或找到买家的速度。</div>
@@ -1091,6 +1143,7 @@ function showSection(id) {
     if (mobNav) mobNav.classList.add('active');
     if (id === 'map' && !window._mapInited) { initTankMap(); window._mapInited = true; }
     if (id === 'anchorage') { initAnchorage(); }
+    if (id === 'berth') { initBerths(); }
     if (id === 'flows') {
         if (!window._flowsInited) { window._flowsInited = true; _flowsRange = 90; loadFlows(); }
         else if (_flowsData) { renderFlows(_flowsData); }
@@ -2410,6 +2463,307 @@ async function initAnchorage() {
   // Kharg snapshots (#aq-snaps) are rendered by /assets/js/anchorage_source.js.
 }
 
+</script>
+<script>
+// ── Berths: tankers at Iran's oil loading points ───────────────────────────
+// Data: /data/berths.json (scripts/berths/export_site.py) → berths:[{key,name,site}],
+// series[berth] = one row per berth and day: {date, sensor 's1'|'s2', total, vlcc, suezmax,
+// aframax, panamax, small, new, gone, reviewed}. total = tankers ≥150 m at the berth or buoy
+// (a tanker there is loading); gone = left since the image before (a completed loading).
+// reviewed=false rows are automatic counts and are labelled so everywhere.
+// Chart: by image day for 3M/6M/1Y; weekly average for 3Y/ALL (history goes back to 2017).
+const BO_T = {
+  sites: { all:'全部站点', kharg:'哈尔格', lavan:'拉万', jask:'贾斯克', assaluyeh:'阿萨卢耶' },
+  berths: { kharg_sea_island:'哈尔格海岛码头', kharg_east_t_head:'哈尔格T型码头', kharg_southeast_pier:'哈尔格东南码头',
+            lavan_jetty:'拉万栈桥', jask_spm:'贾斯克单点系泊', assaluyeh_spm:'阿萨卢耶单点系泊' },
+  cls: { vlcc:'VLCC', suezmax:'Suezmax', aframax:'Aframax', panamax:'Panamax', small:'150–210米', unknown:'船型不明' },
+  radar: '雷达', optical: '光学', checked: '已核对', auto: '自动计数，未核对',
+  allChecked: '分析师已核对', someChecked: '部分已核对，其余为自动计数',
+  th: { berth:'泊位', img:'最新图像', now:'当前油轮', new:'新到', gone:'离开', rev:'状态' },
+  allBerths: n => '全部 ' + n + ' 个泊位', latestEach: '各泊位最新图像之和', noData: '暂无图像',
+  failed: '泊位数据加载失败。',
+  chartTtl: (s, weekly) => (s === 'all' ? '' : (BO_T.sites[s] || s) + '：') + '泊位油轮数量' + (weekly ? '（每周平均）' : '（按图像日期）'),
+  chartDesc: weekly => weekly
+    ? '每个ISO周（周一至周日）泊位上油轮的平均数量。哈尔格为其三个泊位之和。'
+    : '每个站点在有图像的日期各一个点。哈尔格为其三个泊位之和；空心点表示该图像未覆盖全部三个泊位。',
+  goneTtl: s => (s === 'all' ? '' : (BO_T.sites[s] || s) + '：') + '每周离开泊位的油轮',
+  partial: (n, m) => '图像覆盖 ' + n + '/' + m + ' 个泊位',
+  weekOf: d => d + ' 当周', total: '离开合计', images: n => n + ' 张图像', noImage: '本周无图像',
+  note: (first, upd) => '数据来自Sentinel-1雷达和Sentinel-2光学图像（哥白尼计划）。统计泊位或浮筒处150米及以上的油轮；船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。每个泊位每天一个数值。新到和离开为与同一泊位上一张图像的比较；离开的油轮即已完成装货。计数为自动结果，经分析师核对后标注。' + (first ? '数据始于 ' + first + '。' : '') + (upd ? '更新于 ' + upd + '。' : ''),
+};
+const BO_CLS = ['vlcc','suezmax','aframax','panamax','small'];
+const BO_COLORS = { vlcc:'#000000', suezmax:'#3d3d3d', aframax:'#707070', panamax:'#a3a3a3', small:'#d0d0d0', unknown:'#ffffff' };
+const BO_SITE_COLORS = { kharg:'#000000', lavan:'#8c8c8c', jask:'#7a2ff2', assaluyeh:'#4d4d4d' };
+const BO_SITE_DASH = { assaluyeh:[5,3] };
+let _boInited = false, _boD = null, _boSite = 'all', _boRange = '3m', _boChart = null, _boGoneChart = null;
+
+function boNum(v) { v = +v; return isFinite(v) ? v : 0; }
+function boSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
+function boSensor(s) { return s === 's1' ? BO_T.radar : s === 's2' ? BO_T.optical : '—'; }
+function boStatus(checked, n) { return checked >= n ? BO_T.allChecked : checked > 0 ? BO_T.someChecked : BO_T.auto; }
+function boWeekRange(a, b) {
+  const out = [];
+  for (let d = new Date(a + 'T00:00:00Z'); d.toISOString().slice(0, 10) <= b; d.setUTCDate(d.getUTCDate() + 7)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
+
+// Tankers that left, by class: compare with the image before at the same berth.
+// First the classes that fell since then; any rest is a tanker replaced by a new one
+// (taken from the classes present before, largest first); with no image before, "class not known".
+function boGoneByClass(prev, cur) {
+  const out = { unknown: 0 }; BO_CLS.forEach(k => { out[k] = 0; });
+  let left = cur.gone;
+  if (!left) return out;
+  if (!prev) { out.unknown = left; return out; }
+  const avail = {}; BO_CLS.forEach(k => { avail[k] = prev[k]; });
+  BO_CLS.forEach(k => { const d = Math.min(Math.max(0, prev[k] - cur[k]), left); out[k] += d; avail[k] -= d; left -= d; });
+  BO_CLS.forEach(k => { const d = Math.min(Math.max(0, avail[k]), left); out[k] += d; left -= d; });
+  out.unknown = left;
+  return out;
+}
+
+// Normalise the file into { berths:[{key,site,name}], sites:[..], series:{berth:[rows]} }.
+function boNormalize(json) {
+  const out = { berths: [], sites: [], series: {}, first: json.first_date || null, updated: json.updated || null, last: null };
+  (json.berths || []).filter(b => b && b.key).forEach(b => {
+    const rows = ((json.series || {})[b.key] || []).filter(r => r && r.date).map(r => {
+      const x = { date: r.date, sensor: r.sensor || null, total: boNum(r.total), new: boNum(r.new), gone: boNum(r.gone), reviewed: !!r.reviewed };
+      BO_CLS.forEach(k => { x[k] = boNum(r[k]); });
+      return x;
+    }).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    rows.forEach((r, i) => { r.goneBy = boGoneByClass(rows[i - 1], r); });
+    const site = b.site || b.key;
+    out.berths.push({ key: b.key, site, name: BO_T.berths[b.key] || b.name || b.key });
+    out.series[b.key] = rows;
+    if (!out.sites.includes(site)) out.sites.push(site);
+    const l = rows.length ? rows[rows.length - 1].date : null;
+    if (l && (!out.last || l > out.last)) out.last = l;
+  });
+  return out;
+}
+
+function boWeekly() { return _boRange === '3y' || _boRange === 'all'; }
+function boCutoff() {
+  if (_boRange === 'all' || !_boD.last) return null;
+  const days = { '3m': 90, '6m': 182, '1y': 365, '3y': 1095 }[_boRange] || 90;
+  const c = new Date(_boD.last + 'T00:00:00Z');
+  c.setUTCDate(c.getUTCDate() - days);
+  return c.toISOString().slice(0, 10);
+}
+function boBerthsOf(site) { return _boD.berths.filter(b => site === 'all' || b.site === site); }
+
+// Daily: a site's value on a day = sum over its berths seen on that day's image.
+function boSiteDaily(site, from) {
+  const bs = boBerthsOf(site), m = new Map();
+  bs.forEach(b => (_boD.series[b.key] || []).forEach(r => {
+    if (from && r.date < from) return;
+    let a = m.get(r.date);
+    if (!a) { a = { v: 0, n: 0, m: bs.length, imgs: 0, checked: 0 }; m.set(r.date, a); }
+    a.v += r.total; a.n++; a.imgs++; if (r.reviewed) a.checked++;
+  }));
+  return m;
+}
+// Weekly: a site's value = sum over its berths of each berth's average over the ISO week.
+function boSiteWeekly(site, from) {
+  const bs = boBerthsOf(site), m = new Map();
+  bs.forEach(b => {
+    const w = new Map();
+    (_boD.series[b.key] || []).forEach(r => {
+      if (from && r.date < from) return;
+      const k = aqWeekStart(r.date);
+      let a = w.get(k);
+      if (!a) { a = { s: 0, n: 0, checked: 0 }; w.set(k, a); }
+      a.s += r.total; a.n++; if (r.reviewed) a.checked++;
+    });
+    w.forEach((a, k) => {
+      let x = m.get(k);
+      if (!x) { x = { v: 0, n: 0, m: bs.length, imgs: 0, checked: 0 }; m.set(k, x); }
+      x.v += a.s / a.n; x.n++; x.imgs += a.n; x.checked += a.checked;
+    });
+  });
+  return m;
+}
+
+function boDraw() {
+  if (!_boD || typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('bo2-chart');
+  if (!canvas) return;
+  const from = boCutoff(), weekly = boWeekly();
+  const sites = _boSite === 'all' ? _boD.sites : [_boSite];
+  const maps = sites.map(s => weekly ? boSiteWeekly(s, from) : boSiteDaily(s, from));
+  let labels = [...new Set(maps.flatMap(m => [...m.keys()]))].sort();
+  if (weekly && labels.length) labels = boWeekRange(labels[0], labels[labels.length - 1]);
+  boSet('bo2-chart-ttl', BO_T.chartTtl(_boSite, weekly));
+  boSet('bo2-chart-desc', BO_T.chartDesc(weekly));
+  if (_boChart) { _boChart.destroy(); _boChart = null; }
+  const val = (i, d) => { const a = maps[i].get(d); return a ? Math.round(a.v * 10) / 10 : null; };
+  _boChart = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: sites.map((s, i) => {
+        const col = BO_SITE_COLORS[s] || '#767676';
+        return {
+          label: BO_T.sites[s] || s, data: labels.map(d => val(i, d)),
+          borderColor: col, backgroundColor: col, borderDash: BO_SITE_DASH[s] || [], borderWidth: s === 'kharg' ? 2.2 : 1.6,
+          spanGaps: true, tension: 0, pointRadius: weekly ? 0 : 2.5, pointHoverRadius: 4, pointBorderColor: col,
+          // hollow point: not every berth of the site is on that image
+          pointBackgroundColor: labels.map(d => { const a = maps[i].get(d); return a && a.n < a.m ? '#ffffff' : col; }),
+        };
+      }),
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return aqFmtDate(this.getLabelForValue(v), weekly); } } },
+        y: { beginAtZero: true, suggestedMax: 3, ticks: { precision: 0 } },
+      },
+      plugins: {
+        legend: { display: sites.length > 1, position: 'top', align: 'start' },
+        tooltip: {
+          filter: it => it.raw !== null && it.raw !== undefined,
+          callbacks: {
+            title: items => items.length ? (weekly ? BO_T.weekOf(aqFmtDate(labels[items[0].dataIndex])) : aqFmtDate(labels[items[0].dataIndex])) : '',
+            label: c => {
+              const a = maps[c.datasetIndex].get(labels[c.dataIndex]);
+              if (!a) return '';
+              return ' ' + c.dataset.label + ': ' + (weekly ? c.raw.toFixed(1) : c.raw) + (a.n < a.m ? ' (' + BO_T.partial(a.n, a.m) + ')' : '') + ' · ' + boStatus(a.checked, a.imgs);
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+// Weekly departures (completed loadings) by class, for the chosen site.
+function boDrawGone() {
+  if (!_boD || typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('bo2-gone-chart');
+  if (!canvas) return;
+  const from = boCutoff(), m = new Map();
+  boBerthsOf(_boSite).forEach(b => (_boD.series[b.key] || []).forEach(r => {
+    if (from && r.date < from) return;
+    const w = aqWeekStart(r.date);
+    let a = m.get(w);
+    if (!a) { a = { n: 0, checked: 0, total: 0, unknown: 0 }; BO_CLS.forEach(k => { a[k] = 0; }); m.set(w, a); }
+    a.n++; if (r.reviewed) a.checked++;
+    a.total += r.gone; a.unknown += r.goneBy.unknown; BO_CLS.forEach(k => { a[k] += r.goneBy[k]; });
+  }));
+  const ws = [...m.keys()].sort();
+  const weeks = ws.length ? boWeekRange(ws[0], ws[ws.length - 1]) : [];
+  const cls = BO_CLS.concat(weeks.some(w => m.has(w) && m.get(w).unknown) ? ['unknown'] : []);
+  boSet('bo2-gone-ttl', BO_T.goneTtl(_boSite));
+  if (_boGoneChart) { _boGoneChart.destroy(); _boGoneChart = null; }
+  _boGoneChart = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: weeks,
+      datasets: cls.map(k => ({
+        label: BO_T.cls[k], data: weeks.map(w => m.has(w) ? m.get(w)[k] : null),
+        backgroundColor: BO_COLORS[k], borderColor: k === 'unknown' ? '#767676' : BO_COLORS[k], borderWidth: k === 'unknown' ? 1 : 0,
+        stack: 'g', barPercentage: 0.92, categoryPercentage: 0.92,
+      })),
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return aqFmtDate(this.getLabelForValue(v), weeks.length > 30); } } },
+        y: { stacked: true, beginAtZero: true, suggestedMax: 3, ticks: { precision: 0 } },
+      },
+      plugins: {
+        legend: { position: 'top', align: 'start' },
+        tooltip: {
+          filter: it => !!it.raw,
+          callbacks: {
+            title: items => items.length ? BO_T.weekOf(aqFmtDate(weeks[items[0].dataIndex])) : '',
+            label: c => ' ' + c.dataset.label + ': ' + c.raw,
+            footer: items => {
+              if (!items.length) return '';
+              const a = m.get(weeks[items[0].dataIndex]);
+              if (!a) return BO_T.noImage;
+              return [BO_T.total + ': ' + a.total, BO_T.images(a.n) + ' · ' + boStatus(a.checked, a.n)];
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+// Latest image at each berth: one row per berth, plus the sum of the latest images.
+function boRenderLatest() {
+  const table = document.getElementById('bo2-latest');
+  if (!table) return;
+  const th = 'padding:0.4rem 0.6rem;font-weight:500;white-space:nowrap', td = 'padding:0.35rem 0.6rem;text-align:right', T = BO_T.th;
+  const z = v => v ? v : '<span style="color:#bfbfbf">0</span>';
+  table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
+    <th style="text-align:left;${th}">${T.berth}</th><th style="text-align:left;${th}">${T.img}</th><th style="${th}">${T.now}</th>` +
+    BO_CLS.map(k => `<th style="${th}">${BO_T.cls[k]}</th>`).join('') +
+    `<th style="${th}">${T.new}</th><th style="${th}">${T.gone}</th><th style="text-align:left;${th}">${T.rev}</th></tr>`;
+  const sum = { total: 0, new: 0, gone: 0 }; BO_CLS.forEach(k => { sum[k] = 0; });
+  let n = 0, checked = 0;
+  document.getElementById('bo2-latest-body').innerHTML = _boD.berths.map(b => {
+    const s = _boD.series[b.key] || [], r = s[s.length - 1];
+    if (!r) return `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="padding:0.35rem 0.6rem;white-space:nowrap">${b.name}</td>` +
+      `<td colspan="${BO_CLS.length + 5}" style="padding:0.35rem 0.6rem;color:var(--dim)">${BO_T.noData}</td></tr>`;
+    n++; if (r.reviewed) checked++;
+    ['total', 'new', 'gone'].concat(BO_CLS).forEach(k => { sum[k] += r[k]; });
+    return `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
+      <td style="padding:0.35rem 0.6rem;white-space:nowrap">${b.name}</td>
+      <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${aqFmtDate(r.date)} · ${boSensor(r.sensor)}</td>
+      <td style="${td};font-weight:600">${r.total}</td>` +
+      BO_CLS.map(k => `<td style="${td}">${z(r[k])}</td>`).join('') +
+      `<td style="${td}">${z(r.new)}</td><td style="${td}">${z(r.gone)}</td>
+      <td style="padding:0.35rem 0.6rem;white-space:nowrap;color:${r.reviewed ? 'var(--text)' : 'var(--dim)'}">${r.reviewed ? '✓ ' + BO_T.checked : BO_T.auto}</td></tr>`;
+  }).join('');
+  document.getElementById('bo2-latest-foot').innerHTML = n ? `<tr style="border-top:1.5px solid #000;font-weight:600">
+      <td style="padding:0.4rem 0.6rem;white-space:nowrap">${BO_T.allBerths(n)}</td><td style="padding:0.4rem 0.6rem;color:var(--muted);font-weight:400">${BO_T.latestEach}</td>
+      <td style="${td}">${sum.total}</td>` + BO_CLS.map(k => `<td style="${td}">${sum[k]}</td>`).join('') +
+      `<td style="${td}">${sum.new}</td><td style="${td}">${sum.gone}</td>
+      <td style="padding:0.4rem 0.6rem;white-space:nowrap;font-weight:400;color:var(--dim)">${checked === n ? '✓ ' + BO_T.checked : boStatus(checked, n)}</td></tr>` : '';
+}
+
+function boDrawAll() { boDraw(); boDrawGone(); }
+
+async function initBerths() {
+  if (_boInited) return;
+  _boInited = true;
+  try {
+    const res = await fetch('/data/berths.json');
+    if (!res.ok) throw new Error('berths.json ' + res.status);
+    _boD = boNormalize(await res.json());
+  } catch (e) {
+    _boInited = false;
+    const tb = document.getElementById('bo2-latest-body');
+    if (tb) tb.innerHTML = `<tr><td style="padding:1rem 0.6rem;color:var(--red)">${BO_T.failed}</td></tr>`;
+    return;
+  }
+  // Site switch: only sites present in the file (+ "All sites" when there is more than one).
+  const sbox = document.getElementById('bo2-site-btns');
+  if (sbox) {
+    sbox.innerHTML = (_boD.sites.length > 1 ? `<button class="aq-rbtn" data-s="all">${BO_T.sites.all}</button>` : '') +
+      _boD.sites.map(s => `<button class="aq-rbtn" data-s="${s}">${BO_T.sites[s] || s}</button>`).join('');
+    if (_boD.sites.length === 1) _boSite = _boD.sites[0];
+    const mark = () => sbox.querySelectorAll('.aq-rbtn').forEach(b => b.classList.toggle('aq-rbtn-active', b.dataset.s === _boSite));
+    mark();
+    sbox.addEventListener('click', e => {
+      const b = e.target.closest('[data-s]'); if (!b) return;
+      _boSite = b.dataset.s; mark(); boDrawAll();
+    });
+  }
+  const rbox = document.getElementById('bo2-range');
+  if (rbox) rbox.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    rbox.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b));
+    _boRange = b.dataset.r; boDrawAll();
+  });
+  boSet('bo2-note', BO_T.note(_boD.first ? aqFmtDate(_boD.first) : '', _boD.updated ? aqFmtDate(String(_boD.updated).slice(0, 10)) : ''));
+  boRenderLatest();
+  boDrawAll();
+}
 </script>
 <!-- WeChat Modal -->
 <div id="wcModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center;">

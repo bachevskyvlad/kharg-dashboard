@@ -205,7 +205,7 @@ footer .wrap div:last-child{text-align:right}
   let kh, ja, an, be;
   try { [kh, ja, an, be] = await Promise.all([
     get('/data/data_daily.json'), get('/data/terminals/jask_daily.json'),
-    get('/data/anchorage.json'), get('/data/berth_occupancy.json')]);
+    get('/data/anchorage.json'), get('/data/berths.json')]);
   } catch(e) { return; }
 
   const last = new Date(kh.dates[kh.dates.length-1] + 'T00:00:00Z');
@@ -227,11 +227,13 @@ footer .wrap div:last-child{text-align:right}
   const recs = an.records.filter(r => r.date <= cutS);
   const anS = { d: recs.map(r=>r.date), v: recs.map(r=>r.total) };
 
-  // loadings per month, last 9 months up to the gate
-  const loads = (be.loadings||[]).filter(l => l.date <= cutS);
+  // loadings per month, last 9 months up to the gate: tankers that left a Kharg berth (berths.json, 3 Kharg berths)
+  const khRows = (be.berths||[]).filter(b => b.site === 'kharg').flatMap(b => (be.series||{})[b.key] || []).filter(r => r.date <= cutS);
+  const loads = khRows.flatMap(r => Array(r.gone || 0).fill({date: r.date}));
   const months = []; { const c = new Date(cutS+'T00:00:00Z'); c.setUTCDate(1); for(let i=8;i>=0;i--){ const m=new Date(c); m.setUTCMonth(c.getUTCMonth()-i); months.push(iso(m).slice(0,7)); } }
-  const perMonth = months.map(m => new Set(loads.filter(l=>l.date.slice(0,7)===m).map(l=>l.visit_id||l.date)).size);
-  const lastLoad = loads.length ? loads.map(l=>l.date).sort().pop() : null;
+  const perMonth = months.map(m => loads.filter(l=>l.date.slice(0,7)===m).length);
+  const atBerth = khRows.filter(r => r.total > 0).map(r => r.date).sort();
+  const lastLoad = atBerth.length ? atBerth[atBerth.length-1] : null;
 
   const K = tail(khS, 16), J = tail(jaS, 16), Q = tail(anS, 16);
   const vlccNow = recs.length ? recs[recs.length-1].vlcc : null;

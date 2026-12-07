@@ -7,7 +7,7 @@ Sources and SLAs (§B2):
   bahregan            terminal_volume_timeseries      ≤8 days
   jask_tanks          terminal_volume_timeseries      ≤8 days
   anchorage_<port>    rv_anchorage_obs (kharg, bandar_abbas, jask, chabahar)  ≤12 days (radar revisit up to 12 days)
-  berths              berth_occupancy.json            ≤5 days
+  berths              rv_berth_obs                    ≤5 days
   hormuz_queue        hormuz_passes                   ≤5 days
   gulf_exit           gulf_exit_passes (all zones)    ≤8 days
 
@@ -61,21 +61,8 @@ def _last_date_in_table(table, date_col="date", filters=None):
 
 
 def _last_date_berths():
-    """Read berth_occupancy.json and return the last pass date."""
-    for path in ["site/data/berth_occupancy.json", "site/product/data/berth_occupancy.json"]:
-        if os.path.exists(path):
-            try:
-                with open(path) as f:
-                    data = json.load(f)
-                # v5 files carry a status per pass; a NO_DATA / BAD_COREG pass is not fresh data
-                passes = [p for p in (data.get("passes") or [])
-                          if p.get("status", "OK") not in ("NO_DATA", "BAD_COREG")]
-                if passes:
-                    return max(p.get("date", "") for p in passes if p.get("date"))
-            except Exception as e:
-                print(f"  [warn] berths read {path}: {e}")
-    # Fallback: try Supabase
-    return _last_date_in_table("berth_occupancy", date_col="date")
+    """Last observation date of the berths count (rv_berth_obs, skill oilradar-berths)."""
+    return _last_date_in_table("rv_berth_obs", date_col="date")
 
 
 def _days_ago(date_str):

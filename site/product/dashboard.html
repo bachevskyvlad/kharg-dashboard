@@ -657,7 +657,7 @@ body { display: block !important; }
             </div>
             <div class="pair">
                 <div>
-                    <div class="sub">Loadings at the berths<span>per month</span></div>
+                    <div class="sub">Loadings completed at Kharg’s berths<span>per month, automatic until checked</span></div>
                     <div class="chart mid" id="sumLoChart"></div>
                     <p class="src"><span class="go" onclick="showSection('berth')">Berths section →</span></p>
                 </div>
@@ -1115,71 +1115,50 @@ body { display: block !important; }
         </div>
     </div>
     <div class="section" id="sec-berth">
-        <div class="sec-title">Berths at Kharg</div>
-        <p class="sec-desc">Whether a tanker sits at each of Kharg’s three berths (Sea Island, East T-Head and the south-east pier) on each pass since 2024, and how many loadings that adds up to.</p>
+        <div class="sec-title">Tankers at loading berths</div>
+        <p class="sec-desc">Tankers at Iran’s six oil loading points: Kharg Sea Island, the Kharg T-head and south-east pier, the Lavan jetty, and the Jask and Assaluyeh buoys. A tanker at a berth is loading; a tanker that has left has finished loading.</p>
+        <div style="font-size:0.72rem;color:var(--dim);margin:-0.75rem 0 1.25rem;line-height:1.6" id="bo2-method">Sentinel-1 radar + Sentinel-2 optics; tankers from 150 m at the berth or buoy; automatic until checked by the analyst.</div>
 
-        <!-- Cards -->
-        <div id="bo2-cards" style="margin-bottom:1.25rem">
-            <div style="text-align:center;padding:2rem;color:var(--muted);font-size:0.75rem">Loading…</div>
-        </div>
-
-        <!-- Single shared range selector -->
-        <div style="display:flex;justify-content:flex-end;margin-bottom:1rem" id="bo2-range-wrap">
-            <div style="display:flex;gap:4px" id="bo2-range">
-                <button class="aq-rbtn" data-r="3m">3M</button>
-                <button class="aq-rbtn aq-rbtn-active" data-r="6m">6M</button>
-                <button class="aq-rbtn" data-r="1y">1Y</button>
-                <button class="aq-rbtn" data-r="all">ALL</button>
-            </div>
-        </div>
-
-        <!-- Loadings per Month chart -->
-        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;display:none" id="bo2-chart-wrap">
-            <div style="margin-bottom:1rem">
-                <div class="chart-ttl">Loadings per Month</div>
-                <p class="chart-desc">Tankers seen loading at Kharg’s berths each month, VLCC and smaller. Confirmed loadings only.</p>
-            </div>
-            <div style="position:relative;height:200px"><canvas id="bo2-chart" style="width:100%;height:100%;display:block"></canvas></div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:10px">
-                <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted)"><span style="width:12px;height:12px;background:#000;flex-shrink:0;border-radius:0"></span>VLCC</span>
-                <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted)"><span style="width:12px;height:12px;background:#767676;flex-shrink:0;border-radius:0"></span>SuezAframax</span>
-                <span style="display:flex;align-items:center;gap:6px;font-size:0.68rem;color:var(--muted)"><span style="width:12px;height:12px;background:#cfcfcf;flex-shrink:0;border-radius:0"></span>n/a</span>
-            </div>
-        </div>
-
-        <!-- Pass log -->
-        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;display:none" id="bo2-passlog-wrap">
-            <div style="margin-bottom:0.75rem">
-                <div class="chart-ttl">Pass Log</div>
-                <p class="chart-desc">Every radar pass, newest first: which berths held a tanker, and an estimate of the oil loaded.</p>
-            </div>
-            <div style="overflow-x:auto">
-                <table style="width:100%;border-collapse:collapse;font-size:0.75rem">
-                    <thead>
-                        <tr style="border-bottom:1px solid var(--border)">
-                            <th style="text-align:left;padding:0.3rem 0.5rem;font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">Date</th>
-                            <th style="text-align:center;padding:0.3rem 0.5rem;font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">Sea Island</th>
-                            <th style="text-align:center;padding:0.3rem 0.5rem;font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">East T-Head</th>
-                            <th style="text-align:center;padding:0.3rem 0.5rem;font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">SE Pier</th>
-                            <th style="text-align:center;padding:0.3rem 0.5rem;font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">Ships at berths</th>
-                            <th style="text-align:center;padding:0.3rem 0.5rem;font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:600">Est. oil loaded, Mb</th>
-                        </tr>
-                    </thead>
-                    <tbody id="bo2-pass-body"></tbody>
+        <!-- Latest image at each berth -->
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="margin-bottom:1rem"><div class="chart-ttl" id="bo2-latest-ttl">Latest image at each berth</div><p class="chart-desc">Tankers at each berth or buoy on its latest image, by size class, and how many arrived or left since the image before. Rows not yet checked by the analyst are automatic counts.</p></div>
+            <div style="overflow-x:auto;">
+                <table id="bo2-latest" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
+                    <thead></thead>
+                    <tbody id="bo2-latest-body"><tr><td style="padding:1rem 0.6rem;color:var(--muted)">Loading…</td></tr></tbody>
+                    <tfoot id="bo2-latest-foot"></tfoot>
                 </table>
             </div>
         </div>
 
-        <!-- Snapshot — latest pass only -->
-        <div id="bo2-snaps-wrap" style="display:none;margin-bottom:1.25rem">
-            <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:0.6rem">Pass State — SAR Snapshot</div>
-            <div>
-                <div id="bo2-snap-latest" style="border-top:1.5px solid #000;padding:0.75rem"></div>
+        <!-- Site switch + period, shared by both charts -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;gap:4px;flex-wrap:wrap" id="bo2-site-btns">
+                <button class="aq-rbtn aq-rbtn-active" data-s="all">All sites</button>
+            </div>
+            <div style="display:flex;gap:4px" id="bo2-range">
+                <button class="aq-rbtn aq-rbtn-active" data-r="3m">3M</button>
+                <button class="aq-rbtn" data-r="6m">6M</button>
+                <button class="aq-rbtn" data-r="1y">1Y</button>
+                <button class="aq-rbtn" data-r="3y">3Y</button>
+                <button class="aq-rbtn" data-r="all">ALL</button>
             </div>
         </div>
 
-        <div style="font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border);padding-top:0.75rem;line-height:1.6">
-            Sentinel-1, orbit 35, same pass as the tank data
+        <!-- Tankers at the berths over time -->
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="margin-bottom:1rem"><div class="chart-ttl" id="bo2-chart-ttl">Tankers at the berths, by image day</div><p class="chart-desc" id="bo2-chart-desc">One point per site on each day with an image. Kharg is the sum of its three berths.</p></div>
+            <div style="position:relative;height:280px"><canvas id="bo2-chart"></canvas></div>
+        </div>
+
+        <!-- Departures = completed loadings -->
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="margin-bottom:1rem"><div class="chart-ttl" id="bo2-gone-ttl">Tankers that left the berths, by week</div><p class="chart-desc">Completed loadings: tankers at a berth on one image and gone on the next, summed by ISO week (Monday to Sunday), by size class. The class is that of the tanker seen on the image before.</p></div>
+            <div style="position:relative;height:240px"><canvas id="bo2-gone-chart"></canvas></div>
+        </div>
+
+        <div style="font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border);padding-top:0.75rem;line-height:1.6" id="bo2-note">
+            Sentinel-1 radar and Sentinel-2 optical images (Copernicus). Tankers 150 m and longer at the berth or buoy; length is rounded up to the next 10 m. Counts are automatic until checked by the analyst.
         </div>
     </div>
 
@@ -1462,6 +1441,7 @@ function showSection(id, callerEl) {
     if (mobNav) mobNav.classList.add('active');
     if (id === 'map' && !window._mapInited) { initTankMap(); window._mapInited = true; }
     if (id === 'anchorage') { initAnchorage(); }
+    if (id === 'berth') { initBerths(); }
     if (id === 'upstream' && !window._upstreamInited) { window._upstreamInited = true; loadUpstream(); }
 }
 
@@ -2426,7 +2406,7 @@ async function initTankMap() {
           <div class="ob-cadence-num">3d</div>
           <div>
             <div class="ob-cadence-label">Tankers</div>
-            <div class="ob-cadence-desc">Kharg berths; Kharg, Bandar Abbas, Jask and Chabahar anchorages · radar and optical imagery</div>
+            <div class="ob-cadence-desc">Kharg, Lavan, Jask and Assaluyeh berths; Kharg, Bandar Abbas, Jask and Chabahar anchorages · radar and optical imagery</div>
           </div>
         </div>
       </div>
@@ -2494,7 +2474,7 @@ async function initTankMap() {
             <div class="ob-section-num">05</div>
             <div>
               <div class="ob-section-name">Berths</div>
-              <div class="ob-section-desc">Tankers at Kharg’s three berths and loadings per month</div>
+              <div class="ob-section-desc">Tankers at six oil loading berths and buoys, and departures per week</div>
             </div>
           </div>
           <div class="ob-section-row">
@@ -2922,386 +2902,305 @@ async function initAnchorage() {
 
 </script>
 <script>
-(function(){
-  'use strict';
-  var BERTHS = ['sea_island','east_t_head','southeast_pier'];
-  var boLoaded = false;
+// ── Berths: tankers at Iran's oil loading points ───────────────────────────
+// Data: /data/berths.json (scripts/berths/export_site.py) → berths:[{key,name,site}],
+// series[berth] = one row per berth and day: {date, sensor 's1'|'s2', total, vlcc, suezmax,
+// aframax, panamax, small, new, gone, reviewed}. total = tankers ≥150 m at the berth or buoy
+// (a tanker there is loading); gone = left since the image before (a completed loading).
+// reviewed=false rows are automatic counts and are labelled so everywhere.
+// Chart: by image day for 3M/6M/1Y; weekly average for 3Y/ALL (history goes back to 2017).
+const BO_T = {
+  sites: { all:'All sites', kharg:'Kharg', lavan:'Lavan', jask:'Jask', assaluyeh:'Assaluyeh' },
+  berths: { kharg_sea_island:'Kharg Sea Island', kharg_east_t_head:'Kharg T-head', kharg_southeast_pier:'Kharg SE pier',
+            lavan_jetty:'Lavan jetty', jask_spm:'Jask SPM', assaluyeh_spm:'Assaluyeh SPM' },
+  cls: { vlcc:'VLCC', suezmax:'Suezmax', aframax:'Aframax', panamax:'Panamax', small:'150–210 m', unknown:'Class not known' },
+  radar: 'radar', optical: 'optics', checked: 'checked', auto: 'automatic, not checked',
+  allChecked: 'checked by the analyst', someChecked: 'partly checked, rest automatic',
+  th: { berth:'Berth', img:'Latest image', now:'Tankers now', new:'New', gone:'Left', rev:'Status' },
+  allBerths: n => 'All ' + n + ' berths', latestEach: 'sum of the latest images', noData: 'no image yet',
+  failed: 'Berth data could not be loaded.',
+  chartTtl: (s, weekly) => 'Tankers at the berths' + (s === 'all' ? '' : ', ' + (BO_T.sites[s] || s)) + (weekly ? ', weekly average' : ', by image day'),
+  chartDesc: weekly => weekly
+    ? 'Average number of tankers at the berths in each ISO week (Monday to Sunday). Kharg is the sum of its three berths.'
+    : 'One point per site on each day with an image. Kharg is the sum of its three berths; a hollow point means not all three were on that image.',
+  goneTtl: s => 'Tankers that left the berths' + (s === 'all' ? '' : ', ' + (BO_T.sites[s] || s)) + ', by week',
+  partial: (n, m) => n + ' of ' + m + ' berths on the image',
+  weekOf: d => 'Week of ' + d, total: 'Total left', images: n => n + (n === 1 ? ' image' : ' images'), noImage: 'No image this week',
+  note: (first, upd) => 'Sentinel-1 radar and Sentinel-2 optical images (Copernicus). Tankers 150 m and longer at the berth or buoy; length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m. One value per berth and day. New and left compare each image with the image before at the same berth; a tanker that left has finished loading. Counts are automatic until checked by the analyst.' + (first ? ' Series from ' + first + '.' : '') + (upd ? ' Updated ' + upd + '.' : ''),
+};
+const BO_CLS = ['vlcc','suezmax','aframax','panamax','small'];
+const BO_COLORS = { vlcc:'#000000', suezmax:'#3d3d3d', aframax:'#707070', panamax:'#a3a3a3', small:'#d0d0d0', unknown:'#ffffff' };
+const BO_SITE_COLORS = { kharg:'#000000', lavan:'#8c8c8c', jask:'#7a2ff2', assaluyeh:'#4d4d4d' };
+const BO_SITE_DASH = { assaluyeh:[5,3] };
+let _boInited = false, _boD = null, _boSite = 'all', _boRange = '3m', _boChart = null, _boGoneChart = null;
 
-  // Oil cargo estimates (full load, Mb)
-  var OIL_EST = { VLCC: 2.0, SuezAframax: 0.85, 'n/a': 0.7 };
+function boNum(v) { v = +v; return isFinite(v) ? v : 0; }
+function boSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
+function boSensor(s) { return s === 's1' ? BO_T.radar : s === 's2' ? BO_T.optical : '—'; }
+function boStatus(checked, n) { return checked >= n ? BO_T.allChecked : checked > 0 ? BO_T.someChecked : BO_T.auto; }
+function boWeekRange(a, b) {
+  const out = [];
+  for (let d = new Date(a + 'T00:00:00Z'); d.toISOString().slice(0, 10) <= b; d.setUTCDate(d.getUTCDate() + 7)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
 
-  function hullClass(len_m, berth) {
-    if (berth === 'southeast_pier') return 'n/a';
-    if (len_m >= 300) return 'VLCC';
-    if (len_m >= 200) return 'SuezAframax';
-    return null;  // 150-200m not shown
-  }
+// Tankers that left, by class: compare with the image before at the same berth.
+// First the classes that fell since then; any rest is a tanker replaced by a new one
+// (taken from the classes present before, largest first); with no image before, "class not known".
+function boGoneByClass(prev, cur) {
+  const out = { unknown: 0 }; BO_CLS.forEach(k => { out[k] = 0; });
+  let left = cur.gone;
+  if (!left) return out;
+  if (!prev) { out.unknown = left; return out; }
+  const avail = {}; BO_CLS.forEach(k => { avail[k] = prev[k]; });
+  BO_CLS.forEach(k => { const d = Math.min(Math.max(0, prev[k] - cur[k]), left); out[k] += d; avail[k] -= d; left -= d; });
+  BO_CLS.forEach(k => { const d = Math.min(Math.max(0, avail[k]), left); out[k] += d; left -= d; });
+  out.unknown = left;
+  return out;
+}
 
-  function displayClass(h, berth) {
-    if (berth === 'southeast_pier') return 'n/a';
-    var c = h['class'] || '';
-    if (c === 'VLCC') return 'VLCC';
-    if (c === 'SuezAframax') return 'SuezAframax';
-    if (c === 'hull <200m') return null;  // hide occupied
-    return hullClass(h.len_m || 0, berth);
-  }
-
-  // Single source: data.passes. Loadings = hulls flagged new_load (>=200 m) on a valid berth pass.
-  function berthOk(p, b) {
-    var st = (p[b] || {}).status;
-    return st === undefined || st === null || st === 'OK';
-  }
-
-  function loadingsFromPasses(data) {
-    if (data.__ld) return data.__ld;
-    var out = [];
-    (data.passes || []).forEach(function(p) {
-      BERTHS.forEach(function(b) {
-        if (!berthOk(p, b)) return;
-        ((p[b] || {}).hulls || []).forEach(function(h) {
-          var c = h['class'];
-          if ((h.new_load === true || h.new_load === 'True') && (c === 'VLCC' || c === 'SuezAframax')) {
-            out.push({ date: p.date, berth: b, 'class': c, len_m: h.len_m });
-          }
-        });
-      });
-    });
-    data.__ld = out;
-    return out;
-  }
-
-  function clsColor(cls) {
-    if (cls === 'VLCC') return '#c4262e';
-    if (cls === 'SuezAframax') return '#b45309';
-    return '#767676';
-  }
-
-  function fmtDate(d) {
-    if (!d) return '—';
-    var p = d.split('-');
-    if (p.length !== 3) return d;
-    var mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    return parseInt(p[2]) + ' ' + mo[parseInt(p[1])-1] + ' ' + p[0];
-  }
-
-  function fmtBerth(b) {
-    if (b === 'sea_island') return 'Sea Island';
-    if (b === 'east_t_head') return 'East T-Head';
-    if (b === 'southeast_pier') return 'SE Pier';
-    return b;
-  }
-
-  function pad2(n) { return String(n).padStart(2,'0'); }
-
-  function cutoffDate(range) {
-    var today = new Date();
-    if (range === '3m') { var c = new Date(today); c.setMonth(c.getMonth()-3); return c; }
-    if (range === '6m') { var c = new Date(today); c.setMonth(c.getMonth()-6); return c; }
-    if (range === '1y') { var c = new Date(today); c.setFullYear(c.getFullYear()-1); return c; }
-    return null;
-  }
-
-  // ── Block 1: Cards — computed from data.passes ───────────────────────────
-  function renderCards(data) {
-    var loadings = loadingsFromPasses(data)
-      .slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
-    var today = new Date();
-    var cutoff4w = new Date(today); cutoff4w.setDate(cutoff4w.getDate()-28);
-    var cutoff4wPY = new Date(today); cutoff4wPY.setDate(cutoff4wPY.getDate()-28-365);
-    var end4wPY = new Date(today); end4wPY.setDate(end4wPY.getDate()-365);
-
-    var l4w = loadings.filter(function(l){ return new Date(l.date) >= cutoff4w; });
-    var l4wPY = loadings.filter(function(l){ var d = new Date(l.date); return d >= cutoff4wPY && d < end4wPY; });
-
-    var total4w = l4w.length, total4wPY = l4wPY.length;
-    var vlcc4w = l4w.filter(function(l){ return l['class'] === 'VLCC'; }).length;
-    var sm4w = total4w - vlcc4w;
-
-    var oil4w = 0;
-    l4w.forEach(function(l) {
-      if (l.berth === 'southeast_pier') oil4w += 0.7;
-      else if (l['class'] === 'VLCC') oil4w += 2.0;
-      else oil4w += 0.85;
-    });
-
-    var deltaTxt = '', deltaClr = 'var(--dim)';
-    if (total4w === 0 && total4wPY === 0) { deltaTxt = '—'; }
-    else if (total4wPY === 0 && total4w > 0) { deltaTxt = ''; }
-    else if (total4w === 0 && total4wPY > 0) { deltaTxt = '▼ 100% vs year ago'; deltaClr = 'var(--red)'; }
-    else if (total4wPY > 0) {
-      var pct = (total4w - total4wPY) / total4wPY * 100;
-      deltaTxt = (pct >= 0 ? '▲ ' : '▼ ') + Math.abs(pct).toFixed(0) + '% vs year ago';
-      deltaClr = pct >= 0 ? 'var(--green)' : 'var(--red)';
-    }
-
-    var lastL = loadings[0];
-    var card2Val = '—', card2Sub = '', daysSince = '—';
-    if (lastL) {
-      var cls = lastL.berth === 'southeast_pier' ? 'n/a' : (lastL['class'] || '—');
-      card2Val = cls;
-      card2Sub = cls + ' · ' + fmtBerth(lastL.berth) + ' · ' + fmtDate(lastL.date);
-      daysSince = String(Math.floor((today - new Date(lastL.date)) / 86400000));
-    }
-
-    var c2clr = lastL ? clsColor(lastL.berth === 'southeast_pier' ? '' : (lastL['class'] || '')) : '#767676';
-    var wrap = document.getElementById('bo2-cards');
-    if (!wrap) return;
-
-    var oilStr = oil4w > 0 ? oil4w.toFixed(2) : '—';
-    wrap.innerHTML =
-      '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem">' +
-      '<div style="border-top:1.5px solid #000;padding:1rem 1.25rem">' +
-        '<div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.4rem">Loadings, last 4 weeks</div>' +
-        '<div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:\'Space Grotesk\',sans-serif;line-height:1.1">' + total4w + '</div>' +
-        '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem">' + vlcc4w + ' VLCC &nbsp; ' + sm4w + ' smaller &nbsp; <span style="color:' + deltaClr + '">' + deltaTxt + '</span></div>' +
-      '</div>' +
-      '<div style="border-top:1.5px solid #000;padding:1rem 1.25rem">' +
-        '<div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.4rem">Oil loaded, last 4 weeks</div>' +
-        '<div style="font-size:2rem;font-weight:700;color:#3a3a3a;font-family:\'Space Grotesk\',sans-serif;line-height:1.1">' + oilStr + '</div>' +
-        '<div style="font-size:0.7rem;color:var(--dim);margin-top:0.3rem">Mb estimate · assumes full cargo</div>' +
-      '</div>' +
-      '<div style="border-top:1.5px solid #000;padding:1rem 1.25rem">' +
-        '<div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.4rem">Last ship</div>' +
-        '<div style="font-size:2rem;font-weight:700;color:' + c2clr + ';font-family:\'Space Grotesk\',sans-serif;line-height:1.1">' + card2Val + '</div>' +
-        (lastL ? '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.15rem">' + fmtBerth(lastL.berth) + '</div><div style="font-size:0.68rem;color:var(--dim);margin-top:0.1rem">' + fmtDate(lastL.date) + '</div>' : '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem">—</div>') +
-      '</div>' +
-      '<div style="border-top:1.5px solid #000;padding:1rem 1.25rem">' +
-        '<div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.4rem">Days since last loading</div>' +
-        '<div style="font-size:2rem;font-weight:700;color:var(--text);font-family:\'Space Grotesk\',sans-serif;line-height:1.1">' + daysSince + '</div>' +
-        '<div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem"></div>' +
-      '</div>' +
-      '</div>';
-  }
-
-  // ── Block 2: Loadings per Month chart ──────────────────────────────────────
-  var _boChart = null;
-
-  function renderChart(data, range) {
-    var visits = loadingsFromPasses(data);
-    var co = cutoffDate(range);
-    if (co) visits = visits.filter(function(v){ return new Date(v.date) >= co; });
-
-    var months = {}, order = [];
-    visits.forEach(function(v) {
-      var m = v.date.slice(0,7);
-      if (!months[m]) { months[m] = {vlcc:0, suez:0, na:0}; order.push(m); }
-      if (v.berth === 'southeast_pier') months[m].na++;
-      else if (v['class'] === 'VLCC') months[m].vlcc++;
-      else months[m].suez++;
-    });
-    order.sort();
-
-    var moNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    var labels = order.map(function(m){ var p=m.split('-'); return moNames[parseInt(p[1])-1]+' '+p[0].slice(2); });
-    var vlccData = order.map(function(m){ return months[m].vlcc; });
-    var suezData = order.map(function(m){ return months[m].suez; });
-    var naData   = order.map(function(m){ return months[m].na; });
-
-    var canvas = document.getElementById('bo2-chart');
-    var wrap = document.getElementById('bo2-chart-wrap');
-    if (!canvas || !wrap) return;
-    if (_boChart) { _boChart.destroy(); _boChart = null; }
-    if (order.length === 0) { wrap.style.display = 'none'; return; }
-    wrap.style.display = '';
-    _boChart = new Chart(canvas.getContext('2d'), {
-      type: 'bar',
-      data: {
-        labels: labels,
-        datasets: [
-          { label:'VLCC',        data:vlccData, backgroundColor:'#000000', stack:'s' },
-          { label:'SuezAframax', data:suezData, backgroundColor:'#767676', stack:'s' },
-          { label:'n/a',         data:naData,   backgroundColor:'#cfcfcf', stack:'s' }
-        ]
-      },
-      options: {
-        responsive:true, maintainAspectRatio:false,
-        interaction:{intersect:false,mode:'index'},
-        plugins:{
-          legend:{display:false},
-          tooltip:{mode:'index',intersect:false}
-        },
-        scales:{
-          x:{ stacked:true, grid:{color:'rgba(58,58,58,0.1)'}, ticks:{color:'rgba(58,58,58,0.7)',font:{size:11}} },
-          y:{ stacked:true, beginAtZero:true, grid:{color:'rgba(58,58,58,0.1)'}, ticks:{color:'rgba(58,58,58,0.7)',font:{size:11},stepSize:1} }
-        }
-      }
-    });
-  }
-
-  // ── Block 3: Pass log — one row per orbit-35 pass ─────────────────────────
-  function renderPassLog(data, range) {
-    var passes = (data.passes || []).slice().sort(function(a,b){ return a.date < b.date ? 1 : -1; });
-    var co = cutoffDate(range);
-    if (co) passes = passes.filter(function(p){ return new Date(p.date) >= co; });
-
-    var tbody = document.getElementById('bo2-pass-body');
-    var wrap = document.getElementById('bo2-passlog-wrap');
-    if (!tbody || !wrap) return;
-    wrap.style.display = '';
-
-    // Load oil estimate from loadings array for each pass date
-    var loadingsByDate = {};
-    loadingsFromPasses(data).forEach(function(l) {
-      if (!loadingsByDate[l.date]) loadingsByDate[l.date] = [];
-      loadingsByDate[l.date].push(l);
-    });
-
-    var rows = [];
-    passes.forEach(function(p) {
-      var berthCls = {};
-      BERTHS.forEach(function(b){ berthCls[b] = null; });
-
-      BERTHS.forEach(function(b) {
-        if (!berthOk(p, b)) return;
-        ((p[b] || {}).hulls || []).forEach(function(h) {
-          var cls = displayClass(h, b);
-          if (!cls) return;
-          if (!berthCls[b] || cls === 'VLCC') berthCls[b] = cls;
-          else if (cls === 'SuezAframax' && berthCls[b] !== 'VLCC') berthCls[b] = cls;
-          else if (cls === 'n/a' && !berthCls[b]) berthCls[b] = cls;
-        });
-      });
-
-      var shipCount = 0, validBerths = 0;
-      BERTHS.forEach(function(b){ if (berthOk(p, b)) validBerths++; if (berthCls[b]) shipCount++; });
-
-      // Oil estimate from confirmed loadings on this date
-      var oilPass = 0;
-      (loadingsByDate[p.date] || []).forEach(function(l) {
-        if (l.berth === 'southeast_pier') oilPass += 0.7;
-        else if (l['class'] === 'VLCC') oilPass += 2.0;
-        else oilPass += 0.85;
-      });
-
-      var cells = BERTHS.map(function(b) {
-        var cls = berthCls[b];
-        if (!berthOk(p, b)) return '<td style="text-align:center;padding:0.3rem 0.5rem;color:#8c8c8c;font-style:italic;font-size:0.68rem">no data</td>';
-        if (!cls) return '<td style="text-align:center;padding:0.3rem 0.5rem;color:#bfbfbf">—</td>';
-        var clr = cls === 'VLCC' ? '#c4262e' : cls === 'SuezAframax' ? '#b45309' : '#767676';
-        return '<td style="text-align:center;padding:0.3rem 0.5rem"><span style="color:' + clr + '">' + cls + '</span></td>';
-      });
-
-      var oilCell = oilPass > 0
-        ? '<td style="text-align:center;padding:0.3rem 0.5rem;color:#3a3a3a;font-variant-numeric:tabular-nums">' + oilPass.toFixed(2) + '</td>'
-        : '<td style="text-align:center;padding:0.3rem 0.5rem;color:#bfbfbf">—</td>';
-
-      rows.push('<tr style="border-bottom:1px solid rgba(0,0,0,0.048)">' +
-        '<td style="padding:0.3rem 0.5rem;color:var(--muted);white-space:nowrap">' + fmtDate(p.date) + '</td>' +
-        cells.join('') +
-        '<td style="text-align:center;padding:0.3rem 0.5rem;color:var(--muted)">' + (validBerths > 0 && shipCount > 0 ? shipCount : '—') + '</td>' +
-        oilCell + '</tr>');
-    });
-    tbody.innerHTML = rows.join('');
-  }
-
-  // ── Block 4: Snapshots ─────────────────────────────────────────────────────
-  function renderSnaps(data, snaps) {
-    var wrap = document.getElementById('bo2-snaps-wrap');
-    if (!wrap) return;
-    var passes = data.passes || [];
-
-    function renderPanel(panelId, snapKey, labelTxt, accent) {
-      var panel = document.getElementById(panelId);
-      if (!panel) return;
-      var snap = snaps[snapKey] || (snapKey === 'last_ship' ? snaps['prev'] : null);
-      if (!snap) {
-        panel.innerHTML = '<div style="font-size:0.72rem;color:var(--dim);padding:1rem 0">' + labelTxt + ': no data</div>';
-        return;
-      }
-
-      var pass = null;
-      for (var i = 0; i < passes.length; i++) {
-        if (passes[i].date === snap.date && String(passes[i].orbit) === String(snap.orbit)) { pass = passes[i]; break; }
-      }
-      if (!pass) {
-        // Find nearest pass by date
-        for (var i = 0; i < passes.length; i++) {
-          if (passes[i].date === snap.date) { pass = passes[i]; break; }
-        }
-      }
-      if (!pass) pass = {};
-
-      var labels = [];
-      BERTHS.forEach(function(b) {
-        var hulls = (pass[b] || {}).hulls || [];
-        var largeHulls = hulls.filter(function(h){ return !!displayClass(h, b); });
-        if (largeHulls.length > 0) {
-          largeHulls.forEach(function(h) {
-            var cls = displayClass(h, b);
-            var clr = clsColor(cls);
-            var arr = (h.arrived === true || h.arrived === 'True') ? 'arrived' : 'same';
-            labels.push({ lbl: fmtBerth(b) + ': ' + cls + ' · ' + arr, clr: clr });
-          });
-        } else {
-          labels.push({ lbl: fmtBerth(b) + ': empty', clr: 'var(--dim)' });
-        }
-      });
-
-      var vlcc = 0, sm = 0;
-      BERTHS.forEach(function(b) {
-        (pass[b] && pass[b].hulls || []).forEach(function(h) {
-          var c = displayClass(h, b);
-          if (c === 'VLCC') vlcc++;
-          else if (c) sm++;
-        });
-      });
-
-      var imgHtml = snap.url
-        ? '<img src="' + snap.url + '" alt="' + snapKey + ' SAR pass" style="width:100%;border-radius:4px;display:block;margin-bottom:0.5rem" loading="lazy">'
-        : '<div style="font-size:0.72rem;color:var(--dim);padding:0.5rem 0 0.75rem">Scene not yet available</div>';
-
-      panel.innerHTML =
-        '<div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:' + accent + ';margin-bottom:0.5rem">' + labelTxt + ' · ' + snap.date + ' · o' + snap.orbit + '</div>' +
-        imgHtml +
-        '<div style="display:flex;flex-direction:column;gap:0.2rem;font-size:0.68rem">' +
-        labels.map(function(l){ return '<span style="color:' + l.clr + '">' + l.lbl + '</span>'; }).join('') +
-        '</div>' +
-        '<div style="margin-top:0.5rem;font-size:0.72rem;color:var(--muted)">At berths: ' + (vlcc+sm) + ' (VLCC ' + vlcc + ', smaller ' + sm + ')</div>';
-    }
-
-    renderPanel('bo2-snap-latest', 'latest', 'Latest pass', 'var(--accent)');
-    wrap.style.display = '';
-  }
-
-  // ── Main load ──────────────────────────────────────────────────────────────
-  function boLoad() {
-    if (boLoaded) return;
-    boLoaded = true;
-    Promise.all([
-      fetch('/data/berth_occupancy.json').then(function(r){ return r.json(); }),
-      fetch('/data/berth_snapshots.json').then(function(r){ return r.json(); }).catch(function(){ return {}; })
-    ]).then(function(res) {
-      var data = res[0], snaps = res[1];
-      renderCards(data);
-      renderChart(data, '6m');
-      renderPassLog(data, '6m');
-      renderSnaps(data, snaps);
-
-      var rangeBtns = document.getElementById('bo2-range');
-      if (rangeBtns) rangeBtns.addEventListener('click', function(e) {
-        var btn = e.target.closest('[data-r]');
-        if (!btn) return;
-        rangeBtns.querySelectorAll('.aq-rbtn').forEach(function(b){ b.classList.remove('aq-rbtn-active'); });
-        btn.classList.add('aq-rbtn-active');
-        var r = btn.dataset.r;
-        renderChart(data, r);
-        renderPassLog(data, r);
-      });
-
-    }).catch(function() {
-      var w = document.getElementById('bo2-cards');
-      if (w) w.innerHTML = '<div style="color:var(--red);padding:2rem;text-align:center">Failed to load data.</div>';
-    });
-  }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    var origShow = window.showSection;
-    window.showSection = function(id, callerEl) {
-      origShow && origShow(id, callerEl);
-      if (id === 'berth') boLoad();
-    };
+// Normalise the file into { berths:[{key,site,name}], sites:[..], series:{berth:[rows]} }.
+function boNormalize(json) {
+  const out = { berths: [], sites: [], series: {}, first: json.first_date || null, updated: json.updated || null, last: null };
+  (json.berths || []).filter(b => b && b.key).forEach(b => {
+    const rows = ((json.series || {})[b.key] || []).filter(r => r && r.date).map(r => {
+      const x = { date: r.date, sensor: r.sensor || null, total: boNum(r.total), new: boNum(r.new), gone: boNum(r.gone), reviewed: !!r.reviewed };
+      BO_CLS.forEach(k => { x[k] = boNum(r[k]); });
+      return x;
+    }).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    rows.forEach((r, i) => { r.goneBy = boGoneByClass(rows[i - 1], r); });
+    const site = b.site || b.key;
+    out.berths.push({ key: b.key, site, name: BO_T.berths[b.key] || b.name || b.key });
+    out.series[b.key] = rows;
+    if (!out.sites.includes(site)) out.sites.push(site);
+    const l = rows.length ? rows[rows.length - 1].date : null;
+    if (l && (!out.last || l > out.last)) out.last = l;
   });
-})();
+  return out;
+}
+
+function boWeekly() { return _boRange === '3y' || _boRange === 'all'; }
+function boCutoff() {
+  if (_boRange === 'all' || !_boD.last) return null;
+  const days = { '3m': 90, '6m': 182, '1y': 365, '3y': 1095 }[_boRange] || 90;
+  const c = new Date(_boD.last + 'T00:00:00Z');
+  c.setUTCDate(c.getUTCDate() - days);
+  return c.toISOString().slice(0, 10);
+}
+function boBerthsOf(site) { return _boD.berths.filter(b => site === 'all' || b.site === site); }
+
+// Daily: a site's value on a day = sum over its berths seen on that day's image.
+function boSiteDaily(site, from) {
+  const bs = boBerthsOf(site), m = new Map();
+  bs.forEach(b => (_boD.series[b.key] || []).forEach(r => {
+    if (from && r.date < from) return;
+    let a = m.get(r.date);
+    if (!a) { a = { v: 0, n: 0, m: bs.length, imgs: 0, checked: 0 }; m.set(r.date, a); }
+    a.v += r.total; a.n++; a.imgs++; if (r.reviewed) a.checked++;
+  }));
+  return m;
+}
+// Weekly: a site's value = sum over its berths of each berth's average over the ISO week.
+function boSiteWeekly(site, from) {
+  const bs = boBerthsOf(site), m = new Map();
+  bs.forEach(b => {
+    const w = new Map();
+    (_boD.series[b.key] || []).forEach(r => {
+      if (from && r.date < from) return;
+      const k = aqWeekStart(r.date);
+      let a = w.get(k);
+      if (!a) { a = { s: 0, n: 0, checked: 0 }; w.set(k, a); }
+      a.s += r.total; a.n++; if (r.reviewed) a.checked++;
+    });
+    w.forEach((a, k) => {
+      let x = m.get(k);
+      if (!x) { x = { v: 0, n: 0, m: bs.length, imgs: 0, checked: 0 }; m.set(k, x); }
+      x.v += a.s / a.n; x.n++; x.imgs += a.n; x.checked += a.checked;
+    });
+  });
+  return m;
+}
+
+function boDraw() {
+  if (!_boD || typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('bo2-chart');
+  if (!canvas) return;
+  const from = boCutoff(), weekly = boWeekly();
+  const sites = _boSite === 'all' ? _boD.sites : [_boSite];
+  const maps = sites.map(s => weekly ? boSiteWeekly(s, from) : boSiteDaily(s, from));
+  let labels = [...new Set(maps.flatMap(m => [...m.keys()]))].sort();
+  if (weekly && labels.length) labels = boWeekRange(labels[0], labels[labels.length - 1]);
+  boSet('bo2-chart-ttl', BO_T.chartTtl(_boSite, weekly));
+  boSet('bo2-chart-desc', BO_T.chartDesc(weekly));
+  if (_boChart) { _boChart.destroy(); _boChart = null; }
+  const val = (i, d) => { const a = maps[i].get(d); return a ? Math.round(a.v * 10) / 10 : null; };
+  _boChart = new Chart(canvas.getContext('2d'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: sites.map((s, i) => {
+        const col = BO_SITE_COLORS[s] || '#767676';
+        return {
+          label: BO_T.sites[s] || s, data: labels.map(d => val(i, d)),
+          borderColor: col, backgroundColor: col, borderDash: BO_SITE_DASH[s] || [], borderWidth: s === 'kharg' ? 2.2 : 1.6,
+          spanGaps: true, tension: 0, pointRadius: weekly ? 0 : 2.5, pointHoverRadius: 4, pointBorderColor: col,
+          // hollow point: not every berth of the site is on that image
+          pointBackgroundColor: labels.map(d => { const a = maps[i].get(d); return a && a.n < a.m ? '#ffffff' : col; }),
+        };
+      }),
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return aqFmtDate(this.getLabelForValue(v), weekly); } } },
+        y: { beginAtZero: true, suggestedMax: 3, ticks: { precision: 0 } },
+      },
+      plugins: {
+        legend: { display: sites.length > 1, position: 'top', align: 'start' },
+        tooltip: {
+          filter: it => it.raw !== null && it.raw !== undefined,
+          callbacks: {
+            title: items => items.length ? (weekly ? BO_T.weekOf(aqFmtDate(labels[items[0].dataIndex])) : aqFmtDate(labels[items[0].dataIndex])) : '',
+            label: c => {
+              const a = maps[c.datasetIndex].get(labels[c.dataIndex]);
+              if (!a) return '';
+              return ' ' + c.dataset.label + ': ' + (weekly ? c.raw.toFixed(1) : c.raw) + (a.n < a.m ? ' (' + BO_T.partial(a.n, a.m) + ')' : '') + ' · ' + boStatus(a.checked, a.imgs);
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+// Weekly departures (completed loadings) by class, for the chosen site.
+function boDrawGone() {
+  if (!_boD || typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('bo2-gone-chart');
+  if (!canvas) return;
+  const from = boCutoff(), m = new Map();
+  boBerthsOf(_boSite).forEach(b => (_boD.series[b.key] || []).forEach(r => {
+    if (from && r.date < from) return;
+    const w = aqWeekStart(r.date);
+    let a = m.get(w);
+    if (!a) { a = { n: 0, checked: 0, total: 0, unknown: 0 }; BO_CLS.forEach(k => { a[k] = 0; }); m.set(w, a); }
+    a.n++; if (r.reviewed) a.checked++;
+    a.total += r.gone; a.unknown += r.goneBy.unknown; BO_CLS.forEach(k => { a[k] += r.goneBy[k]; });
+  }));
+  const ws = [...m.keys()].sort();
+  const weeks = ws.length ? boWeekRange(ws[0], ws[ws.length - 1]) : [];
+  const cls = BO_CLS.concat(weeks.some(w => m.has(w) && m.get(w).unknown) ? ['unknown'] : []);
+  boSet('bo2-gone-ttl', BO_T.goneTtl(_boSite));
+  if (_boGoneChart) { _boGoneChart.destroy(); _boGoneChart = null; }
+  _boGoneChart = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: weeks,
+      datasets: cls.map(k => ({
+        label: BO_T.cls[k], data: weeks.map(w => m.has(w) ? m.get(w)[k] : null),
+        backgroundColor: BO_COLORS[k], borderColor: k === 'unknown' ? '#767676' : BO_COLORS[k], borderWidth: k === 'unknown' ? 1 : 0,
+        stack: 'g', barPercentage: 0.92, categoryPercentage: 0.92,
+      })),
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return aqFmtDate(this.getLabelForValue(v), weeks.length > 30); } } },
+        y: { stacked: true, beginAtZero: true, suggestedMax: 3, ticks: { precision: 0 } },
+      },
+      plugins: {
+        legend: { position: 'top', align: 'start' },
+        tooltip: {
+          filter: it => !!it.raw,
+          callbacks: {
+            title: items => items.length ? BO_T.weekOf(aqFmtDate(weeks[items[0].dataIndex])) : '',
+            label: c => ' ' + c.dataset.label + ': ' + c.raw,
+            footer: items => {
+              if (!items.length) return '';
+              const a = m.get(weeks[items[0].dataIndex]);
+              if (!a) return BO_T.noImage;
+              return [BO_T.total + ': ' + a.total, BO_T.images(a.n) + ' · ' + boStatus(a.checked, a.n)];
+            },
+          },
+        },
+      },
+    },
+  });
+}
+
+// Latest image at each berth: one row per berth, plus the sum of the latest images.
+function boRenderLatest() {
+  const table = document.getElementById('bo2-latest');
+  if (!table) return;
+  const th = 'padding:0.4rem 0.6rem;font-weight:500;white-space:nowrap', td = 'padding:0.35rem 0.6rem;text-align:right', T = BO_T.th;
+  const z = v => v ? v : '<span style="color:#bfbfbf">0</span>';
+  table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
+    <th style="text-align:left;${th}">${T.berth}</th><th style="text-align:left;${th}">${T.img}</th><th style="${th}">${T.now}</th>` +
+    BO_CLS.map(k => `<th style="${th}">${BO_T.cls[k]}</th>`).join('') +
+    `<th style="${th}">${T.new}</th><th style="${th}">${T.gone}</th><th style="text-align:left;${th}">${T.rev}</th></tr>`;
+  const sum = { total: 0, new: 0, gone: 0 }; BO_CLS.forEach(k => { sum[k] = 0; });
+  let n = 0, checked = 0;
+  document.getElementById('bo2-latest-body').innerHTML = _boD.berths.map(b => {
+    const s = _boD.series[b.key] || [], r = s[s.length - 1];
+    if (!r) return `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="padding:0.35rem 0.6rem;white-space:nowrap">${b.name}</td>` +
+      `<td colspan="${BO_CLS.length + 5}" style="padding:0.35rem 0.6rem;color:var(--dim)">${BO_T.noData}</td></tr>`;
+    n++; if (r.reviewed) checked++;
+    ['total', 'new', 'gone'].concat(BO_CLS).forEach(k => { sum[k] += r[k]; });
+    return `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
+      <td style="padding:0.35rem 0.6rem;white-space:nowrap">${b.name}</td>
+      <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${aqFmtDate(r.date)} · ${boSensor(r.sensor)}</td>
+      <td style="${td};font-weight:600">${r.total}</td>` +
+      BO_CLS.map(k => `<td style="${td}">${z(r[k])}</td>`).join('') +
+      `<td style="${td}">${z(r.new)}</td><td style="${td}">${z(r.gone)}</td>
+      <td style="padding:0.35rem 0.6rem;white-space:nowrap;color:${r.reviewed ? 'var(--text)' : 'var(--dim)'}">${r.reviewed ? '✓ ' + BO_T.checked : BO_T.auto}</td></tr>`;
+  }).join('');
+  document.getElementById('bo2-latest-foot').innerHTML = n ? `<tr style="border-top:1.5px solid #000;font-weight:600">
+      <td style="padding:0.4rem 0.6rem;white-space:nowrap">${BO_T.allBerths(n)}</td><td style="padding:0.4rem 0.6rem;color:var(--muted);font-weight:400">${BO_T.latestEach}</td>
+      <td style="${td}">${sum.total}</td>` + BO_CLS.map(k => `<td style="${td}">${sum[k]}</td>`).join('') +
+      `<td style="${td}">${sum.new}</td><td style="${td}">${sum.gone}</td>
+      <td style="padding:0.4rem 0.6rem;white-space:nowrap;font-weight:400;color:var(--dim)">${checked === n ? '✓ ' + BO_T.checked : boStatus(checked, n)}</td></tr>` : '';
+}
+
+function boDrawAll() { boDraw(); boDrawGone(); }
+
+async function initBerths() {
+  if (_boInited) return;
+  _boInited = true;
+  try {
+    const res = await fetch('/data/berths.json');
+    if (!res.ok) throw new Error('berths.json ' + res.status);
+    _boD = boNormalize(await res.json());
+  } catch (e) {
+    _boInited = false;
+    const tb = document.getElementById('bo2-latest-body');
+    if (tb) tb.innerHTML = `<tr><td style="padding:1rem 0.6rem;color:var(--red)">${BO_T.failed}</td></tr>`;
+    return;
+  }
+  // Site switch: only sites present in the file (+ "All sites" when there is more than one).
+  const sbox = document.getElementById('bo2-site-btns');
+  if (sbox) {
+    sbox.innerHTML = (_boD.sites.length > 1 ? `<button class="aq-rbtn" data-s="all">${BO_T.sites.all}</button>` : '') +
+      _boD.sites.map(s => `<button class="aq-rbtn" data-s="${s}">${BO_T.sites[s] || s}</button>`).join('');
+    if (_boD.sites.length === 1) _boSite = _boD.sites[0];
+    const mark = () => sbox.querySelectorAll('.aq-rbtn').forEach(b => b.classList.toggle('aq-rbtn-active', b.dataset.s === _boSite));
+    mark();
+    sbox.addEventListener('click', e => {
+      const b = e.target.closest('[data-s]'); if (!b) return;
+      _boSite = b.dataset.s; mark(); boDrawAll();
+    });
+  }
+  const rbox = document.getElementById('bo2-range');
+  if (rbox) rbox.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    rbox.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b));
+    _boRange = b.dataset.r; boDrawAll();
+  });
+  boSet('bo2-note', BO_T.note(_boD.first ? aqFmtDate(_boD.first) : '', _boD.updated ? aqFmtDate(String(_boD.updated).slice(0, 10)) : ''));
+  boRenderLatest();
+  boDrawAll();
+}
 </script>
 <script>
 // Open the Terminals section on a given terminal (Kharg or Jask)
@@ -3327,7 +3226,7 @@ function goTerminal(id) {
     const [kh, ja, go, ba, an, be] = await Promise.all([
       get('/data/data_daily.json'), get('/data/terminals/jask_daily.json'), get('/data/terminals/goreh_omid_daily.json'),
       get('/data/terminals/bahregan_daily.json').catch(() => ({dates: [], values: []})),
-      get('/data/anchorage.json'), get('/data/berth_occupancy.json').catch(() => ({loadings: []}))]);
+      get('/data/anchorage.json'), get('/data/berths.json').catch(() => ({berths: [], series: {}}))]);
 
     const S = (dates, vals) => { const d = [], v = []; dates.forEach((x,i) => { if (vals[i] != null) { d.push(x); v.push(+vals[i]); } }); return {d, v}; };
     const khS = S(kh.dates, kh.values), jaS = S(ja.dates, ja.values), goS = S(go.dates, go.values), baS = S(ba.dates, ba.values);
@@ -3345,13 +3244,19 @@ function goTerminal(id) {
     const storagePace = s => [['Last pass', sgn(prevPass(s), 1)], ['4 weeks', sgn(change(s, 28), 1)], ['Pace', sgn(perDayKb(s, 28), 0) + ' kb/d']];
     const moved = c => Math.abs(c) < 0.15 ? 'little changed over four weeks' : (c > 0 ? 'up ' : 'down ') + Math.abs(c).toFixed(1) + ' million over four weeks';
 
-    // loadings per month, last 12 months
-    const loads = be.loadings || [];
-    const lastLoad = loads.length ? loads.map(l => l.date).sort().pop() : null;
-    const months = []; { const c = day(be.generated ? String(be.generated).slice(0,10) : lastD(khS)); c.setUTCDate(1); for (let i = 11; i >= 0; i--) { const m = new Date(c); m.setUTCMonth(c.getUTCMonth() - i); months.push(iso(m).slice(0,7)); } }
-    const perMonth = months.map(m => new Set(loads.filter(l => l.date.slice(0,7) === m).map(l => l.visit_id || l.date)).size);
+    // completed loadings (tankers that left Kharg's three berths, /data/berths.json) per month, last 12 months with data
+    const khRows = (be.berths || []).filter(b => b.site === 'kharg').flatMap(b => (be.series || {})[b.key] || []);
+    const goneRows = khRows.filter(r => r.gone > 0).sort((a, b) => a.date < b.date ? -1 : 1);
+    const lastGone = goneRows[goneRows.length - 1];
+    const lastLoad = lastGone ? lastGone.date : null;
+    const autoTag = lastGone && !lastGone.reviewed ? ' (automatic count, not checked)' : '';
+    const beFirst = (be.first_date || (khRows.length ? khRows.map(r => r.date).sort()[0] : '9999')).slice(0,7);
+    const months = []; { const c = day(be.updated ? String(be.updated).slice(0,10) : lastD(khS)); c.setUTCDate(1); for (let i = 11; i >= 0; i--) { const m = new Date(c); m.setUTCMonth(c.getUTCMonth() - i); if (iso(m).slice(0,7) >= beFirst) months.push(iso(m).slice(0,7)); } }
+    if (!months.length) months.push(iso(day(lastD(khS))).slice(0,7));
+    const perMonth = months.map(m => khRows.filter(r => r.date.slice(0,7) === m).reduce((a, r) => a + (r.gone || 0), 0));
     const loS = {d: months.map(m => m + '-01'), v: perMonth};
-    const avg8 = perMonth.slice(-9, -1).reduce((a, b) => a + b, 0) / 8;
+    const nAvg = Math.min(8, perMonth.length - 1);
+    const avg8 = nAvg > 0 ? perMonth.slice(-1 - nAvg, -1).reduce((a, b) => a + b, 0) / nAvg : 0;
     const q = recs[recs.length-1];
     const q26 = recs.slice(-26);
     const avg26 = q26.length ? q26.reduce((a, r) => a + r.total, 0) / q26.length : 0;
@@ -3362,7 +3267,7 @@ function goTerminal(id) {
     const parts = [];
     parts.push(`Upstream, Goreh-Omid holds <b>${last(goS).toFixed(1)} million barrels</b>, ${moved(change(goS, 28))}.`);
     parts.push(`Kharg holds <b>${last(khS).toFixed(1)} million</b>, ${moved(change(khS, 28))}; Jask is at <b>${last(jaS).toFixed(1)} million</b>${jaHi ? ', its highest since ' + fmtMon(jaHi) : ''}.`);
-    if (lastLoad) parts.push(`The last tanker loading seen at Kharg’s berths was on ${fmtDay(lastLoad)}.`);
+    if (lastLoad) parts.push(`The last tanker seen leaving Kharg’s berths after loading was on ${fmtDay(lastLoad)}${autoTag}.`);
     if (q) parts.push(`${q.total} tankers wait at the Kharg anchorage, ${q.vlcc} of them VLCC-size.`);
     $('sumDek').innerHTML = parts.join(' ');
     $('sumPass').innerHTML = `<b>Kharg ${fmtDayY(lastD(khS))}</b>Goreh-Omid ${fmtDay(lastD(goS))}${hasBa ? ' · Bahregan ' + fmtDay(lastD(baS)) : ''}<br>Jask ${fmtDay(lastD(jaS))}` + (q ? ` · Anchorage ${fmtDay(q.date)}` : '');
@@ -3372,7 +3277,7 @@ function goTerminal(id) {
       {lab:'Goreh-Omid upstream', go:() => showSection('upstream'), val:last(goS).toFixed(1), unit:'mln bbl', st:trend(goS), pace:storagePace(goS), s:tail(goS, 16), fmt:mb},
       {lab:'Kharg terminal', go:() => goTerminal('kharg'), val:last(khS).toFixed(1), unit:'mln bbl', st:trend(khS), pace:storagePace(khS), s:tail(khS, 16), fmt:mb},
       {lab:'Jask terminal', go:() => goTerminal('jask'), val:last(jaS).toFixed(1), unit:'mln bbl', st: jaHi ? 'Highest since ' + fmtMon(jaHi) : trend(jaS), pace:storagePace(jaS), s:tail(jaS, 16), key:true, fmt:mb},
-      {lab:'Kharg berths', go:() => showSection('berth'), val:String(perMonth[11]), unit:'loadings in ' + monOf(months[11] + '-01'), st: lastLoad ? 'Last loading ' + fmtDay(lastLoad) : 'No loadings seen', pace:[['Last month', String(perMonth[10])], ['8-month average', avg8.toFixed(1)]], s:{d: loS.d.slice(-9), v: loS.v.slice(-9)}, bars:true},
+      {lab:'Kharg berths', go:() => showSection('berth'), val:String(perMonth[perMonth.length-1]), unit:'loadings in ' + monOf(months[months.length-1] + '-01'), st: lastLoad ? 'Last tanker left ' + fmtDay(lastLoad) + (autoTag ? ' · automatic' : '') : 'No departures seen', pace:[['Last month', perMonth.length > 1 ? String(perMonth[perMonth.length-2]) : '–'], [nAvg + '-month average', nAvg ? avg8.toFixed(1) : '–']], s:{d: loS.d.slice(-9), v: loS.v.slice(-9)}, bars:true},
       {lab:'Kharg anchorage', go:() => showSection('anchorage'), val: q ? String(q.total) : '–', unit:'tankers waiting', st: q ? `${q.vlcc} of them VLCC-size` : '', pace: q ? [['Last pass', sgn(prevPass(qS), 0)], ['26-pass average', avg26.toFixed(0)]] : [], s:tail(qS, 16), fmt: v => v + ' tankers'},
     ];
     const mult = $('sumMult'); mult.innerHTML = '';
@@ -3408,7 +3313,7 @@ function goTerminal(id) {
     $('sumGoSub').innerHTML = `Goreh-Omid<span>${last(goS).toFixed(1)} mln bbl</span>`;
     if (hasBa) $('sumBaSub').innerHTML = `Bahregan<span>${last(baS).toFixed(1)} mln bbl</span>`; else $('sumBaSub').parentElement.style.display = 'none';
     $('sumJaSub').innerHTML = `Jask<span>${last(jaS).toFixed(1)} mln bbl</span>`;
-    if (q) $('sumQTake').textContent = `${lastLoad ? 'The last loading at the berths was on ' + fmtDay(lastLoad) + '. ' : ''}${q.total} tankers wait at the anchorage on ${fmtDay(q.date)}, against an average of ${avg26.toFixed(0)} over the last 26 passes.`;
+    if (q) $('sumQTake').textContent = `${lastLoad ? 'The last tanker left Kharg’s berths after loading on ' + fmtDay(lastLoad) + autoTag + '. ' : ''}${q.total} tankers wait at the anchorage on ${fmtDay(q.date)}, against an average of ${avg26.toFixed(0)} over the last 26 passes.`;
     redraw();
     let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redraw, 120); });
   }

@@ -9,10 +9,6 @@ on:
         description: "Steps to run: comma-separated or 'all'. Options: tanks,anchorage,berths,hormuz_queue,gulf_exit,export_static,freshness"
         required: false
         default: "all"
-      full_recalc:
-        description: "berths: full v5 history recalculation (rewrites site/data/berth_occupancy.json)"
-        required: false
-        default: "false"
       hormuz_backfill_since:
         description: "hormuz_queue: if set (e.g. 2026-11-03), run --commit --start <date> to catch up missed passes"
         required: false
@@ -122,53 +118,26 @@ jobs:
           GITHUB_TOKEN:         ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/anchorage/run.py
 
-      # ── step 3: berths (v5: CDSE crops from the Storage cache, only new dates hit the API) ──
-      - name: Berths — v5 detect (incremental)
-        id: berths_v5
+      # ── step 3: berths — tankers at 6 loading points ─────────────────────────
+      # Kharg Sea Island, T-head, SE pier; Lavan jetty; Jask SPM; Assaluyeh SPM. Sentinel-1 + Sentinel-2 from Planetary Computer.
+      # Counts new scenes, writes rv_berth_obs / rv_berth_ships (status auto), Telegram summary with the review link.
+      # The analyst's OK/FIX lines reach berths_review.yml through the anchorage step (it reads the bot for both).
+      # The review page is built in Claude (skill .claude/skills/oilradar-berths), never here.
+      # ─────────────────────────────────────────────────────────────────────────
+      - name: Berths — tankers at loading points (6 berths/buoys)
+        id: berths
         continue-on-error: true
-        timeout-minutes: 60
+        timeout-minutes: 45
         if: >
           (inputs.steps || 'all') == 'all' ||
           contains(inputs.steps || 'all', 'berths')
         env:
-          CLIENT_ID:            ${{ secrets.CLIENT_ID }}
-          CLIENT_SECRET:        ${{ secrets.CLIENT_SECRET }}
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: |
-          if [ "${{ inputs.full_recalc }}" = "true" ]; then
-            python scripts/berth_v5.py --full
-          else
-            python scripts/berth_v5.py --incremental
-          fi
-
-      - name: Berths — DB write
-        id: berths_dbwrite
-        continue-on-error: true
-        timeout-minutes: 10
-        if: >
-          ((inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'berths')) &&
-          steps.berths_v5.outcome == 'success'
-        env:
-          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY:         ${{ secrets.SUPABASE_KEY }}
-          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python scripts/berth_v5_db.py write --since "$(date -u -d '-21 days' +%F)" --go-from-K
-
-      - name: Berths — snapshots
-        id: berths_snapshots
-        continue-on-error: true
-        timeout-minutes: 15
-        if: >
-          (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'berths')
-        env:
-          PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
-          SUPABASE_URL:            ${{ secrets.SUPABASE_URL }}
-          SUPABASE_KEY:            ${{ secrets.SUPABASE_KEY }}
-          SUPABASE_SERVICE_KEY:    ${{ secrets.SUPABASE_SERVICE_KEY }}
-        run: python scripts/berth_snapshots.py
+          TG_BOT:               ${{ secrets.TG_BOT }}
+          TG_CHAT:              ${{ secrets.TG_CHAT }}
+          BERTHS_WORK:          ${{ runner.temp }}/berths
+        run: python scripts/berths/run.py
 
       # ── step 4: hormuz_queue ──────────────────────────────────────────────────
       - name: Hormuz queue — 35-day window
@@ -238,6 +207,19 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python scripts/anchorage/export_site.py
 
+      - name: Export berths.json
+        id: export_berths
+        continue-on-error: true
+        timeout-minutes: 10
+        if: >
+          (inputs.steps || 'all') == 'all' ||
+          contains(inputs.steps || 'all', 'export_static') ||
+          contains(inputs.steps || 'all', 'berths')
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: python scripts/berths/export_site.py
+
       # ── step 7: freshness ─────────────────────────────────────────────────────
       - name: Freshness check (sources vs SLA)
         id: freshness
@@ -256,7 +238,7 @@ jobs:
         run: |
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
-          git add site/data/ site/public/ scripts/backups/anchorage/ 2>/dev/null || git add site/data/ site/public/
+          git add site/data/ site/public/ scripts/backups/anchorage/ scripts/backups/berths/ 2>/dev/null || git add site/data/ site/public/
           if git diff --cached --quiet; then
             echo "data_changed=false" >> "$GITHUB_OUTPUT"
             echo "No data changes to commit."
