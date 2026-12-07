@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://oilradar.io/anchorage">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/anchorage">
-<meta property="og:title" content="Kharg Island Tanker Queue — SAR Ship Detection | OilRadar">
-<meta property="og:description" content="Live tanker queue at Kharg Island — VLCC, Suezmax, Aframax counts from weekly Sentinel-1 SAR passes since 2017. Leading indicator for Iranian crude exports.">
+<meta property="og:title" content="Kharg Island Tanker Queue — Satellite Tanker Count | OilRadar">
+<meta property="og:description" content="Live tanker queue at Kharg Island — VLCC, Suezmax, Aframax and Panamax counts from Sentinel-1 radar and Sentinel-2 optical images since 2017. Leading indicator for Iranian crude exports.">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="OilRadar">
@@ -22,21 +22,21 @@
 <meta name="twitter:site" content="@IberianLobos">
 <meta name="twitter:creator" content="@IberianLobos">
 <meta name="twitter:title" content="Kharg Island Tanker Queue Monitor | OilRadar">
-<meta name="twitter:description" content="Live VLCC, Suezmax, Aframax vessel counts at Kharg Island from Sentinel-1 SAR. Iranian crude export signal since 2017.">
+<meta name="twitter:description" content="Live VLCC, Suezmax, Aframax vessel counts at Kharg Island from Sentinel-1 radar and Sentinel-2 optical images. Iranian crude export signal since 2017.">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "Kharg Island Tanker Queue — Sentinel-1 SAR Ship Detection",
-  "description": "Weekly tanker vessel counts at Kharg Island anchorage derived from Sentinel-1 SAR satellite imagery. Covers VLCC, Suezmax, Aframax, and MR/Panamax classes from 2017 to present. Leading indicator for Iranian crude oil exports.",
+  "name": "Kharg Island Tanker Queue — Satellite Tanker Count",
+  "description": "Counts of tankers 220 m and longer at anchor off Kharg Island, from Sentinel-1 radar and Sentinel-2 optical satellite imagery. Classes: VLCC (300 m and longer), Suezmax (260–290 m), Aframax (240–250 m) and Panamax (220–230 m), 2017 to present.",
   "url": "https://oilradar.io/anchorage",
   "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"},
   "license": "https://oilradar.io/anchorage",
   "temporalCoverage": "2017/..",
   "spatialCoverage": {"@type": "Place", "name": "Kharg Island, Iran"},
-  "measurementTechnique": "Sentinel-1 SAR satellite imagery, synthetic aperture radar ship detection",
-  "variableMeasured": "Tanker vessel count by class (VLCC, Suezmax, Aframax, MR/Panamax)"
+  "measurementTechnique": "Sentinel-1 synthetic aperture radar and Sentinel-2 optical satellite imagery; ship detection and length measurement",
+  "variableMeasured": "Tanker count by class (VLCC, Suezmax, Aframax, Panamax)"
 }
 </script>
 <script type="application/ld+json">
@@ -58,27 +58,27 @@
     {
       "@type": "Question",
       "name": "How many tankers are waiting at Kharg Island?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The current tanker queue at Kharg Island is tracked weekly using Sentinel-1 SAR satellite imagery. The live vessel count — broken down by VLCC, Suezmax, Aframax, and MR/Panamax class — is shown on this page. Historical average since 2017 is also displayed for comparison."}
+      "acceptedAnswer": {"@type": "Answer", "text": "The tanker queue at Kharg Island is counted on Sentinel-1 radar and Sentinel-2 optical satellite images, every few days. The latest count of tankers 220 m and longer — broken down into VLCC, Suezmax, Aframax and Panamax — is shown on this page, with the average of all counts for comparison."}
     },
     {
       "@type": "Question",
       "name": "What is the Kharg Island Tanker Queue Index?",
-      "acceptedAnswer": {"@type": "Answer", "text": "The Tanker Queue Index (TQI) is a composite signal derived from the total vessel count and class mix at Kharg Island anchorage. A high TQI (elevated number of large tankers waiting to load) is a leading indicator of strong Iranian crude export demand. The index is updated weekly from Sentinel-1 SAR passes."}
+      "acceptedAnswer": {"@type": "Answer", "text": "The Tanker Queue Index (TQI) is the latest tanker count at the Kharg Island anchorage as a percentage of the 95th percentile of all counts. A high TQI means an unusually long queue of tankers at anchor. The index updates with every new count."}
     },
     {
       "@type": "Question",
       "name": "How does satellite ship detection at Kharg Island work?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Sentinel-1 synthetic aperture radar (SAR) satellites image the Kharg Island anchorage zone weekly regardless of weather or daylight. SAR backscatter returns from metal ship hulls are detected and classified by size into tanker classes: VLCC (200,000+ DWT), Suezmax (120,000–200,000 DWT), Aframax (80,000–120,000 DWT), and MR/Panamax (below 80,000 DWT)."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Sentinel-1 synthetic aperture radar (SAR) images the Kharg Island anchorage through cloud, day or night; Sentinel-2 optical images add counts on clear days. Each tanker is detected and its length measured, rounded up to the next 10 m. Tankers 220 m and longer are classed as VLCC (300 m and longer), Suezmax (260–290 m), Aframax (240–250 m) and Panamax (220–230 m). Ships under 220 m are not counted."}
     },
     {
       "@type": "Question",
       "name": "What tanker classes load crude oil at Kharg Island?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Kharg Island loads all major crude tanker classes: VLCC (Very Large Crude Carriers, 2 million barrels+), Suezmax (~1 million barrels), Aframax (~600,000 barrels), and MR/Panamax vessels. VLCCs and Suezmaxes dominate the queue and carry the majority of Iranian crude export volumes."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Kharg Island loads all major crude tanker classes: VLCC (Very Large Crude Carriers, 2 million barrels+), Suezmax (~1 million barrels), Aframax (~600,000 barrels), and Panamax vessels. VLCCs and Suezmaxes dominate the queue and carry the majority of Iranian crude export volumes."}
     },
     {
       "@type": "Question",
       "name": "Is the Kharg tanker queue a leading indicator for Iranian crude exports?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes. A rising tanker queue at Kharg Island — especially an increase in VLCC and Suezmax count — signals higher upcoming Iranian crude exports. This SAR-derived signal leads official export data from EIA, JODI, and AIS-based trackers by 2–4 weeks, as vessels must queue before loading and transit time adds further lag to reported figures."}
+      "acceptedAnswer": {"@type": "Answer", "text": "Yes. A rising tanker queue at Kharg Island — especially an increase in VLCC and Suezmax count — signals higher upcoming Iranian crude exports. This satellite-derived signal leads official export data from EIA, JODI, and AIS-based trackers by 2–4 weeks, as vessels must queue before loading and transit time adds further lag to reported figures."}
     },
     {
       "@type": "Question",
@@ -191,9 +191,9 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
 </nav>
 
 <main>
-  <div class="section-label">Sentinel-1 SAR · Kharg Island · Iran</div>
+  <div class="section-label">Sentinel-1 radar · Sentinel-2 optical · Kharg Island · Iran</div>
   <h1 class="section-title">Kharg Island Tanker Queue</h1>
-  <div class="section-sub" id="subtitle">Loading — weekly SAR passes 2017–present · Sentinel-1 IW</div>
+  <div class="section-sub" id="subtitle">Loading — tankers 220 m and longer at anchor · Sentinel-1 and Sentinel-2</div>
 
   <div class="kpi-row">
     <div class="kpi-card">
@@ -209,20 +209,20 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
     <div class="kpi-card">
       <div class="kpi-label">VLCC + Suezmax</div>
       <div class="kpi-value red" id="kpi-large">—</div>
-      <div class="kpi-sub">large tankers, latest pass</div>
+      <div class="kpi-sub">large tankers, latest count</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">Historical Avg</div>
       <div class="kpi-value green" id="kpi-avg">—</div>
-      <div class="kpi-sub">vessels/week since 2017</div>
+      <div class="kpi-sub" id="kpi-avg-sub">tankers, average of all counts</div>
     </div>
   </div>
 
   <div class="monitor-wrap">
     <div class="monitor-header">
       <div>
-        <div class="monitor-title">Weekly Export Vessel Count</div>
-        <div class="monitor-sub">Kharg anchorage — VLCC · Suezmax · Aframax · MR/Panamax</div>
+        <div class="monitor-title">Tankers at Anchor</div>
+        <div class="monitor-sub">Kharg anchorage — tankers 220 m and longer · VLCC · Suezmax · Aframax · Panamax</div>
       </div>
       <div class="range-btns">
         <button class="range-btn" data-range="1m">1M</button>
@@ -234,22 +234,23 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
     </div>
     <canvas id="queueChart" height="300"></canvas>
     <div class="legend-row">
-      <div class="leg"><div class="leg-dot" style="background:var(--vlcc)"></div>VLCC ≥290m</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--suezmax)"></div>Suezmax 260–290m</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--aframax)"></div>Aframax 220–260m</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--mr)"></div>MR/Panamax 100–220m</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--vlcc)"></div>VLCC ≥300 m</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--suezmax)"></div>Suezmax 260–290 m</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--aframax)"></div>Aframax 240–250 m</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--mr)"></div>Panamax 220–230 m</div>
     </div>
   </div>
 
   <div class="monitor-wrap">
 <div id="aq-snaps" style="display:none;margin-bottom:1.25rem;">
+  <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;line-height:1.5">Kharg, latest numbered overview. Yellow: already at anchor on the image before. Red: new since then.</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
     <div data-snap="previous" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">Previous SAR pass · <span class="aq-snap-date">—</span></div>
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">Image before · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
     <div data-snap="latest" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">Latest SAR pass · <span class="aq-snap-date">—</span></div>
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">Latest image · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
   </div>
@@ -257,7 +258,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
   </div>
 
   <div class="monitor-wrap">
-    <div class="monitor-title" style="margin-bottom:20px">Latest SAR Pass Breakdown</div>
+    <div class="monitor-title" style="margin-bottom:20px">Latest Count by Class</div>
     <div class="breakdown-grid">
       <div class="breakdown-item">
         <div class="breakdown-cls">VLCC</div>
@@ -272,7 +273,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
         <div class="breakdown-n" id="l-aframax" style="color:var(--aframax)">—</div>
       </div>
       <div class="breakdown-item">
-        <div class="breakdown-cls">MR/Panamax</div>
+        <div class="breakdown-cls">Panamax</div>
         <div class="breakdown-n" id="l-mr" style="color:var(--mr)">—</div>
       </div>
       <div class="breakdown-item">
@@ -283,23 +284,23 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
   </div>
 
   <div class="data-note" id="note">
-    Detection via Sentinel-1 IW VV backscatter. Per-pass adaptive threshold. Kharg Island and known offshore platforms masked.
-    Small vessels (&lt;100m) excluded — non-export traffic.
-    Queue Index = current 4-week avg / historical 95th percentile × 100.
+    Tankers 220 m and longer at anchor off Kharg, counted on Sentinel-1 radar and Sentinel-2 optical images; length rounded up to the next 10 m. Ships under 220 m are not counted.
+    Counts are automatic; some days are checked by an analyst. The client dashboard also covers the Bandar Abbas, Jask and Chabahar anchorages.
+    Queue Index = latest count / 95th percentile of all counts × 100.
   </div>
 </main>
 
 <section aria-label="About Kharg Island Tanker Queue" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">
-<h2>Kharg Island Tanker Queue — SAR Satellite Ship Detection Since 2017</h2>
-<p>OilRadar tracks the tanker queue at Kharg Island, Iran's primary crude oil export terminal, using Sentinel-1 synthetic aperture radar (SAR) satellite imagery. Vessel counts are derived from weekly SAR passes covering the Kharg Island anchorage zone, with data going back to 2017. The queue is broken down by tanker class: VLCC (Very Large Crude Carrier), Suezmax, Aframax, and MR/Panamax.</p>
+<h2>Kharg Island Tanker Queue — Satellite Tanker Count Since 2017</h2>
+<p>OilRadar tracks the tanker queue at Kharg Island, Iran's primary crude oil export terminal, using Sentinel-1 synthetic aperture radar (SAR) and Sentinel-2 optical satellite imagery. Tankers 220 m and longer at anchor off Kharg Island are counted every few days, with data going back to 2017. The queue is broken down by tanker class: VLCC (Very Large Crude Carrier), Suezmax, Aframax, and Panamax.</p>
 <h3>What is the Kharg Island Tanker Queue Index?</h3>
-<p>The Tanker Queue Index (TQI) is a composite signal derived from the total vessel count and class mix at Kharg Island anchorage. A high TQI — elevated numbers of VLCCs and Suezmaxes waiting to load — is a leading indicator for Iranian crude oil exports. The index leads official export data from EIA, JODI, and AIS-based trackers by 2–4 weeks.</p>
+<p>The Tanker Queue Index (TQI) is the latest tanker count at the Kharg Island anchorage as a percentage of the 95th percentile of all counts. A high TQI — elevated numbers of VLCCs and Suezmaxes waiting to load — is a leading indicator for Iranian crude oil exports. The index leads official export data from EIA, JODI, and AIS-based trackers by 2–4 weeks.</p>
 <h3>How Many Tankers Are Waiting at Kharg Island?</h3>
-<p>The current tanker queue at Kharg Island is updated weekly. Historical data since 2017 allows comparison to seasonal averages and identification of unusual congestion events. A rising queue combined with falling storage levels at Kharg Island confirms active crude loading and high export pace.</p>
+<p>The tanker queue at Kharg Island is updated every few days. Historical data since 2017 allows comparison to seasonal averages and identification of unusual congestion events. A rising queue combined with falling storage levels at Kharg Island confirms active crude loading and high export pace.</p>
 <h3>Why Does the Kharg Tanker Queue Matter for Oil Markets?</h3>
 <p>Kharg Island handles approximately 90% of Iran's crude oil exports. Changes in the tanker queue directly signal changes in Iranian crude supply. A rising queue with sustained vessel counts indicates strong buyer demand — predominantly from Chinese independent refineries in Shandong province. A falling queue alongside rising storage suggests sanctions pressure, port congestion, or reduced demand from Asian buyers.</p>
 <h3>VLCC, Suezmax, Aframax Counts at Kharg Island</h3>
-<p>OilRadar classifies vessels at Kharg anchorage into four size classes using SAR backscatter signature and vessel length: VLCC (200,000+ DWT, 2 million barrels+ capacity), Suezmax (120,000–200,000 DWT), Aframax (80,000–120,000 DWT), and MR/Panamax (below 80,000 DWT). VLCCs and Suezmaxes carry the majority of Iranian crude export volumes.</p>
+<p>OilRadar classifies tankers at Kharg anchorage into four size classes by measured length, rounded up to the next 10 m: VLCC (300 m and longer, 2 million barrels+ capacity), Suezmax (260–290 m), Aframax (240–250 m) and Panamax (220–230 m). VLCCs and Suezmaxes carry the majority of Iranian crude export volumes.</p>
 <h3>SAR Satellite vs AIS for Tanker Tracking</h3>
 <p>Shadow fleet tankers transporting Iranian crude frequently disable their AIS transponders to avoid sanctions detection. Sentinel-1 SAR imaging detects vessels physically present at Kharg Island regardless of AIS status, providing a ground-truth vessel count that is not subject to spoofing or transponder manipulation.</p>
 </section>
@@ -372,7 +373,9 @@ function updateKPIs(records) {
 
   const first2026 = visible[0] || fullData[0], last2026 = visible[visible.length-1] || fullData[fullData.length-1];
   document.getElementById('subtitle').textContent =
-    `${visible.length} weekly SAR passes · ${first2026.date} – ${last2026.date} · Sentinel-1 IW`;
+    `${visible.length} counts · ${first2026.date} – ${last2026.date} · Sentinel-1 radar and Sentinel-2 optical`;
+  const avgSub = document.getElementById('kpi-avg-sub');
+  if (avgSub && fullData[0]) avgSub.textContent = 'tankers, average of all counts since ' + fullData[0].date.slice(0,4);
 
   document.getElementById('tqi').textContent = tqi;
   document.getElementById('kpi-total').textContent = latest.total;
@@ -391,7 +394,7 @@ function updateKPIs(records) {
   document.getElementById('l-vlcc').textContent    = latest.vlcc;
   document.getElementById('l-suezmax').textContent = latest.suezmax;
   document.getElementById('l-aframax').textContent = latest.aframax;
-  document.getElementById('l-mr').textContent      = latest.mr;
+  document.getElementById('l-mr').textContent      = latest.panamax ?? latest.mr;
   document.getElementById('l-total').textContent   = latest.total;
 }
 
@@ -440,7 +443,7 @@ function drawFrame(ctx, data, W, H, range, hoverIdx) {
 
   // Stacked area
   const layers = [
-    { key: 'mr',      color: COLORS.mr },
+    { key: 'panamax', color: COLORS.mr },
     { key: 'aframax', color: COLORS.aframax },
     { key: 'suezmax', color: COLORS.suezmax },
     { key: 'vlcc',    color: COLORS.vlcc },
@@ -518,10 +521,10 @@ function drawChart(records) {
       tip.style.left = left + 'px';
       tip.style.top  = (e.clientY - 10) + 'px';
       tip.innerHTML = `<div style="color:#767676;margin-bottom:5px">${r.date}</div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.vlcc};display:inline-block"></span>VLCC ≥290m: <b>${r.vlcc}</b></div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.suezmax};display:inline-block"></span>Suezmax 260–290m: <b>${r.suezmax}</b></div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.aframax};display:inline-block"></span>Aframax 220–260m: <b>${r.aframax}</b></div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.mr};display:inline-block"></span>MR/Panamax 100–220m: <b>${r.mr}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.vlcc};display:inline-block"></span>VLCC ≥300 m: <b>${r.vlcc}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.suezmax};display:inline-block"></span>Suezmax 260–290 m: <b>${r.suezmax}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.aframax};display:inline-block"></span>Aframax 240–250 m: <b>${r.aframax}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.mr};display:inline-block"></span>Panamax 220–230 m: <b>${r.panamax ?? r.mr}</b></div>
         <div style="border-top:1px solid rgba(0,0,0,0.128);margin-top:5px;padding-top:4px">Total: <b>${r.total}</b></div>`;
       const ctx2 = canvas.getContext('2d');
       const dpr2 = window.devicePixelRatio || 1;
@@ -558,7 +561,7 @@ window.addEventListener('resize', () => { if (ALL_RECORDS.length) drawChart(ALL_
       'Backfill in progress — check back shortly';
     return;
   }
-  ALL_RECORDS = result.records.filter(r => r.total !== undefined);
+  ALL_RECORDS = result.records.filter(r => r.total !== undefined).map(r => Object.assign({}, r, { panamax: r.panamax ?? r.mr ?? r.small ?? 0 }));
   updateKPIs(ALL_RECORDS);
   drawChart(ALL_RECORDS);
   if (result.updated && result.updated !== '2017-01-01T00:00:00Z') {
@@ -569,10 +572,10 @@ window.addEventListener('resize', () => { if (ALL_RECORDS.length) drawChart(ALL_
 </script>
 <noscript>
 <div style="display:none" aria-hidden="true">
-OilRadar Kharg Island Tanker Queue Monitor. Weekly Sentinel-1 SAR satellite ship detection at Kharg Island anchorage, Iran, from 2017 to present.
-Vessel classes tracked: VLCC (Very Large Crude Carriers, 200,000+ DWT), Suezmax (120,000–200,000 DWT), Aframax (80,000–120,000 DWT), MR/Panamax (below 80,000 DWT).
-The Tanker Queue Index (TQI) is a composite signal of total vessel count and class mix. A rising TQI with high VLCC and Suezmax counts indicates strong upcoming Iranian crude export demand, leading official EIA and JODI figures by 2–4 weeks.
-Kharg Island handles approximately 90% of Iran's crude oil exports. Data source: Sentinel-1 SAR, processed by OilRadar. Updated weekly.
+OilRadar Kharg Island Tanker Queue Monitor. Tankers 220 m and longer at anchor off Kharg Island, Iran, counted on Sentinel-1 radar and Sentinel-2 optical satellite images, from 2017 to present.
+Tanker classes by length: VLCC (300 m and longer), Suezmax (260–290 m), Aframax (240–250 m), Panamax (220–230 m).
+The Tanker Queue Index (TQI) is the latest count as a percentage of the 95th percentile of all counts. A rising TQI with high VLCC and Suezmax counts indicates strong upcoming Iranian crude export demand, leading official EIA and JODI figures by 2–4 weeks.
+Kharg Island handles approximately 90% of Iran's crude oil exports. Data source: Sentinel-1 and Sentinel-2 (Copernicus), processed by OilRadar. Updated every few days.
 </div>
 </noscript>
 <div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>

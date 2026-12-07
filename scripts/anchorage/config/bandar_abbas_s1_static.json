@@ -1,0 +1,19 @@
+{
+ "location": "bandar_abbas",
+ "n_passes": 26,
+ "radius_m": 50,
+ "min_frac": 0.8,
+ "points": [
+  {
+   "lat": 27.06494,
+   "lon": 56.54334,
+   "frac": 1.0
+  },
+  {
+   "lat": 27.08081,
+   "lon": 56.21655,
+   "frac": 1.0
+  }
+ ],
+ "built": "2026-12-06"
+}

@@ -17,15 +17,15 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/zh/anchorage">
-<meta property="og:title" content="哈尔格岛油轮队列 — SAR船舶探测 | OilRadar">
-<meta property="og:description" content="哈尔格岛实时油轮队列——自2017年Sentinel-1 SAR周过境以来的VLCC、Suezmax、Aframax数量。伊朗原油出口领先指标。">
+<meta property="og:title" content="哈尔格岛油轮队列 — 卫星油轮计数 | OilRadar">
+<meta property="og:description" content="哈尔格岛实时油轮队列——自2017年起基于Sentinel-1雷达和Sentinel-2光学图像的VLCC、Suezmax、Aframax和Panamax数量。伊朗原油出口领先指标。">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="OilRadar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@IberianLobos">
 <meta name="twitter:title" content="哈尔格岛油轮队列监控 | OilRadar">
-<meta name="twitter:description" content="来自Sentinel-1 SAR的哈尔格岛实时VLCC、Suezmax、Aframax船数。2017年以来的伊朗原油出口信号。">
+<meta name="twitter:description" content="来自Sentinel-1雷达和Sentinel-2光学图像的哈尔格岛实时VLCC、Suezmax、Aframax和Panamax船数。2017年以来的伊朗原油出口信号。">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <style>
 :root{--bg:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:rgba(0,0,0,0.112);--accent:#7a2ff2;--accent2:#c4262e;--gold:#b45309;--text:#000000;--muted:#3a3a3a;--dim:#767676;--white:#000000;
@@ -120,9 +120,9 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
 </nav>
 
 <main>
-  <div class="section-label">Sentinel-1 SAR · 哈尔格岛 · 伊朗</div>
+  <div class="section-label">Sentinel-1雷达 · Sentinel-2光学 · 哈尔格岛 · 伊朗</div>
   <h1 class="section-title">哈尔格岛油轮队列</h1>
-  <div class="section-sub" id="subtitle">加载中——2017年至今每周SAR过境 · Sentinel-1 IW</div>
+  <div class="section-sub" id="subtitle">加载中——锚泊的220米及以上油轮 · Sentinel-1和Sentinel-2</div>
 
   <div class="kpi-row">
     <div class="kpi-card">
@@ -138,20 +138,20 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
     <div class="kpi-card">
       <div class="kpi-label">VLCC + Suezmax</div>
       <div class="kpi-value red" id="kpi-large">—</div>
-      <div class="kpi-sub">大型油轮，最新过境</div>
+      <div class="kpi-sub">大型油轮，最新计数</div>
     </div>
     <div class="kpi-card">
       <div class="kpi-label">历史均值</div>
       <div class="kpi-value green" id="kpi-avg">—</div>
-      <div class="kpi-sub">艘/周（自2017年）</div>
+      <div class="kpi-sub" id="kpi-avg-sub">艘，所有计数的平均值</div>
     </div>
   </div>
 
   <div class="monitor-wrap">
     <div class="monitor-header">
       <div>
-        <div class="monitor-title">每周出口船只数量</div>
-        <div class="monitor-sub">哈尔格锚地 — VLCC · Suezmax · Aframax · MR/Panamax</div>
+        <div class="monitor-title">锚泊油轮数量</div>
+        <div class="monitor-sub">哈尔格锚地 — 220米及以上油轮 · VLCC · Suezmax · Aframax · Panamax</div>
       </div>
       <div class="range-btns">
         <button class="range-btn" data-range="1m">1月</button>
@@ -163,27 +163,28 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
     </div>
     <canvas id="queueChart" height="300"></canvas>
     <div class="legend-row">
-      <div class="leg"><div class="leg-dot" style="background:var(--vlcc)"></div>VLCC ≥290m</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--suezmax)"></div>Suezmax 260–290m</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--aframax)"></div>Aframax 220–260m</div>
-      <div class="leg"><div class="leg-dot" style="background:var(--mr)"></div>MR/Panamax 100–220m</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--vlcc)"></div>VLCC ≥300米</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--suezmax)"></div>Suezmax 260–290米</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--aframax)"></div>Aframax 240–250米</div>
+      <div class="leg"><div class="leg-dot" style="background:var(--mr)"></div>Panamax 220–230米</div>
     </div>
   </div>
 
   <div class="monitor-wrap">
 <div id="aq-snaps" style="display:none;margin-bottom:1.25rem;">
+  <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;line-height:1.5">哈尔格 · 最新编号总览图。黄色：上一张图像中已在锚地；红色：此后新到。</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;">
     <div data-snap="previous" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">上一次SAR过境 · <span class="aq-snap-date">—</span></div>
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px">上一张图像 · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
     <div data-snap="latest" style="background:var(--surface,rgba(0,0,0,0.032));border:1px solid var(--border);padding:12px;">
-      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">最新SAR过境 · <span class="aq-snap-date">—</span></div>
+      <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:8px">最新图像 · <span class="aq-snap-date">—</span></div>
       <a target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" alt=""></a>
     </div>
   </div>
 </div>
-    <div class="monitor-title" style="margin-bottom:20px">最新SAR过境数据分析</div>
+    <div class="monitor-title" style="margin-bottom:20px">最新计数（按船型）</div>
     <div class="breakdown-grid">
       <div class="breakdown-item">
         <div class="breakdown-cls">VLCC</div>
@@ -198,7 +199,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
         <div class="breakdown-n" id="l-aframax" style="color:var(--aframax)">—</div>
       </div>
       <div class="breakdown-item">
-        <div class="breakdown-cls">MR/Panamax</div>
+        <div class="breakdown-cls">Panamax</div>
         <div class="breakdown-n" id="l-mr" style="color:var(--mr)">—</div>
       </div>
       <div class="breakdown-item">
@@ -209,9 +210,9 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
   </div>
 
   <div class="data-note" id="note">
-    通过Sentinel-1 IW VV后向散射探测。每次过境自适应阈值。哈尔格岛及已知海上平台已屏蔽。
-    小型船只（&lt;100m）已排除——非出口流量。最后2周隐藏（SAR处理延迟）。
-    队列指数 = 当前4周均值 / 历史第95百分位 × 100。
+    统计哈尔格锚泊的220米及以上油轮，数据来自Sentinel-1雷达和Sentinel-2光学图像；船长向上取整到10米。220米以下船只不计入。
+    计数为自动结果，部分日期经分析师核对。客户仪表板还覆盖阿巴斯港、贾斯克和恰巴哈尔锚地。
+    队列指数 = 最新计数 / 所有计数的第95百分位 × 100。
   </div>
 </main>
 
@@ -246,10 +247,8 @@ async function loadData() {
 }
 
 function filterRecords(records, range) {
-  // Dataset is always 2026+; hide last 2 weeks (SAR processing lag)
-  const cutEnd = new Date();
-  cutEnd.setDate(cutEnd.getDate() - 14);
-  const endStr = cutEnd.toISOString().slice(0,10);
+  // Shown from 2026 on
+  const endStr = new Date().toISOString().slice(0,10);
   let data = records.filter(r => r.date >= '2026-01-01' && r.date <= endStr);
 
   if (range === 'all') return data;
@@ -279,8 +278,7 @@ function computeStats(records) {
 }
 
 function updateKPIs(records) {
-  const cutEnd = new Date(); cutEnd.setDate(cutEnd.getDate() - 14);
-  const endStr = cutEnd.toISOString().slice(0,10);
+  const endStr = new Date().toISOString().slice(0,10);
   const fullData = records.filter(r => r.date <= endStr);
   const visible  = fullData.filter(r => r.date >= '2026-01-01');
   const { mean, p95, latest, tqi } = computeStats(fullData);
@@ -288,7 +286,9 @@ function updateKPIs(records) {
 
   const first2026 = visible[0] || fullData[0], last2026 = visible[visible.length-1] || fullData[fullData.length-1];
   document.getElementById('subtitle').textContent =
-    `${visible.length} 次每周SAR过境 · ${first2026.date} – ${last2026.date} · Sentinel-1 IW`;
+    `${visible.length} 次计数 · ${first2026.date} – ${last2026.date} · Sentinel-1雷达和Sentinel-2光学`;
+  const avgSub = document.getElementById('kpi-avg-sub');
+  if (avgSub && fullData[0]) avgSub.textContent = '艘，自' + fullData[0].date.slice(0,4) + '年起所有计数的平均值';
 
   document.getElementById('tqi').textContent = tqi;
   document.getElementById('kpi-total').textContent = latest.total;
@@ -307,7 +307,7 @@ function updateKPIs(records) {
   document.getElementById('l-vlcc').textContent    = latest.vlcc;
   document.getElementById('l-suezmax').textContent = latest.suezmax;
   document.getElementById('l-aframax').textContent = latest.aframax;
-  document.getElementById('l-mr').textContent      = latest.mr;
+  document.getElementById('l-mr').textContent      = latest.panamax;
   document.getElementById('l-total').textContent   = latest.total;
 }
 
@@ -356,7 +356,7 @@ function drawFrame(ctx, data, W, H, range, hoverIdx) {
 
   // Stacked area
   const layers = [
-    { key: 'mr',      color: COLORS.mr },
+    { key: 'panamax', color: COLORS.mr },
     { key: 'aframax', color: COLORS.aframax },
     { key: 'suezmax', color: COLORS.suezmax },
     { key: 'vlcc',    color: COLORS.vlcc },
@@ -434,10 +434,10 @@ function drawChart(records) {
       tip.style.left = left + 'px';
       tip.style.top  = (e.clientY - 10) + 'px';
       tip.innerHTML = `<div style="color:#767676;margin-bottom:5px">${r.date}</div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.vlcc};display:inline-block"></span>VLCC ≥290m: <b>${r.vlcc}</b></div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.suezmax};display:inline-block"></span>Suezmax 260–290m: <b>${r.suezmax}</b></div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.aframax};display:inline-block"></span>Aframax 220–260m: <b>${r.aframax}</b></div>
-        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.mr};display:inline-block"></span>MR/Panamax 100–220m: <b>${r.mr}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.vlcc};display:inline-block"></span>VLCC ≥300米: <b>${r.vlcc}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.suezmax};display:inline-block"></span>Suezmax 260–290米: <b>${r.suezmax}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.aframax};display:inline-block"></span>Aframax 240–250米: <b>${r.aframax}</b></div>
+        <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px"><span style="width:8px;height:8px;background:${COLORS.mr};display:inline-block"></span>Panamax 220–230米: <b>${r.panamax}</b></div>
         <div style="border-top:1px solid rgba(0,0,0,0.128);margin-top:5px;padding-top:4px">总计: <b>${r.total}</b></div>`;
       const ctx2 = canvas.getContext('2d');
       const dpr2 = window.devicePixelRatio || 1;
@@ -474,7 +474,7 @@ window.addEventListener('resize', () => { if (ALL_RECORDS.length) drawChart(ALL_
       '数据回填中——请稍后查看';
     return;
   }
-  ALL_RECORDS = result.records.filter(r => r.total !== undefined);
+  ALL_RECORDS = result.records.filter(r => r.total !== undefined).map(r => Object.assign({}, r, { panamax: r.panamax ?? r.mr ?? r.small ?? 0 }));
   updateKPIs(ALL_RECORDS);
   drawChart(ALL_RECORDS);
   if (result.updated && result.updated !== '2017-01-01T00:00:00Z') {
@@ -485,9 +485,9 @@ window.addEventListener('resize', () => { if (ALL_RECORDS.length) drawChart(ALL_
 </script>
 <noscript>
 <div style="display:none" aria-hidden="true">
-OilRadar 哈尔格岛油轮队列监控。2017年至今，每周通过Sentinel-1 SAR卫星在伊朗哈尔格岛锚地进行船舶探测。
-追踪船级：VLCC（超大型油轮，20万+DWT）、Suezmax（12–20万DWT）、Aframax（8–12万DWT）、MR/Panamax（8万DWT以下）。
-油轮队列指数（TQI）是船只总数和船级构成的综合信号。上升的TQI加上高VLCC和Suezmax数量表明即将增加的伊朗原油出口需求，领先EIA和JODI官方数据2–4周。
+OilRadar 哈尔格岛油轮队列监控。2017年至今，通过Sentinel-1雷达和Sentinel-2光学卫星图像统计伊朗哈尔格岛锚地的220米及以上油轮。
+按船长分级：VLCC（300米及以上）、Suezmax（260–290米）、Aframax（240–250米）、Panamax（220–230米）。
+油轮队列指数（TQI）为最新计数占所有计数第95百分位的百分比。上升的TQI加上高VLCC和Suezmax数量表明即将增加的伊朗原油出口需求，领先EIA和JODI官方数据2–4周。
 </div>
 </noscript>
 <!-- WeChat Modal -->

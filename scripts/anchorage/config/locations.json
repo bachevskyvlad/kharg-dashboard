@@ -1,0 +1,322 @@
+{
+ "_note": "Polygons are [lon, lat]. 'count' = our roadstead polygon (main number). Other regions are for comparison with the old Supabase pipeline only. bbox = image frame [W,S,E,N] at 0.0001 deg (~10 m).",
+ "locations": {
+  "kharg": {
+   "name": "Рейд Харга",
+   "bbox": [
+    50.24,
+    28.95,
+    50.53,
+    29.36
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      50.37,
+      29.345
+     ],
+     [
+      50.5,
+      29.345
+     ],
+     [
+      50.5,
+      28.96
+     ],
+     [
+      50.28,
+      28.96
+     ],
+     [
+      50.28,
+      29.195
+     ],
+     [
+      50.37,
+      29.195
+     ]
+    ],
+    "db_frame": [
+     [
+      50.25,
+      29.33
+     ],
+     [
+      50.52,
+      29.33
+     ],
+     [
+      50.52,
+      29.08
+     ],
+     [
+      50.25,
+      29.08
+     ]
+    ]
+   },
+   "exclusions": "kharg_exclusions.geojson",
+   "land_buffer_m": 500,
+   "db": {
+    "table": "anchorage_daily",
+    "region": "db_frame",
+    "note": "S1 orbit 35 ~02:40 UTC; total = ships >=60 m, total_no_small >=100 m, vlcc >=290 m; positions in anchorage_ships"
+   },
+   "s1_orbits": "35 DESC ~02:38 UTC, 101 ASC ~14:41 UTC (S1C+S1D)"
+  },
+  "bandar_abbas": {
+   "name": "Рейд Бандар-Аббас / Ларак / Ормуз",
+   "bbox": [
+    56.14,
+    26.85,
+    56.59,
+    27.12
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      56.15,
+      27.11
+     ],
+     [
+      56.56,
+      27.11
+     ],
+     [
+      56.56,
+      26.87
+     ],
+     [
+      56.15,
+      26.87
+     ]
+    ],
+    "db_zone": [
+     [
+      56.33,
+      27.02
+     ],
+     [
+      56.58,
+      27.02
+     ],
+     [
+      56.58,
+      26.86
+     ],
+     [
+      56.33,
+      26.86
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "db": {
+    "table": "hormuz_passes",
+    "region": "db_zone",
+    "note": "S1 orbits 57 (~14:16 UTC) / 166 (~02:14 UTC); n150 >=150 m, n250 >=250 m; no positions visible"
+   },
+   "s1_orbits": "166 DESC ~02:14 UTC, 57 ASC ~14:16 UTC (S1C+S1D); 93 DESC ~02:05 covers only 40% -> dropped"
+  },
+  "jask": {
+   "name": "Рейд Джаска",
+   "bbox": [
+    56.86,
+    25.76,
+    57.23,
+    25.97
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      56.87,
+      25.96
+     ],
+     [
+      57.22,
+      25.96
+     ],
+     [
+      57.22,
+      25.77
+     ],
+     [
+      56.87,
+      25.77
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "spm": [
+    57.2424,
+    25.8459
+   ],
+   "note": "Crude loads only at the SPM buoy ~6 km offshore (25.8459N 57.2424E), never at the jetty. The buoy is outside this polygon (east edge 57.22E).",
+   "s1_orbits": "93 DESC ~02:05 UTC, 57 ASC ~14:16 UTC (S1C+S1D)"
+  },
+  "jask_dbbox": {
+   "name": "Джаск, коробка старой базы (только для сравнения)",
+   "bbox": [
+    57.44,
+    25.47,
+    57.76,
+    25.69
+   ],
+   "daily": false,
+   "compare_only": true,
+   "regions": {
+    "db_box": [
+     [
+      57.45,
+      25.68
+     ],
+     [
+      57.75,
+      25.68
+     ],
+     [
+      57.75,
+      25.48
+     ],
+     [
+      57.45,
+      25.48
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "db": {
+    "table": "gulf_exit_passes",
+    "zone": "jask",
+    "region": "db_box",
+    "note": "anchorage_n >=220 m, anchorage_vlcc >=300 m; old detector had no land mask"
+   },
+   "len_cal_from": "jask",
+   "s1_orbits": "93 DESC ~02:05 UTC, 57 ASC ~14:16 UTC (old DB = orbit 57 dates)"
+  },
+  "chabahar": {
+   "name": "Рейд Чабахара",
+   "bbox": [
+    60.51,
+    25.15,
+    60.74,
+    25.3
+   ],
+   "daily": true,
+   "regions": {
+    "count": [
+     [
+      60.52,
+      25.29
+     ],
+     [
+      60.73,
+      25.29
+     ],
+     [
+      60.73,
+      25.16
+     ],
+     [
+      60.52,
+      25.16
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": "122 DESC ~01:55 UTC, 86 ASC ~13:55 UTC (S1D only, 12-day repeat); 20 DESC covers 33-63% -> dropped"
+  }
+ },
+ "detector": {
+  "res_deg": 0.0001,
+  "len_min": 150,
+  "len_max": 420,
+  "wid_max": 115,
+  "keep_len_min": 100,
+  "classes": [
+   [
+    "VLCC",
+    300
+   ],
+   [
+    "Suezmax/Aframax",
+    220
+   ],
+   [
+    "малое 150–220 м",
+    150
+   ]
+  ],
+  "same_ship_m": 1000,
+  "cloud_classes": [
+   3,
+   8,
+   9,
+   10
+  ],
+  "cloud_min_px": 2500,
+  "date_ok": {
+   "cov": 0.95,
+   "clear": 0.9
+  },
+  "date_partial": {
+   "clear": 0.8
+  },
+  "contrast_min": 45,
+  "core_frac": 0.4,
+  "dedupe_m": 250,
+  "ratio_min": 3.0,
+  "field_radius_m": 1000,
+  "field_max": 4,
+  "pair": {
+   "len": [
+    230,
+    420
+   ],
+   "wid": [
+    85,
+    160
+   ],
+   "ratio": [
+    2.0,
+    3.6
+   ],
+   "contrast_min": 60
+  },
+  "tanker_min": 220
+ },
+ "detector_s1": {
+  "thr_db": 10.0,
+  "thr_sigma": 5.0,
+  "core_db": 10.0,
+  "min_px": 6,
+  "dedupe_m": 250,
+  "len_min": 150,
+  "len_max": 420,
+  "static_radius_m": 50,
+  "static_frac": 0.8,
+  "len_cal": {
+   "kharg": [
+    0.805,
+    13.4
+   ],
+   "bandar_abbas": [
+    0.861,
+    -11.1
+   ],
+   "jask": [
+    0.894,
+    -7.4
+   ],
+   "default": [
+    0.859,
+    -8.4
+   ]
+  },
+  "status_cov": 0.95,
+  "note": "Thresholds as the old DB family (median + max(10 dB, 5 sigma)); len_cal = per location [a, b]: S2-length = a * S1-raw-length + b, fitted by count.py --calibrate on S1/S2 ships within +-1 day and 700 m"
+ }
+}

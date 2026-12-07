@@ -343,22 +343,11 @@
     <div class="metric-card">
       <div class="metric-inner" style="border-top-color:#7a2ff2">
         <div class="metric-tag">锚地 · 船舶</div>
-        <div class="metric-title">油轮队列指数（TQI）</div>
+        <div class="metric-title">油轮队列</div>
         <div class="metric-body">
-          由<strong>Sentinel-1 SAR船舶检测</strong>得出的 Kharg 锚地每周船舶数量。
-          每次周度过境按船长分类：VLCC ≥290m、Suezmax 260–290m、Aframax 220–260m、MR/Panamax 100–220m。
-          <strong>队列指数（TQI）</strong> = 最新周度数量 ÷ 历史第95百分位 × 100。
-          TQI超过85表明锚地队列接近历史最高值 — 是出口压力加大和可能出现装货延误的领先指标。
-        </div>
-        <div class="interp">
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:#c4262e;">TQI &gt; 85</div>
-            <div class="interp-text"><strong>高压</strong> — 队列接近历史最高值。油轮积压增加；可能即将出现装货延误或出口激增。</div>
-          </div>
-          <div class="interp-col">
-            <div class="interp-arrow" style="color:#7a2ff2;">TQI &lt; 50</div>
-            <div class="interp-text"><strong>活动低迷</strong> — 锚地低于正常水平。等待油轮减少；与买家受制裁压力或出口量低迷相符。</div>
-          </div>
+          哈尔格、阿巴斯港（含拉腊克和霍尔木兹锚地）、贾斯克和恰巴哈尔锚地的220米及以上油轮数量，根据<strong>Sentinel-1雷达和Sentinel-2光学图像</strong>统计。
+          船长向上取整到10米并分级：VLCC ≥300米、Suezmax 260–290米、Aframax 240–250米、Panamax 220–230米。
+          图表显示每周平均值；另显示锚泊4周及以上的油轮，以及与上一张图像相比的新到和离开数量。计数为自动结果，经分析师核对的图像在表中标有 ✓。
         </div>
       </div>
     </div>

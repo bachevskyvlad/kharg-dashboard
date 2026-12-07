@@ -245,3 +245,20 @@ jobs:
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pipeline.yml/dispatches" \
             -d '{"ref":"main","inputs":{"steps":"anchorage,berths,gulf_exit,export_static"}}'
           echo "Dispatched pipeline with steps: anchorage,berths,gulf_exit,export_static"
+
+  # Second anchorage count of the day (4 roadsteads: radar passes come ~02:00 and ~14:00 UTC).
+  # Only when the gate above did not already dispatch the pipeline.
+  trigger_anchorage_evening:
+    runs-on: ubuntu-latest
+    needs: [gate]
+    if: github.event.schedule == '0 15 * * *' && needs.gate.outputs.run != 'true'
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch pipeline — anchorage
+        run: |
+          curl -s -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github.v3+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pipeline.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"steps":"anchorage"}}'

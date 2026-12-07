@@ -1,13 +1,12 @@
 """
-freshness_check.py — Check data freshness for all 9 pipeline sources.
+freshness_check.py — Check data freshness for all pipeline sources.
 
 Sources and SLAs (§B2):
   kharg_tanks         volume_timeseries               ≤8 days
   goreh_omid          terminal_volume_timeseries      ≤8 days
   bahregan            terminal_volume_timeseries      ≤8 days
   jask_tanks          terminal_volume_timeseries      ≤8 days
-  anchorage_daily     anchorage_daily                 ≤8 days
-  anchorage_queue     anchorage_queue                 ≤8 days
+  anchorage_<port>    rv_anchorage_obs (kharg, bandar_abbas, jask, chabahar)  ≤12 days (radar revisit up to 12 days)
   berths              berth_occupancy.json            ≤5 days
   hormuz_queue        hormuz_passes                   ≤5 days
   gulf_exit           gulf_exit_passes (all zones)    ≤8 days
@@ -139,14 +138,24 @@ def main():
                                         filters={"terminal_id": "jask"}),
         },
         {
-            "name": "anchorage_daily",
-            "sla":  8,
-            "last": _last_date_in_table("anchorage_daily"),
+            "name": "anchorage_kharg",
+            "sla":  12,
+            "last": _last_date_in_table("rv_anchorage_obs", filters={"port": "kharg"}),
         },
         {
-            "name": "anchorage_queue",
-            "sla":  8,
-            "last": _last_date_in_table("anchorage_queue"),
+            "name": "anchorage_bandar_abbas",
+            "sla":  12,
+            "last": _last_date_in_table("rv_anchorage_obs", filters={"port": "bandar_abbas"}),
+        },
+        {
+            "name": "anchorage_jask",
+            "sla":  12,
+            "last": _last_date_in_table("rv_anchorage_obs", filters={"port": "jask"}),
+        },
+        {
+            "name": "anchorage_chabahar",
+            "sla":  12,
+            "last": _last_date_in_table("rv_anchorage_obs", filters={"port": "chabahar"}),
         },
         {
             "name": "berths",

@@ -1,0 +1,57 @@
+name: Anchorage review (OK/FIX lines)
+
+# The analyst's decisions from the review page built in Claude (skill oilradar-tankers-at-anchor).
+# Claude sends them with: gh workflow run anchorage_review.yml -f lines="OK kharg 2026-12-05 s1 0238 ..."
+# OK  -> status approved (numbers unchanged); FIX -> rows rewritten, status corrected. Backup CSV is committed first.
+# The site picks up the new numbers at the next pipeline run.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lines:
+        description: "OK/FIX lines, one per line"
+        required: true
+
+concurrency:
+  group: anchorage-review
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Backup the rows these lines touch
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          LINES:                ${{ inputs.lines }}
+        run: printf '%s\n' "$LINES" | python scripts/anchorage/apply_review.py --backup-only -
+
+      - name: Commit backup (before any write, CLAUDE.md §C)
+        run: |
+          git config user.name  "OilRadar Pipeline"
+          git config user.email "pipeline@oilradar.io"
+          git add scripts/backups/anchorage/ 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "backup: anchorage rows before review [run ${{ github.run_id }}]"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Apply lines
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          LINES:                ${{ inputs.lines }}
+        run: printf '%s\n' "$LINES" | python scripts/anchorage/apply_review.py -

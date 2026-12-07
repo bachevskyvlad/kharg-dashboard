@@ -664,7 +664,7 @@ body { display: block !important; }
                 <div>
                     <div class="sub">Waiting at the anchorage<span>last 26 passes</span></div>
                     <div class="chart mid" id="sumQChart"></div>
-                    <div class="key-row"><span><i style="background:#000"></i>VLCC</span><span><i style="background:#767676"></i>Suezmax and Aframax</span><span><i style="background:#c9c9c9"></i>Smaller</span></div>
+                    <div class="key-row"><span><i style="background:#000"></i>VLCC</span><span><i style="background:#4d4d4d"></i>Suezmax</span><span><i style="background:#8c8c8c"></i>Aframax</span><span><i style="background:#c9c9c9"></i>Panamax</span></div>
                     <p class="src"><span class="go" onclick="showSection('anchorage')">Tanker queue section →</span></p>
                 </div>
             </div>
@@ -981,8 +981,8 @@ body { display: block !important; }
                 <tr class="ep-row ep-active" data-ep="tq" onclick="selectEp('tq')">
                     <td><span class="ep-method">GET</span></td>
                     <td class="ep-path-cell">/api/v1/tanker-queue</td>
-                    <td class="ep-desc-cell">Weekly vessel counts at Kharg anchorage · 2017–present</td>
-                    <td class="ep-fields-cell">date · vlcc · suezmax · aframax · mr · total</td>
+                    <td class="ep-desc-cell">Tankers ≥220 m at anchor, one count per port per day · Kharg, Bandar Abbas, Jask, Chabahar · ?port=</td>
+                    <td class="ep-fields-cell">date · vlcc · suezmax · aframax · panamax · total · new · gone · long · reviewed</td>
                 </tr>
                 <tr class="ep-row" data-ep="sd" onclick="selectEp('sd')">
                     <td><span class="ep-method">GET</span></td>
@@ -1028,46 +1028,68 @@ body { display: block !important; }
     -->
 
     <div class="section" id="sec-anchorage">
-        <div class="sec-title">Tanker queue at Kharg</div>
-        <p class="sec-desc">How many tankers wait at the Kharg anchorage for a berth or a buyer, counted on every pass since 2017. A long queue means ships are arriving faster than they load.</p>
+        <div class="sec-title">Tanker queue at Iran’s anchorages</div>
+        <p class="sec-desc">How many large tankers wait at anchor off Kharg, Bandar Abbas, Jask and Chabahar, counted from satellite images. A long queue means ships are arriving faster than they load or find buyers.</p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;gap:4px;flex-wrap:wrap" id="aq-port-btns">
+                <button class="aq-rbtn aq-rbtn-active" data-p="kharg">Kharg</button>
+                <button class="aq-rbtn" data-p="bandar_abbas">Bandar Abbas</button>
+                <button class="aq-rbtn" data-p="jask">Jask</button>
+                <button class="aq-rbtn" data-p="chabahar">Chabahar</button>
+                <button class="aq-rbtn" data-p="all">All four</button>
+            </div>
+        </div>
 
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem" id="aq-tiles-head">Latest image</div>
             <div style="display:flex;gap:2rem;flex-wrap:wrap;">
                 <div>
-                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Queue Index</div>
-                    <div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:Archivo,sans-serif" id="aq-tqi">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)" id="aq-tqi-label">latest / p95</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Tankers at anchor</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:Archivo,sans-serif" id="aq-total">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="aq-date">—</div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Current Total</div>
-                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="aq-total">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)" id="aq-date">vessels</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">VLCC</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="aq-vlcc">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)">300 m and longer</div>
                 </div>
                 <div>
-                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Historical Avg</div>
-                    <div style="font-size:2rem;font-weight:700;color:var(--green);font-family:Archivo,sans-serif" id="aq-avg">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)">vessels/week since 2017</div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">At anchor 4 weeks or more</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="aq-long">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="aq-long-sub">tankers</div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">New / left</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="aq-moves">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="aq-moves-sub">vs the previous image</div>
                 </div>
             </div>
         </div>
 
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                <div><div class="chart-ttl">Tankers at the anchorage</div><p class="chart-desc">Tankers of 100 m and longer waiting at anchor off Kharg on each pass, by size.</p></div>
+                <div><div class="chart-ttl" id="aq-chart-ttl">Tankers at anchor, by week</div><p class="chart-desc" id="aq-chart-desc">Weekly average of every count in the week, by size class.</p></div>
                 <div style="display:flex;gap:4px" id="aq-range-btns">
-                    <button class="aq-rbtn" data-r="1m">1M</button>
-                    <button class="aq-rbtn aq-rbtn-active" data-r="3m">3M</button>
+                    <button class="aq-rbtn" data-r="3m">3M</button>
                     <button class="aq-rbtn" data-r="6m">6M</button>
-                    <button class="aq-rbtn" data-r="1y">1Y</button>
+                    <button class="aq-rbtn aq-rbtn-active" data-r="1y">1Y</button>
+                    <button class="aq-rbtn" data-r="3y">3Y</button>
                     <button class="aq-rbtn" data-r="all">ALL</button>
                 </div>
             </div>
-            <canvas id="aqChart" style="width:100%;display:block;height:280px"></canvas>
+            <div style="position:relative;height:300px"><canvas id="aqChart"></canvas></div>
+            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="aq-note">
+                Tankers 220 m and longer at anchor, counted on Sentinel-1 radar and Sentinel-2 optical images. Length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m. Bandar Abbas includes the Larak and Hormuz anchorages. Counts are automatic; images checked by an analyst are marked ✓ in the table. Each weekly bar is the average of all counts in that ISO week (Monday to Sunday).
+            </div>
         </div>
 
-        <!-- SAR Snapshots -->
+        <!-- Kharg SAR snapshots -->
         <div id="aq-snaps-wrap" style="display:none;margin-bottom:1.25rem">
-            <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:0.6rem">SAR Pass State</div>
+            <div style="border-top:1.5px solid #000;padding-top:1.25rem;margin-bottom:0.75rem">
+                <div class="chart-ttl">Kharg, latest numbered overview</div>
+                <p class="chart-desc">Every tanker at the Kharg anchorage is numbered. Yellow: already at anchor on the image before. Red: new since then.</p>
+            </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
                 <div id="aq-snap-prev" style="border-top:1.5px solid #000;padding:0.75rem"></div>
                 <div id="aq-snap-latest" style="border-top:1.5px solid #000;padding:0.75rem"></div>
@@ -1076,28 +1098,18 @@ body { display: block !important; }
 
         <div style="position:relative;" id="aq-table-wrap">
             <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
-                <div style="margin-bottom:1rem"><div class="chart-ttl">Pass by pass</div><p class="chart-desc">Each pass: tankers at anchor by size, and how many arrived and left since the pass before.</p></div>
+                <div style="margin-bottom:1rem"><div class="chart-ttl">Image by image</div><p class="chart-desc">Each count, newest first: tankers at anchor by size, how many are new or left since the image before, and how many have stood for 4 weeks or more.</p></div>
                 <div style="overflow-x:auto;">
                     <table id="aq-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
-                        <thead>
-                            <tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
-                                <th style="text-align:left;padding:0.4rem 0.6rem;font-weight:500">Date</th>
-                                <th style="padding:0.4rem 0.6rem;font-weight:500">Total</th>
-                                <th style="padding:0.4rem 0.6rem;font-weight:500">VLCC</th>
-                                <th style="padding:0.4rem 0.6rem;font-weight:500">SuezAframax</th>
-                                <th style="padding:0.4rem 0.6rem;font-weight:500">Small</th>
-                                <th style="padding:0.4rem 0.6rem;font-weight:500">Arrived</th>
-                                <th style="padding:0.4rem 0.6rem;font-weight:500">Left</th>
-                            </tr>
-                        </thead>
+                        <thead></thead>
                         <tbody id="aq-table-body"></tbody>
                     </table>
                 </div>
             </div>
             <div id="aq-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
                 <div style="font-size:1.1rem">🔒</div>
-                <div style="font-size:0.85rem;font-weight:600;color:var(--text)">Weekly breakdown — paid plan only</div>
-                <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">Pass-by-pass vessel counts are available on the full plan.</div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text)">Image-by-image counts — paid plan only</div>
+                <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">Every count by port and size class is available on the full plan.</div>
                 <a href="https://calendly.com/bachevsky/intro" target="_blank" style="background:var(--accent);color:#fff;padding:0.5rem 1.25rem;font-size:0.75rem;text-decoration:none;margin-top:0.25rem">Request full access →</a>
             </div>
         </div>
@@ -1167,7 +1179,7 @@ body { display: block !important; }
         </div>
 
         <div style="font-size:0.72rem;color:var(--dim);border-top:1px solid var(--border);padding-top:0.75rem;line-height:1.6">
-            Sentinel-1, orbit 35, same pass as tank and anchorage data
+            Sentinel-1, orbit 35, same pass as the tank data
         </div>
     </div>
 
@@ -2414,7 +2426,7 @@ async function initTankMap() {
           <div class="ob-cadence-num">3d</div>
           <div>
             <div class="ob-cadence-label">Tankers</div>
-            <div class="ob-cadence-desc">Kharg berths and anchorage · radar and optical imagery</div>
+            <div class="ob-cadence-desc">Kharg berths; Kharg, Bandar Abbas, Jask and Chabahar anchorages · radar and optical imagery</div>
           </div>
         </div>
       </div>
@@ -2489,7 +2501,7 @@ async function initTankMap() {
             <div class="ob-section-num">06</div>
             <div>
               <div class="ob-section-name">Tanker queue</div>
-              <div class="ob-section-desc">Tankers waiting at the Kharg anchorage, by size, since 2017</div>
+              <div class="ob-section-desc">Tankers of 220 m and longer waiting at anchor off Kharg, Bandar Abbas, Jask and Chabahar, by size, week by week</div>
             </div>
           </div>
         </div>
@@ -2569,7 +2581,7 @@ let _apiKey = null;
 let _selectedEp = 'tq';
 
 const EP_MAP = {
-  tq: { path: '/api/v1/tanker-queue?from=2024-01-01',  label: 'GET /api/v1/tanker-queue' },
+  tq: { path: '/api/v1/tanker-queue?port=kharg&from=2026-01-01',  label: 'GET /api/v1/tanker-queue' },
   sd: { path: '/api/v1/storage/daily?from=2024-01-01',  label: 'GET /api/v1/storage/daily' },
   sw: { path: '/api/v1/storage/weekly',                 label: 'GET /api/v1/storage/weekly' },
   sm: { path: '/api/v1/storage/metrics?from=2024-01-01',label: 'GET /api/v1/storage/metrics' },
@@ -2640,264 +2652,253 @@ renderCurlBlock();
 </script>
 
 <script>
-// ── Tanker Queue (Anchorage) ───────────────────────────────────────────────
-let _aqInited = false;
-let _aqRecords = [];
-let _aqRange = '3m';
+// ── Tanker Queue (Anchorage): four ports, weekly ───────────────────────────
+// Data: /data/anchorage.json → series[port] = one count per port per day
+// (tankers ≥220 m: vlcc, suezmax, aframax, panamax, total, new, gone, long, reviewed).
+// Older files without `series` fall back to the Kharg `records`.
+// Weekly view: the average of all counts inside each ISO week (Monday–Sunday), per port.
+// "All four" = sum of the four ports' weekly averages, only for weeks in which every port has a count.
+const AQ_T = {
+  ports: { kharg:'Kharg', bandar_abbas:'Bandar Abbas', jask:'Jask', chabahar:'Chabahar', all:'All four' },
+  cls: { vlcc:'VLCC', suezmax:'Suezmax', aframax:'Aframax', panamax:'Panamax' },
+  latest: 'Latest image', latestAll: 'Latest image of each port',
+  radar: 'radar', optical: 'optical', checked: 'checked by analyst', auto: 'automatic count',
+  tankers: 'tankers', vsPrev: d => 'vs the previous image, ' + d, noPrev: 'no earlier image',
+  sinceFirst: d => 'since ' + d, sumPorts: 'sum of the four ports',
+  weekOf: d => 'Week of ' + d, total: 'Total', images: n => n + (n === 1 ? ' image' : ' images'),
+  missing: p => 'No count this week at ' + p, anyChecked: 'includes analyst-checked images',
+  chartTtl: p => p === 'all' ? 'Tankers at anchor at the four ports, by week' : 'Tankers at anchor at ' + AQ_T.ports[p] + ', by week',
+  chartDesc: p => p === 'all'
+    ? 'Sum of the weekly averages of Kharg, Bandar Abbas, Jask and Chabahar, by size class. Weeks without a count at every port are left empty.'
+    : 'Weekly average of every count in the week, by size class.',
+  th: { date:'Date', port:'Port', img:'Image', total:'Total', new:'New', gone:'Left', long:'4 wk+', rev:'Checked' },
+  note: (first, upd) => 'Tankers 220 m and longer at anchor, counted on Sentinel-1 radar and Sentinel-2 optical images. Length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m. Bandar Abbas includes the Larak and Hormuz anchorages. Counts are automatic; images checked by an analyst are marked ✓ in the table. Each weekly bar is the average of all counts in that ISO week (Monday to Sunday).' + (first ? ' Series from ' + first + '.' : '') + (upd ? ' Updated ' + upd + '.' : ''),
+  snapPrev: 'Image before', snapLatest: 'Latest image',
+  locale: 'en-GB',
+};
+const AQ_CLS = ['vlcc','suezmax','aframax','panamax'];
+const AQ_COLORS = { vlcc:'#000000', suezmax:'#4d4d4d', aframax:'#8c8c8c', panamax:'#c9c9c9' };
+const AQ_PORT_KEYS = ['kharg','bandar_abbas','jask','chabahar'];
+let _aqInited = false, _aqD = null, _aqPort = 'kharg', _aqRange = '1y', _aqChart = null;
 
-function aqFilter(records, range) {
-  if (range === 'all') return records;
-  const now = new Date();
-  let months = range === '1m' ? 1 : range === '3m' ? 3 : range === '6m' ? 6 : 12;
-  const cut = new Date(now);
-  cut.setMonth(cut.getMonth() - months);
-  const cutStr = cut.toISOString().slice(0,10);
-  return records.filter(r => r.date >= cutStr);
+function aqNum(v) { return (v === null || v === undefined || isNaN(+v)) ? null : +v; }
+function aqFmtDate(s, withYear) {
+  try { return new Date(s + 'T00:00:00Z').toLocaleDateString(AQ_T.locale, Object.assign({ day:'numeric', month:'short', timeZone:'UTC' }, withYear === false ? {} : { year:'numeric' })); }
+  catch (e) { return s; }
 }
 
-const AQ_TQI_LABEL = t => t >= 85 ? 'HIGH PRESSURE' : t >= 70 ? 'Elevated' : 'Normal';
-const AQ_COLORS = { vlcc:'#000000', suezaframax:'#767676', small:'#a6a6a6' };
-const AQ_LABELS = { vlcc:'VLCC', suezaframax:'SuezAframax', small:'Small' };
-const AQ_ALL    = ['small','suezaframax','vlcc'];
-const AQ_DEFAULT = { vlcc:true, suezaframax:true, small:true };
-// Class filter: hidden classes are removed from the chart, the table and every sum (KPIs too).
-const AQ_CLS_VER = 3;
-let _aqCls = (() => { try { const raw = JSON.parse(localStorage.getItem('aqCls') || '{}'); if (raw._v !== AQ_CLS_VER) return Object.assign({}, AQ_DEFAULT); const c = Object.assign({}, AQ_DEFAULT); for (const k of AQ_ALL) if (k in raw) c[k] = !!raw[k]; return c; } catch(e) { return Object.assign({}, AQ_DEFAULT); } })();
-function aqLayers() { return AQ_ALL.filter(k => _aqCls[k]); }
-function aqIsDefault() { return AQ_ALL.every(k => !!_aqCls[k] === AQ_DEFAULT[k]); }
-// Sum of the selected classes. With the default selection (no small) the series' own total is used.
-function aqSum(r) { return aqIsDefault() ? r.total : aqLayers().reduce((s, k) => s + (r[k] || 0), 0); }
-
-function aqCumulative(r, upTo) {
-  let s = 0;
-  for (const k of AQ_ALL) { if (k === upTo) { s += (r[k]||0); break; } s += (r[k]||0); }
-  return s;
-}
-
-function aqDrawFrame(ctx, data, W, H, hoverIdx) {
-  const PAD = { t: 16, r: 16, b: 32, l: 36 };
-  const cw = W - PAD.l - PAD.r, ch = H - PAD.t - PAD.b;
-  const maxVal = Math.max(...data.map(r => r.total), 1);
-  const yScale = v => PAD.t + ch - (v / maxVal) * ch;
-  const xScale = i => PAD.l + (data.length > 1 ? (i / (data.length - 1)) * cw : cw / 2);
-
-  ctx.clearRect(0, 0, W, H);
-
-  // grid
-  ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.lineWidth = 1;
-  [0.25,0.5,0.75,1].forEach(f => {
-    const y = yScale(maxVal * f);
-    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(PAD.l + cw, y); ctx.stroke();
-    ctx.fillStyle = '#767676'; ctx.font = '10px Archivo'; ctx.textAlign = 'right';
-    ctx.fillText(Math.round(maxVal * f), PAD.l - 4, y + 3);
+// Normalise the file into { ports:[{key,name}], series:{key:[rows]} }.
+function aqNormalize(json) {
+  const out = { ports: [], series: {}, first: json.first_date || null, updated: json.updated || null };
+  const clean = r => ({
+    date: r.date, sensor: r.sensor || null,
+    vlcc: aqNum(r.vlcc) || 0, suezmax: aqNum(r.suezmax) || 0, aframax: aqNum(r.aframax) || 0, panamax: aqNum(r.panamax) || 0,
+    total: aqNum(r.total), new: aqNum(r.new), gone: aqNum(r.gone), long: aqNum(r.long), reviewed: !!r.reviewed,
   });
-
-  // stacked area layers
-  for (let li = 0; li < AQ_ALL.length; li++) {
-    const key = AQ_ALL[li];
-    ctx.beginPath();
-    data.forEach((r, i) => {
-      if (i === 0) ctx.moveTo(xScale(i), yScale(aqCumulative(r, key)));
-      else ctx.lineTo(xScale(i), yScale(aqCumulative(r, key)));
+  if (json.series && typeof json.series === 'object') {
+    const list = (json.ports && json.ports.length) ? json.ports : Object.keys(json.series).map(k => ({ key:k, name:k }));
+    list.forEach(p => {
+      const rows = (json.series[p.key] || []).filter(r => r && r.date && r.total !== undefined && r.total !== null).map(clean);
+      rows.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+      out.ports.push({ key: p.key, name: AQ_T.ports[p.key] || p.name || p.key });
+      out.series[p.key] = rows;
     });
-    for (let i = data.length - 1; i >= 0; i--) {
-      ctx.lineTo(xScale(i), yScale(aqCumulative(data[i], key) - data[i][key]));
-    }
-    ctx.closePath();
-    ctx.fillStyle = AQ_COLORS[key] + 'cc';
-    ctx.fill();
+  } else {
+    // Legacy file: Kharg only, old field names.
+    const rows = (json.records || []).filter(r => r && r.date && r.total !== undefined).map(r => clean({
+      date: r.date, vlcc: r.vlcc, suezmax: r.suezmax ?? r.suezaframax, aframax: r.aframax ?? 0, panamax: r.panamax ?? r.small,
+      total: r.total, new: r.arrived, gone: r.departed, long: null, reviewed: false,
+    }));
+    out.ports.push({ key: 'kharg', name: AQ_T.ports.kharg });
+    out.series.kharg = rows;
   }
+  out.ports = out.ports.filter(p => out.series[p.key] && out.series[p.key].length);
+  return out;
+}
 
-  // x labels
-  ctx.textAlign = 'center'; ctx.fillStyle = '#767676'; ctx.font = '10px Archivo';
-  const years = [...new Set(data.map(r => r.date.slice(0,4)))];
-  years.forEach(yr => {
-    const idx = data.findIndex(r => r.date.startsWith(yr));
-    if (idx >= 0) ctx.fillText(yr, xScale(idx), H - 6);
+function aqWeekStart(s) {
+  const d = new Date(s + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7));
+  return d.toISOString().slice(0, 10);
+}
+
+// One port: Map(weekMonday → {n, sums, reviewed}) averaged.
+function aqWeeklyMap(rows) {
+  const m = new Map();
+  rows.forEach(r => {
+    const w = aqWeekStart(r.date);
+    let a = m.get(w);
+    if (!a) { a = { week: w, n: 0, vlcc: 0, suezmax: 0, aframax: 0, panamax: 0, reviewed: false }; m.set(w, a); }
+    a.n++; AQ_CLS.forEach(k => { a[k] += r[k] || 0; });
+    if (r.reviewed) a.reviewed = true;
   });
+  m.forEach(a => { AQ_CLS.forEach(k => { a[k] = a[k] / a.n; }); a.total = AQ_CLS.reduce((s, k) => s + a[k], 0); });
+  return m;
+}
 
-  // hover crosshair
-  if (hoverIdx >= 0 && hoverIdx < data.length) {
-    const x = xScale(hoverIdx);
-    ctx.strokeStyle = 'rgba(0,0,0,0.32)'; ctx.lineWidth = 1;
-    ctx.setLineDash([3,3]);
-    ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, PAD.t + ch); ctx.stroke();
-    ctx.setLineDash([]);
-    // dot at top of stack
-    const r = data[hoverIdx];
-    const topY = yScale(r.total);
-    ctx.beginPath(); ctx.arc(x, topY, 3, 0, Math.PI*2);
-    ctx.fillStyle = '#fff'; ctx.fill();
-  }
+function aqWeekly(port) {
+  const keys = port === 'all' ? _aqD.ports.map(p => p.key) : [port];
+  const maps = keys.map(k => aqWeeklyMap(_aqD.series[k] || []));
+  const weeks = [...new Set(maps.flatMap(m => [...m.keys()]))].sort();
+  if (!weeks.length) return [];
+  // Fill every week between the first and last so gaps show as gaps.
+  const all = []; const end = weeks[weeks.length - 1];
+  for (let d = new Date(weeks[0] + 'T00:00:00Z'); d.toISOString().slice(0, 10) <= end; d.setUTCDate(d.getUTCDate() + 7)) all.push(d.toISOString().slice(0, 10));
+  return all.map(w => {
+    const parts = maps.map(m => m.get(w));
+    const missing = keys.filter((k, i) => !parts[i]);
+    const row = { week: w, n: 0, reviewed: false, missing };
+    if (missing.length) { AQ_CLS.forEach(k => { row[k] = null; }); row.total = null; return row; }
+    AQ_CLS.forEach(k => { row[k] = parts.reduce((s, p) => s + p[k], 0); });
+    row.total = AQ_CLS.reduce((s, k) => s + row[k], 0);
+    row.n = parts.reduce((s, p) => s + p.n, 0);
+    row.reviewed = parts.some(p => p.reviewed);
+    return row;
+  });
+}
+
+function aqCut(weeks) {
+  if (_aqRange === 'all' || !weeks.length) return weeks;
+  const months = { '3m': 3, '6m': 6, '1y': 12, '3y': 36 }[_aqRange] || 12;
+  const c = new Date(weeks[weeks.length - 1].week + 'T00:00:00Z');
+  c.setUTCMonth(c.getUTCMonth() - months);
+  const cs = c.toISOString().slice(0, 10);
+  return weeks.filter(w => w.week > cs);
 }
 
 function aqDraw() {
-  const data = aqFilter(_aqRecords, _aqRange);
-  if (!data.length) return;
+  if (!_aqD || typeof Chart === 'undefined') return;
   const canvas = document.getElementById('aqChart');
   if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const W = canvas.offsetWidth, H = 280;
-  canvas.width = W * dpr; canvas.height = H * dpr;
-  canvas.style.height = H + 'px';
-  ctx.scale(dpr, dpr);
-  aqDrawFrame(ctx, data, W, H, -1);
-  canvas._aqData = data;
-
-  // tooltip setup (once)
-  if (!canvas._aqTooltipBound) {
-    canvas._aqTooltipBound = true;
-    let tip = document.getElementById('aqTip');
-    if (!tip) {
-      tip = document.createElement('div');
-      tip.id = 'aqTip';
-      tip.style.cssText = 'position:fixed;pointer-events:none;display:none;background:#d9d9d9;border:1px solid rgba(0,0,0,0.192);padding:8px 12px;font-size:0.72rem;font-family:Archivo,sans-serif;color:#000000;z-index:999;min-width:140px;';
-      document.body.appendChild(tip);
-    }
-    canvas.addEventListener('mousemove', e => {
-      const d = canvas._aqData;
-      if (!d || !d.length) return;
-      const rect = canvas.getBoundingClientRect();
-      const PAD = { l: 36, r: 16 };
-      const cw = canvas.offsetWidth - PAD.l - PAD.r;
-      const mx = e.clientX - rect.left - PAD.l;
-      const idx = Math.round((mx / cw) * (d.length - 1));
-      if (idx < 0 || idx >= d.length) { tip.style.display='none'; return; }
-      const r = d[idx];
-      tip.style.display = 'block';
-      const tipW = tip.offsetWidth || 200;
-      tip.style.left = Math.max(4, e.clientX - tipW - 12) + 'px';
-      tip.style.top  = (e.clientY - 10) + 'px';
-      tip.innerHTML = `<div style="color:#3a3a3a;margin-bottom:4px">${r.date}</div>` +
-        [...aqLayers()].reverse().map(k => `<div style="display:flex;align-items:center;gap:6px;margin-bottom:2px"><span style="width:8px;height:8px;background:${AQ_COLORS[k]};display:inline-block"></span>${AQ_LABELS[k]}: <b>${r[k] ?? 0}</b></div>`).join('') +
-        `<div style="border-top:1px solid rgba(0,0,0,0.128);margin-top:4px;padding-top:4px">Total: <b>${aqSum(r)}</b></div>` +
-        `<div>Arrived: <b>${r.arrived ?? 0}</b></div>` +
-        `<div>Left: <b>${r.departed ?? 0}</b></div>`;
-      const ctx2 = canvas.getContext('2d');
-      const dpr2 = window.devicePixelRatio || 1;
-      ctx2.setTransform(dpr2, 0, 0, dpr2, 0, 0);
-      aqDrawFrame(ctx2, d, canvas.offsetWidth, 280, idx);
-    });
-    canvas.addEventListener('mouseleave', () => {
-      tip.style.display = 'none';
-      const d = canvas._aqData;
-      if (!d) return;
-      const ctx2 = canvas.getContext('2d');
-      const dpr2 = window.devicePixelRatio || 1;
-      ctx2.setTransform(dpr2, 0, 0, dpr2, 0, 0);
-      aqDrawFrame(ctx2, d, canvas.offsetWidth, 280, -1);
-    });
-  }
+  const weeks = aqCut(aqWeekly(_aqPort));
+  const ttl = document.getElementById('aq-chart-ttl'), desc = document.getElementById('aq-chart-desc');
+  if (ttl) ttl.textContent = AQ_T.chartTtl(_aqPort);
+  if (desc) desc.textContent = AQ_T.chartDesc(_aqPort);
+  if (_aqChart) { _aqChart.destroy(); _aqChart = null; }
+  const r1 = v => v === null ? null : Math.round(v * 10) / 10;
+  _aqChart = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: weeks.map(w => w.week),
+      datasets: AQ_CLS.map(k => ({ label: AQ_T.cls[k], data: weeks.map(w => r1(w[k])), backgroundColor: AQ_COLORS[k], stack: 'q', barPercentage: 0.92, categoryPercentage: 0.92 })),
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return aqFmtDate(this.getLabelForValue(v), weeks.length > 30); } } },
+        y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } },
+      },
+      plugins: {
+        legend: { position: 'top', align: 'start' },
+        tooltip: { callbacks: {
+          title: items => items.length ? AQ_T.weekOf(aqFmtDate(weeks[items[0].dataIndex].week)) : '',
+          label: c => c.raw === null ? null : ' ' + c.dataset.label + ': ' + c.raw.toFixed(1),
+          footer: items => {
+            if (!items.length) return '';
+            const w = weeks[items[0].dataIndex];
+            if (w.missing && w.missing.length) return AQ_T.missing(w.missing.map(k => AQ_T.ports[k] || k).join(', '));
+            return [AQ_T.total + ': ' + w.total.toFixed(1), AQ_T.images(w.n) + (w.reviewed ? ' · ' + AQ_T.anyChecked : '')];
+          },
+        } },
+      },
+    },
+  });
 }
 
-function aqRenderKpisAndTable() {
-  if (!_aqRecords.length) return;
-  const totals = _aqRecords.map(aqSum);
-  const sorted = [...totals].sort((a,b) => a-b);
-  const p95 = sorted[Math.floor(sorted.length * 0.95)] || sorted[sorted.length-1] || 1;
-  const mean = totals.reduce((a,b) => a+b,0) / totals.length;
-  const latest = _aqRecords[_aqRecords.length - 1];
-  const tqi = p95 ? Math.round(aqSum(latest) / p95 * 100) : 0;
-  document.getElementById('aq-tqi').textContent = tqi;
-  document.getElementById('aq-tqi-label').textContent = AQ_TQI_LABEL(tqi);
-  document.getElementById('aq-tqi').style.color = tqi >= 85 ? '#c4262e' : tqi >= 70 ? '#4d4d4d' : 'var(--accent)';
-  document.getElementById('aq-total').textContent = aqSum(latest);
-  document.getElementById('aq-date').textContent = latest.date;
-  document.getElementById('aq-avg').textContent = mean.toFixed(1);
+function aqSensor(s) { return s === 's1' ? AQ_T.radar : s === 's2' ? AQ_T.optical : ''; }
+function aqSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
 
+function aqRenderTiles() {
+  const keys = _aqPort === 'all' ? _aqD.ports.map(p => p.key) : [_aqPort];
+  const lasts = keys.map(k => { const s = _aqD.series[k] || []; return { k, last: s[s.length - 1], prev: s[s.length - 2] }; }).filter(x => x.last);
+  if (!lasts.length) return;
+  const sum = f => lasts.reduce((s, x) => s + (x.last[f] || 0), 0);
+  const anyNull = f => lasts.some(x => x.last[f] === null);
+  aqSet('aq-total', sum('total'));
+  aqSet('aq-vlcc', sum('vlcc'));
+  aqSet('aq-long', anyNull('long') ? '—' : sum('long'));
+  aqSet('aq-moves', (anyNull('new') || anyNull('gone')) ? '—' : '+' + sum('new') + ' / −' + sum('gone'));
+  if (lasts.length === 1) {
+    const x = lasts[0];
+    aqSet('aq-tiles-head', AQ_T.latest + ' · ' + (AQ_T.ports[x.k] || x.k));
+    aqSet('aq-date', [aqFmtDate(x.last.date), aqSensor(x.last.sensor), x.last.reviewed ? AQ_T.checked : AQ_T.auto].filter(Boolean).join(' · '));
+    aqSet('aq-moves-sub', x.prev ? AQ_T.vsPrev(aqFmtDate(x.prev.date)) : AQ_T.noPrev);
+  } else {
+    const ds = lasts.map(x => x.last.date).sort();
+    aqSet('aq-tiles-head', AQ_T.latestAll + ' · ' + aqFmtDate(ds[0], false) + (ds[0] !== ds[ds.length - 1] ? ' – ' + aqFmtDate(ds[ds.length - 1]) : ''));
+    aqSet('aq-date', AQ_T.sumPorts);
+    aqSet('aq-moves-sub', AQ_T.sumPorts);
+  }
+  aqSet('aq-long-sub', AQ_T.tankers);
+}
+
+function aqRenderTable() {
   const table = document.getElementById('aq-table');
-  if (table) {
-    const cols = ['vlcc','suezaframax','small'].filter(k => _aqCls[k]);
-    const th = 'padding:0.4rem 0.6rem;font-weight:500';
-    table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
-      <th style="text-align:left;${th}">Date</th>
-      <th style="${th}">Total</th>` +
-      cols.map(k => `<th style="${th}">${AQ_LABELS[k]}</th>`).join('') +
-      `<th style="${th}">Arrived</th><th style="${th}">Left</th></tr>`;
-    const tbody = document.getElementById('aq-table-body');
-    const rows = [..._aqRecords].reverse().slice(0, 52);
-    tbody.innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
-        <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${r.date}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;font-weight:600">${aqSum(r)}</td>` +
-      cols.map(k => `<td style="padding:0.35rem 0.6rem;text-align:right;color:${AQ_COLORS[k]}">${r[k] ?? 0}</td>`).join('') +
-      `<td style="padding:0.35rem 0.6rem;text-align:right">${r.arrived ?? 0}</td>` +
-      `<td style="padding:0.35rem 0.6rem;text-align:right">${r.departed ?? 0}</td></tr>`).join('');
-  }
+  if (!table) return;
+  const all = _aqPort === 'all';
+  const keys = all ? _aqD.ports.map(p => p.key) : [_aqPort];
+  let rows = keys.flatMap(k => (_aqD.series[k] || []).map(r => Object.assign({ port: k }, r)));
+  rows.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
+  rows = rows.slice(0, all ? 120 : 60);
+  const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;text-align:right';
+  const T = AQ_T.th, dash = v => v === null || v === undefined ? '—' : v;
+  table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);">
+    <th style="text-align:left;${th}">${T.date}</th>` + (all ? `<th style="text-align:left;${th}">${T.port}</th>` : '') +
+    `<th style="text-align:left;${th}">${T.img}</th><th style="${th}">${T.total}</th>` +
+    AQ_CLS.map(k => `<th style="${th}">${AQ_T.cls[k]}</th>`).join('') +
+    `<th style="${th}">${T.new}</th><th style="${th}">${T.gone}</th><th style="${th}">${T.long}</th><th style="${th};text-align:center">${T.rev}</th></tr>`;
+  document.getElementById('aq-table-body').innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
+      <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${r.date}</td>` +
+    (all ? `<td style="padding:0.35rem 0.6rem;white-space:nowrap">${AQ_T.ports[r.port] || r.port}</td>` : '') +
+    `<td style="padding:0.35rem 0.6rem;color:var(--muted)">${aqSensor(r.sensor) || '—'}</td>` +
+    `<td style="${td};font-weight:600">${dash(r.total)}</td>` +
+    AQ_CLS.map(k => `<td style="${td}">${dash(r[k])}</td>`).join('') +
+    `<td style="${td}">${dash(r.new)}</td><td style="${td}">${dash(r.gone)}</td><td style="${td}">${dash(r.long)}</td>` +
+    `<td style="padding:0.35rem 0.6rem;text-align:center">${r.reviewed ? '✓' : ''}</td></tr>`).join('');
 }
 
-function aqRenderClassChips() {
-  const box = document.getElementById('aq-cls-btns');
-  if (!box) return;
-  box.innerHTML = ['vlcc','suezaframax','small'].map(k => {
-    return `<button class="aq-cbtn${_aqCls[k] ? '' : ' aq-cbtn-off'}" data-c="${k}">
-      <span style="display:inline-block;width:8px;height:8px;background:${AQ_COLORS[k]};margin-right:6px"></span>${AQ_LABELS[k]}</button>`;
-  }).join('');
-  box.querySelectorAll('.aq-cbtn').forEach(b => b.addEventListener('click', () => {
-    const k = b.dataset.c;
-    _aqCls[k] = !_aqCls[k];
-    if (!aqLayers().length) _aqCls[k] = true;        // at least one class stays on
-    try { localStorage.setItem('aqCls', JSON.stringify(Object.assign({_v: AQ_CLS_VER}, _aqCls))); } catch(e) {}
-    aqRenderClassChips(); aqRenderKpisAndTable(); aqDraw();
-  }));
-}
+function aqRenderAll() { aqRenderTiles(); aqRenderTable(); aqDraw(); }
 
 async function initAnchorage() {
   if (_aqInited) { aqDraw(); return; }
   try {
     const res = await fetch('/data/anchorage.json');
     const json = await res.json();
-    _aqRecords = (json.records || []).filter(r => r.total !== undefined);
+    _aqD = aqNormalize(json);
   } catch(e) { return; }
+  if (!_aqD.ports.length) return;
+  _aqInited = true;
 
-  // KPIs
-  if (_aqRecords.length) {
-    const totals = _aqRecords.map(r => r.total);
-    const sorted = [...totals].sort((a,b) => a-b);
-    const p95 = sorted[Math.floor(sorted.length * 0.95)] || sorted[sorted.length-1];
-    const mean = totals.reduce((a,b) => a+b,0) / totals.length;
-    const latest = _aqRecords[_aqRecords.length - 1];
-    const tqi = Math.round(latest.total / p95 * 100);
-    document.getElementById('aq-tqi').textContent = tqi;
-    document.getElementById('aq-tqi-label').textContent = tqi >= 85 ? 'HIGH PRESSURE' : tqi >= 70 ? 'Elevated' : 'Normal';
-    document.getElementById('aq-tqi').style.color = tqi >= 85 ? '#c4262e' : tqi >= 70 ? '#4d4d4d' : 'var(--accent)';
-    document.getElementById('aq-total').textContent = latest.total;
-    document.getElementById('aq-date').textContent = latest.date;
-    document.getElementById('aq-avg').textContent = mean.toFixed(1);
+  // Port switch: only ports present in the file (+ "All four" when there is more than one).
+  const have = new Set(_aqD.ports.map(p => p.key));
+  if (!have.has(_aqPort)) _aqPort = _aqD.ports[0].key;
+  const pbox = document.getElementById('aq-port-btns');
+  if (pbox) {
+    pbox.innerHTML = _aqD.ports.map(p => `<button class="aq-rbtn" data-p="${p.key}">${p.name}</button>`).join('') +
+      (_aqD.ports.length > 1 ? `<button class="aq-rbtn" data-p="all">${AQ_T.ports.all}</button>` : '');
+    const mark = () => pbox.querySelectorAll('.aq-rbtn').forEach(b => b.classList.toggle('aq-rbtn-active', b.dataset.p === _aqPort));
+    mark();
+    pbox.addEventListener('click', e => {
+      const b = e.target.closest('[data-p]'); if (!b) return;
+      _aqPort = b.dataset.p; mark(); aqRenderAll();
+    });
+  }
+  const rbox = document.getElementById('aq-range-btns');
+  if (rbox) rbox.addEventListener('click', e => {
+    const b = e.target.closest('[data-r]'); if (!b) return;
+    rbox.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b));
+    _aqRange = b.dataset.r; aqDraw();
+  });
+  aqSet('aq-note', AQ_T.note(_aqD.first ? aqFmtDate(_aqD.first) : '', _aqD.updated ? aqFmtDate(String(_aqD.updated).slice(0, 10)) : ''));
 
-    // Weekly table — last 52 weeks, newest first
-    const tbody = document.getElementById('aq-table-body');
-    if (tbody) {
-      const rows = [..._aqRecords].reverse().slice(0, 52);
-      tbody.innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
-        <td style="padding:0.35rem 0.6rem;color:var(--muted)">${r.date}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;color:#c4262e">${r.vlcc ?? r.vlcc ?? '—'}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;color:#4d4d4d">${r.suezaframax ?? '—'}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;color:#3a3a3a">${r.small ?? '—'}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;color:#1f7a3f">${r.arrived ?? '—'}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;color:#f43f5e">${r.departed ?? '—'}</td>
-        <td style="padding:0.35rem 0.6rem;text-align:right;font-weight:600">${r.total}</td>
-      </tr>`).join('');
-    }
-
-    // Paywall for trial users
-    if (_userTier === 'trial') {
-      const pw = document.getElementById('aq-paywall');
-      if (pw) pw.style.display = 'flex';
-    }
+  aqRenderAll();
+  if (typeof _userTier !== 'undefined' && _userTier === 'trial') {
+    const pw = document.getElementById('aq-paywall');
+    if (pw) pw.style.display = 'flex';
   }
 
-  // range buttons
-  document.querySelectorAll('.aq-rbtn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.aq-rbtn').forEach(b => b.classList.remove('aq-rbtn-active'));
-      btn.classList.add('aq-rbtn-active');
-      _aqRange = btn.dataset.r;
-      aqDraw();
-    });
-  });
-
-  // Fetch SAR snapshots from Supabase storage
+  // Kharg snapshots from Supabase storage: the latest numbered overview and the image before it.
   const _aqSbUrl = 'https://yoekhkczwdeyauwarsyy.supabase.co';
   fetch(_aqSbUrl + '/storage/v1/object/public/anchorage_snapshots/snapshots.json')
     .then(r => r.ok ? r.json() : null)
@@ -2911,15 +2912,12 @@ async function initAnchorage() {
         const imgUrl = _aqSbUrl + '/storage/v1/object/public/anchorage_snapshots/' + snapData.file;
         panel.innerHTML =
           '<div style="font-size:0.68rem;letter-spacing:0;text-transform:none;color:' + accent + ';margin-bottom:0.5rem">' + label + ' · ' + (snapData.date || '') + '</div>' +
-          '<img src="' + imgUrl + '" alt="' + label + '" style="width:100%;border-radius:4px;display:block" loading="lazy">';
+          '<a href="' + imgUrl + '" target="_blank" rel="noopener"><img src="' + imgUrl + '" alt="Kharg anchorage, ' + label + '" style="width:100%;display:block" loading="lazy"></a>';
       }
-      renderSnapPanel('aq-snap-prev',   snaps.previous, 'Previous pass', 'var(--muted)');
-      renderSnapPanel('aq-snap-latest', snaps.latest,   'Latest pass',   'var(--accent)');
+      renderSnapPanel('aq-snap-prev',   snaps.previous, AQ_T.snapPrev,   'var(--muted)');
+      renderSnapPanel('aq-snap-latest', snaps.latest,   AQ_T.snapLatest, 'var(--accent)');
       wrap.style.display = '';
     }).catch(() => {});
-
-  _aqInited = true;
-  aqDraw();
 }
 
 </script>
@@ -3398,7 +3396,8 @@ function goTerminal(id) {
     draws.push(() => line($('sumJaChart'), [{s:since(jaS, khDays), col:'#7a2ff2', w:2.6}], {endLabel:true, fmt:mb}));
     draws.push(() => bars($('sumLoChart'), loS, {}));
     draws.push(() => stacked($('sumQChart'), q26.map(r => r.date), [
-      {name:'VLCC', v:q26.map(r => r.vlcc || 0), col:'#000'}, {name:'Suezmax and Aframax', v:q26.map(r => r.suezaframax || 0), col:'#767676'}, {name:'Smaller', v:q26.map(r => r.small || 0), col:'#c9c9c9'}]));
+      {name:'VLCC', v:q26.map(r => r.vlcc || 0), col:'#000'}, {name:'Suezmax', v:q26.map(r => (r.suezmax ?? r.suezaframax) || 0), col:'#4d4d4d'},
+      {name:'Aframax', v:q26.map(r => r.aframax || 0), col:'#8c8c8c'}, {name:'Panamax', v:q26.map(r => (r.panamax ?? r.small) || 0), col:'#c9c9c9'}]));
     const redraw = () => { if (!$('sec-summary').offsetWidth) return; draws.forEach(f => f()); };
     window._summaryRedraw = redraw;
     $('sumKhRange').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;

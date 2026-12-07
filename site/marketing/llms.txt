@@ -9,7 +9,7 @@ The platform delivers a **4–7 week lead time** over official EIA, JODI, and IE
 ## Core Product
 
 - **Kharg Island Storage Monitor** (`/`): Live storage level estimates updated on average every ~6 days directly from SAR satellite passes. Available since March 2023.
-- **Kharg Island Tanker Queue** (`/anchorage`): Weekly VLCC, Suezmax, Aframax, MR vessel counts at Kharg Island anchorage from Sentinel-1 SAR. Leading indicator for Iranian crude exports. Data since 2017.
+- **Kharg Island Tanker Queue** (`/anchorage`): Counts of tankers 220 m and longer at anchor off Kharg Island (VLCC, Suezmax, Aframax, Panamax) from Sentinel-1 radar and Sentinel-2 optical images. The client dashboard also covers the Bandar Abbas, Jask and Chabahar anchorages. Leading indicator for Iranian crude exports. Data since 2017.
 - **Dardanelles Vessel Queue Monitor** (`/dardanelles`): Satellite-derived vessel queue index at the Dardanelles Strait. Tracks Capesize (≥290m), Post-Panamax (≥260m), Panamax (≥220m), and Handymax (≥100m) vessels at two anchorage zones — Aegean entrance (Bozcaada) and Marmara Sea exit (Şarköy). Sentinel-1 SAR, ~6-day revisit, data since 2016. Queue Index = current count vs 10-year monthly baseline × 100.
 - **Europe Gas Storage Monitor** (`/gas-storage`): Real-time European underground gas storage across 10 countries (Germany, France, Italy, Netherlands, Poland, Austria, Hungary, Spain, Ukraine, EU aggregate). Sourced from GIE AGSI+, updated daily. Key TTF price leading indicator.
 - **Full Persian Gulf Dataset** (bespoke): Per-terminal, per-tank resolution across all 6 major Gulf exporters — Saudi Arabia, Iran, Iraq, Kuwait, UAE, Qatar.
@@ -50,7 +50,7 @@ OilRadar's Europe Gas Storage Monitor tracks underground gas storage across 10 E
 2. Floating-roof oil tanks cast measurable radar shadows. Shadow geometry (inverse crescent) reveals whether each tank roof is up (full) or down (near empty) — a direct physical measurement.
 3. Known tank diameter × fill ratio = crude oil volume in million barrels.
 4. Storage dynamics signal exports: a storage build means tankers are queuing or exports are slowing; a storage drawdown means active loading, oil is flowing to market.
-5. For tanker queues: SAR backscatter from metal ship hulls is detected and classified by size into VLCC, Suezmax, Aframax, MR/Panamax classes.
+5. For tanker queues: tankers at anchor are detected on Sentinel-1 radar and Sentinel-2 optical images, their length is measured and rounded up to the next 10 m, and tankers 220 m and longer are classed as VLCC (300 m and longer), Suezmax (260–290 m), Aframax (240–250 m) or Panamax (220–230 m).
 
 ## Key Statistics
 
