@@ -18,7 +18,7 @@ button.go{margin:16px 24px;font-size:20px;padding:14px 24px;background:#ffd200;c
 .addl{margin:0 24px 10px;color:#00e6ff;font-size:15px}.addl span{margin-right:16px}.addl select{background:#222;color:#eee;border:1px solid #444;padding:3px}
 table.g{margin:10px 24px;border-collapse:collapse}
 table.g th{font-size:15px;color:#ffd200;padding:6px 12px;text-align:left;vertical-align:middle;min-width:150px;font-weight:400}table.g th b{font-size:28px}
-table.g td{padding:3px;vertical-align:top}table.g img{width:280px;height:280px;display:block}.dw{color:#7fd4ff;font-weight:600}
+table.g td{padding:3px;vertical-align:top}table.g img{width:300px;height:300px;display:block}.dw{color:#7fd4ff;font-weight:600}
 table.g thead td{color:#999;font-size:14px;text-align:center;padding-bottom:6px}table.g thead td.nowh{color:#ffd200}
 td.now img{outline:3px solid #ffd200;outline-offset:-3px}.cap{font-size:12px;color:#999;text-align:center;padding:3px 0 8px}
 tr.sel{outline:2px solid #ffd200}tr.rej img{opacity:.25}tr.rej th{color:#777}
@@ -27,3 +27,8 @@ tr.sel{outline:2px solid #ffd200}tr.rej img{opacity:.25}tr.rej th{color:#777}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#000;border-top:1px solid #333;padding:12px 24px;font-size:17px;display:flex;align-items:center;gap:14px}
 #bar span{flex:1}#bar button{font-size:17px;padding:11px 20px;border:0;border-radius:5px;cursor:pointer}#prev{background:#333;color:#eee}#next{background:#ffd200;color:#000}
 pre.line{margin:10px 24px;font-size:17px;background:#000;border:1px solid #3c3;color:#9f9;padding:14px 18px;white-space:pre-wrap;user-select:all;max-width:1300px}
+.verdict{margin:4px 24px 14px;display:flex;gap:10px;align-items:center;font-size:16px}.verdict span{color:#bbb}
+.verdict .q{padding:9px 14px;font-size:15px;background:#222;color:#eee;border:1px solid #444;border-radius:5px;cursor:pointer}
+.verdict .q.on[data-q=ok]{background:#1f4d1f;border-color:#3c3}.verdict .q.on[data-q=skip]{background:#4d401f;border-color:#fc3}
+section.skip .ovw,section.skip table.g{opacity:.3}
+p.empty{margin:10px 24px;font-size:18px;color:#ffd200;max-width:1300px;line-height:1.45}

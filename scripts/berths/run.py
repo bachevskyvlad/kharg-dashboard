@@ -76,6 +76,23 @@ if not a.dry_run:
             if name[:10] >= starts[p]: db.upsert_file(f'{p}/{name}', open(f, 'rb').read())
         old = [f'{p}/{x["name"]}' for x in db.list_files(p) if x.get('id') and x['name'][:10] < keep_from]
         db.remove(old)
+    # the latest numbered image of each berth for the site (public bucket anchorage_snapshots, folder berths/)
+    try:
+        try: snap = json.loads(db._req('GET', f'{db.base}/storage/v1/object/public/anchorage_snapshots/berths/snapshots.json', raw=True))
+        except Exception: snap = {}
+        changed = False
+        for p in ports:
+            if p in failed: continue
+            obs = [o for o in map(C.load_obs, C.obs_files(p)) if C.usable(o) and os.path.exists(o['_file'][:-5] + '_overview.jpg')]
+            if not obs: continue
+            o = max(obs, key=lambda o: (o['date'], o.get('time_utc') or ''))
+            name = f"berths/{p}_{o['date']}_{o['sensor']}.jpg"
+            if (snap.get(p) or {}).get('file') == name: continue
+            db.upsert_file(name, open(o['_file'][:-5] + '_overview.jpg', 'rb').read(), 'image/jpeg', bucket='anchorage_snapshots')
+            snap[p] = {'file': name, 'date': o['date'], 'sensor': o['sensor'], 'tankers': sum(1 for s in o['ships'] if s.get('n'))}
+            changed = True
+        if changed: db.upsert_file('berths/snapshots.json', json.dumps(snap).encode(), bucket='anchorage_snapshots')
+    except Exception as e: log.append(f'site snapshots: {e}')
 
 # 6. message
 def fd(d): d = dt.date.fromisoformat(d); return f"{d.day} {['','янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][d.month]}"

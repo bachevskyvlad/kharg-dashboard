@@ -16,7 +16,7 @@ def lab(r): return f"{fd(r['date'])}, {r.get('time_utc') or ''} · {'радар'
 def b64(im, q=84):
     bio = io.BytesIO(); im.save(bio, 'JPEG', quality=q); return base64.b64encode(bio.getvalue()).decode()
 def ru(n, a, b, c): return a if n % 10 == 1 and n % 100 != 11 else (b if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else c)
-HALF, SIZE = 70, 280            # chip = 1.4 x 1.4 km shown at 280 px
+HALF, SIZE = 40, 300            # chip = 0.8 x 0.8 km shown at 300 px (a VLCC fills about half of it)
 FONT = '/System/Library/Fonts/Helvetica.ttc'
 
 
@@ -47,7 +47,8 @@ def step(loc, r, hist, cache, idx):
     # overview
     im = imgs[-1].copy() if imgs[-1] is not None else Image.new('RGB', (2000, 2000)); dr = ImageDraw.Draw(im)
     pts = L['regions'][reg]; xs = [s2lib.ll2px(L, x, y)[0] for x, y in pts]; ys = [s2lib.ll2px(L, x, y)[1] for x, y in pts]
-    box = (max(0, int(min(xs)) - 120), max(0, int(min(ys)) - 120), min(im.width, int(max(xs)) + 120), min(im.height, int(max(ys)) + 120))
+    PAD = 30                                                     # 300 m around the berth zone: close enough to see the hull
+    box = (max(0, int(min(xs)) - PAD), max(0, int(min(ys)) - PAD), min(im.width, int(max(xs)) + PAD), min(im.height, int(max(ys)) + PAD))
     W_ = int(max(1300, min(1800, 1500 * (box[2] - box[0]) / (box[3] - box[1])))); sc = W_ / (box[2] - box[0])
     R = max(4, int(16 / sc)); lw = max(1, int(2.5 / sc)); F = count.font(max(8, int(22 / sc)))   # small berth zones are upscaled
     pp = list(zip(xs, ys)); dr.line(pp + [pp[0]], fill=(255, 210, 0), width=lw)
@@ -93,11 +94,13 @@ def step(loc, r, hist, cache, idx):
     sec = f'''<section class="step" id="s{idx}" data-meta='{H.escape(json.dumps(meta), quote=True)}'>
 <h2>{C.PORT_RU[loc]} · {'радар Sentinel-1' if r['sensor'] == 's1' else 'оптика Sentinel-2'} · {fd(r['date'])}, {r.get('time_utc') or ''} UTC</h2>
 <p class="lead">{text}</p>
+<div class="verdict"><span>Снимок:</span><button class="q on" data-q="ok">✓ виден, проверяю</button><button class="q" data-q="skip">? не видно (облака, шум) — не проверять</button></div>
 <p class="t">Жёлтый контур — зона причала (буя). Жёлтый круг: танкер стоял и на прошлом снимке. Красный: новый (пришёл под погрузку). Серый квадрат: ушёл (погрузка закончена). Клик по пустому месту на обзоре добавляет пропущенный танкер, повторный клик убирает.</p>
 <div class="ovw" style="width:{W_}px"><img class="ov" src="data:image/jpeg;base64,{b64(ov, 85)}"></div>
 <p class="t">«Стоит» — сколько место у причала непрерывно занято судном похожей длины (пропуск одного-двух снимков не рвёт цепочку). Это оценка по снимкам: смену одного танкера другим на том же месте без AIS не отличить.</p>
-<p class="t">Ниже каждый танкер: слева самый ранний из четырёх снимков, справа сегодняшний. Прошлые кадры отцентрованы на ближайшее судно в радиусе 1 км (у буя судно разворачивается, радар чуть смещает точку); подпись говорит, на сколько. По умолчанию всё «✓ танкер», правьте только ошибки. Клавиши: ↓/↑ судно, 1 танкер, 2 не танкер.</p>
-<table class="g"><thead><tr><td></td>{"".join(f"<td>{lab(x)}</td>" for x in hist)}<td class="nowh">{lab(r)} · сейчас</td><td></td></tr></thead>{"".join(rows) or '<tr><td>Танкеров не найдено.</td></tr>'}</table>
+<p class="t">Ниже каждый танкер: слева самый ранний из четырёх снимков, справа сегодняшний. Прошлые кадры отцентрованы на ближайшее судно в радиусе 1 км (у буя судно разворачивается, радар чуть смещает точку); подпись говорит, на сколько. У каждого судна три решения: «✓ танкер» (по умолчанию), «✗ не танкер» и другой класс в списке. Пропущенный танкер — клик по нему на обзоре. Клавиши: ↓/↑ судно, 1 танкер, 2 не танкер.</p>
+<table class="g"><thead><tr><td></td>{"".join(f"<td>{lab(x)}</td>" for x in hist)}<td class="nowh">{lab(r)} · сейчас</td><td></td></tr></thead>{"".join(rows)}</table>
+{'' if rows else '<p class="empty">Танкеров у причала не найдено. Если на обзоре выше танкер есть — кликните по нему: появится «+1», выберите класс. Если пусто — всё верно, жмите «Проверено, дальше».</p>'}
 </section>'''
     summ = dict(port=C.PORT_RU[loc], lab=lab(r), n=n, nv=nv, prev=pn, new=nnew, gone=ng, long=nl, **ncl)
     return sec, summ
