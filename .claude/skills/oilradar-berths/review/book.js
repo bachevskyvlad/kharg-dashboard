@@ -12,8 +12,10 @@ function setv(i,n,v){ST[i].D[n].v=v;const r=steps[i].querySelector(`tr[data-n="$
 function marks(i){const w=steps[i].querySelector('.ovw');w.querySelectorAll('.addm').forEach(e=>e.remove());const A=ST[i].added;
  A.forEach((p,k)=>{const d=document.createElement('div');d.className='addm';d.style.left=p.fx*100+'%';d.style.top=p.fy*100+'%';d.textContent='+'+(k+1);w.appendChild(d)});
  let L=steps[i].querySelector('.addl');if(!L){L=document.createElement('div');L.className='addl';w.after(L)}
- L.innerHTML=A.length?'<b>Добавлены вручную:</b> '+A.map((p,k)=>`<span>+${k+1} ${p.lat.toFixed(4)}N ${p.lon.toFixed(4)}E <select data-k="${k}"><option value="">класс?</option><option>VLCC</option><option value="SUEZ">Suezmax</option><option value="AFRA">Aframax</option><option value="PMAX">Panamax</option><option value="SMALL">малый</option><option value="STS">STS-пара</option></select></span>`).join(' '):'';
- L.querySelectorAll('select').forEach(x=>{x.value=A[+x.dataset.k].c||'';x.onchange=()=>{A[+x.dataset.k].c=x.value;save();bar()}})}
+ L.innerHTML=A.length?'<b>Добавлены вручную:</b> '+A.map((p,k)=>`<span>+${k+1} ${p.lat.toFixed(4)}N ${p.lon.toFixed(4)}E <select data-k="${k}"><option value="">класс?</option><option>VLCC</option><option value="SUEZ">Suezmax</option><option value="AFRA">Aframax</option><option value="PMAX">Panamax</option><option value="SMALL">малый</option><option value="STS">STS-пара</option></select> <button class="del" data-k="${k}" title="убрать">×</button></span>`).join(' ')+' <button class="delall">убрать все</button>':'';
+ L.querySelectorAll('select').forEach(x=>{x.value=A[+x.dataset.k].c||'';x.onchange=()=>{A[+x.dataset.k].c=x.value;save();bar()}});
+ L.querySelectorAll('button.del').forEach(x=>x.onclick=()=>{A.splice(+x.dataset.k,1);marks(i);save();bar()});
+ const da=L.querySelector('button.delall');if(da)da.onclick=()=>{A.length=0;marks(i);save();bar()}}
 function total(i){const S=ST[i];return Object.values(S.D).reduce((a,x)=>a+(x.v!='ok'?0:(x.c=='STS'?2:1)),0)+S.added.reduce((a,p)=>a+(p.c=='STS'?2:1),0)}
 function line(i){if(ST[i].q=='skip')return null;const S=ST[i],ks=Object.keys(S.D).map(Number).sort((a,b)=>a-b),no=ks.filter(k=>S.D[k].v=='no'),cl=ks.filter(k=>S.D[k].v=='ok'&&S.D[k].c).map(k=>k+'='+S.D[k].c);
  if(!no.length&&!cl.length&&!S.added.length)return 'OK '+S.m.head;const p=['FIX '+S.m.head];if(no.length)p.push('no:'+no.join(','));if(cl.length)p.push('cls:'+cl.join(','));

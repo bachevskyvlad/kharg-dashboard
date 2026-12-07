@@ -32,3 +32,4 @@ pre.line{margin:10px 24px;font-size:17px;background:#000;border:1px solid #3c3;c
 .verdict .q.on[data-q=ok]{background:#1f4d1f;border-color:#3c3}.verdict .q.on[data-q=skip]{background:#4d401f;border-color:#fc3}
 section.skip .ovw,section.skip table.g{opacity:.3}
 p.empty{margin:10px 24px;font-size:18px;color:#ffd200;max-width:1300px;line-height:1.45}
+.addl button{background:#222;color:#eee;border:1px solid #666;border-radius:4px;padding:2px 9px;font-size:15px;cursor:pointer}.addl button:hover{border-color:#e44;color:#ff6b6b}
