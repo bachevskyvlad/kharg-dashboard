@@ -9,7 +9,7 @@ public read-only key. The same scenes are counted here with the same code (scrip
 deterministic), so the page shows exactly the numbered tankers that GitHub wrote; any mismatch with Supabase is reported.
 Nothing here writes to Supabase and the page is never stored in the repo."""
 import os, sys, re, json, argparse, subprocess, datetime as dt, urllib.request, urllib.parse
-HERE = os.path.dirname(os.path.abspath(__file__))
+HERE = os.path.dirname(os.path.realpath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'scripts', 'anchorage')); sys.path.insert(0, HERE)
 import common as C

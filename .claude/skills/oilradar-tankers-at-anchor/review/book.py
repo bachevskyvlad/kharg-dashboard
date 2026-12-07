@@ -4,7 +4,7 @@ centred on the nearest ship of that observation within same_ship_m (anchor swing
 At the end one button copies all decision lines (one per observation) for the task chat.
 Called by review.py (which decides what to show); the page is written on the analyst's Mac, never stored in the repo."""
 import os, sys, re, json, io, base64, html as H, argparse, datetime as dt
-REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', '..'))
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.realpath(__file__)), '..', '..', '..', '..'))
 sys.path.insert(0, os.path.join(REPO, 'scripts', 'anchorage'))   # count.py, s2lib.py, common.py live in the repo's production code
 import common as C
 import s2lib, count
@@ -117,8 +117,8 @@ def build(entries, cache, out, older=()):
         f'<p class="t"><label><input type="checkbox" id="oldok"> Ещё {len(older)} старых непроверенных снимков (их нет в этом файле, '
         f'новее снимки уже проверяете здесь). Отметьте, чтобы закрыть их строками «OK» как есть.</label></p>'
         f'<script>const OLDER={json.dumps([' '.join(re.match(r'^(.*)_(\d{4}-\d{2}-\d{2})_(s[12])_(\d{4})$', o).groups()) for o in older])};</script>')
-    css = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book.css')).read()
-    js = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'book.js')).read()
+    css = open(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'book.css')).read()
+    js = open(os.path.join(os.path.dirname(os.path.realpath(__file__)), 'book.js')).read()
     page = f'''<!DOCTYPE html><html lang="ru" data-key="{key}"><head><meta charset="utf-8"><title>OilRadar · рейды · {fd(today)}</title><style>{css}</style></head><body>
 <header><div class="brand">OilRadar · рейды</div><nav>{tabs}<button class="tab" data-i="{len(summ)}">Итог</button></nav></header>
 <section class="intro"><h1>Владислав, ситуация на рейдах на {fd(today)}</h1>
