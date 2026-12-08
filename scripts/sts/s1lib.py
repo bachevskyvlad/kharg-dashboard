@@ -4,7 +4,7 @@ Detection follows the old DB family: pixel brighter than local median background
 import os, json, math, numpy as np
 from scipy import ndimage as ndi
 from PIL import Image
-import s2lib
+import s2lib, fastops
 from s2lib import grid, m_per_px, px2ll, ll2px, region_masks, dist_m, SKILL
 
 Image.MAX_IMAGE_PIXELS = None
@@ -66,9 +66,9 @@ def static_land(L, cache):
         for x in scls:
             scl = np.array(Image.open(os.path.join(d0, x)))
             if scl.shape != (h, w): continue
-            land = ndi.binary_closing(np.isin(scl, [2, 4, 5, 7]), iterations=2); lab, k = ndi.label(land)
-            land = np.isin(lab, 1 + np.nonzero(ndi.sum(land, lab, range(1, k + 1)) >= 5000)[0]) if k else np.zeros_like(land)
-            seen = (scl > 0) & ~np.isin(scl, [3, 8, 9, 10]); acc += land & seen; n += seen
+            land = ndi.binary_closing(fastops.inset(scl, [2, 4, 5, 7]), iterations=2); lab, k = ndi.label(land)
+            land = fastops.keep_big(land, lab, k, 5000) if k else np.zeros_like(land)
+            seen = (scl > 0) & ~fastops.inset(scl, [3, 8, 9, 10]); acc += land & seen; n += seen
         land = (acc >= 0.5 * np.maximum(n, 1)) & (n > 0)
     else:
         cat = s2lib.catalog(); its = list(cat.search(collections=['esa-worldcover'], bbox=L['bbox']).items())
@@ -126,7 +126,7 @@ def detect_s1(L, q, excl, regs):
     small = d[::4, ::4]; sm = sea[::4, ::4]
     med = np.nanmedian(small[sm]) if sm.any() else -20
     fill = np.where(sm, small, med)
-    bgs = ndi.median_filter(fill, size=15)
+    bgs = fastops.median15(fill)
     clip = np.minimum(fill, bgs + 6)                               # bright ships do not inflate sigma
     m1 = ndi.uniform_filter(clip, 15); m2 = ndi.uniform_filter(clip * clip, 15)
     sig = np.sqrt(np.maximum(m2 - m1 * m1, 0))

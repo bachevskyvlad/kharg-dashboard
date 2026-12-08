@@ -6,6 +6,7 @@ Detector lineage: coast/sts/year/ba_year.py -> atlas/review_mock.py detect(), wi
 import os, json, math, numpy as np
 from scipy import ndimage as ndi
 from PIL import Image
+import fastops
 
 Image.MAX_IMAGE_PIXELS = None
 os.environ.update(GDAL_HTTP_MAX_RETRY='5', GDAL_HTTP_RETRY_DELAY='3', GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR')
@@ -84,9 +85,9 @@ def region_masks(L):
 
 def cloud_mask(L, scl):
     """SCL 3/8/9/10, minus components < cloud_min_px: bright ship decks are often labelled cloud."""
-    d = L['det']; cloud = np.isin(scl, d['cloud_classes']); lab, n = ndi.label(cloud)
+    d = L['det']; cloud = fastops.inset(scl, d['cloud_classes']); lab, n = ndi.label(cloud)
     if n:
-        sz = ndi.sum(cloud, lab, range(1, n + 1)); cloud = np.isin(lab, 1 + np.nonzero(sz >= d['cloud_min_px'])[0])
+        cloud = fastops.keep_big(cloud, lab, n, d['cloud_min_px'])
     return cloud
 
 
@@ -95,8 +96,8 @@ def exclusion_mask(L, scl):
     from rasterio.features import rasterize
     from rasterio.transform import from_bounds
     W, S, E, N, r, w, h = grid(L); mx, my = m_per_px(L)
-    land = ndi.binary_closing(np.isin(scl, [2, 4, 5, 7]), iterations=2); lab, n = ndi.label(land)
-    land = np.isin(lab, 1 + np.nonzero(ndi.sum(land, lab, range(1, n + 1)) >= 5000)[0]) if n else np.zeros_like(land)
+    land = ndi.binary_closing(fastops.inset(scl, [2, 4, 5, 7]), iterations=2); lab, n = ndi.label(land)
+    land = fastops.keep_big(land, lab, n, 5000) if n else np.zeros_like(land)
     dist = ndi.distance_transform_edt(~land[::2, ::2]) * 2 * mx
     excl = np.kron(dist <= L.get('land_buffer_m', 500), np.ones((2, 2), bool))[:h, :w]
     if L.get('exclusions'):
@@ -118,8 +119,14 @@ def region_stats(L, has, cloud, excl, regs):
 
 
 def stretch(rgb, has):
-    x = rgb.astype(np.float32); lo, hi = np.percentile(x[:, has], [1, 99.9]) if has.any() else (0, 255)
-    return (np.clip((x - lo) / (hi - lo + 1e-6), 0, 1) ** 0.75 * 255).astype(np.uint8).transpose(1, 2, 0), (float(lo), float(hi))
+    if rgb.dtype != np.uint8:
+        x = rgb.astype(np.float32); lo, hi = np.percentile(x[:, has], [1, 99.9]) if has.any() else (0, 255)
+        return (np.clip((x - lo) / (hi - lo + 1e-6), 0, 1) ** 0.75 * 255).astype(np.uint8).transpose(1, 2, 0), (float(lo), float(hi))
+    # uint8: same formula on the 256 possible values, then a lookup (no 4-byte copy of the whole frame)
+    lo, hi = fastops.percentile_u8(rgb, has, [1, 99.9]) if has.any() else (0, 255)
+    x = np.arange(256, dtype=np.float32)
+    lut = (np.clip((x - lo) / (hi - lo + 1e-6), 0, 1) ** 0.75 * 255).astype(np.uint8)
+    return lut[rgb.transpose(1, 2, 0)], (float(lo), float(hi))
 
 
 def load_scene(L, date, cache, items=None, cat=None):
@@ -133,6 +140,7 @@ def load_scene(L, date, cache, items=None, cat=None):
         meta = json.load(open(fm))
         if meta.get('skip'): return meta, None
         scl = np.array(Image.open(fs)); img = np.array(Image.open(fj).convert('RGB'))
+        has = scl > 0; cloud = cloud_mask(L, scl); excl = exclusion_mask(L, scl)
     else:
         items = items if items is not None else search_dates(L, date, date, cat).get(date, [])
         meta = dict(location=L['key'], date=date, tiles=[i.id for i in items],
@@ -146,12 +154,14 @@ def load_scene(L, date, cache, items=None, cat=None):
         if all(v['status'] == 'skip' for v in st.values()):
             meta.update(skip='cloud or no data (SCL screen)', regions=st); json.dump(meta, open(fm, 'w')); return meta, None
         rgb = mosaic(L, items, 'visual', False)
-        scl[rgb.sum(0) <= 3] = 0
+        gap = (rgb.sum(0, dtype=np.uint16) <= 3) & (scl > 0)                  # uint16: the uint8 sum would wrap
+        scl[gap] = 0
         img, meta['stretch'] = stretch(rgb, scl > 0); del rgb
         Image.fromarray(scl).save(fs); Image.fromarray(img).save(fj, quality=90)
         img = np.array(Image.open(fj).convert('RGB'))   # count on the cached JPEG, so a re-run gives the same lengths
         json.dump(meta, open(fm, 'w'))
-    has = scl > 0; cloud = cloud_mask(L, scl); excl = exclusion_mask(L, scl)
+        if gap.any(): cloud = cloud_mask(L, scl); excl = exclusion_mask(L, scl)   # else the screen masks are still exact
+        has = scl > 0
     meta['regions'] = region_stats(L, has, cloud, excl, regs)
     return meta, dict(img=img, scl=scl, has=has, cloud=cloud, excl=excl, regs=regs)
 
@@ -179,7 +189,7 @@ def detect(L, S):
     sea = has_e & ~S['excl'] & ~ndi.binary_dilation(S['cloud'], iterations=10)
     small = g[::4, ::4]; sm = sea[::4, ::4]
     fill = np.where(sm, small, np.median(small[sm]) if sm.any() else 0)     # land/cloud do not pull the background
-    bgs = ndi.median_filter(fill, size=15)
+    bgs = fastops.median15(fill)
     B = np.kron(bgs, np.ones((4, 4), np.float32))[:h, :w]
     diff = g - B
     det = (diff > 22) & sea
@@ -238,7 +248,7 @@ def detect(L, S):
             for s, k in zip(out, nb): s['neighbours'] = int(k) - 1
             out = [s for s in out if s['neighbours'] < d['field_max']]
     # cumulus near a pair: small puffs pass the pair shape test, so a pair with any raw SCL cloud in a box around it is flagged
-    rawc = np.isin(S['scl'], d['cloud_classes']); hb = int(d.get('cumulus_box_m', 1000) / mx); vb = int(d.get('cumulus_box_m', 1000) / my)
+    rawc = fastops.inset(S['scl'], d['cloud_classes']); hb = int(d.get('cumulus_box_m', 1000) / mx); vb = int(d.get('cumulus_box_m', 1000) / my)
     for s in out:
         if s['pair'] or not s['counted']:
             win = rawc[max(0, s['cy'] - vb):s['cy'] + vb, max(0, s['cx'] - hb):s['cx'] + hb]
