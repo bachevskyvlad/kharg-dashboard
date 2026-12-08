@@ -43,7 +43,7 @@ def build(screen=None, recount=True):
         open(OUT, 'w').write('<!DOCTYPE html><meta charset="utf-8"><body style="background:#111;color:#eee;font:20px -apple-system,sans-serif;padding:40px">'
                              'Всё проверено, новых снимков нет.</body>')
         return OUT, [], []
-    ids = {r['obs_id'] for r in pend}; notes = []
+    ids = {r['obs_id'] for r in pend}; notes = []; bad = set()   # bad: pairs here != Supabase, never closed with STS OK
     for p in (C.PORTS if recount else []):
         mine = [r for r in pend if r['zone'] == p]
         if not mine: continue
@@ -52,14 +52,15 @@ def build(screen=None, recount=True):
                '--from', start, '--to', mine[-1]['date'], '--out', OBS, '--cache', CACHE, '--workers', '3', '--no-overview', '--states-from', start]
         r = subprocess.run(cmd, capture_output=True, text=True)
         if r.returncode: notes.append(f'{C.PORT_RU[p]}: счёт не удался ({(r.stderr.strip().splitlines() or ["?"])[-1][:160]})')
-    for p in (C.PORTS if recount else []):  # the page must show what GitHub wrote: compare numbered pairs with Supabase
+    for p in C.PORTS:                      # the page must show what GitHub wrote: compare numbered pairs with Supabase
         for f in C.obs_files(p, OBS):
             o = json.load(open(f)); oid = C.obs_id(o)
             if oid not in ids: continue
             num = {s['n']: s for s in o['ships'] if s.get('n')}
             rows = sb(f'rv_sts_pairs?obs_id=eq.{urllib.parse.quote(oid)}&select=n,event_id,state,since&order=n')
             if sorted(num) != [r['n'] for r in rows]:
-                notes.append(f'{oid}: здесь {len(num)} пар, в Supabase {len(rows)} — номера могут не совпасть, строку FIX проверьте'); continue
+                notes.append(f'{oid}: здесь {len(num)} пар, в Supabase {len(rows)} — номера могут не совпасть, строку FIX проверьте')
+                bad.add(oid); continue
             for r in rows: num[r['n']].update(event_id=r['event_id'], state=r['state'], since=r['since'])
             json.dump(o, open(f, 'w'), ensure_ascii=False)
     found = {}
@@ -68,9 +69,10 @@ def build(screen=None, recount=True):
             o = json.load(open(f))
             if C.obs_id(o) in ids: found[C.obs_id(o)] = events.head(o)
     notes += [f'{m}: снимок не найден здесь, в файле его нет' for m in sorted(ids - set(found))]
-    ev = events.collect(OBS, ids=ids)
+    ev = [e for e in events.collect(OBS, ids=ids - bad, radar=True)]
     touched = {C.obs_id(r) for _, _, v in ev for r, _ in v}
-    rest = [h for oid, h in found.items() if oid not in touched]
+    rest = [h for oid, h in found.items() if oid not in touched and oid not in bad]
+    events.fetch_missing(ev, CACHE)
     events.chips(ev, CACHE, CHIPS)
     d1 = max(r['date'] for r in pend)
     events.build(ev, CACHE, OUT, 'с ' + book.fd(d0) + ' по ' + book.fd(d1) + ' ' + d1[:4], screen, daily=True, rest=rest)

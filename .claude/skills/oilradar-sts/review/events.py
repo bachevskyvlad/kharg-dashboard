@@ -12,20 +12,42 @@ from book import C, count, fd, b64, chip, ru, SHORT
 SIZE = 360
 
 
-def collect(obsdir, frm=None, to=None, ids=None):
-    """[(zone, event_id, [(obs, pair), ...])] of counted events (not cloud-only) seen between frm and to (or on images in ids)."""
+def collect(obsdir, frm=None, to=None, ids=None, radar=False):
+    """[(zone, event_id, [(obs, pair), ...])] of counted events (not cloud-only) seen between frm and to (or on images in ids).
+    radar=True (daily review): a radar-only pair that has no event yet gets its own one-image card (key 'radar-<obs_id>-<n>')."""
     out = []
     for loc in C.PORTS:
         ev = collections.defaultdict(list)
         for r in count.observations(obsdir, loc, 'count'):
             for s in r['ships']:
                 if s.get('n') and s.get('event_id'): ev[s['event_id']].append((r, s))
+                elif radar and s.get('n') and not s.get('static_pair'): ev[f"radar-{C.obs_id(r)}-{s['n']}"].append((r, s))
         for k, v in ev.items():
             if all(s.get('cloud_near') for _, s in v): continue
             if ids is not None and not any(C.obs_id(r) in ids for r, _ in v): continue
             if ids is None and not any((frm or '') <= r['date'] <= (to or '9999') for r, _ in v): continue
             out.append((loc, k, v))
     return sorted(out, key=lambda e: (e[2][0][0]['date'], e[0]))
+
+
+def fetch_missing(events, cache):
+    """Scene images pruned from the cache (history.py deletes them to save disk) are downloaded again for the cards only;
+    the observation JSON is not touched. Returns how many were fetched."""
+    import s1lib, s2lib
+    n = 0
+    for loc, _, v in events:
+        L = s2lib.location(loc)
+        for r, _ in v:
+            if count.scene_image(loc, r, cache) is not None: continue
+            if r['sensor'] == 's1':
+                P = s1lib.search_passes(L, r['date'], r['date']).get(r['key'])
+                if P: s1lib.load_pass(L, r['key'], P, cache); n += 1
+            else:
+                for x in ('.meta.json', '.scl.png', '.jpg'):
+                    f = os.path.join(cache, loc, r['date'] + x)
+                    if os.path.exists(f): os.remove(f)
+                s2lib.load_scene(L, r['date'], cache); n += 1
+    return n
 
 
 def needed(events):
