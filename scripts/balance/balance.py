@@ -35,6 +35,10 @@ CLASSES = ['VLCC', 'SUEZ', 'AFRA', 'PMAX']
 CLS_RU = {'VLCC': 'VLCC', 'SUEZ': 'Suezmax', 'AFRA': 'Aframax', 'PMAX': 'Panamax'}
 SENSOR_RU = {'s1': 'радар', 's2': 'оптика'}
 GAP_DAYS = 8
+HISTORY_FROM = '2017-01-01'      # Supabase holds both skills from here; the chart of departures uses all of it
+PORT = {'kharg': 'kharg', 'kharg_sea_island': 'kharg', 'kharg_east_t_head': 'kharg', 'kharg_southeast_pier': 'kharg',
+        'lavan_jetty': 'lavan', 'assaluyeh_spm': 'assaluyeh', 'bandar_abbas': 'bandar_abbas', 'jask': 'jask', 'jask_spm': 'jask',
+        'chabahar': 'chabahar'}
 PAGE_URL = 'https://claude.ai/artifact/7oUj5GGPwy1qFsdByr5meb'   # balance page, republished by Claude on the Mac (same link)
 
 
@@ -127,21 +131,63 @@ def point_events(point, sn):
     return ev
 
 
+def departures(ev):
+    """Every confirmed departure (not «мелькнул»), minus moves inside one port (berth <-> roadstead of Kharg or Jask: a tanker of
+    similar length (±40 m) appears at the other point of the same port within 3 days)."""
+    arr = collections.defaultdict(list)
+    for e in ev:
+        for a in e['arrived']: arr[PORT[e['point']]].append((e['date'], e['point'], a['L'], [False]))
+    out = []
+    for e in ev:
+        for d in e['departed']:
+            if d['once']: continue
+            moved = False
+            for (ad, ap, aL, used) in arr[PORT[e['point']]]:
+                if used[0] or ap == e['point'] or abs(aL - d['L']) > 40: continue
+                if 0 <= (dt.date.fromisoformat(ad) - dt.date.fromisoformat(d['last'])).days <= 3: used[0] = moved = True; break
+            if not moved:
+                out.append(dict(date=d['date'], point=e['point'], cls=d['cls'], gulf=POINTS[e['point']][3],
+                                loaded=POINTS[e['point']][0] == 'berth'))
+    return out
+
+
+def series(deps, ev, key):
+    """{period: {'gulf': {cls: n}, 'gulf_loaded': n, 'beyond': n, 'by_port': {port: n}, 'snaps': n}}"""
+    s = collections.defaultdict(lambda: dict(gulf=collections.Counter(), gulf_loaded=0, beyond=0, by_port=collections.Counter(), snaps=0,
+                                             pc=collections.defaultdict(collections.Counter)))
+    for d in deps:
+        x = s[key(d['date'])]
+        if d['gulf']:
+            x['gulf'][d['cls']] += 1; x['by_port'][PORT[d['point']]] += 1; x['gulf_loaded'] += d['loaded']
+            x['pc'][PORT[d['point']]][d['cls']] += 1
+        else: x['beyond'] += 1
+    for e in ev: s[key(e['date'])]['snaps'] += 1
+    return {k: dict(v, gulf=dict(v['gulf']), by_port=dict(v['by_port']), pc={p: dict(c) for p, c in v['pc'].items()}) for k, v in sorted(s.items())}
+
+
 def run(frm, to):
-    lead = (dt.date.fromisoformat(frm) - dt.timedelta(days=30)).isoformat()   # tracks need a run-in
-    snaps = load(lead, to)
+    snaps = load(HISTORY_FROM, to)
     ev = [e for p, sn in snaps.items() for e in point_events(p, sn)]
     ev.sort(key=lambda e: (e['date'], e['time'], list(POINTS).index(e['point'])))
     last = {}                                   # running total over all points: each point's latest snapshot
     for e in ev:
         last[e['point']] = e
         e['total'] = {p: dict(n=sum(x['stock'].values()), date=x['date'], stock=x['stock']) for p, x in last.items()}
-    for e in ev:                                # keep the file small: the per-point total only where it changes
         e['total_n'] = {p: v['n'] for p, v in e['total'].items()}
-    ev = [e for e in ev if e['date'] >= frm and not e['first']]
-    for e in ev[:-1]: del e['total']            # full per-point totals only on the latest event
-    return dict(points={p: dict(name=v[2], inside=v[3], kind=v[0]) for p, v in POINTS.items()}, classes=CLASSES,
-                generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), frm=frm, to=to, events=ev)
+    ev = [e for e in ev if not e['first']]
+    deps = departures(ev)
+    monday = lambda d: (dt.date.fromisoformat(d) - dt.timedelta(days=dt.date.fromisoformat(d).weekday())).isoformat()
+    months, weeks = series(deps, ev, lambda d: d[:7]), series(deps, ev, monday)
+    daily = {}                                  # total in the Gulf / beyond Hormuz per day (all points known)
+    for e in ev:
+        if len(e['total_n']) == len(POINTS):
+            daily[e['date']] = [sum(n for p, n in e['total_n'].items() if POINTS[p][3]), sum(n for p, n in e['total_n'].items() if not POINTS[p][3])]
+    keep = [e for e in ev if e['date'] >= frm]
+    for e in keep[:-1]: del e['total']            # full per-point totals only on the latest event
+    for e in keep: e.pop('total_n', None)
+    return dict(points={p: dict(name=v[2], inside=v[3], kind=v[0], port=PORT[p]) for p, v in POINTS.items()}, classes=CLASSES,
+                generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), frm=frm, to=to, history_from=HISTORY_FROM,
+                months=months, weeks=weeks, daily=daily, events=keep)
 
 
 # ---------- text ----------
