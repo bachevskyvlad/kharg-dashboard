@@ -1,0 +1,11 @@
+auto_cls,cls,counted,decision,dwell_days,in_db_frame,lat,length_m,length_raw_m,lon,n,obs_id,since,since_first,source,state,width_m
+PMAX,PMAX,True,auto,160,False,25.25935,220,218,60.65825,1,chabahar_2026-12-02_s1_1359,2026-06-25,False,auto,стоит,97
+SUEZ,SUEZ,True,auto,120,False,25.24485,280,280,60.68275,2,chabahar_2026-12-02_s1_1359,2026-08-04,False,auto,стоит,93
+PMAX,PMAX,True,auto,70,False,25.24365,220,214,60.58735,3,chabahar_2026-12-02_s1_1359,2026-09-23,False,auto,стоит,92
+SUEZ,SUEZ,True,auto,50,False,25.22965,280,279,60.60715,4,chabahar_2026-12-02_s1_1359,2026-10-13,False,auto,стоит,90
+SUEZ,SUEZ,True,auto,35,False,25.22225,270,268,60.58385,5,chabahar_2026-12-02_s1_1359,2026-10-28,False,auto,стоит,80
+SUEZ,SUEZ,True,auto,21,False,25.21375,270,262,60.65805,6,chabahar_2026-12-02_s1_1359,2026-11-11,False,auto,стоит,124
+SUEZ,SUEZ,True,auto,135,False,25.19685,260,255,60.54165,7,chabahar_2026-12-02_s1_1359,2026-07-20,False,auto,стоит,87
+SUEZ,SUEZ,True,auto,10,False,25.19225,280,272,60.62035,8,chabahar_2026-12-02_s1_1359,2026-11-22,False,auto,стоит,92
+SUEZ,SUEZ,True,auto,30,False,25.19075,270,261,60.66325,9,chabahar_2026-12-02_s1_1359,2026-11-02,False,auto,стоит,120
+AFRA,AFRA,True,auto,10,False,25.19005,240,234,60.69225,10,chabahar_2026-12-02_s1_1359,2026-11-22,False,auto,стоит,85

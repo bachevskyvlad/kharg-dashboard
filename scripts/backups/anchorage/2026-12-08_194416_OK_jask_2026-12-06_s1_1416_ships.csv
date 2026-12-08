@@ -1,0 +1,7 @@
+auto_cls,cls,counted,decision,dwell_days,in_db_frame,lat,length_m,length_raw_m,lon,n,obs_id,since,since_first,source,state,width_m
+SUEZ,SUEZ,True,auto,58,False,25.93335,260,260,57.16185,1,jask_2026-12-06_s1_1416,2026-10-09,False,auto,стоит,93
+VLCC,VLCC,True,auto,3,False,25.89885,340,336,57.12675,2,jask_2026-12-06_s1_1416,2026-12-03,False,auto,стоит,91
+VLCC,VLCC,True,auto,66,False,25.88525,370,362,56.90115,3,jask_2026-12-06_s1_1416,2026-10-01,False,auto,стоит,102
+SUEZ,SUEZ,True,auto,126,False,25.84985,290,289,56.95405,4,jask_2026-12-06_s1_1416,2026-08-02,False,auto,стоит,122
+VLCC,VLCC,True,auto,66,False,25.84415,400,394,57.15665,5,jask_2026-12-06_s1_1416,2026-10-01,False,auto,стоит,91
+VLCC,VLCC,True,auto,129,False,25.80135,320,320,57.19635,6,jask_2026-12-06_s1_1416,2026-07-30,False,auto,стоит,103

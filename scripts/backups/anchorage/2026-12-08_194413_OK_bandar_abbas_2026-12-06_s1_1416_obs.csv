@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,med_dwell_days,n_afra,n_db_frame,n_gone,n_long,n_new,n_pmax,n_stay,n_sts_pairs,n_suez,n_total,n_unknown,n_vlcc,obs_id,orbit,platform,port,prev_obs,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at
+1,1,2026-12-07T00:30:44.987154+00:00,2026-12-06,oilradar-tankers-at-anchor v1,118,7,21,8,37,0,8,41,0,11,41,0,15,bandar_abbas_2026-12-06_s1_1416,57,sentinel-1c,bandar_abbas,bandar_abbas_2026-12-05_s2_0653,,,['S1C_IW_GRDH_1SDV_20261206T141614_20261206T141634_010655_0154F5_rtc'],s1,auto,14:16,2026-12-07T00:30:44.987154+00:00
