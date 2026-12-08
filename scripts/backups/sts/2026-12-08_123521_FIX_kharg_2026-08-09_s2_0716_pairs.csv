@@ -1,0 +1,4 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,kharg-2026-08-09-s2-1,29.30115,290,50.48625,1,kharg_2026-08-09_s2_0716,2026-08-09,auto,новая,114
+False,auto,kharg-2026-08-09-s2-2,29.29325,250,50.45685,2,kharg_2026-08-09_s2_0716,2026-08-09,auto,новая,111
+False,auto,kharg-2026-08-09-s2-3,29.19825,360,50.41145,3,kharg_2026-08-09_s2_0716,2026-08-09,auto,новая,105

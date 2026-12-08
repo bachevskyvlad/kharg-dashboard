@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+1,0.941,2026-12-08T11:16:52.613883+00:00,2026-09-30,oilradar-sts v1,0,1,0,3,qeshm_2026-09-30_s1_1424,130,sentinel-1c,,,['S1C_IW_GRDH_1SDV_20260930T142422_20260930T142450_009678_013450_rtc'],s1,auto,14:24,2026-12-08T11:16:52.613883+00:00,qeshm
