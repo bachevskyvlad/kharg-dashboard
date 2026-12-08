@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+0.92,1,2026-12-08T15:46:04.499071+00:00,2024-07-06,oilradar-sts v1,0,0,0,76,bandar_abbas_2024-07-06_s2_0646,,sentinel-2a,STS FIX bandar_abbas 2024-07-06 s2 0646 | no:1,2026-12-08T15:47:23+00:00,"['S2A_MSIL2A_20240706T064631_R020_T40RDR_20240706T121237', 'S2A_MSIL2A_20240706T064631_R020_T40RDQ_20240706T121235']",s2,corrected,06:46,2026-12-08T15:47:23+00:00,bandar_abbas

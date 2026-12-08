@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+0.998,1,2026-12-08T15:46:03.011188+00:00,2024-09-25,oilradar-sts v1,1,1,0,27,assaluyeh_2024-09-25_s2_0706,,sentinel-2b,,,"['S2B_MSIL2A_20240925T070619_R106_T39RXL_20240925T095135', 'S2B_MSIL2A_20240925T070619_R106_T39RWL_20240925T095135']",s2,auto,07:06,2026-12-08T15:46:03.011188+00:00,assaluyeh
