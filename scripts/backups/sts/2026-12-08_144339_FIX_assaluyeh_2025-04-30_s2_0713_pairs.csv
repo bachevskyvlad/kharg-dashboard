@@ -1,0 +1,10 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,assaluyeh-2025-04-30-s2-1,27.59565,340,52.41185,1,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,142
+False,auto,assaluyeh-2025-04-30-s2-2,27.58055,270,52.46265,2,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,95
+True,auto,assaluyeh-2025-04-30-s2-3,27.56185,330,52.46595,3,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,130
+False,auto,assaluyeh-2025-04-30-s2-4,27.56135,300,52.48255,4,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,102
+False,auto,assaluyeh-2025-04-30-s2-5,27.50945,370,52.46665,5,assaluyeh_2025-04-30_s2_0713,2025-04-24,auto,продолжается,173
+False,auto,assaluyeh-2025-04-30-s2-6,27.50195,290,52.49915,6,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,101
+False,auto,assaluyeh-2025-04-30-s2-7,27.43415,310,52.16465,7,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,149
+False,auto,assaluyeh-2025-04-30-s2-8,27.42705,390,52.20045,8,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,131
+False,auto,assaluyeh-2025-04-30-s2-9,27.40655,270,52.15155,9,assaluyeh_2025-04-30_s2_0713,2025-04-30,auto,новая,125

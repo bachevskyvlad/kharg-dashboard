@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+1,1,2026-12-08T11:16:52.613883+00:00,2025-03-17,oilradar-sts v1,2,2,0,102,bandar_abbas_2025-03-17_s1_0215,166,SENTINEL-1A,,,"['S1A_IW_GRDH_1SDV_20250317T021520_20250317T021545_058338_073664_rtc', 'S1A_IW_GRDH_1SDV_20250317T021455_20250317T021520_058338_073664_rtc']",s1,auto,02:15,2026-12-08T11:16:52.613883+00:00,bandar_abbas

@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+0.98,1,2026-12-08T11:16:49.735227+00:00,2026-02-10,oilradar-sts v1,1,1,0,14,kharg_2026-02-10_s2_0719,,sentinel-2b,,,['S2B_MSIL2A_20260210T071929_R006_T39RVN_20260210T111757'],s2,auto,07:19,2026-12-08T11:16:49.735227+00:00,kharg

@@ -1,0 +1,4 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,,27.04735,260,56.34915,1,bandar_abbas_2025-03-17_s1_0215,,auto,радар,182
+False,auto,bandar_abbas-2025-03-18-s2-1,26.99465,250,56.46425,2,bandar_abbas_2025-03-17_s1_0215,2025-03-17,auto,новая,120
+False,auto,bandar_abbas-2025-03-18-s2-2,26.91535,240,56.57385,3,bandar_abbas_2025-03-17_s1_0215,2025-03-17,auto,новая,123

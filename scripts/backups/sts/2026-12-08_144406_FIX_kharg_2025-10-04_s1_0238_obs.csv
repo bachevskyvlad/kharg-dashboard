@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+1,1,2026-12-08T11:16:49.735227+00:00,2025-10-04,oilradar-sts v1,0,1,0,16,kharg_2025-10-04_s1_0238,35,sentinel-1c,,,['S1C_IW_GRDH_1SDV_20251004T023801_20251004T023830_004406_008BAB_rtc'],s1,auto,02:38,2026-12-08T11:16:49.735227+00:00,kharg

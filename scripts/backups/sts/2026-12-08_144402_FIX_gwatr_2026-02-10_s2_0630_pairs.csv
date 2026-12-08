@@ -1,0 +1,2 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,gwatr-2026-02-10-s2-1,25.10415,260,60.96465,1,gwatr_2026-02-10_s2_0630,2026-02-10,auto,новая,123

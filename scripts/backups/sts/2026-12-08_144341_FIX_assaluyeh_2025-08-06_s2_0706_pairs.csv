@@ -1,0 +1,3 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,assaluyeh-2025-08-06-s2-1,27.54915,350,52.44315,1,assaluyeh_2025-08-06_s2_0706,2025-08-06,auto,новая,115
+False,auto,assaluyeh-2025-08-06-s2-2,27.49515,280,52.46755,2,assaluyeh_2025-08-06_s2_0706,2025-08-06,auto,новая,134

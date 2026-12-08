@@ -1,0 +1,4 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+True,auto,assaluyeh-2026-05-23-s2-1,27.70665,340,52.11535,1,assaluyeh_2026-05-23_s2_0706,2026-05-23,auto,новая,96
+True,auto,assaluyeh-2026-05-23-s2-2,27.56555,260,52.48825,2,assaluyeh_2026-05-23_s2_0706,2026-05-23,auto,новая,120
+True,auto,assaluyeh-2026-05-23-s2-3,27.55245,350,52.50075,3,assaluyeh_2026-05-23_s2_0706,2026-05-19,auto,продолжается,118

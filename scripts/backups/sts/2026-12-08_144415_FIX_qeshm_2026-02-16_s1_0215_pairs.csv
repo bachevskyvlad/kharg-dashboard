@@ -1,0 +1,3 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,,26.94795,250,55.63295,1,qeshm_2026-02-16_s1_0215,,auto,радар,120
+False,auto,qeshm-2026-02-16-s2-1,26.93115,290,55.93515,2,qeshm_2026-02-16_s1_0215,2026-02-10,auto,продолжается,125
