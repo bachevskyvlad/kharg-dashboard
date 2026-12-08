@@ -1,0 +1,2 @@
+auto_cls,cls,counted,decision,dwell_days,lat,length_m,length_raw_m,lon,n,obs_id,since,since_first,source,state,width_m
+PMAX,PMAX,True,auto,5,26.78715,220,211,53.34255,1,lavan_jetty_2026-12-01_s2_0702,2026-11-26,False,auto,стоит,137
