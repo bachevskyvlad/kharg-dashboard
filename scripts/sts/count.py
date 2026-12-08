@@ -256,6 +256,7 @@ def states(loc, out, start=None, first=None):
     image (status ok) with no pair near an open event closes it: radar can no longer continue it (one hull left behind)."""
     L = s2lib.location(loc); reg = main_region(L); d = L['det']; R = d['event_radius_m']; gap = d['event_gap_days']
     sf = static_s2_file(loc); st2 = json.load(open(sf))['points'] if os.path.exists(sf) else []
+    man = L.get('static_pairs', [])                                                # analyst-rejected structures (jetty...), any sensor
     pairs = lambda r: [s for s in r['ships'] if s.get('pair') and reg in s['regions'] and not s.get('static_pair')]
     evp = lambda r: [s for s in pairs(r) if s.get('event_id')]                     # pairs that belong to an event
     recent = []; prev = None; last_s2 = {}; closed = set(); fof = {}                # event_id -> last S2 date; closed events
@@ -289,7 +290,8 @@ def states(loc, out, start=None, first=None):
                                  and P_['ratio'][0] <= Ln / max(Wd, 1) <= P_['ratio'][1] and s['contrast'] >= P_['contrast_min']
                                  and s2lib.pair_texture_ok(d, s))
             if s.get('pair'):
-                s['static_pair'] = any(s2lib.dist_m(s, p) <= 150 for p in st2)       # jetty / platform (S1 has its own static mask)
+                s['static_pair'] = any(s2lib.dist_m(s, p) <= 150 for p in st2) \
+                    or any(s2lib.dist_m(s, p) <= p['r_m'] for p in man)            # jetty / platform (S1 has its own static mask)
                 if part: s['cloud_near'] = True                                     # cloud-broken image: cumulus mimics pairs
         if 'skip' not in r:
             lm = s1lib.s1cfg()['len_max'] if r['sensor'] == 's1' else 10 ** 6
