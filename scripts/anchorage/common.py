@@ -14,6 +14,7 @@ WORK = os.environ.get('ANCHORAGE_WORK', '/tmp/anchorage')
 OBS, CACHE = os.path.join(WORK, 'obs'), os.path.join(WORK, 'cache')
 BACKUP = os.path.join(REPO, 'scripts', 'backups', 'anchorage')
 BUCKET = 'anchorage-obs'
+REVIEW_URL = 'https://claude.ai/artifact/TeYLSmSSNLzFhPKVdoozwu'   # review page, republished by Claude on the Mac (same link)
 REVIEW_DAYS = 14                     # only the last two weeks wait for review
 KEEP_DAYS = 40                       # observation JSON kept in Storage (the dwell chain needs <= 12 days)
 PORTS = ['kharg', 'bandar_abbas', 'jask', 'chabahar']

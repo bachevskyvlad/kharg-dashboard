@@ -27,7 +27,7 @@ description: OilRadar — танкеры на якорных стоянках (�
 | Кто | Что делает | Где код |
 |---|---|---|
 | **GitHub**, `pipeline.yml`, шаг `anchorage` (вместе с причалами и STS, см. ниже) | пересылает ответы аналитика из Telegram в `anchorage_review.yml` → считает новые снимки 4 рейдов → пишет Supabase со статусом `auto` → шлёт цифры в Telegram → `site/data/anchorage.json` → деплой | `scripts/anchorage/run.py` |
-| **Claude на Mac** | собирает файл проверки, отправляет строки OK/FIX в GitHub | `.claude/skills/oilradar-tankers-at-anchor/review/review.py` |
+| **Claude на Mac** | собирает страницу проверки, публикует её в артефакт «OilRadar · проверка рейдов» (slug `d7cb6f88-c950-4522-af88-50ff17779204`, ссылка в Telegram не меняется), отправляет строки OK/FIX в GitHub | `.claude/skills/oilradar-tankers-at-anchor/review/review.py` |
 | **GitHub**, `anchorage_review.yml` | применяет строки OK/FIX (из Claude или из Telegram): бэкап-CSV коммитом → OK или FIX в Supabase | `scripts/anchorage/apply_review.py` |
 
 **Расписание — общее для трёх навыков (рейды, причалы, STS).** Они всегда считаются вместе, одним запуском `pipeline.yml` со
@@ -36,7 +36,7 @@ description: OilRadar — танкеры на якорных стоянках (�
 запуска (`scripts/tg_outbox.py`), страницы обновляются следом. Cron GitHub опаздывает на часы, поэтому он только запасной:
 плановый прогон 04:00 UTC считает три навыка вместе, если Mac не запускал их последние 8 часов. По одному навыки не запускаются.
 
-HTML-файл проверки собирается только у аналитика на Mac (`~/OilRadar/anchorage/review/index.html`). В репозиторий он не попадает и в GitHub не создаётся.
+HTML проверки собирается только у аналитика на Mac (`~/OilRadar/anchorage/review/index.html`) и публикуется артефактом (новая версия того же slug). В репозиторий он не попадает и в GitHub не создаётся.
 
 ## 3. Счёт
 

@@ -118,7 +118,7 @@ for p in ports:
 pend = db.pending() if not a.dry_run else []
 new = [x for x in written if x[2]]
 msg.append((f'Новых снимков: {len(new)}, записаны в Supabase со статусом «авто», глазами не проверены.' if new else 'Новых снимков нет.')
-           + (f' Ждут проверки: {len(pend)}. Файл проверки — в Claude: «проверка рейдов».' if pend else ' Всё проверено.'))
+           + (f' Ждут проверки: {len(pend)}. Проверка (страница обновится в ближайшие полчаса): {C.REVIEW_URL}' if pend else ' Всё проверено.'))
 if applied: msg.append('\n'.join(applied))
 text = '\n'.join(msg); print(text, flush=True)
 if tg and (new or applied):
