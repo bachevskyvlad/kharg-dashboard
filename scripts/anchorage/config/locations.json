@@ -63,7 +63,8 @@
     "region": "db_frame",
     "note": "S1 orbit 35 ~02:40 UTC; total = ships >=60 m, total_no_small >=100 m, vlcc >=290 m; positions in anchorage_ships"
    },
-   "s1_orbits": "35 DESC ~02:38 UTC, 101 ASC ~14:41 UTC (S1C+S1D)"
+   "s1_orbits": "35 DESC ~02:38 UTC, 101 ASC ~14:41 UTC (S1C+S1D)",
+   "fleet": true
   },
   "bandar_abbas": {
    "name": "Рейд Бандар-Аббас / Ларак / Ормуз",
@@ -118,7 +119,8 @@
     "region": "db_zone",
     "note": "S1 orbits 57 (~14:16 UTC) / 166 (~02:14 UTC); n150 >=150 m, n250 >=250 m; no positions visible"
    },
-   "s1_orbits": "166 DESC ~02:14 UTC, 57 ASC ~14:16 UTC (S1C+S1D); 93 DESC ~02:05 covers only 40% -> dropped"
+   "s1_orbits": "166 DESC ~02:14 UTC, 57 ASC ~14:16 UTC (S1C+S1D); 93 DESC ~02:05 covers only 40% -> dropped",
+   "fleet": true
   },
   "jask": {
    "name": "Рейд Джаска",
@@ -155,7 +157,8 @@
     25.8459
    ],
    "note": "Crude loads only at the SPM buoy ~6 km offshore (25.8459N 57.2424E), never at the jetty. The buoy is outside this polygon (east edge 57.22E).",
-   "s1_orbits": "93 DESC ~02:05 UTC, 57 ASC ~14:16 UTC (S1C+S1D)"
+   "s1_orbits": "93 DESC ~02:05 UTC, 57 ASC ~14:16 UTC (S1C+S1D)",
+   "fleet": true
   },
   "jask_dbbox": {
    "name": "Джаск, коробка старой базы (только для сравнения)",
@@ -227,7 +230,272 @@
     ]
    },
    "land_buffer_m": 500,
-   "s1_orbits": "122 DESC ~01:55 UTC, 86 ASC ~13:55 UTC (S1D only, 12-day repeat); 20 DESC covers 33-63% -> dropped"
+   "s1_orbits": "122 DESC ~01:55 UTC, 86 ASC ~13:55 UTC (S1D only, 12-day repeat); 20 DESC covers 33-63% -> dropped",
+   "fleet": true
+  },
+  "bushehr": {
+   "name": "Рейд Бушира",
+   "bbox": [
+    50.55,
+    28.8,
+    50.9,
+    29.1
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      50.555,
+      29.095000000000002
+     ],
+     [
+      50.894999999999996,
+      29.095000000000002
+     ],
+     [
+      50.894999999999996,
+      28.805
+     ],
+     [
+      50.555,
+      28.805
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "assaluyeh": {
+   "name": "Асалуйе / Южный Парс",
+   "bbox": [
+    52.0,
+    27.3,
+    52.6,
+    27.9
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      52.005,
+      27.895
+     ],
+     [
+      52.595,
+      27.895
+     ],
+     [
+      52.595,
+      27.305
+     ],
+     [
+      52.005,
+      27.305
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "lavan": {
+   "name": "Лаван",
+   "bbox": [
+    53.05,
+    26.6,
+    53.65,
+    26.95
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      53.055,
+      26.945
+     ],
+     [
+      53.644999999999996,
+      26.945
+     ],
+     [
+      53.644999999999996,
+      26.605
+     ],
+     [
+      53.055,
+      26.605
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "kish_lengeh": {
+   "name": "Киш — Бандар-Ленге",
+   "bbox": [
+    53.8,
+    26.35,
+    54.95,
+    26.75
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      53.805,
+      26.745
+     ],
+     [
+      54.945,
+      26.745
+     ],
+     [
+      54.945,
+      26.355
+     ],
+     [
+      53.805,
+      26.355
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "sirri": {
+   "name": "Сирри",
+   "bbox": [
+    54.3,
+    25.75,
+    54.75,
+    26.05
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      54.305,
+      26.045
+     ],
+     [
+      54.745,
+      26.045
+     ],
+     [
+      54.745,
+      25.755
+     ],
+     [
+      54.305,
+      25.755
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "qeshm": {
+   "name": "Кешм / Хенгам",
+   "bbox": [
+    55.55,
+    26.5,
+    56.12,
+    27.05
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      55.555,
+      27.045
+     ],
+     [
+      56.114999999999995,
+      27.045
+     ],
+     [
+      56.114999999999995,
+      26.505
+     ],
+     [
+      55.555,
+      26.505
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "larak_east": {
+   "name": "Восточнее Ларака",
+   "bbox": [
+    56.56,
+    26.75,
+    56.95,
+    27.05
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      56.565000000000005,
+      27.045
+     ],
+     [
+      56.945,
+      27.045
+     ],
+     [
+      56.945,
+      26.755
+     ],
+     [
+      56.565000000000005,
+      26.755
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
+  },
+  "gwatr": {
+   "name": "Гватр (иранская часть)",
+   "bbox": [
+    60.95,
+    24.8,
+    61.61,
+    25.3
+   ],
+   "daily": false,
+   "fleet": true,
+   "regions": {
+    "count": [
+     [
+      60.955000000000005,
+      25.295
+     ],
+     [
+      61.605,
+      25.295
+     ],
+     [
+      61.605,
+      24.805
+     ],
+     [
+      60.955000000000005,
+      24.805
+     ]
+    ]
+   },
+   "land_buffer_m": 500,
+   "s1_orbits": ""
   }
  },
  "detector": {
@@ -318,5 +586,6 @@
   },
   "status_cov": 0.95,
   "note": "Thresholds as the old DB family (median + max(10 dB, 5 sigma)); len_cal = per location [a, b]: S2-length = a * S1-raw-length + b, fitted by count.py --calibrate on S1/S2 ships within +-1 day and 700 m"
- }
+ },
+ "_note_fleet": "fleet=true: zones of the Iranian tanker fleet (skill oilradar-fleet, scripts/fleet). The 4 roadsteads come from rv_anchorage; the 8 others are counted by the same detector (daily=false keeps them out of the anchorage run)."
 }
