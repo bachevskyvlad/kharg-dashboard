@@ -498,6 +498,9 @@
         <div class="nav-item" onclick="showSection('anchorage')">
             <span class="nav-icon">⚓</span> 油轮队列
         </div>
+        <div class="nav-item" onclick="showSection('sts')">
+            <span class="nav-icon">⇄</span> 船对船
+        </div>
         <hr class="nav-divider">
         <div class="nav-group-label">文档</div>
         <div class="nav-item" onclick="showSection('api')">
@@ -525,6 +528,7 @@
         <div class="nav-item" id="mob-nav-map" onclick="showSection('map');closeMobMenu()"><span class="nav-icon">⊞</span> 单罐地图</div>
         <div class="nav-item" id="mob-nav-berth" onclick="showSection('berth');closeMobMenu()"><span class="nav-icon">⊥</span> 泊位</div>
         <div class="nav-item" id="mob-nav-anchorage" onclick="showSection('anchorage');closeMobMenu()"><span class="nav-icon">⚓</span> 油轮队列</div>
+        <div class="nav-item" id="mob-nav-sts" onclick="showSection('sts');closeMobMenu()"><span class="nav-icon">⇄</span> 船对船</div>
         <div class="nav-item" id="mob-nav-api" onclick="showSection('api');closeMobMenu()"><span class="nav-icon">⌥</span> API</div>
         <div class="mob-dropdown-footer">
             <button class="logout-btn" onclick="logout()">退出登录</button>
@@ -898,6 +902,92 @@
 
 
 
+    <div class="section" id="sec-sts">
+        <div class="sec-title">伊朗水域船对船过驳</div>
+        <p class="sec-desc">依据卫星雷达和光学图像，在从哈尔克到瓜特尔的九个伊朗水域发现的海上并靠的两艘船。一次过驳无论出现在多少张图像上都只计一次。过驳增多意味着更多原油在账外易手。</p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;gap:4px;flex-wrap:wrap" id="st-zone-btns">
+                <button class="aq-rbtn aq-rbtn-active" data-z="all">全部水域</button>
+                <button class="aq-rbtn" data-z="kharg">哈尔克</button>
+                <button class="aq-rbtn" data-z="assaluyeh">阿萨鲁耶</button>
+                <button class="aq-rbtn" data-z="lavan">拉万</button>
+                <button class="aq-rbtn" data-z="sirri">锡里</button>
+                <button class="aq-rbtn" data-z="qeshm">格什姆</button>
+                <button class="aq-rbtn" data-z="bandar_abbas">阿巴斯港 · 拉拉克 · 霍尔木兹</button>
+                <button class="aq-rbtn" data-z="jask">贾斯克</button>
+                <button class="aq-rbtn" data-z="chabahar">恰巴哈尔</button>
+                <button class="aq-rbtn" data-z="gwatr">瓜特尔</button>
+            </div>
+        </div>
+
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem" id="st-tiles-head"></div>
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">发现的过驳</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:Archivo,sans-serif" id="st-n">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-n-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">月均（近12个月）</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="st-now">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-now-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">查看的图像</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="st-looks">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-looks-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">最近一次过驳</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="st-last">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-last-sub"></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+                <div><div class="chart-ttl" id="st-chart-ttl"></div><p class="chart-desc" id="st-chart-desc"></p></div>
+                <div style="display:flex;gap:4px" id="st-range">
+                    <button class="aq-rbtn" data-r="1y">1Y</button>
+                    <button class="aq-rbtn aq-rbtn-active" data-r="3y">3Y</button>
+                    <button class="aq-rbtn" data-r="5y">5Y</button>
+                    <button class="aq-rbtn" data-r="all">ALL</button>
+                </div>
+            </div>
+            <div style="position:relative;height:300px"><canvas id="st-chart"></canvas></div>
+            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="st-note"></div>
+        </div>
+
+        <div id="st-snaps-wrap" style="display:none;margin-bottom:1.25rem">
+            <div style="border-top:1.5px solid #000;padding-top:1.25rem;margin-bottom:0.75rem">
+                <div class="chart-ttl" id="st-snaps-ttl"></div>
+                <p class="chart-desc">最新发现的船对，每张约1.4公里范围。两船并靠；雷达图像为灰色。</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem" id="st-snaps"></div>
+        </div>
+
+        <div style="position:relative;" id="st-table-wrap">
+            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
+                <div style="margin-bottom:1rem"><div class="chart-ttl">逐次过驳</div><p class="chart-desc">每次过驳，最新在前：首张和最后一张显示该船对的图像、水域、图像数，以及分析师是否在图像上确认。</p></div>
+                <div style="overflow-x:auto;">
+                    <table id="st-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
+                        <thead></thead>
+                        <tbody id="st-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="st-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
+                <div style="font-size:1.1rem">🔒</div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text)">逐次过驳明细 — 仅限付费计划</div>
+                <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">按水域和日期的每次过驳可在完整计划中查看。</div>
+                <a href="javascript:openWechat()" style="background:var(--accent);color:#fff;padding:0.5rem 1.25rem;font-size:0.75rem;text-decoration:none;margin-top:0.25rem">微信联系我们 →</a>
+            </div>
+        </div>
+    </div>
+
     <div class="section" id="sec-anchorage">
         <div class="sec-title" style="margin-bottom:0.4rem">油轮队列 — 伊朗四处锚地</div>
         <div style="font-size:0.78rem;color:var(--muted);margin-bottom:1rem;line-height:1.6">哈尔格、阿巴斯港、贾斯克和恰巴哈尔锚地上等待的大型油轮数量，根据卫星图像统计。队列变长意味着油轮到港的速度快于装货或找到买家的速度。</div>
@@ -1179,6 +1269,7 @@ function showSection(id) {
     if (id === 'map' && !window._mapInited) { initTankMap(); window._mapInited = true; }
     if (id === 'anchorage') { initAnchorage(); }
     if (id === 'berth') { initBerths(); }
+    if (id === 'sts') { initSts(); }
     if (id === 'flows') {
         if (!window._flowsInited) { window._flowsInited = true; _flowsRange = 90; loadFlows(); }
         else if (_flowsData) { renderFlows(_flowsData); }
@@ -2637,6 +2728,128 @@ async function initBerths() {
   blRenderAll();
   fetch(BL_SB + 'berths/snapshots.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(x => { _blSnaps = x; blRenderSnaps(); }).catch(() => {});
   if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('bl-paywall'); if (pw) pw.style.display = 'flex'; }
+}
+</script>
+<script>
+// ── STS: ship-to-ship transfers in Iranian waters (same layout as Berths / Tanker queue) ──
+// Data: /data/sts.json (scripts/sts/export_site.py). events = [[first day, last day, zone, images, confirmed 1/0], ...]: one row per
+// transfer (the same spot on images up to 7 days apart counts once); looks = usable images per zone and month.
+// Images: public bucket anchorage_snapshots, sts/snapshots.json (scripts/sts/run.py).
+const ST_T = {
+  zones: { all:'全部水域', kharg:'哈尔克', assaluyeh:'阿萨鲁耶', lavan:'拉万', sirri:'锡里', qeshm:'格什姆', bandar_abbas:'阿巴斯港 · 拉拉克 · 霍尔木兹', jask:'贾斯克', chabahar:'恰巴哈尔', gwatr:'瓜特尔' },
+  failed: '过驳数据无法加载。',
+  fourWeeks: (a, b) => '近四周，' + a + ' – ' + b, yearAgo: v => '一年前同期：' + v, partial: '（本月至今）',
+  nowSub: v => '再往前12个月：' + v, looksSub: v => '一年前：' + v, conf: '分析师已确认', auto: '自动',
+  mon: (k, full) => new Date(k + '-01T00:00:00Z').toLocaleDateString('zh-CN', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+  snapsTtl: s => s + '最新船对', radar: '雷达', optical: '光学',
+  chartTtl: s => (s === 'all' ? '伊朗水域' : ST_T.zones[s]) + '船对船过驳，按月',
+  chartDesc: '每次过驳只计一次，计入首次出现的月份。黑色：分析师在图像上确认；灰色：自动。',
+  total: '合计', imgs: '查看的图像',
+  th: { first:'首张图像', last:'最后图像', zone:'水域', imgs:'图像数', st:'状态' },
+  note: (first, upd) => '两船并靠看起来像一个宽目标：Sentinel-2光学图像上长230–400米、宽95–185米，Sentinel-1雷达上长至少280米、宽120米。靠近积云、云层破碎的图像、码头和固定设施处的目标不计。只有光学图像显示的过驳才计数；之后雷达在多云时继续跟踪，因为在雷达上一艘超大型油轮可能看起来像两艘船。相隔不超过七天的图像上同一位置算一次过驳。卫星每一至五天经过一次，两张图像之间的短时过驳会被漏计；多云的几周显示的过驳较少。分析师核对图像前，自动计数仅为候选。' + (first ? '数据始于' + first + '。' : '') + (upd ? '更新于' + upd + '。' : ''),
+};
+let _stInited = false, _stD = null, _stSnaps = null, _stZone = 'all', _stRange = '3y', _stChart = null;
+const ST_SB = 'https://yoekhkczwdeyauwarsyy.supabase.co/storage/v1/object/public/anchorage_snapshots/';
+const stAdd = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+function stSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
+function stEv() { return _stD.events.filter(e => _stZone === 'all' || e[2] === _stZone); }
+function stLastWeek() { const u = String(_stD.updated || '').slice(0, 10) || new Date().toISOString().slice(0, 10); return stAdd(aqWeekStart(u), -7); }
+function stLooks(a, b) { let n = 0; const zs = _stZone === 'all' ? Object.keys(_stD.looks || {}) : [_stZone];
+  zs.forEach(z => Object.entries((_stD.looks || {})[z] || {}).forEach(([m, k]) => { if (m >= a.slice(0, 7) && m <= b.slice(0, 7)) n += k; })); return n; }
+
+function stRenderTiles() {
+  const w = stLastWeek(), we = stAdd(w, 6), a = stAdd(w, -21), all = stEv();
+  const pick = (x, y) => all.filter(e => e[0] >= x && e[0] <= y);
+  const cur = pick(a, we), ya = pick(stAdd(a, -364), stAdd(we, -364));
+  const mAgo = (k, n) => { const d = new Date(k + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 7); };
+  const m0 = we.slice(0, 7), per = (x, y) => all.filter(e => e[0].slice(0, 7) >= mAgo(m0, y) && e[0].slice(0, 7) <= mAgo(m0, x)).length / 12;
+  stSet('st-tiles-head', ST_T.fourWeeks(aqFmtDate(a, false), aqFmtDate(we)) + ' · ' + ST_T.zones[_stZone]);
+  stSet('st-n', String(cur.length));   stSet('st-n-sub', ST_T.yearAgo(String(ya.length)) + ' · ' + cur.filter(e => e[4]).length + ' ' + ST_T.conf);
+  stSet('st-now', per(1, 12).toFixed(1)); stSet('st-now-sub', ST_T.nowSub(per(13, 24).toFixed(1)));
+  stSet('st-looks', String(stLooks(a, we))); stSet('st-looks-sub', ST_T.looksSub(String(stLooks(stAdd(a, -364), stAdd(we, -364)))));
+  const last = all[all.length - 1];
+  stSet('st-last', last ? aqFmtDate(last[0], false) : '—');
+  stSet('st-last-sub', last ? (_stZone === 'all' ? ST_T.zones[last[2]] + ' · ' : '') + last[0].slice(0, 4) + ' · ' + (last[4] ? ST_T.conf : ST_T.auto) : '');
+}
+
+function stMonths() {
+  const end = stAdd(stLastWeek(), 6), endM = end.slice(0, 7);
+  const first = _stD.events.length ? _stD.events[0][0].slice(0, 7) : endM;
+  const yrs = { '1y': 1, '3y': 3, '5y': 5 }[_stRange];
+  const rows = [], idx = new Map();
+  for (let d = new Date(first + '-01T00:00:00Z'); d.toISOString().slice(0, 7) <= endM; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    const k = d.toISOString().slice(0, 7); idx.set(k, rows.length); rows.push({ month: k, conf: 0, auto: 0, part: k === endM && end.slice(8) < '28', looks: stLooks(k + '-01', k + '-28') });
+  }
+  stEv().forEach(e => { const i = idx.get(e[0].slice(0, 7)); if (i === undefined || e[0] > end) return; rows[i][e[4] ? 'conf' : 'auto']++; });
+  return yrs ? rows.slice(-12 * yrs) : rows;
+}
+
+function stDraw() {
+  if (!_stD || typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('st-chart'); if (!canvas) return;
+  const M = stMonths();
+  stSet('st-chart-ttl', ST_T.chartTtl(_stZone)); stSet('st-chart-desc', ST_T.chartDesc);
+  if (_stChart) { _stChart.destroy(); _stChart = null; }
+  _stChart = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: { labels: M.map(m => m.month), datasets: [
+      { label: ST_T.conf, data: M.map(m => m.conf), backgroundColor: '#000000', stack: 's', barPercentage: 0.92, categoryPercentage: 0.92 },
+      { label: ST_T.auto, data: M.map(m => m.auto), backgroundColor: '#a3a3a3', stack: 's', barPercentage: 0.92, categoryPercentage: 0.92 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+      scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return ST_T.mon(this.getLabelForValue(v), false); } } },
+                y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
+      plugins: { legend: { position: 'top', align: 'start' },
+        tooltip: { filter: c => c.raw > 0, callbacks: {
+          title: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return ST_T.mon(m.month, true) + (m.part ? ST_T.partial : ''); },
+          label: c => ' ' + c.dataset.label + ': ' + c.raw,
+          footer: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return [ST_T.total + ': ' + (m.conf + m.auto), m.looks + ' ' + ST_T.imgs]; } } } },
+    },
+  });
+}
+
+function stRenderTable() {
+  const table = document.getElementById('st-table'); if (!table) return;
+  const all = _stZone === 'all', T = ST_T.th, rows = stEv().slice().reverse().slice(0, all ? 120 : 60);
+  const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;white-space:nowrap';
+  table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:left;border-bottom:1px solid var(--border);"><th style="${th}">${T.first}</th><th style="${th}">${T.last}</th>` +
+    (all ? `<th style="${th}">${T.zone}</th>` : '') + `<th style="${th};text-align:right">${T.imgs}</th><th style="${th}">${T.st}</th></tr>`;
+  document.getElementById('st-table-body').innerHTML = rows.map(e => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="${td};color:var(--muted)">${e[0]}</td><td style="${td};color:var(--muted)">${e[1]}</td>` +
+    (all ? `<td style="${td}">${ST_T.zones[e[2]] || e[2]}</td>` : '') + `<td style="${td};text-align:right">${e[3]}</td><td style="${td};font-weight:${e[4] ? 600 : 400}">${e[4] ? ST_T.conf : ST_T.auto}</td></tr>`).join('');
+}
+
+function stRenderSnaps() {
+  const wrap = document.getElementById('st-snaps-wrap'), box = document.getElementById('st-snaps');
+  if (!wrap || !box || !_stSnaps || !_stSnaps.chips) return;
+  const C = _stSnaps.chips.filter(c => _stZone === 'all' || c.zone === _stZone).slice(-8).reverse();
+  if (!C.length) { wrap.style.display = 'none'; return; }
+  stSet('st-snaps-ttl', ST_T.snapsTtl(ST_T.zones[_stZone]));
+  box.innerHTML = C.map(c => { const url = ST_SB + c.file;
+    return '<div style="border-top:1.5px solid #000;padding:0.75rem 0 0"><div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.5rem">' + ST_T.zones[c.zone] + ' · ' + aqFmtDate(c.date) + ' · ' + (c.sensor === 's1' ? ST_T.radar : ST_T.optical) + '</div>' +
+      '<a href="' + url + '" target="_blank" rel="noopener"><img src="' + url + '" alt="' + ST_T.zones[c.zone] + '" style="width:100%;display:block" loading="lazy"></a></div>'; }).join('');
+  wrap.style.display = '';
+}
+
+function stRenderAll() { stRenderTiles(); stDraw(); stRenderSnaps(); stRenderTable(); }
+
+async function initSts() {
+  if (_stInited) return;
+  _stInited = true;
+  try {
+    const d = await fetch('/data/sts.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('sts.json ' + r.status); return r.json(); });
+    d.events = (d.events || []).filter(e => e && e[0]).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+    _stD = d;
+  } catch (e) { _stInited = false; stSet('st-tiles-head', ST_T.failed); return; }
+  const bind = (id, attr, fn) => { const box = document.getElementById(id); if (!box) return;
+    box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+      box.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); fn(b.dataset[attr]); }); };
+  bind('st-zone-btns', 'z', v => { _stZone = v; stRenderAll(); });
+  bind('st-range', 'r', v => { _stRange = v; stDraw(); });
+  const first = _stD.events.length ? _stD.events[0][0] : _stD.first_date;
+  stSet('st-note', ST_T.note(first ? aqFmtDate(first) : '', _stD.updated ? aqFmtDate(String(_stD.updated).slice(0, 10)) : ''));
+  stRenderAll();
+  fetch(ST_SB + 'sts/snapshots.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(x => { _stSnaps = x; stRenderSnaps(); }).catch(() => {});
+  if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('st-paywall'); if (pw) pw.style.display = 'flex'; }
 }
 </script>
 <!-- WeChat Modal -->

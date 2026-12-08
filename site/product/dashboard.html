@@ -601,6 +601,7 @@ body { display: block !important; }
         <div class="nav-item" data-sec="map" onclick="showSection('map')">Tank map</div>
         <div class="nav-item" data-sec="berth" onclick="showSection('berth')">Berths</div>
         <div class="nav-item" data-sec="anchorage" onclick="showSection('anchorage')">Tanker queue</div>
+        <div class="nav-item" data-sec="sts" onclick="showSection('sts')">STS</div>
         <div class="nav-item" data-sec="api" onclick="showSection('api')">API</div>
     </nav>
     <div class="mob-dropdown" id="mobDropdown" hidden></div>
@@ -1197,6 +1198,92 @@ body { display: block !important; }
 
 
 
+    <div class="section" id="sec-sts">
+        <div class="sec-title">Ship-to-ship transfers in Iranian waters</div>
+        <p class="sec-desc">Two ships moored side by side at sea, found on satellite radar and optical images in nine Iranian zones from Kharg to Gwatr. One transfer counts once, however many images show it. More transfers mean more oil changing hands off the books.</p>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem">
+            <div style="display:flex;gap:4px;flex-wrap:wrap" id="st-zone-btns">
+                <button class="aq-rbtn aq-rbtn-active" data-z="all">All zones</button>
+                <button class="aq-rbtn" data-z="kharg">Kharg</button>
+                <button class="aq-rbtn" data-z="assaluyeh">Assaluyeh</button>
+                <button class="aq-rbtn" data-z="lavan">Lavan</button>
+                <button class="aq-rbtn" data-z="sirri">Sirri</button>
+                <button class="aq-rbtn" data-z="qeshm">Qeshm</button>
+                <button class="aq-rbtn" data-z="bandar_abbas">Bandar Abbas · Larak · Hormuz</button>
+                <button class="aq-rbtn" data-z="jask">Jask</button>
+                <button class="aq-rbtn" data-z="chabahar">Chabahar</button>
+                <button class="aq-rbtn" data-z="gwatr">Gwatr</button>
+            </div>
+        </div>
+
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem" id="st-tiles-head"></div>
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Transfers seen</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:Archivo,sans-serif" id="st-n">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-n-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Per month, 12-month average</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="st-now">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-now-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Images looked at</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="st-looks">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-looks-sub"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">Last transfer seen</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="st-last">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="st-last-sub"></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+                <div><div class="chart-ttl" id="st-chart-ttl"></div><p class="chart-desc" id="st-chart-desc"></p></div>
+                <div style="display:flex;gap:4px" id="st-range">
+                    <button class="aq-rbtn" data-r="1y">1Y</button>
+                    <button class="aq-rbtn aq-rbtn-active" data-r="3y">3Y</button>
+                    <button class="aq-rbtn" data-r="5y">5Y</button>
+                    <button class="aq-rbtn" data-r="all">ALL</button>
+                </div>
+            </div>
+            <div style="position:relative;height:300px"><canvas id="st-chart"></canvas></div>
+            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="st-note"></div>
+        </div>
+
+        <div id="st-snaps-wrap" style="display:none;margin-bottom:1.25rem">
+            <div style="border-top:1.5px solid #000;padding-top:1.25rem;margin-bottom:0.75rem">
+                <div class="chart-ttl" id="st-snaps-ttl"></div>
+                <p class="chart-desc">Latest pairs found, 1.4 km around each. Two hulls alongside; radar images are grey.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem" id="st-snaps"></div>
+        </div>
+
+        <div style="position:relative;" id="st-table-wrap">
+            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
+                <div style="margin-bottom:1rem"><div class="chart-ttl">Transfer by transfer</div><p class="chart-desc">Each transfer, newest first: first and last image showing the pair, zone, number of images, and whether an analyst confirmed it on the image.</p></div>
+                <div style="overflow-x:auto;">
+                    <table id="st-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
+                        <thead></thead>
+                        <tbody id="st-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="st-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
+                <div style="font-size:1.1rem">🔒</div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text)">Transfer-by-transfer list — paid plan only</div>
+                <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">Every transfer by zone and date is available on the full plan.</div>
+                <a href="https://calendly.com/bachevsky/intro" target="_blank" style="background:var(--accent);color:#fff;padding:0.5rem 1.25rem;font-size:0.75rem;text-decoration:none;margin-top:0.25rem">Request full access →</a>
+            </div>
+        </div>
+    </div>
+
 <div style="padding:12px 0 4px;font-size:11px;color:var(--dim);border-top:1px solid var(--border);margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 
 </div><!-- /main -->
@@ -1475,6 +1562,7 @@ function showSection(id, callerEl) {
     if (id === 'map' && !window._mapInited) { initTankMap(); window._mapInited = true; }
     if (id === 'anchorage') { initAnchorage(); }
     if (id === 'berth') { initBerths(); }
+    if (id === 'sts') { initSts(); }
     if (id === 'upstream' && !window._upstreamInited) { window._upstreamInited = true; loadUpstream(); }
 }
 
@@ -3072,6 +3160,128 @@ async function initBerths() {
   blRenderAll();
   fetch(BL_SB + 'berths/snapshots.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(x => { _blSnaps = x; blRenderSnaps(); }).catch(() => {});
   if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('bl-paywall'); if (pw) pw.style.display = 'flex'; }
+}
+</script>
+<script>
+// ── STS: ship-to-ship transfers in Iranian waters (same layout as Berths / Tanker queue) ──
+// Data: /data/sts.json (scripts/sts/export_site.py). events = [[first day, last day, zone, images, confirmed 1/0], ...]: one row per
+// transfer (the same spot on images up to 7 days apart counts once); looks = usable images per zone and month.
+// Images: public bucket anchorage_snapshots, sts/snapshots.json (scripts/sts/run.py).
+const ST_T = {
+  zones: { all:'All zones', kharg:'Kharg', assaluyeh:'Assaluyeh', lavan:'Lavan', sirri:'Sirri', qeshm:'Qeshm', bandar_abbas:'Bandar Abbas · Larak · Hormuz', jask:'Jask', chabahar:'Chabahar', gwatr:'Gwatr' },
+  failed: 'STS data could not be loaded.',
+  fourWeeks: (a, b) => 'Last four weeks, ' + a + ' – ' + b, yearAgo: v => 'same weeks a year ago: ' + v, partial: ' (month so far)',
+  nowSub: v => 'the 12 months before: ' + v, looksSub: v => 'a year ago: ' + v, conf: 'confirmed by analyst', auto: 'automatic',
+  mon: (k, full) => new Date(k + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: full ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' }),
+  snapsTtl: s => s + ', latest pairs', radar: 'radar', optical: 'optical',
+  chartTtl: s => 'Ship-to-ship transfers' + (s === 'all' ? ' in Iranian waters' : ', ' + ST_T.zones[s]) + ', by month',
+  chartDesc: 'Each transfer counts once, in the month it was first seen. Black: confirmed by the analyst on the image; grey: automatic.',
+  total: 'Total', imgs: 'images looked at',
+  th: { first:'First image', last:'Last image', zone:'Zone', imgs:'Images', st:'Status' },
+  note: (first, upd) => 'Two hulls alongside look like one wide target: 230–400 m long and 95–185 m wide on Sentinel-2 optical images, at least 280 m long and 120 m wide on Sentinel-1 radar. Targets near cumulus clouds, on cloud-broken images, at jetties and at fixed structures are left out. A transfer is counted only when an optical image shows it; radar then follows it through cloud, because on radar one very large tanker can look like two hulls. The same spot on images up to seven days apart is one transfer. Satellites pass every one to five days, so a short transfer between two images is missed; cloudy weeks show fewer transfers. Automatic counts are candidates until the analyst checks the image.' + (first ? ' Series from ' + first + '.' : '') + (upd ? ' Updated ' + upd + '.' : ''),
+};
+let _stInited = false, _stD = null, _stSnaps = null, _stZone = 'all', _stRange = '3y', _stChart = null;
+const ST_SB = 'https://yoekhkczwdeyauwarsyy.supabase.co/storage/v1/object/public/anchorage_snapshots/';
+const stAdd = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+function stSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
+function stEv() { return _stD.events.filter(e => _stZone === 'all' || e[2] === _stZone); }
+function stLastWeek() { const u = String(_stD.updated || '').slice(0, 10) || new Date().toISOString().slice(0, 10); return stAdd(aqWeekStart(u), -7); }
+function stLooks(a, b) { let n = 0; const zs = _stZone === 'all' ? Object.keys(_stD.looks || {}) : [_stZone];
+  zs.forEach(z => Object.entries((_stD.looks || {})[z] || {}).forEach(([m, k]) => { if (m >= a.slice(0, 7) && m <= b.slice(0, 7)) n += k; })); return n; }
+
+function stRenderTiles() {
+  const w = stLastWeek(), we = stAdd(w, 6), a = stAdd(w, -21), all = stEv();
+  const pick = (x, y) => all.filter(e => e[0] >= x && e[0] <= y);
+  const cur = pick(a, we), ya = pick(stAdd(a, -364), stAdd(we, -364));
+  const mAgo = (k, n) => { const d = new Date(k + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 7); };
+  const m0 = we.slice(0, 7), per = (x, y) => all.filter(e => e[0].slice(0, 7) >= mAgo(m0, y) && e[0].slice(0, 7) <= mAgo(m0, x)).length / 12;
+  stSet('st-tiles-head', ST_T.fourWeeks(aqFmtDate(a, false), aqFmtDate(we)) + ' · ' + ST_T.zones[_stZone]);
+  stSet('st-n', String(cur.length));   stSet('st-n-sub', ST_T.yearAgo(String(ya.length)) + ' · ' + cur.filter(e => e[4]).length + ' ' + ST_T.conf);
+  stSet('st-now', per(1, 12).toFixed(1)); stSet('st-now-sub', ST_T.nowSub(per(13, 24).toFixed(1)));
+  stSet('st-looks', String(stLooks(a, we))); stSet('st-looks-sub', ST_T.looksSub(String(stLooks(stAdd(a, -364), stAdd(we, -364)))));
+  const last = all[all.length - 1];
+  stSet('st-last', last ? aqFmtDate(last[0], false) : '—');
+  stSet('st-last-sub', last ? (_stZone === 'all' ? ST_T.zones[last[2]] + ' · ' : '') + last[0].slice(0, 4) + ' · ' + (last[4] ? ST_T.conf : ST_T.auto) : '');
+}
+
+function stMonths() {
+  const end = stAdd(stLastWeek(), 6), endM = end.slice(0, 7);
+  const first = _stD.events.length ? _stD.events[0][0].slice(0, 7) : endM;
+  const yrs = { '1y': 1, '3y': 3, '5y': 5 }[_stRange];
+  const rows = [], idx = new Map();
+  for (let d = new Date(first + '-01T00:00:00Z'); d.toISOString().slice(0, 7) <= endM; d.setUTCMonth(d.getUTCMonth() + 1)) {
+    const k = d.toISOString().slice(0, 7); idx.set(k, rows.length); rows.push({ month: k, conf: 0, auto: 0, part: k === endM && end.slice(8) < '28', looks: stLooks(k + '-01', k + '-28') });
+  }
+  stEv().forEach(e => { const i = idx.get(e[0].slice(0, 7)); if (i === undefined || e[0] > end) return; rows[i][e[4] ? 'conf' : 'auto']++; });
+  return yrs ? rows.slice(-12 * yrs) : rows;
+}
+
+function stDraw() {
+  if (!_stD || typeof Chart === 'undefined') return;
+  const canvas = document.getElementById('st-chart'); if (!canvas) return;
+  const M = stMonths();
+  stSet('st-chart-ttl', ST_T.chartTtl(_stZone)); stSet('st-chart-desc', ST_T.chartDesc);
+  if (_stChart) { _stChart.destroy(); _stChart = null; }
+  _stChart = new Chart(canvas.getContext('2d'), {
+    type: 'bar',
+    data: { labels: M.map(m => m.month), datasets: [
+      { label: ST_T.conf, data: M.map(m => m.conf), backgroundColor: '#000000', stack: 's', barPercentage: 0.92, categoryPercentage: 0.92 },
+      { label: ST_T.auto, data: M.map(m => m.auto), backgroundColor: '#a3a3a3', stack: 's', barPercentage: 0.92, categoryPercentage: 0.92 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+      scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return ST_T.mon(this.getLabelForValue(v), false); } } },
+                y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
+      plugins: { legend: { position: 'top', align: 'start' },
+        tooltip: { filter: c => c.raw > 0, callbacks: {
+          title: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return ST_T.mon(m.month, true) + (m.part ? ST_T.partial : ''); },
+          label: c => ' ' + c.dataset.label + ': ' + c.raw,
+          footer: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return [ST_T.total + ': ' + (m.conf + m.auto), m.looks + ' ' + ST_T.imgs]; } } } },
+    },
+  });
+}
+
+function stRenderTable() {
+  const table = document.getElementById('st-table'); if (!table) return;
+  const all = _stZone === 'all', T = ST_T.th, rows = stEv().slice().reverse().slice(0, all ? 120 : 60);
+  const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;white-space:nowrap';
+  table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:left;border-bottom:1px solid var(--border);"><th style="${th}">${T.first}</th><th style="${th}">${T.last}</th>` +
+    (all ? `<th style="${th}">${T.zone}</th>` : '') + `<th style="${th};text-align:right">${T.imgs}</th><th style="${th}">${T.st}</th></tr>`;
+  document.getElementById('st-table-body').innerHTML = rows.map(e => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="${td};color:var(--muted)">${e[0]}</td><td style="${td};color:var(--muted)">${e[1]}</td>` +
+    (all ? `<td style="${td}">${ST_T.zones[e[2]] || e[2]}</td>` : '') + `<td style="${td};text-align:right">${e[3]}</td><td style="${td};font-weight:${e[4] ? 600 : 400}">${e[4] ? ST_T.conf : ST_T.auto}</td></tr>`).join('');
+}
+
+function stRenderSnaps() {
+  const wrap = document.getElementById('st-snaps-wrap'), box = document.getElementById('st-snaps');
+  if (!wrap || !box || !_stSnaps || !_stSnaps.chips) return;
+  const C = _stSnaps.chips.filter(c => _stZone === 'all' || c.zone === _stZone).slice(-8).reverse();
+  if (!C.length) { wrap.style.display = 'none'; return; }
+  stSet('st-snaps-ttl', ST_T.snapsTtl(ST_T.zones[_stZone]));
+  box.innerHTML = C.map(c => { const url = ST_SB + c.file;
+    return '<div style="border-top:1.5px solid #000;padding:0.75rem 0 0"><div style="font-size:0.68rem;color:var(--muted);margin-bottom:0.5rem">' + ST_T.zones[c.zone] + ' · ' + aqFmtDate(c.date) + ' · ' + (c.sensor === 's1' ? ST_T.radar : ST_T.optical) + '</div>' +
+      '<a href="' + url + '" target="_blank" rel="noopener"><img src="' + url + '" alt="' + ST_T.zones[c.zone] + '" style="width:100%;display:block" loading="lazy"></a></div>'; }).join('');
+  wrap.style.display = '';
+}
+
+function stRenderAll() { stRenderTiles(); stDraw(); stRenderSnaps(); stRenderTable(); }
+
+async function initSts() {
+  if (_stInited) return;
+  _stInited = true;
+  try {
+    const d = await fetch('/data/sts.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('sts.json ' + r.status); return r.json(); });
+    d.events = (d.events || []).filter(e => e && e[0]).sort((x, y) => x[0] < y[0] ? -1 : x[0] > y[0] ? 1 : 0);
+    _stD = d;
+  } catch (e) { _stInited = false; stSet('st-tiles-head', ST_T.failed); return; }
+  const bind = (id, attr, fn) => { const box = document.getElementById(id); if (!box) return;
+    box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+      box.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); fn(b.dataset[attr]); }); };
+  bind('st-zone-btns', 'z', v => { _stZone = v; stRenderAll(); });
+  bind('st-range', 'r', v => { _stRange = v; stDraw(); });
+  const first = _stD.events.length ? _stD.events[0][0] : _stD.first_date;
+  stSet('st-note', ST_T.note(first ? aqFmtDate(first) : '', _stD.updated ? aqFmtDate(String(_stD.updated).slice(0, 10)) : ''));
+  stRenderAll();
+  fetch(ST_SB + 'sts/snapshots.json?v=' + Date.now()).then(r => r.ok ? r.json() : null).then(x => { _stSnaps = x; stRenderSnaps(); }).catch(() => {});
+  if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('st-paywall'); if (pw) pw.style.display = 'flex'; }
 }
 </script>
 <script>
