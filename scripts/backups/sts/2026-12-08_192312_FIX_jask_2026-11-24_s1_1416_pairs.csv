@@ -1,0 +1,3 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,,25.73355,320,57.66765,1,jask_2026-11-24_s1_1416,,auto,радар,153
+False,auto,,25.70175,300,57.77815,2,jask_2026-11-24_s1_1416,,auto,радар,203

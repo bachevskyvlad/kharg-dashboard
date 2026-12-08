@@ -1,0 +1,3 @@
+cloud_near,decision,event_id,lat,length_m,lon,n,obs_id,since,source,state,width_m
+False,auto,,25.22445,420,61.56715,1,gwatr_2026-12-02_s1_1359,,auto,радар,128
+False,auto,,25.22385,370,61.56335,2,gwatr_2026-12-02_s1_1359,,auto,радар,161
