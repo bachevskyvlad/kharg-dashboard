@@ -7,7 +7,7 @@
                                                                         # images, 1 = analyst confirmed / 0 = automatic candidate
  "looks": {"bandar_abbas": {"2026-11": 14, ...}, ...}                   # usable images per zone and month (how often we could see)
 }
-An event = the same pair spot (within 700 m) on consecutive images of either sensor (count.states). Events the analyst rejected
+An event = the same pair spot (within 700 m) on consecutive images; only S2 optics starts one, S1 radar only extends it (count.states). Events the analyst rejected
 on every image, and events seen only next to cumulus clouds, are left out."""
 import os, sys, json, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

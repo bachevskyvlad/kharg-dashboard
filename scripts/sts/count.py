@@ -247,21 +247,28 @@ def states(loc, out, start=None, first=None):
     the EVENT of a pair within event_radius_m on any usable observation of the last event_gap_days (either sensor; S1 sits
     ~360 m off S2, inside the radius), else starts a new event (event_id = <zone>-<date>-<sensor>-<n>). state: 'новая' (first
     seen) / 'продолжается'; 'since' = first date of the event; 'ended' = pairs of the previous usable observation with no pair
-    near them now. Single hulls are kept in 'ships' for the image, not numbered."""
+    near them now. Single hulls are kept in 'ships' for the image, not numbered.
+    Only OPTICS (S2) starts an event. A radar (S1) pair only continues an event whose last S2 sighting is within event_gap_days;
+    otherwise it is a radar candidate: numbered after the event pairs with state 'радар', no event_id, not counted (common.recount)
+    unless the analyst confirms it. Reason: at S1 resolution one VLCC looks like two hulls (2025-26: 12 of 176 S1 pairs real)."""
     L = s2lib.location(loc); reg = main_region(L); d = L['det']; R = d['event_radius_m']; gap = d['event_gap_days']
     sf = static_s2_file(loc); st2 = json.load(open(sf))['points'] if os.path.exists(sf) else []
     pairs = lambda r: [s for s in r['ships'] if s.get('pair') and reg in s['regions'] and not s.get('static_pair')]
-    recent = []; prev = None
+    evp = lambda r: [s for s in pairs(r) if s.get('event_id')]                     # pairs that belong to an event
+    recent = []; prev = None; last_s2 = {}                                          # event_id -> last date seen on S2
     for r in observations(out, loc):
         f = r.pop('_file')
         if start and r['date'] < start:
-            if usable(r, reg): prev = r; recent = ([r] + recent)[:8]
+            if usable(r, reg):
+                prev = r; recent = ([r] + recent)[:8]
+                if r['sensor'] == 's2':
+                    for p in evp(r): last_s2[p['event_id']] = r['date']
             continue
         r.setdefault('key', r['date']); r.setdefault('orbit', None)
         part = r['sensor'] == 's2' and r.get('regions', {}).get('count', {}).get('status') == 'partial'
         for s in r['ships']:
             s['n'] = None
-            for k in ('event_id', 'since', 'state', 'place', 'match'): s.pop(k, None)
+            for k in ('event_id', 'since', 'state', 'place', 'match', 'radar_only'): s.pop(k, None)
             if r['sensor'] == 's2' and 'contrast' in s:                             # pair test from the stored shape (re-tunable)
                 P_ = d['pair']; Ln, Wd = s['len'], s['wid']
                 s['pair'] = bool(P_['len'][0] <= Ln <= P_['len'][1] and P_['wid'][0] <= Wd <= P_['wid'][1]
@@ -276,24 +283,33 @@ def states(loc, out, start=None, first=None):
         if not usable(r, reg):
             r.update(n_pairs=None, n_pairs_cloud=None, n_new=None, ended=[], prev=None)
             json.dump(r, open(f, 'w'), ensure_ascii=False); continue
-        d0 = dt.date.fromisoformat(r['date']); cur = sorted(pairs(r), key=lambda s: -s['lat'])
-        for k, s in enumerate(cur, 1):
-            s['n'] = k; s['place'] = place(L, s); src = None
+        d0 = dt.date.fromisoformat(r['date']); s1 = r['sensor'] == 's1'
+        ev, radar = [], []
+        for s in sorted(pairs(r), key=lambda s: -s['lat']):
+            s['place'] = place(L, s); src = None
             for q in recent:
                 if (d0 - dt.date.fromisoformat(q['date'])).days > gap: break
-                cand = [(s2lib.dist_m(s, p), p) for p in pairs(q) if p.get('event_id')]
+                cand = [(s2lib.dist_m(s, p), p) for p in evp(q)]
                 cand = [t for t in cand if t[0] <= R]
                 if cand: src = min(cand, key=lambda t: t[0])[1]; break
+            if src and s1 and (d0 - dt.date.fromisoformat(last_s2.get(src['event_id'], '1900-01-01'))).days > gap: src = None
             if src:
                 s['event_id'] = src['event_id']; s['since'] = src['since']; s['state'] = 'продолжается'
-                s['match'] = dict(date=q['date'], sensor=q['sensor'], d=round(s2lib.dist_m(s, src)))
+                s['match'] = dict(date=q['date'], sensor=q['sensor'], d=round(s2lib.dist_m(s, src))); ev.append(s)
+            elif s1:
+                s['state'] = 'радар'; s['radar_only'] = True; radar.append(s)
             else:
-                s['event_id'] = f"{loc}-{r['date']}-{r['sensor']}-{k}"; s['since'] = r['date']; s['state'] = 'новая'
-        r['ended'] = [dict(lat=p['lat'], lon=p['lon'], event_id=p.get('event_id')) for p in (pairs(prev) if prev else [])
+                s['event_id'] = f"{loc}-{r['date']}-{r['sensor']}-{len(ev) + 1}"; s['since'] = r['date']; s['state'] = 'новая'
+                ev.append(s)
+        for k, s in enumerate(ev + radar, 1): s['n'] = k
+        if not s1:
+            for s in ev: last_s2[s['event_id']] = r['date']
+        cur = ev
+        r['ended'] = [dict(lat=p['lat'], lon=p['lon'], event_id=p.get('event_id')) for p in (evp(prev) if prev else [])
                       if not any(s2lib.dist_m(p, s) <= R for s in cur)]
         r['prev'] = dict(date=prev['date'], sensor=prev['sensor'], key=prev.get('key')) if prev else None
         r['n_pairs'] = len(cur); r['n_pairs_cloud'] = sum(1 for s in cur if s.get('cloud_near'))
-        r['n_new'] = sum(1 for s in cur if s['state'] == 'новая')
+        r['n_new'] = sum(1 for s in cur if s['state'] == 'новая'); r['n_radar_only'] = len(radar)
         r['n_ships'] = r['counts'].get(reg, {}).get('n150')
         json.dump(r, open(f, 'w'), ensure_ascii=False); prev = r; recent = ([r] + recent)[:8]
 

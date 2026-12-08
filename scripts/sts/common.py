@@ -74,8 +74,9 @@ def pair_rows(o):
 
 def recount(pairs):
     """Counts from pair rows (after the analyst's decisions): n_pairs = kept pairs without cumulus nearby, n_pairs_cloud = with it.
-    A pair the analyst confirmed (sts / added) counts even if cumulus was flagged."""
-    keep = [p for p in pairs if p['decision'] != 'not_sts']
+    A pair the analyst confirmed (sts / added) counts even if cumulus was flagged. Radar-only candidates (state 'радар') count
+    only once the analyst confirms them."""
+    keep = [p for p in pairs if p['decision'] != 'not_sts' and (p.get('state') != 'радар' or p['decision'] in ('sts', 'added'))]
     sure = lambda p: p['decision'] in ('sts', 'added') or not p.get('cloud_near')
     return dict(n_pairs=sum(1 for p in keep if sure(p)), n_pairs_cloud=sum(1 for p in keep if not sure(p)),
                 n_new=sum(1 for p in keep if p.get('state') == 'новая' and sure(p)))
