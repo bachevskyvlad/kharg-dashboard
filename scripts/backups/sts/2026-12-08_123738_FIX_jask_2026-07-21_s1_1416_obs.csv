@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+1,1,2026-12-08T11:16:53.384964+00:00,2026-07-21,oilradar-sts v1,1,1,0,11,jask_2026-07-21_s1_1416,57,sentinel-1d,STS FIX jask 2026-07-21 s1 1416 | sts:1,2026-12-08T12:35:54+00:00,['S1D_IW_GRDH_1SDV_20260721T141602_20260721T141627_003773_006C5C_rtc'],s1,corrected,14:16,2026-12-08T12:35:54+00:00,jask

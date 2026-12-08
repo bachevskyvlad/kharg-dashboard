@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+1,1,2026-12-08T11:16:49.735227+00:00,2026-09-22,oilradar-sts v1,1,1,0,21,kharg_2026-09-22_s1_1442,101,sentinel-1d,STS FIX kharg 2026-09-22 s1 1442 | sts:1,2026-12-08T12:36:03+00:00,['S1D_IW_GRDH_1SDV_20260922T144148_20260922T144213_004692_008C4C_rtc'],s1,corrected,14:42,2026-12-08T12:36:03+00:00,kharg

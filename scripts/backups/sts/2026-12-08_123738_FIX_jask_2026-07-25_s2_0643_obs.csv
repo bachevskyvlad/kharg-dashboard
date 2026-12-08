@@ -1,0 +1,2 @@
+clear_frac,coverage,created_at,date,detector,n_new,n_pairs,n_pairs_cloud,n_ships,obs_id,orbit,platform,review_line,reviewed_at,scenes,sensor,status,time_utc,updated_at,zone
+0.953,0.999,2026-12-08T11:16:53.384964+00:00,2026-07-25,oilradar-sts v1,0,1,0,17,jask_2026-07-25_s2_0643,,sentinel-2a,"STS FIX jask 2026-07-25 s2 0643 | sts:1 | no:2,3",2026-12-08T12:36:00+00:00,"['S2A_MSIL2A_20260725T064321_R120_T40RFP_20260725T120614', 'S2A_MSIL2A_20260725T064321_R120_T40REP_20260725T120614']",s2,corrected,06:43,2026-12-08T12:36:00+00:00,jask
