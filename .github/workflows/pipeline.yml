@@ -1,12 +1,20 @@
 name: Pipeline
+run-name: "Pipeline — ${{ inputs.steps || 'all (schedule)' }}"
 
+# Two kinds of run:
+#  * schedule 04:00 UTC (GitHub may start it hours late) or steps=all: tanks, hormuz_queue, gulf_exit, exports, freshness.
+#  * steps=anchorage,berths,sts — the three review skills TOGETHER, started by the analyst's Mac at 12:00 and 23:00 Kyiv
+#    (10:00 / 21:00 UTC in winter) by the Claude task "oilradar-review-3", which then builds the three review pages. One start,
+#    one run, Telegram for all three at the end of it — so scenes, counts, messages and pages share the same moment.
+#    GitHub's own cron is hours late (seen 1–11 h), so it is only the fallback: the scheduled run counts the three together
+#    when no Mac-started run began in the last 8 hours. They never run one by one.
 on:
   schedule:
     - cron: "0 4 * * *"
   workflow_dispatch:
     inputs:
       steps:
-        description: "Steps to run: comma-separated or 'all'. Options: tanks,anchorage,berths,sts,hormuz_queue,gulf_exit,export_static,freshness"
+        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static). The three review skills only by name, together: anchorage,berths,sts"
         required: false
         default: "all"
       hormuz_backfill_since:
@@ -19,8 +27,8 @@ on:
         default: "14"
 
 concurrency:
-  group: pipeline
-  cancel-in-progress: true
+  group: pipeline-${{ (contains(inputs.steps || '', 'sts') && 'skills') || 'data' }}
+  cancel-in-progress: false
 
 jobs:
 
@@ -49,6 +57,20 @@ jobs:
             rasterio shapely requests supabase pandas \
             pystac-client planetary-computer pyproj scikit-image pyarrow \
             --quiet
+
+      # ── fallback guard: did the Mac start anchorage+berths+STS in the last 8 h? then the schedule leaves them alone ──
+      - name: Three skills — fallback guard
+        id: guard
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          since=$(date -u -d '-8 hours' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh run list -R "${{ github.repository }}" --workflow pipeline.yml --event workflow_dispatch -L 30 \
+                --json displayTitle,createdAt --jq "[.[] | select((.displayTitle | contains(\"sts\")) and .createdAt > \"$since\")] | length")
+          if [ "${n:-0}" -gt 0 ]; then echo "skills=false" >> "$GITHUB_OUTPUT"; echo "Mac run within 8 h: skip the three skills";
+          else echo "skills=true" >> "$GITHUB_OUTPUT"; echo "No Mac run within 8 h: count anchorage, berths, STS together (fallback)"; fi
 
       # ── step 1: tanks ─────────────────────────────────────────────────────────
       # Ingest goreh_omid, bahregan, jask (PRODUCT_TERMINALS only); compute
@@ -106,10 +128,9 @@ jobs:
         id: anchorage
         continue-on-error: true
         timeout-minutes: 60
-        if: >
-          (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'anchorage')
+        if: contains(inputs.steps || '', 'anchorage') || steps.guard.outputs.skills == 'true'
         env:
+          TG_OUTBOX:            ${{ runner.temp }}/tg_outbox
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           TG_BOT:               ${{ secrets.TG_BOT }}
@@ -128,10 +149,9 @@ jobs:
         id: berths
         continue-on-error: true
         timeout-minutes: 45
-        if: >
-          (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'berths')
+        if: contains(inputs.steps || '', 'berths') || steps.guard.outputs.skills == 'true'
         env:
+          TG_OUTBOX:            ${{ runner.temp }}/tg_outbox
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           TG_BOT:               ${{ secrets.TG_BOT }}
@@ -149,16 +169,27 @@ jobs:
         id: sts
         continue-on-error: true
         timeout-minutes: 60
-        if: >
-          (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'sts')
+        if: contains(inputs.steps || '', 'sts') || steps.guard.outputs.skills == 'true'
         env:
+          TG_OUTBOX:            ${{ runner.temp }}/tg_outbox
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           TG_BOT:               ${{ secrets.TG_BOT }}
           TG_CHAT:              ${{ secrets.TG_CHAT }}
           STS_WORK:             ${{ runner.temp }}/sts
         run: python scripts/sts/run.py
+
+      # ── step 3c: Telegram for the three skills at once (anchorage -> berths -> STS) ──
+      - name: Telegram — anchorage, berths, STS together
+        id: tg_skills
+        continue-on-error: true
+        timeout-minutes: 5
+        if: always()
+        env:
+          TG_BOT:    ${{ secrets.TG_BOT }}
+          TG_CHAT:   ${{ secrets.TG_CHAT }}
+          TG_OUTBOX: ${{ runner.temp }}/tg_outbox
+        run: python scripts/tg_outbox.py
 
       # ── step 4: hormuz_queue ──────────────────────────────────────────────────
       - name: Hormuz queue — 35-day window

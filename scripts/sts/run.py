@@ -118,7 +118,7 @@ if len(msg) == 1: msg.append('Новых пар нет.' if new else 'Новых
 pend = db.pending() if not a.dry_run else []
 msg.append((f'Новых снимков: {len(new)}, записаны в Supabase со статусом «авто», глазами не проверены. Это кандидаты, не факты.' if new else '')
            + (f' Ждут проверки: {len(pend)}.' if pend else ''))
-if pend and C.REVIEW_URL: msg.append(f'Проверка STS (обновляется в 12:00 и 23:00): {C.REVIEW_URL}')
+if pend and C.REVIEW_URL: msg.append(f'Проверка STS (страница обновится в ближайшие полчаса): {C.REVIEW_URL}')
 text = '\n'.join(x for x in msg if x.strip()); print(text, flush=True)
 if tg and any(r['n_pairs'] for _, r, n in new if n):
     log.append(C.tg_send(text))

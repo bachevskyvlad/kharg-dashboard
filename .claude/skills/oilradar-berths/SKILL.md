@@ -28,10 +28,16 @@ description: OilRadar — танкеры у нефтяных причалов и
 
 | Кто | Что делает | Где код |
 |---|---|---|
-| **GitHub**, `pipeline.yml`, шаг `berths` | считает новые снимки 6 точек → Supabase со статусом `auto` → Telegram: цифры и ссылка на страницу проверки → `site/data/berths.json` → деплой | `scripts/berths/run.py` |
+| **GitHub**, `pipeline.yml`, шаг `berths` (вместе с рейдами и STS, см. ниже) | считает новые снимки 6 точек → Supabase со статусом `auto` → Telegram: цифры и ссылка на страницу проверки → `site/data/berths.json` → деплой | `scripts/berths/run.py` |
 | **GitHub**, шаг `anchorage` | читает ответы аналитика боту; строки с ключом причала отправляет в `berths_review.yml`, остальные — в `anchorage_review.yml` | `scripts/anchorage/run.py` |
 | **Claude на Mac** (задача по расписанию) | собирает страницу проверки, публикует её в тот же артефакт (ссылка не меняется), отправляет строки OK/FIX в GitHub | `review/review.py` в этом навыке |
 | **GitHub**, `berths_review.yml` | применяет строки: бэкап-CSV коммитом → OK или FIX в Supabase | `scripts/berths/apply_review.py` |
+
+**Расписание — общее для трёх навыков (рейды, причалы, STS).** Они всегда считаются вместе, одним запуском `pipeline.yml` со
+`steps=anchorage,berths,sts`: в 12:00 и 23:00 по Киеву его запускает задача Claude на Mac «OilRadar — рейды, причалы, STS»
+(`oilradar-review-3`), ждёт конца, собирает три страницы проверки и публикует их. Telegram по всем трём уходит одним блоком в конце
+запуска (`scripts/tg_outbox.py`), страницы обновляются следом. Cron GitHub опаздывает на часы, поэтому он только запасной:
+плановый прогон 04:00 UTC считает три навыка вместе, если Mac не запускал их последние 8 часов. По одному навыки не запускаются.
 
 ## 3. Счёт
 

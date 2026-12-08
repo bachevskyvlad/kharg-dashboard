@@ -113,7 +113,7 @@ pend = db.pending() if not a.dry_run else []
 new = [x for x in written if x[2]]
 msg.append((f'Новых снимков: {len(new)}, записаны в Supabase со статусом «авто», глазами не проверены.' if new else 'Новых снимков нет.')
            + (f' Ждут проверки: {len(pend)}.' if pend else ' Всё проверено.'))
-if pend: msg.append(f'Проверка (обновляется в 12:00 и 23:00): {C.REVIEW_URL}')
+if pend: msg.append(f'Проверка (страница обновится в ближайшие полчаса): {C.REVIEW_URL}')
 if applied: msg.append('\n'.join(applied))
 text = '\n'.join(msg); print(text, flush=True)
 if tg and (new or applied):

@@ -26,9 +26,15 @@ description: OilRadar — танкеры на якорных стоянках (�
 
 | Кто | Что делает | Где код |
 |---|---|---|
-| **GitHub**, `pipeline.yml`, шаг `anchorage` (04:00 UTC; второй раз в 15:00 UTC запускает `monitor.yml`) | пересылает ответы аналитика из Telegram в `anchorage_review.yml` → считает новые снимки 4 рейдов → пишет Supabase со статусом `auto` → шлёт цифры в Telegram → `site/data/anchorage.json` → деплой | `scripts/anchorage/run.py` |
+| **GitHub**, `pipeline.yml`, шаг `anchorage` (вместе с причалами и STS, см. ниже) | пересылает ответы аналитика из Telegram в `anchorage_review.yml` → считает новые снимки 4 рейдов → пишет Supabase со статусом `auto` → шлёт цифры в Telegram → `site/data/anchorage.json` → деплой | `scripts/anchorage/run.py` |
 | **Claude на Mac** | собирает файл проверки, отправляет строки OK/FIX в GitHub | `.claude/skills/oilradar-tankers-at-anchor/review/review.py` |
 | **GitHub**, `anchorage_review.yml` | применяет строки OK/FIX (из Claude или из Telegram): бэкап-CSV коммитом → OK или FIX в Supabase | `scripts/anchorage/apply_review.py` |
+
+**Расписание — общее для трёх навыков (рейды, причалы, STS).** Они всегда считаются вместе, одним запуском `pipeline.yml` со
+`steps=anchorage,berths,sts`: в 12:00 и 23:00 по Киеву его запускает задача Claude на Mac «OilRadar — рейды, причалы, STS»
+(`oilradar-review-3`), ждёт конца, собирает три страницы проверки и публикует их. Telegram по всем трём уходит одним блоком в конце
+запуска (`scripts/tg_outbox.py`), страницы обновляются следом. Cron GitHub опаздывает на часы, поэтому он только запасной:
+плановый прогон 04:00 UTC считает три навыка вместе, если Mac не запускал их последние 8 часов. По одному навыки не запускаются.
 
 HTML-файл проверки собирается только у аналитика на Mac (`~/OilRadar/anchorage/review/index.html`). В репозиторий он не попадает и в GitHub не создаётся.
 

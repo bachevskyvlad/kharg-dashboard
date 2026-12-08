@@ -213,6 +213,13 @@ def _tg(method, params=None, files=None):
 
 
 def tg_send(text, photo=None):
+    box = os.environ.get('TG_OUTBOX', '').strip()
+    if box:   # pipeline.yml: anchorage, berths and STS messages are queued and go out together at the end (scripts/tg_outbox.py)
+        import time, shutil
+        os.makedirs(box, exist_ok=True); n = str(time.time_ns()); ph = None
+        if photo and os.path.exists(photo): ph = n + '.jpg'; shutil.copy(photo, os.path.join(box, ph))
+        json.dump({'text': text, 'photo': ph}, open(os.path.join(box, n + '.json'), 'w'), ensure_ascii=False)
+        return 'telegram: в очереди, уйдёт вместе с рейдами, причалами и STS'
     chat = env('TG_CHAT')
     if photo and os.path.exists(photo):
         r = _tg('sendPhoto', {'chat_id': chat, 'caption': text[:1024]}, {'photo': ('overview.jpg', open(photo, 'rb').read(), 'image/jpeg')})

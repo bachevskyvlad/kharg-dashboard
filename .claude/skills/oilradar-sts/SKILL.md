@@ -27,10 +27,16 @@ description: OilRadar — перевалки с борта на борт (STS, s
 
 | Кто | Что делает | Где код |
 |---|---|---|
-| GitHub, pipeline.yml шаг `sts` (2 раза в день) | новые снимки S1+S2 → пары → `rv_sts_obs` / `rv_sts_pairs` со статусом auto; Telegram, если есть пары; `site/data/sts.json` | `scripts/sts/run.py`, `count.py`, `s2lib.py`, `s1lib.py`, `export_site.py` |
+| GitHub, pipeline.yml шаг `sts` (вместе с рейдами и причалами, см. ниже) | новые снимки S1+S2 → пары → `rv_sts_obs` / `rv_sts_pairs` со статусом auto; Telegram, если есть пары; `site/data/sts.json` | `scripts/sts/run.py`, `count.py`, `s2lib.py`, `s1lib.py`, `export_site.py` |
 | GitHub, `sts_review.yml` | строки STS OK/FIX → бэкап CSV в git → запись | `scripts/sts/apply_review.py` |
 | GitHub, `sts_load.yml` (один раз) | история 2017 → сегодня из бандла с Mac | `scripts/sts/load_history.py` |
 | Mac, Claude | пересчёт истории; страница проверки; отправка строк | `scripts/sts/history.py`, `make_bundle.py`, `.claude/skills/oilradar-sts/review/` |
+
+**Расписание — общее для трёх навыков (рейды, причалы, STS).** Они всегда считаются вместе, одним запуском `pipeline.yml` со
+`steps=anchorage,berths,sts`: в 12:00 и 23:00 по Киеву его запускает задача Claude на Mac «OilRadar — рейды, причалы, STS»
+(`oilradar-review-3`), ждёт конца, собирает три страницы проверки и публикует их. Telegram по всем трём уходит одним блоком в конце
+запуска (`scripts/tg_outbox.py`), страницы обновляются следом. Cron GitHub опаздывает на часы, поэтому он только запасной:
+плановый прогон 04:00 UTC считает три навыка вместе, если Mac не запускал их последние 8 часов. По одному навыки не запускаются.
 
 Строки аналитика из Telegram читает шаг рейдов (anchorage) и пересылает строки `STS …` в `sts_review.yml`. Префикс `STS` обязателен: ключи kharg, jask, bandar_abbas, chabahar есть и у рейдов.
 
@@ -48,7 +54,13 @@ description: OilRadar — перевалки с борта на борт (STS, s
 
 ## 4. Проверка аналитиком
 
-`python3 .claude/skills/oilradar-sts/review/review.py` собирает `~/OilRadar/sts/review/index.html` из того, что ждёт проверки в Supabase (статус auto, 14 дней). Страница — по шагу на снимок с кандидатами: обзор зоны с номерами, каждый кандидат крупно (1,2 км) на трёх прошлых снимках и сейчас; решения «✓ STS», «✗ не STS», «? не видно», клик по обзору — пропущенная пара, «×» убирает. Снимки без кандидатов закрываются одной галочкой. Публиковать артефактом (тот же slug, новая версия).
+Ежедневная страница — **карточка на событие** (как на сайте), собирается после запуска pipeline:
+1. `python3 .claude/skills/oilradar-sts/review/review.py` — берёт снимки, ждущие проверки в Supabase (статус auto, 14 дней), пересчитывает их тем же кодом, сверяет номера пар с Supabase и пишет `~/OilRadar/sts/review/index.html` плюс по картинке на событие в `~/OilRadar/sts/review/chips/` (`eNN_<event_id>.jpg`, все снимки пары рядом, слева раньше).
+2. Claude смотрит каждую картинку: два корпуса борт к борту → оставить; облако, одно судно, след, платформа, причал, мель, шум → отсев с короткой причиной. Решения в `~/OilRadar/sts/review/screen.json`: `{"<event_id>": {"keep": false, "why": "облако"}, "<event_id>": {"keep": true, "why": "два корпуса"}}`.
+3. `review.py --screen ~/OilRadar/sts/review/screen.json` — та же страница без пересчёта: похожие на STS первыми, отсев внизу с отметкой «не STS» и причиной (один клик снимает). Внизу галочка «остальные снимки без пар — всё верно» даёт строки STS OK.
+4. Публиковать артефактом «OilRadar · проверка STS» (slug `1045a353-da30-4740-89a6-a2597b333311`, новая версия, ссылка из Telegram не меняется).
+
+Пропущенную пару (`add`) удобнее искать на странице по снимкам с обзором зоны: `review.py --local DIR --from D --to D`.
 
 Строки:
 ```

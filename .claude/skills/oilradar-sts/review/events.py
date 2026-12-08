@@ -35,7 +35,7 @@ def needed(events):
 def head(r): return f"{r['location']} {r['date']} {r['sensor']} {(r.get('time_utc') or '0000').replace(':', '')}"
 
 
-def card(i, loc, k, v, cache):
+def card(i, loc, k, v, cache, pre=None):
     d0, d1 = v[0][0]['date'], v[-1][0]['date']
     span = fd(d0) + ('' if d0 == d1 else ' – ' + fd(d1)) + ' ' + d1[:4]
     cells = []
@@ -47,10 +47,12 @@ def card(i, loc, k, v, cache):
                      f'{"радар" if r["sensor"] == "s1" else "оптика"} · {size}{" · облака рядом" if s.get("cloud_near") else ""}</figcaption></figure>')
     s0 = v[-1][1]
     refs = [[head(r), s['n']] for r, s in v]
-    return (f'<article class="ev" id="e{i}" data-refs=\'{H.escape(json.dumps(refs), quote=True)}\'>'
+    why = (f'<p class="why">Claude: {H.escape(pre["why"])}</p>' if pre and pre.get('why') else '')
+    dpre = f' data-pre="{pre["v"]}"' if pre and pre.get('v') else ''
+    return (f'<article class="ev" id="e{i}"{dpre} data-refs=\'{H.escape(json.dumps(refs), quote=True)}\'>'
             f'<h2><span class="num">{i + 1}</span> {C.PORT_RU[loc]} · {span} · {len(v)} {ru(len(v), "снимок", "снимка", "снимков")}'
             f'<span class="mut"> {s0.get("place", "")} · {s0["lat"]:.4f}N {s0["lon"]:.4f}E</span></h2>'
-            f'<div class="row">{"".join(cells)}</div>'
+            f'{why}<div class="row">{"".join(cells)}</div>'
             f'<div class="act"><button data-v="sts">1 · ✓ STS</button><button data-v="no">2 · ✗ не STS</button>'
             f'<button data-v="unsure">3 · ? не видно</button></div></article>')
 
@@ -62,7 +64,7 @@ header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid #
 table.sum{border-collapse:collapse;font-size:17px;margin:10px 0}table.sum td,table.sum th{border:1px solid #333;padding:6px 14px;text-align:left}
 article.ev{border-top:1px solid #333;padding:14px 24px 18px}article.ev.cur{background:#151515}
 article.ev h2{font-size:22px;margin:0 0 10px;color:#ffd200;font-weight:600}.num{display:inline-block;min-width:34px;color:#000;background:#ffd200;border-radius:4px;text-align:center;margin-right:8px}
-.mut{color:#888;font-size:14px;font-weight:400}
+.mut{color:#888;font-size:14px;font-weight:400}.why{color:#f9a;font-size:15px;margin:0 0 8px}
 .row{display:flex;gap:10px;flex-wrap:wrap}figure{margin:0}figure img{display:block;width:360px;height:360px}
 figcaption{font-size:13px;color:#aaa;margin-top:4px;max-width:360px}
 .act{margin-top:12px;display:flex;gap:10px}.act button{font-size:18px;padding:10px 18px;border-radius:6px;border:1px solid #444;background:#1c1c1c;color:#eee;cursor:pointer}
@@ -73,6 +75,7 @@ article.ev.d-sts h2::after{content:"  ✓ STS";color:#6f6}article.ev.d-no h2::af
 
 JS = r'''const K='sts-ev-'+document.documentElement.dataset.key;const D=JSON.parse(localStorage.getItem(K)||'{}');
 const E=[...document.querySelectorAll('article.ev')];let cur=0;
+if(localStorage.getItem(K)===null)E.forEach((e,i)=>{if(e.dataset.pre)D[i]=e.dataset.pre});
 function paint(){E.forEach((e,i)=>{const v=D[i];e.className='ev'+(i==cur?' cur':'')+(v?' d-'+v:'');
  e.querySelectorAll('.act button').forEach(b=>b.classList.toggle('on',b.dataset.v==v))});
  const n=Object.keys(D).length;document.getElementById('prog').textContent=`Проверено ${n} из ${E.length}`;lines()}
@@ -83,27 +86,50 @@ document.addEventListener('keydown',ev=>{const m={'1':'sts','2':'no','3':'unsure
  if(m){const was=D[cur]==m;set(cur,m);if(!was&&cur<E.length-1)setTimeout(()=>go(cur+1),250);ev.preventDefault()}
  else if(ev.key=='ArrowDown'||ev.key=='j'){go(cur+1);ev.preventDefault()}else if(ev.key=='ArrowUp'||ev.key=='k'){go(cur-1);ev.preventDefault()}});
 function lines(){const by={};E.forEach((e,i)=>{const v=D[i];if(!v)return;JSON.parse(e.dataset.refs).forEach(([h,n])=>{(by[h]=by[h]||{sts:[],no:[],unsure:[]})[v].push(n)})});
- const L=Object.keys(by).sort().map(h=>'STS FIX '+h+['sts','no','unsure'].filter(k=>by[h][k].length).map(k=>' | '+k+':'+by[h][k].sort((a,b)=>a-b).join(',')).join(''));
+ const R=document.getElementById('rest');const L=Object.keys(by).sort().map(h=>'STS FIX '+h+['sts','no','unsure'].filter(k=>by[h][k].length).map(k=>' | '+k+':'+by[h][k].sort((a,b)=>a-b).join(',')).join(''));
+ if(R&&R.checked)JSON.parse(R.dataset.heads).forEach(h=>L.push('STS OK '+h));
  document.getElementById('out').textContent=L.join('\n');const n=Object.keys(D).length;
  document.getElementById('fs').textContent=`Решено событий: ${n} из ${E.length}. Строк: ${L.length}.`+(n<E.length?' Нерешённые события в строки не попадают — они останутся как есть.':'')}
 document.getElementById('copy').addEventListener('click',()=>{navigator.clipboard.writeText(document.getElementById('out').textContent);document.getElementById('copy').textContent='Скопировано'});
+const RB=document.getElementById('rest');if(RB)RB.addEventListener('change',lines);
 paint();'''
 
 
-def build(events, cache, out, title):
+def chips(events, cache, outdir):
+    """One JPEG per event (all its images side by side) for Claude's look before the page: e01_<event_id>.jpg."""
+    from PIL import Image
+    os.makedirs(outdir, exist_ok=True); [os.remove(os.path.join(outdir, f)) for f in os.listdir(outdir) if f.endswith('.jpg')]
+    for i, (loc, k, v) in enumerate(events):
+        ims = [chip(count.scene_image(loc, r, cache), s['cx'], s['cy']).resize((300, 300)) for r, s in v[:6]]
+        sheet = Image.new('RGB', (300 * len(ims) + 10 * (len(ims) - 1), 300), (0, 0, 0))
+        for j, im in enumerate(ims): sheet.paste(im.convert('RGB'), (j * 310, 0))
+        sheet.save(os.path.join(outdir, f'e{i + 1:02d}_{k}.jpg'), quality=85)
+    return outdir
+
+
+def build(events, cache, out, title, screen=None, daily=False, rest=()):
+    """screen = {event_id: {'keep': bool, 'why': str}} from Claude's look: rejected events go last, pre-marked «не STS» with the
+    reason (one click undoes it); kept events go first, undecided."""
     import hashlib
+    screen = screen or {}
+    events = sorted(events, key=lambda e: screen.get(e[1], {}).get('keep', True) is False)
     key = hashlib.sha1(','.join(k for _, k, _ in events).encode()).hexdigest()[:12]
-    cards = ''.join(card(i, loc, k, v, cache) for i, (loc, k, v) in enumerate(events))
+    pre = {k: ({'v': 'no', 'why': screen[k].get('why', '')} if screen[k].get('keep') is False else {'why': screen[k].get('why', '')})
+           for _, k, _ in events if k in screen}
+    cards = ''.join(card(i, loc, k, v, cache, pre.get(k)) for i, (loc, k, v) in enumerate(events))
+    heads = H.escape(json.dumps(sorted(rest)), quote=True)
+    restp = (f'<p><label><input type="checkbox" id="rest" data-heads="{heads}"> Остальные снимки без пар ({len(rest)}) — '
+             f'всё верно, закрыть строками STS OK</label></p>' if rest else '')
     by = collections.Counter(loc for loc, _, _ in events)
     rows = ''.join(f'<tr><td>{C.PORT_RU[p]}</td><td>{by[p]}</td></tr>' for p in C.PORTS if by[p])
     page = f'''<!DOCTYPE html><html lang="ru" data-key="{key}"><head><meta charset="utf-8"><title>OilRadar · STS · {H.escape(title)}</title><style>{CSS}</style></head><body>
 <header><div class="brand">OilRadar · STS</div><div id="prog"></div></header>
-<section class="intro"><h1>Владислав, события STS {H.escape(title)}</h1>
-<p>Здесь только то, что на сайте считается перевалкой: {len(events)} {ru(len(events), "событие", "события", "событий")}. Каждое событие — одна карточка: все снимки, где пара видна (слева раньше, справа позже), квадрат 1,2 км, пара в центре.
+<section class="intro"><h1>Владислав, {'проверка STS' if daily else 'события STS'} {H.escape(title)}</h1>
+<p>{'Claude уже посмотрел каждое событие: похожие на STS идут первыми, остальные внизу и заранее отмечены «не STS» с причиной (один клик снимает отметку). ' if screen else ''}{'Новые пары, которые ждут проверки' if daily else 'Здесь только то, что на сайте считается перевалкой'}: {len(events)} {ru(len(events), "событие", "события", "событий")}. Каждое событие — одна карточка: все снимки, где пара видна (слева раньше, справа позже), квадрат 1,2 км, пара в центре.
 Одно решение на всё событие: <b>1</b> — STS (два судна борт к борту), <b>2</b> — не STS (одно судно, облако, платформа), <b>3</b> — не видно. Повторный клик снимает решение. ↓/↑ — следующее / предыдущее. Решения сохраняются в браузере.</p>
 <table class="sum"><tr><th>Зона</th><th>Событий</th></tr>{rows}</table></section>
 {cards}
-<section id="fin"><h2>Итог</h2><p id="fs"></p><p><button id="copy">Скопировать строки</button></p><pre id="out"></pre>
+<section id="fin"><h2>Итог</h2>{restp}<p id="fs"></p><p><button id="copy">Скопировать строки</button></p><pre id="out"></pre>
 <p class="mut">Пришлите строки в Claude («примени строки STS»). «не STS» убирает событие с сайта, «STS» подтверждает, «не видно» оставляет как есть.</p></section>
 <script>{JS}</script></body></html>'''
     os.makedirs(os.path.dirname(out), exist_ok=True); open(out, 'w').write(page); return out
