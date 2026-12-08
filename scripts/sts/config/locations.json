@@ -452,7 +452,13 @@
    "sharp_min": 0.22,
    "ringdev_max": 0.2,
    "white_min": 0.8,
-   "note": "fitted 2026-12-08 on 6 confirmed Bandar Abbas pairs (sharp 0.25-0.44, ringdev 0, white 0.83-0.91) vs cumulus / sand / reef / breakwater false alarms in Jask, Gwatr, Chabahar, Kharg (sharp 0.01-0.22, ringdev up to 0.65)"
+   "note": "fitted 2026-12-08 on 6 confirmed Bandar Abbas pairs (sharp 0.25-0.44, ringdev 0, white 0.83-0.91) vs cumulus / sand / reef / breakwater false alarms in Jask, Gwatr, Chabahar, Kharg (sharp 0.01-0.22, ringdev up to 0.65)",
+   "coloured": {
+    "white_min": 0.55,
+    "sharp_min": 0.3,
+    "ringdev_max": 0.02,
+    "note": "2026-12-08: white_min 0.8 dropped red-hull tanker pairs (white 0.59-0.79). On 2022-26 this branch adds 56 pairs, ~33 clear STS by eye (mostly Bandar Abbas), ~15 junk"
+   }
   }
  },
  "detector_s1": {

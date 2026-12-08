@@ -177,7 +177,9 @@ def pair_texture_ok(d, ft):
     sediment plumes and breakwaters sit in patchy surroundings). Thresholds in detector.pair_texture."""
     t = d.get('pair_texture') or {}
     if not t or 'sharp' not in ft: return True
-    return ft['sharp'] >= t['sharp_min'] and ft['ringdev'] <= t['ringdev_max'] and ft['white'] >= t.get('white_min', 0)
+    if ft['sharp'] >= t['sharp_min'] and ft['ringdev'] <= t['ringdev_max'] and ft['white'] >= t.get('white_min', 0): return True
+    c = t.get('coloured')                    # red / green hulls are not 'white': allowed when the edges are very sharp on clean water
+    return bool(c) and ft['sharp'] >= c['sharp_min'] and ft['ringdev'] <= c['ringdev_max'] and ft['white'] >= c['white_min']
 
 
 def detect(L, S):
