@@ -3,7 +3,7 @@ name: STS review (STS OK/FIX lines)
 # The analyst's decisions from the review page built in Claude (skill oilradar-sts).
 # Claude sends them with: gh workflow run sts_review.yml -f lines="STS OK bandar_abbas 2026-11-28 s2 0703 ..."
 # STS OK -> status approved (pairs unchanged); STS FIX -> pair decisions written, status corrected. Backup CSV is committed first.
-# The site picks up the new numbers at the next pipeline run.
+# Then site/data/sts.json is rebuilt from the DB, committed and deploy.yml is started (the tab shows the decisions at once).
 
 on:
   workflow_dispatch:
@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,3 +56,18 @@ jobs:
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           LINES:                ${{ inputs.lines }}
         run: printf '%s\n' "$LINES" | python scripts/sts/apply_review.py -
+
+      - name: Export sts.json, commit and deploy
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GH_TOKEN:             ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/sts/export_site.py
+          git add site/data/sts.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: sts.json after STS review [run ${{ github.run_id }}]"
+            git pull --rebase origin main
+            git push
+          fi
+          gh workflow run deploy.yml --ref main
