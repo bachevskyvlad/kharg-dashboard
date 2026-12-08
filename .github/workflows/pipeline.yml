@@ -1,7 +1,7 @@
 name: Pipeline
 run-name: "Pipeline — ${{ inputs.steps || 'all (schedule)' }}"
 
-# Two kinds of run:
+# Two kinds of run (the balance step = skill oilradar-exits rides with the three review skills):
 #  * schedule 04:00 UTC (GitHub may start it hours late) or steps=all: tanks, hormuz_queue, gulf_exit, exports, freshness.
 #  * steps=anchorage,berths,sts — the three review skills TOGETHER, started by the analyst's Mac at 12:00 and 23:00 Kyiv
 #    (10:00 / 21:00 UTC in winter) by the Claude task "oilradar-review-3", which then builds the three review pages. One start,
@@ -178,6 +178,25 @@ jobs:
           TG_CHAT:              ${{ secrets.TG_CHAT }}
           STS_WORK:             ${{ runner.temp }}/sts
         run: python scripts/sts/run.py
+
+      # ── step 3b2: balance — tankers on the 10 points, per snapshot (skill oilradar-exits) ─────
+      # Reads rv_anchorage_* and rv_berth_* (just written above), tracks tankers from 220 m snapshot to snapshot: stands /
+      # arrived / left per point and class, total in the Gulf and beyond Hormuz -> site/data/balance.json; Telegram lists the
+      # snapshots that are new since the previous balance.json (goes out in the same block as the three skills).
+      - name: Balance — tankers on 10 points, per snapshot
+        id: balance
+        continue-on-error: true
+        timeout-minutes: 15
+        if: contains(inputs.steps || '', 'anchorage') || steps.guard.outputs.skills == 'true'
+        env:
+          TG_OUTBOX:            ${{ runner.temp }}/tg_outbox
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          TG_BOT:               ${{ secrets.TG_BOT }}
+          TG_CHAT:              ${{ secrets.TG_CHAT }}
+        run: |
+          cp site/data/balance.json "$RUNNER_TEMP/balance_prev.json" 2>/dev/null || true
+          python scripts/balance/balance.py --json site/data/balance.json --telegram "$RUNNER_TEMP/balance_prev.json"
 
       # ── step 3c: Telegram for the three skills at once (anchorage -> berths -> STS) ──
       - name: Telegram — anchorage, berths, STS together
