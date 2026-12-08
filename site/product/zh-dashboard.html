@@ -971,7 +971,7 @@
 
         <div style="position:relative;" id="st-table-wrap">
             <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
-                <div style="margin-bottom:1rem"><div class="chart-ttl">逐次过驳</div><p class="chart-desc">每次过驳，最新在前：首张和最后一张显示该船对的图像、水域、图像数，以及分析师是否在图像上确认。</p></div>
+                <div style="margin-bottom:1rem"><div class="chart-ttl">逐次过驳</div><p class="chart-desc">每次过驳，最新在前：首张和最后一张显示该船对的图像、水域和图像数。</p></div>
                 <div style="overflow-x:auto;">
                     <table id="st-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
                         <thead></thead>
@@ -1039,7 +1039,7 @@
             </div>
             <div style="position:relative;height:300px"><canvas id="aqChart"></canvas></div>
             <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="aq-note">
-                统计锚泊的220米及以上油轮，数据来自Sentinel-1雷达和Sentinel-2光学图像。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。阿巴斯港包括拉腊克和霍尔木兹锚地。计数为自动结果；经分析师核对的图像在表中标有 ✓。每周柱状图为该ISO周（周一至周日）内所有计数的平均值。
+                统计锚泊的220米及以上油轮，数据来自Sentinel-1雷达和Sentinel-2光学图像。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。阿巴斯港包括拉腊克和霍尔木兹锚地。每周柱状图为该ISO周（周一至周日）内所有计数的平均值。
             </div>
         </div>
 
@@ -2351,17 +2351,17 @@ const AQ_T = {
   ports: { kharg:'哈尔格', bandar_abbas:'阿巴斯港', jask:'贾斯克', chabahar:'恰巴哈尔', all:'四港合计' },
   cls: { vlcc:'VLCC', suezmax:'Suezmax', aframax:'Aframax', panamax:'Panamax' },
   latest: '最新图像', latestAll: '各港最新图像',
-  radar: '雷达', optical: '光学', checked: '分析师已核对', auto: '自动计数',
+  radar: '雷达', optical: '光学',
   tankers: '艘', vsPrev: d => '与上一张图像相比（' + d + '）', noPrev: '无更早图像',
   sinceFirst: d => '自 ' + d, sumPorts: '四港合计',
   weekOf: d => d + ' 当周', total: '合计', images: n => n + ' 张图像',
-  missing: p => '本周无计数：' + p, anyChecked: '含分析师核对的图像',
+  missing: p => '本周无计数：' + p,
   chartTtl: p => p === 'all' ? '四港每周锚泊油轮数量' : AQ_T.ports[p] + '每周锚泊油轮数量',
   chartDesc: p => p === 'all'
     ? '哈尔格、阿巴斯港、贾斯克和恰巴哈尔每周平均值之和，按船型分列。并非每个港口都有计数的周留空。'
     : '按船型分列的每周平均值。',
-  th: { date:'日期', port:'港口', img:'图像', total:'总计', new:'新到', gone:'离开', long:'≥4周', rev:'已核对' },
-  note: (first, upd) => '统计锚泊的220米及以上油轮，数据来自Sentinel-1雷达和Sentinel-2光学图像。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。阿巴斯港包括拉腊克和霍尔木兹锚地。计数为自动结果；经分析师核对的图像在表中标有 ✓。每周柱状图为该ISO周（周一至周日）内所有计数的平均值。' + (first ? '数据始于 ' + first + '。' : '') + (upd ? '更新于 ' + upd + '。' : ''),
+  th: { date:'日期', port:'港口', img:'图像', total:'总计', new:'新到', gone:'离开', long:'≥4周' },
+  note: (first, upd) => '统计锚泊的220米及以上油轮，数据来自Sentinel-1雷达和Sentinel-2光学图像。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。阿巴斯港包括拉腊克和霍尔木兹锚地。每周柱状图为该ISO周（周一至周日）内所有计数的平均值。' + (first ? '数据始于 ' + first + '。' : '') + (upd ? '更新于 ' + upd + '。' : ''),
   snapPrev: '上一张图像', snapLatest: '最新图像',
   locale: 'zh-CN',
 };
@@ -2487,7 +2487,7 @@ function aqDraw() {
             if (!items.length) return '';
             const w = weeks[items[0].dataIndex];
             if (w.missing && w.missing.length) return AQ_T.missing(w.missing.map(k => AQ_T.ports[k] || k).join(', '));
-            return [AQ_T.total + ': ' + w.total.toFixed(1), AQ_T.images(w.n) + (w.reviewed ? ' · ' + AQ_T.anyChecked : '')];
+            return [AQ_T.total + ': ' + w.total.toFixed(1), AQ_T.images(w.n)];
           },
         } },
       },
@@ -2511,7 +2511,7 @@ function aqRenderTiles() {
   if (lasts.length === 1) {
     const x = lasts[0];
     aqSet('aq-tiles-head', AQ_T.latest + ' · ' + (AQ_T.ports[x.k] || x.k));
-    aqSet('aq-date', [aqFmtDate(x.last.date), aqSensor(x.last.sensor), x.last.reviewed ? AQ_T.checked : AQ_T.auto].filter(Boolean).join(' · '));
+    aqSet('aq-date', [aqFmtDate(x.last.date), aqSensor(x.last.sensor)].filter(Boolean).join(' · '));
     aqSet('aq-moves-sub', x.prev ? AQ_T.vsPrev(aqFmtDate(x.prev.date)) : AQ_T.noPrev);
   } else {
     const ds = lasts.map(x => x.last.date).sort();
@@ -2536,15 +2536,14 @@ function aqRenderTable() {
     <th style="text-align:left;${th}">${T.date}</th>` + (all ? `<th style="text-align:left;${th}">${T.port}</th>` : '') +
     `<th style="text-align:left;${th}">${T.img}</th><th style="${th}">${T.total}</th>` +
     AQ_CLS.map(k => `<th style="${th}">${AQ_T.cls[k]}</th>`).join('') +
-    `<th style="${th}">${T.new}</th><th style="${th}">${T.gone}</th><th style="${th}">${T.long}</th><th style="${th};text-align:center">${T.rev}</th></tr>`;
+    `<th style="${th}">${T.new}</th><th style="${th}">${T.gone}</th><th style="${th}">${T.long}</th></tr>`;
   document.getElementById('aq-table-body').innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);">
       <td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${r.date}</td>` +
     (all ? `<td style="padding:0.35rem 0.6rem;white-space:nowrap">${AQ_T.ports[r.port] || r.port}</td>` : '') +
     `<td style="padding:0.35rem 0.6rem;color:var(--muted)">${aqSensor(r.sensor) || '—'}</td>` +
     `<td style="${td};font-weight:600">${dash(r.total)}</td>` +
     AQ_CLS.map(k => `<td style="${td}">${dash(r[k])}</td>`).join('') +
-    `<td style="${td}">${dash(r.new)}</td><td style="${td}">${dash(r.gone)}</td><td style="${td}">${dash(r.long)}</td>` +
-    `<td style="padding:0.35rem 0.6rem;text-align:center">${r.reviewed ? '✓' : ''}</td></tr>`).join('');
+    `<td style="${td}">${dash(r.new)}</td><td style="${td}">${dash(r.gone)}</td><td style="${td}">${dash(r.long)}</td></tr>`).join('');
 }
 
 function aqRenderAll() { aqRenderTiles(); aqRenderTable(); aqDraw(); }
@@ -2607,7 +2606,7 @@ const BL_T = {
   chartDesc: '每艘油轮只计一次，计入其首次在泊位出现的那个月，按船型。',
   weekOf: d => d + '当周', total: '合计',
   th: { first:'首张图像', last:'最后图像', site:'码头', cls:'船型', imgs:'图像数', mb:'百万桶', usd:'价值' },
-  note: (first, upd) => '依据Sentinel-1雷达和Sentinel-2光学图像统计六个装货点（哈尔克Sea Island、T型码头和东南码头，拉万码头，阿萨鲁耶和贾斯克浮筒）150米及以上的油轮。同一泊位相隔不超过四天的图像上的同一艘油轮算一次装货。按船型估算载货量：VLCC 200万桶，苏伊士型100万，阿芙拉型70万，巴拿马型50万，150–210米 30万。卫星每二至五天经过一次，两张图像之间到达并离开的油轮会被漏计。价值按最新布伦特价格计算；伊朗原油以折扣价出售。分析师核对前为自动计数。' + (first ? '数据始于' + first + '。' : '') + (upd ? '更新于' + upd + '。' : ''),
+  note: (first, upd) => '依据Sentinel-1雷达和Sentinel-2光学图像统计六个装货点（哈尔克Sea Island、T型码头和东南码头，拉万码头，阿萨鲁耶和贾斯克浮筒）150米及以上的油轮。同一泊位相隔不超过四天的图像上的同一艘油轮算一次装货。按船型估算载货量：VLCC 200万桶，苏伊士型100万，阿芙拉型70万，巴拿马型50万，150–210米 30万。卫星每二至五天经过一次，两张图像之间到达并离开的油轮会被漏计。价值按最新布伦特价格计算；伊朗原油以折扣价出售。' + (first ? '数据始于' + first + '。' : '') + (upd ? '更新于' + upd + '。' : ''),
 };
 const BL_CLS = ['VLCC','SUEZ','AFRA','PMAX','SMALL','UNK'];
 const BL_COLORS = { VLCC:'#000000', SUEZ:'#3d3d3d', AFRA:'#707070', PMAX:'#a3a3a3', SMALL:'#cfcfcf', UNK:'#e6e6e6' };
@@ -2739,14 +2738,14 @@ const ST_T = {
   zones: { all:'全部水域', kharg:'哈尔克', assaluyeh:'阿萨鲁耶', lavan:'拉万', sirri:'锡里', qeshm:'格什姆', bandar_abbas:'阿巴斯港 · 拉拉克 · 霍尔木兹', jask:'贾斯克', chabahar:'恰巴哈尔', gwatr:'瓜特尔' },
   failed: '过驳数据无法加载。',
   fourWeeks: (a, b) => '近四周，' + a + ' – ' + b, yearAgo: v => '一年前同期：' + v, partial: '（本月至今）',
-  nowSub: v => '再往前12个月：' + v, looksSub: v => '一年前：' + v, conf: '分析师已确认', auto: '自动',
+  nowSub: v => '再往前12个月：' + v, looksSub: v => '一年前：' + v, transfers: '过驳',
   mon: (k, full) => new Date(k + '-01T00:00:00Z').toLocaleDateString('zh-CN', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
   snapsTtl: s => s + '最新船对', radar: '雷达', optical: '光学',
   chartTtl: s => (s === 'all' ? '伊朗水域' : ST_T.zones[s]) + '船对船过驳，按月',
-  chartDesc: '每次过驳只计一次，计入首次出现的月份。黑色：分析师在图像上确认；灰色：自动。',
+  chartDesc: '每次过驳只计一次，计入首次出现的月份。',
   total: '合计', imgs: '查看的图像',
-  th: { first:'首张图像', last:'最后图像', zone:'水域', imgs:'图像数', st:'状态' },
-  note: (first, upd) => '两船并靠看起来像一个宽目标：Sentinel-2光学图像上长230–400米、宽95–185米，Sentinel-1雷达上长至少280米、宽120米。靠近积云、云层破碎的图像、码头和固定设施处的目标不计。只有光学图像显示的过驳才计数；之后雷达在多云时继续跟踪，因为在雷达上一艘超大型油轮可能看起来像两艘船。相隔不超过七天的图像上同一位置算一次过驳。卫星每一至五天经过一次，两张图像之间的短时过驳会被漏计；多云的几周显示的过驳较少。分析师核对图像前，自动计数仅为候选。' + (first ? '数据始于' + first + '。' : '') + (upd ? '更新于' + upd + '。' : ''),
+  th: { first:'首张图像', last:'最后图像', zone:'水域', imgs:'图像数' },
+  note: (first, upd) => '两船并靠看起来像一个宽目标：Sentinel-2光学图像上长230–400米、宽95–185米，Sentinel-1雷达上长至少280米、宽120米。靠近积云、云层破碎的图像、码头和固定设施处的目标不计。只有光学图像显示的过驳才计数；之后雷达在多云时继续跟踪，因为在雷达上一艘超大型油轮可能看起来像两艘船。相隔不超过七天的图像上同一位置算一次过驳。卫星每一至五天经过一次，两张图像之间的短时过驳会被漏计；多云的几周显示的过驳较少。' + (first ? '数据始于' + first + '。' : '') + (upd ? '更新于' + upd + '。' : ''),
 };
 let _stInited = false, _stD = null, _stSnaps = null, _stZone = 'all', _stRange = '3y', _stChart = null;
 const ST_SB = 'https://yoekhkczwdeyauwarsyy.supabase.co/storage/v1/object/public/anchorage_snapshots/';
@@ -2764,12 +2763,12 @@ function stRenderTiles() {
   const mAgo = (k, n) => { const d = new Date(k + '-01T00:00:00Z'); d.setUTCMonth(d.getUTCMonth() - n); return d.toISOString().slice(0, 7); };
   const m0 = we.slice(0, 7), per = (x, y) => all.filter(e => e[0].slice(0, 7) >= mAgo(m0, y) && e[0].slice(0, 7) <= mAgo(m0, x)).length / 12;
   stSet('st-tiles-head', ST_T.fourWeeks(aqFmtDate(a, false), aqFmtDate(we)) + ' · ' + ST_T.zones[_stZone]);
-  stSet('st-n', String(cur.length));   stSet('st-n-sub', ST_T.yearAgo(String(ya.length)) + ' · ' + cur.filter(e => e[4]).length + ' ' + ST_T.conf);
+  stSet('st-n', String(cur.length));   stSet('st-n-sub', ST_T.yearAgo(String(ya.length)));
   stSet('st-now', per(1, 12).toFixed(1)); stSet('st-now-sub', ST_T.nowSub(per(13, 24).toFixed(1)));
   stSet('st-looks', String(stLooks(a, we))); stSet('st-looks-sub', ST_T.looksSub(String(stLooks(stAdd(a, -364), stAdd(we, -364)))));
   const last = all[all.length - 1];
   stSet('st-last', last ? aqFmtDate(last[0], false) : '—');
-  stSet('st-last-sub', last ? (_stZone === 'all' ? ST_T.zones[last[2]] + ' · ' : '') + last[0].slice(0, 4) + ' · ' + (last[4] ? ST_T.conf : ST_T.auto) : '');
+  stSet('st-last-sub', last ? (_stZone === 'all' ? ST_T.zones[last[2]] + ' · ' : '') + last[0].slice(0, 4) : '');
 }
 
 function stMonths() {
@@ -2778,9 +2777,9 @@ function stMonths() {
   const yrs = { '1y': 1, '3y': 3, '5y': 5 }[_stRange];
   const rows = [], idx = new Map();
   for (let d = new Date(first + '-01T00:00:00Z'); d.toISOString().slice(0, 7) <= endM; d.setUTCMonth(d.getUTCMonth() + 1)) {
-    const k = d.toISOString().slice(0, 7); idx.set(k, rows.length); rows.push({ month: k, conf: 0, auto: 0, part: k === endM && end.slice(8) < '28', looks: stLooks(k + '-01', k + '-28') });
+    const k = d.toISOString().slice(0, 7); idx.set(k, rows.length); rows.push({ month: k, n: 0, part: k === endM && end.slice(8) < '28', looks: stLooks(k + '-01', k + '-28') });
   }
-  stEv().forEach(e => { const i = idx.get(e[0].slice(0, 7)); if (i === undefined || e[0] > end) return; rows[i][e[4] ? 'conf' : 'auto']++; });
+  stEv().forEach(e => { const i = idx.get(e[0].slice(0, 7)); if (i === undefined || e[0] > end) return; rows[i].n++; });
   return yrs ? rows.slice(-12 * yrs) : rows;
 }
 
@@ -2793,17 +2792,16 @@ function stDraw() {
   _stChart = new Chart(canvas.getContext('2d'), {
     type: 'bar',
     data: { labels: M.map(m => m.month), datasets: [
-      { label: ST_T.conf, data: M.map(m => m.conf), backgroundColor: '#000000', stack: 's', barPercentage: 0.92, categoryPercentage: 0.92 },
-      { label: ST_T.auto, data: M.map(m => m.auto), backgroundColor: '#a3a3a3', stack: 's', barPercentage: 0.92, categoryPercentage: 0.92 }] },
+      { label: ST_T.transfers, data: M.map(m => m.n), backgroundColor: '#000000', barPercentage: 0.92, categoryPercentage: 0.92 }] },
     options: {
       responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
       scales: { x: { stacked: true, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return ST_T.mon(this.getLabelForValue(v), false); } } },
                 y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } },
-      plugins: { legend: { position: 'top', align: 'start' },
-        tooltip: { filter: c => c.raw > 0, callbacks: {
+      plugins: { legend: { display: false },
+        tooltip: { callbacks: {
           title: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return ST_T.mon(m.month, true) + (m.part ? ST_T.partial : ''); },
           label: c => ' ' + c.dataset.label + ': ' + c.raw,
-          footer: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return [ST_T.total + ': ' + (m.conf + m.auto), m.looks + ' ' + ST_T.imgs]; } } } },
+          footer: items => { if (!items.length) return ''; const m = M[items[0].dataIndex]; return m.looks + ' ' + ST_T.imgs; } } } },
     },
   });
 }
@@ -2813,9 +2811,9 @@ function stRenderTable() {
   const all = _stZone === 'all', T = ST_T.th, rows = stEv().slice().reverse().slice(0, all ? 120 : 60);
   const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;white-space:nowrap';
   table.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:left;border-bottom:1px solid var(--border);"><th style="${th}">${T.first}</th><th style="${th}">${T.last}</th>` +
-    (all ? `<th style="${th}">${T.zone}</th>` : '') + `<th style="${th};text-align:right">${T.imgs}</th><th style="${th}">${T.st}</th></tr>`;
+    (all ? `<th style="${th}">${T.zone}</th>` : '') + `<th style="${th};text-align:right">${T.imgs}</th></tr>`;
   document.getElementById('st-table-body').innerHTML = rows.map(e => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="${td};color:var(--muted)">${e[0]}</td><td style="${td};color:var(--muted)">${e[1]}</td>` +
-    (all ? `<td style="${td}">${ST_T.zones[e[2]] || e[2]}</td>` : '') + `<td style="${td};text-align:right">${e[3]}</td><td style="${td};font-weight:${e[4] ? 600 : 400}">${e[4] ? ST_T.conf : ST_T.auto}</td></tr>`).join('');
+    (all ? `<td style="${td}">${ST_T.zones[e[2]] || e[2]}</td>` : '') + `<td style="${td};text-align:right">${e[3]}</td></tr>`).join('');
 }
 
 function stRenderSnaps() {
