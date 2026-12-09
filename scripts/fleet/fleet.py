@@ -294,6 +294,7 @@ def main():
     ap.add_argument('--no-anchorage', action='store_true', help='do not copy the 4 roadsteads from rv_anchorage')
     ap.add_argument('--no-daily', action='store_true', help='with --write: do not rebuild rv_fleet_daily (parallel per-zone jobs)')
     ap.add_argument('--checks', help='with --write: upsert the validation rounds in DIR/round*.json into rv_fleet_checks')
+    ap.add_argument('--passes', help='with --write: upsert the gate passes in this JSON (scripts/fleet/gate_passes.py) into rv_fleet_passes')
     ap.add_argument('--cache', help='count.py cache dir (static land); default OBS/../cache')
     ap.add_argument('--daily-from', help='daily series from this date (default --from); with --write it is rebuilt from rv_fleet_obs')
     a = ap.parse_args()
@@ -316,6 +317,11 @@ def main():
         rows = [r for f in sorted(glob.glob(os.path.join(a.checks, 'round*.json'))) for r in json.load(open(f))['rows']]
         print('validation rows', len(rows))
         if a.write: db.upsert('rv_fleet_checks', rows, 'check_id')
+    if a.passes and os.path.exists(a.passes):
+        P = json.load(open(a.passes)); print('gate passes', len(P))
+        if a.write:
+            kept = {r['pass_id'] for r in db.get_all('rv_fleet_passes?status=neq.auto&select=pass_id&order=pass_id')}
+            db.upsert('rv_fleet_passes', [r for r in P if r['pass_id'] not in kept], 'pass_id')
     if not a.write:
         if a.export: export(a.export, obs, dl)
         print('dry run: nothing written'); return

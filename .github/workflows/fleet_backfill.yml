@@ -105,7 +105,7 @@ jobs:
           END="${{ inputs.end }}"; [ -z "$END" ] && END=$(date -u +%Y-%m-%d)
           [ "${{ inputs.write }}" = "true" ] || { echo "dry run: nothing to rebuild"; exit 0; }
           python scripts/fleet/fleet.py --obs "$RUNNER_TEMP/none" --zones "" --from "${{ inputs.start }}" --to "$END" \
-            --write --export site/data/fleet.json --checks scripts/fleet/checks
+            --write --export site/data/fleet.json --checks scripts/fleet/checks --passes scripts/fleet/passes/gates_s2.json
       - name: Commit site data
         run: |
           [ -f site/data/fleet.json ] || exit 0
