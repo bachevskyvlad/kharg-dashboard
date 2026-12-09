@@ -1,0 +1,19 @@
+{
+ "location": "assaluyeh",
+ "n_passes": 255,
+ "radius_m": 50,
+ "min_frac": 0.8,
+ "points": [
+  {
+   "lat": 27.70434,
+   "lon": 52.18586,
+   "frac": 1.0
+  },
+  {
+   "lat": 27.65577,
+   "lon": 52.34143,
+   "frac": 0.82
+  }
+ ],
+ "built": "2026-12-09"
+}
