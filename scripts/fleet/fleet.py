@@ -344,6 +344,28 @@ def main():
     db.upsert('rv_fleet_daily', dl, 'date')
     if a.export: export(a.export, allobs, dl)
     print('written: rv_fleet_obs', len(obs), 'rv_fleet_ships', len(ships), 'rv_fleet_daily', len(dl))
+    if os.environ.get('TG_OUTBOX', '').strip() and dl: print(tg_queue(dl))
+
+
+MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+
+
+def tg_queue(dl):
+    """Queue the fleet message in TG_OUTBOX (scripts/tg_outbox.py sends it with anchorage, berths and STS)."""
+    import time
+    t = dl[-1]; by = {r['date']: r for r in dl}
+    def ago(n):
+        r = by.get((dt.date.fromisoformat(t['date']) - dt.timedelta(days=n)).isoformat()); return t['n_total'] - r['n_total'] if r else None
+    sg = lambda x: '0' if not x else f'{x:+d}'.replace('-', '−')
+    d = dt.date.fromisoformat(t['date'])
+    text = (f"Танкеры в иранских водах на {d.day} {MONTHS[d.month - 1]}: {t['n_total']} "
+            f"(VLCC {t['n_vlcc']}, Suezmax {t['n_suez']}, Aframax {t['n_afra']}, Panamax {t['n_pmax']}).\n"
+            f"За день {sg(t['d_total'])}, за неделю {sg(ago(7))}, за месяц {sg(ago(30))}. "
+            f"Свежие снимки в {t['zones_fresh']} зонах из {t['zones_total']}.\n"
+            f"Вкладка Fleet: https://app.oilradar.io/product/dashboard.html")
+    box = os.environ['TG_OUTBOX'].strip(); os.makedirs(box, exist_ok=True)
+    json.dump({'text': text, 'photo': None}, open(os.path.join(box, str(time.time_ns()) + '.json'), 'w'), ensure_ascii=False)
+    return 'telegram: в очереди\n' + text
 
 
 if __name__ == '__main__':

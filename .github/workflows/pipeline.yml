@@ -210,10 +210,11 @@ jobs:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
           FLEET_WORK:           ${{ runner.temp }}/fleet
+          TG_OUTBOX:            ${{ runner.temp }}/tg_outbox
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
         run: python scripts/fleet/run.py
 
-      # ── step 3c: Telegram for the three skills at once (anchorage -> berths -> STS) ──
+      # ── step 3c: Telegram for the skills at once (anchorage -> berths -> STS -> balance -> fleet) ──
       - name: Telegram — anchorage, berths, STS together
         id: tg_skills
         continue-on-error: true
