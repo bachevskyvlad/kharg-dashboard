@@ -20,7 +20,12 @@ OLD = ['kharg', 'bandar_abbas', 'jask', 'chabahar']
 NEW = ['bushehr', 'assaluyeh', 'lavan', 'kish_lengeh', 'sirri', 'qeshm', 'larak_east', 'gwatr']
 CLS = ['VLCC', 'SUEZ', 'AFRA', 'PMAX']
 FRESH_DAYS = 6
-DETECTOR = 'oilradar-fleet v1 (anchorage detector)'
+DETECTOR = 'oilradar-fleet v2 (anchorage detector, radar only off the roadsteads, >= 800 m from land)'
+# Validation round 1 (5 independent checkers, 50 unmarked tiles, 2026-12-09): in the 8 new zones optics gave 15 "tankers" where the
+# checkers saw 1 (turbid-water edge along the coast, wakes counted as hull, a breakwater, cloud); radar gave 10 where they saw 8, and
+# its misses/extras sat at the 220 m line or on the coast edge. So off the roadsteads the fleet is counted on radar only, and a target
+# closer than COAST_M to static land is dropped. The 4 roadsteads keep radar + optics (reviewed by the analyst in rv_anchorage).
+COAST_M = 800
 HISTORY_FROM = '2024-01-01'
 ZONE_RU = {'kharg': 'Харг', 'bushehr': 'Бушир', 'assaluyeh': 'Асалуйе', 'lavan': 'Лаван', 'kish_lengeh': 'Киш — Ленге', 'sirri': 'Сирри',
            'qeshm': 'Кешм / Хенгам', 'bandar_abbas': 'Бандар-Аббас', 'larak_east': 'Восточнее Ларака', 'jask': 'Джаск',
@@ -73,20 +78,39 @@ def usable(o):
     return o.get('regions', {}).get('count', {}).get('status') in ('ok', 'partial') and 'skip' not in o
 
 
-def from_files(root, frm, to):
-    """Observation JSON of the 8 new zones -> (obs rows, ship rows)."""
+_coast = {}
+
+
+def coast_dist(z, cache):
+    """Distance (m) of every pixel of the zone grid to static land (s1lib.static_land: S2 SCL majority, else ESA WorldCover)."""
+    if z in _coast: return _coast[z]
+    sys.path.insert(0, os.path.join(REPO, 'scripts', 'anchorage'))
+    import numpy as np, s2lib, s1lib
+    from scipy import ndimage as ndi
+    L = s2lib.location(z); land = s1lib.static_land(L, cache); mx, _ = s2lib.m_per_px(L)
+    _coast[z] = ndi.distance_transform_edt(~land) * mx
+    return _coast[z]
+
+
+def from_files(root, frm, to, cache=None):
+    """Observation JSON of the 8 new zones -> (obs rows, ship rows). Radar only; targets < COAST_M from land dropped."""
     obs, ships = [], []
+    cache = cache or os.path.join(root, '..', 'cache')
     for z in NEW:
         for f in sorted(glob.glob(os.path.join(root, z, '*_s[12].json'))):
             o = json.load(open(f))
             if not (frm <= o['date'] <= to): continue
-            reg = o.get('regions', {}).get('count', {}); u = usable(o)
+            reg = o.get('regions', {}).get('count', {}); u = usable(o) and o['sensor'] == 's1'
             tk = sorted((s for s in o.get('ships', []) if s.get('n')), key=lambda s: s['n']) if u else []
+            if tk:
+                D = coast_dist(z, cache); h, w = D.shape
+                tk = [s for s in tk if D[min(max(int(s['cy']), 0), h - 1), min(max(int(s['cx']), 0), w - 1)] >= COAST_M]
             i = oid(z, o['date'], o['sensor'], o.get('time_utc'))
             c = collections.Counter(s.get('tcls') for s in tk)
             obs.append(dict(obs_id=i, zone=z, date=o['date'], time_utc=o.get('time_utc'), sensor=o['sensor'], coverage=reg.get('cov'),
                             clear_frac=reg.get('clear'), usable=u, n_total=len(tk) if u else None,
-                            **{f'n_{k.lower()}': (c[k] if u else None) for k in CLS}, n_moving=None, status='auto', detector=DETECTOR))
+                            **{f'n_{k.lower()}': (c[k] if u else None) for k in CLS}, n_moving=None, status='auto',
+                            detector=DETECTOR if o['sensor'] == 's1' else DETECTOR + '; optics not used in this zone'))
             for s in tk:
                 ships.append(dict(obs_id=i, n=s['n'], lat=round(s['lat'], 6), lon=round(s['lon'], 6), length_m=s.get('len_r'),
                                   width_m=int(round(s.get('wid') or 0)), cls=s.get('tcls'), motion=None, heading=None,
@@ -202,10 +226,11 @@ def main():
     ap.add_argument('--to', default=dt.date.today().isoformat()); ap.add_argument('--write', action='store_true')
     ap.add_argument('--csv', help='write the rows as CSV here (dry run evidence / backup)')
     ap.add_argument('--export', help='write the site JSON (daily fleet + zones) here, e.g. site/data/fleet.json')
+    ap.add_argument('--cache', help='count.py cache dir (static land); default OBS/../cache')
     ap.add_argument('--daily-from', help='daily series from this date (default --from); with --write it is rebuilt from rv_fleet_obs')
     a = ap.parse_args()
     db = DB(a.write)
-    o1, s1 = from_files(a.obs, a.frm, a.to)
+    o1, s1 = from_files(a.obs, a.frm, a.to, a.cache)
     o2, s2 = from_anchorage(db, a.frm, a.to)
     obs, ships = o1 + o2, s1 + s2
     dl = daily(obs, a.frm, a.to)
