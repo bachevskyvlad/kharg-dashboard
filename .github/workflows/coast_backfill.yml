@@ -1,0 +1,106 @@
+name: Coast — history backfill
+
+# Tankers leaving Iran (scripts/coast/coast.py): every tanker >= 220 m in the Iranian coastal strip (sea within 22 km of Iranian
+# land, nearer to Iran than to any other country; 60 tiles of 0.5 degree), Sentinel-1 radar. One job per tile counts the passes,
+# builds its static mask and writes its rows to rv_fleet_obs / rv_fleet_ships (zone = coast_*); the last job rebuilds the coast,
+# rv_fleet_daily and site/data/fleet.json (change by class per week and month).
+# Started by hand only (workflow_dispatch). The daily update rides in pipeline.yml (step "fleet": scripts/fleet/run.py).
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "From YYYY-MM-DD"
+        required: false
+        default: "2024-01-01"
+      end:
+        description: "To YYYY-MM-DD (empty = today)"
+        required: false
+        default: ""
+      write:
+        description: "Write to Supabase (true) or dry run (false)"
+        required: false
+        default: "true"
+      daily_only:
+        description: "Skip the tile counts: only rebuild the coast and the site JSON"
+        required: false
+        default: "false"
+
+concurrency:
+  group: coast-backfill
+  cancel-in-progress: false
+
+jobs:
+  tile:
+    if: inputs.daily_only != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        tile: [coast_485_295, coast_485_300, coast_490_295, coast_490_300, coast_495_295, coast_495_300, coast_500_290, coast_500_295, coast_500_300, coast_505_280, coast_505_285, coast_505_290, coast_505_295, coast_510_275, coast_510_280, coast_510_285, coast_515_275, coast_520_270, coast_520_275, coast_525_265, coast_525_270, coast_525_275, coast_530_265, coast_530_270, coast_535_260, coast_535_265, coast_540_255, coast_540_260, coast_540_265, coast_545_255, coast_545_260, coast_545_265, coast_550_255, coast_550_260, coast_550_265, coast_555_260, coast_555_265, coast_555_270, coast_560_265, coast_560_270, coast_565_260, coast_565_265, coast_565_270, coast_570_255, coast_570_260, coast_570_265, coast_575_250, coast_575_255, coast_580_250, coast_580_255, coast_585_250, coast_585_255, coast_590_250, coast_595_250, coast_600_250, coast_605_250, coast_610_245, coast_610_250, coast_615_245, coast_615_250]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install scipy numpy Pillow rasterio shapely requests pystac-client planetary-computer pyproj scikit-image --quiet
+      - name: Count ${{ matrix.tile }} (radar) and write its tankers
+        env:
+          PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          END="${{ inputs.end }}"; [ -z "$END" ] && END=$(date -u +%Y-%m-%d)
+          W=""; [ "${{ inputs.write }}" = "true" ] && W="--write"
+          python scripts/coast/coast.py --count --tiles ${{ matrix.tile }} --from "${{ inputs.start }}" --to "$END" \
+            --out "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" > "$RUNNER_TEMP/count.log" 2>&1 || true
+          tail -4 "$RUNNER_TEMP/count.log"
+          echo "passes: $(grep -c '^s1 ' "$RUNNER_TEMP/count.log")  errors: $(grep -c ERROR "$RUNNER_TEMP/count.log")"
+          python scripts/coast/coast.py --obs "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" --tiles ${{ matrix.tile }} \
+            --from "${{ inputs.start }}" --to "$END" $W
+      - name: Commit the static mask
+        run: |
+          f=scripts/coast/config/${{ matrix.tile }}_s1_static.json
+          [ -f "$f" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$f"; git diff --cached --quiet && exit 0
+          git commit -m "data: coast static mask ${{ matrix.tile }} [run ${{ github.run_id }}]"
+          for i in 1 2 3 4 5 6 7 8; do git pull --rebase && git push && exit 0; sleep $((RANDOM % 30 + 5)); done; exit 1
+
+  daily:
+    needs: tile
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install scipy numpy Pillow rasterio shapely requests pyproj --quiet
+      - name: Coast + change by class + site JSON
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          W=""; [ "${{ inputs.write }}" = "true" ] && W="--write"
+          python scripts/coast/coast.py --daily $W --export site/data/fleet.json
+      - name: Commit site data
+        if: inputs.write == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add site/data/fleet.json; git diff --cached --quiet && exit 0
+          git commit -m "data: coast changes [run ${{ github.run_id }}]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1

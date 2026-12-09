@@ -24,7 +24,7 @@ def search_passes(L, start, end, cat=None, min_cov=None):
     from shapely.ops import unary_union
     cat = cat or s2lib.catalog(); g = {}
     min_cov = s1cfg()['status_cov'] if min_cov is None else min_cov
-    reg = L['regions']['count'] if 'count' in L['regions'] else next(iter(L['regions'].values())); poly = Polygon(reg)
+    reg = L['regions']['count'] if 'count' in L['regions'] else next(iter(L['regions'].values())); poly = shape(reg) if isinstance(reg, dict) else Polygon(reg)
     for it in cat.search(collections=["sentinel-1-rtc"], bbox=L['bbox'], datetime=f'{start}/{end}').items():
         p = it.properties; k = (it.datetime.strftime('%Y-%m-%d'), p.get('sat:relative_orbit'))
         e = g.setdefault(k, dict(items=[], date=k[0], orbit=k[1], platform=p.get('platform'), direction=p.get('sat:orbit_state'), time=it.datetime.strftime('%H:%M')))

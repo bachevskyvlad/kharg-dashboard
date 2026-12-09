@@ -32,7 +32,7 @@ def len_r(m):
 
 def tcls(lr):
     return next((c for c, lo in TCLS if lr >= lo), None)
-CFG = os.path.join(s2lib.SKILL, 'config', 'locations.json')
+CFG = os.environ.get('LOCATIONS_JSON') or os.path.join(s2lib.SKILL, 'config', 'locations.json')
 
 
 def counts(ships, region):
@@ -101,7 +101,7 @@ def s1_files(out, loc):
     return sorted(os.path.join(d0, x) for x in os.listdir(d0) if x.endswith('_s1.json')) if os.path.isdir(d0) else []
 
 
-def static_file(loc): return os.path.join(s2lib.SKILL, 'config', f'{loc}_s1_static.json')
+def static_file(loc): return os.path.join(os.path.dirname(CFG), f'{loc}_s1_static.json')   # next to the location set in use
 
 
 def build_static(loc, out):
@@ -315,8 +315,10 @@ def overview(loc, r, out, cache, width=1800):
     dr = ImageDraw.Draw(im)
     sc = width / im.width; R = int(16 / sc); F = font(int(17 / sc))
     for k, p in L['regions'].items():
-        pp = [s2lib.ll2px(L, x, y) for x, y in p]
-        dr.line(pp + [pp[0]], fill=(255, 210, 0) if k == 'count' else (0, 230, 255), width=max(2, int(2 / sc)))
+        rings = [r for poly in (p['coordinates'] if p['type'] == 'MultiPolygon' else [p['coordinates']]) for r in poly] if isinstance(p, dict) else [p]
+        for ring in rings:
+            pp = [s2lib.ll2px(L, x, y) for x, y in ring]
+            dr.line(pp + [pp[0]], fill=(255, 210, 0) if k == 'count' else (0, 230, 255), width=max(2, int(2 / sc)))
     for g in r.get('gone', []):
         x, y = s2lib.ll2px(L, g['lon'], g['lat']); dr.rectangle([x - R, y - R, x + R, y + R], outline=(170, 170, 170), width=max(2, int(2 / sc)))
     for s in r['ships']:

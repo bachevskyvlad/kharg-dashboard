@@ -11,8 +11,8 @@ SKILL = os.path.dirname(os.path.abspath(__file__))   # config/ sits next to the 
 STAC = "https://planetarycomputer.microsoft.com/api/stac/v1"
 
 
-def config():
-    return json.load(open(os.path.join(SKILL, 'config', 'locations.json')))
+def config():   # LOCATIONS_JSON: another location set with the same detector (scripts/coast: the Iranian coastal strip)
+    return json.load(open(os.environ.get('LOCATIONS_JSON') or os.path.join(SKILL, 'config', 'locations.json')))
 
 
 def location(key):
@@ -72,7 +72,8 @@ def poly_mask(L, pts):
     from rasterio.features import rasterize
     from rasterio.transform import from_bounds
     W, S, E, N, r, w, h = grid(L)
-    return rasterize([({'type': 'Polygon', 'coordinates': [list(pts) + [pts[0]]]}, 1)], out_shape=(h, w),
+    geom = pts if isinstance(pts, dict) else {'type': 'Polygon', 'coordinates': [list(pts) + [pts[0]]]}   # GeoJSON geometry or a ring
+    return rasterize([(geom, 1)], out_shape=(h, w),
                      transform=from_bounds(W, S, E, N, w, h)).astype(bool)
 
 
