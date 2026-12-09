@@ -20,12 +20,22 @@ OLD = ['kharg', 'bandar_abbas', 'jask', 'chabahar']
 NEW = ['bushehr', 'assaluyeh', 'lavan', 'kish_lengeh', 'sirri', 'qeshm', 'larak_east', 'gwatr']
 CLS = ['VLCC', 'SUEZ', 'AFRA', 'PMAX']
 FRESH_DAYS = 6
-DETECTOR = 'oilradar-fleet v2 (anchorage detector, radar only off the roadsteads, >= 800 m from land)'
+DETECTOR = 'oilradar-fleet v4 (anchorage detector, radar only off the roadsteads, >= 800 m from land, grown hull length, sidelobe guard)'
 # Validation round 1 (5 independent checkers, 50 unmarked tiles, 2026-12-09): in the 8 new zones optics gave 15 "tankers" where the
 # checkers saw 1 (turbid-water edge along the coast, wakes counted as hull, a breakwater, cloud); radar gave 10 where they saw 8, and
 # its misses/extras sat at the 220 m line or on the coast edge. So off the roadsteads the fleet is counted on radar only, and a target
 # closer than COAST_M to static land is dropped. The 4 roadsteads keep radar + optics (reviewed by the analyst in rv_anchorage).
 COAST_M = 800
+# Validation round 2 (70 radar tiles): the detector found the ships but measured VLCCs at 185-190 m on a rough sea (only the brightest
+# core is over its threshold), so 8 of 25 tankers fell under 220 m. Re-measure: grow the hull at background + GROW_DB around the peak,
+# length = max(detector length, GROW_K * grown PCA length) when the grown blob is narrow (width <= GROW_W * length; radar crosses
+# are wide). On the 62 objects of rounds 1-2: 30 tankers vs 32 seen (was 26), class right 18 vs 11.
+GROW_DB, GROW_K, GROW_W = 8.0, 0.85, 0.45
+# Validation round 3 (58 fresh radar tiles): bright point targets with radar sidelobe crosses were taken as 220 m hulls. v4: whether a
+# target is a tanker is decided on the hull grown above max(background + 8 dB, peak - PEAK_DB) (the sidelobe arms sit ~13 dB under
+# the peak), length = GROW_K * that length when it is narrow (width <= TANK_W * length), else the detector length; the class keeps
+# the v3 length. Rounds 1-3, 116 objects: 47 tankers vs 48 seen by the checkers, 31 of 42 classes right.
+PEAK_DB, TANK_W = 16.0, 0.35
 HISTORY_FROM = '2024-01-01'
 ZONE_RU = {'kharg': 'Харг', 'bushehr': 'Бушир', 'assaluyeh': 'Асалуйе', 'lavan': 'Лаван', 'kish_lengeh': 'Киш — Ленге', 'sirri': 'Сирри',
            'qeshm': 'Кешм / Хенгам', 'bandar_abbas': 'Бандар-Аббас', 'larak_east': 'Восточнее Ларака', 'jask': 'Джаск',
@@ -81,6 +91,54 @@ def usable(o):
 _coast = {}
 
 
+def grown_len(d, cx, cy, mpx, win=40, peak_db=None):
+    """(PCA length, width) in m of the blob above local background + GROW_DB (and above peak - peak_db when given) containing the
+    peak near (cx, cy); None if none."""
+    import math, numpy as np
+    from scipy import ndimage as ndi
+    h, w = d.shape; y0, y1, x0, x1 = max(cy - win, 0), min(cy + win, h), max(cx - win, 0), min(cx + win, w)
+    sub = np.nan_to_num(d[y0:y1, x0:x1], nan=-40)
+    yy, xx = np.mgrid[y0:y1, x0:x1]; r = np.hypot(yy - cy, xx - cx)
+    ring = sub[(r > 30) & (r <= win)]; bg = float(np.median(ring)) if ring.size else float(np.median(sub))
+    a, b = max(cy - y0 - 4, 0), max(cx - x0 - 4, 0); c0 = sub[a:cy - y0 + 5, b:cx - x0 + 5]
+    if not c0.size: return None
+    py, px = np.unravel_index(np.argmax(c0), c0.shape); py += a; px += b
+    thr = bg + GROW_DB if peak_db is None else max(bg + GROW_DB, float(sub[py, px]) - peak_db)
+    lab, _ = ndi.label(sub > thr); k = lab[py, px]
+    if not k: return None
+    ys, xs = np.nonzero(lab == k)
+    if len(ys) < 3: return None
+    P = np.vstack([xs * mpx, ys * mpx]).astype(float); wv, ev = np.linalg.eigh(np.cov(P))
+    pw = ev[:, 0] @ (P - P.mean(1, keepdims=True))
+    return 4 * math.sqrt(max(wv[1], 0)) + mpx, float(pw.max() - pw.min()) + mpx
+
+
+def remeasure(z, o, cache):
+    """Tankers of an S1 observation with the grown length (see GROW_*), numbered north to south. Without the cached image: as counted."""
+    import math, numpy as np
+    from PIL import Image
+    sys.path.insert(0, os.path.join(REPO, 'scripts', 'anchorage')); import s1lib, s2lib
+    f = os.path.join(cache, z, f"{o['key']}_s1.png")
+    cand = [s for s in o.get('ships', []) if s.get('counted') and 'count' in (s.get('regions') or []) and s.get('len', 0) >= 150]
+    if not os.path.exists(f): return [dict(s) for s in o.get('ships', []) if s.get('n')]
+    Image.MAX_IMAGE_PIXELS = None
+    d = s1lib.dbimg(np.array(Image.open(f))); mpx = s2lib.m_per_px(s2lib.location(z))[0]; out = []
+    for s in cand:
+        cx, cy = int(s['cx']), int(s['cy'])
+        g4 = grown_len(d, cx, cy, mpx, peak_db=PEAK_DB)
+        L4 = GROW_K * g4[0] if g4 and g4[1] <= TANK_W * g4[0] else s['len']
+        if math.ceil(L4 / 10) * 10 < 220: continue                       # not a tanker
+        L = s['len']; g = grown_len(d, cx, cy, mpx)
+        if g and g[1] <= GROW_W * g[0]: L = max(L, GROW_K * g[0])
+        lr = max(220, int(math.ceil(L / 10) * 10))
+        t = dict(s); t['len_grown'] = round(L); t['len_r'] = lr
+        t['tcls'] = 'VLCC' if lr >= 300 else 'SUEZ' if lr >= 260 else 'AFRA' if lr >= 240 else 'PMAX'
+        out.append(t)
+    out.sort(key=lambda s: -s['lat'])
+    for i, t in enumerate(out, 1): t['n'] = i
+    return out
+
+
 def coast_dist(z, cache):
     """Distance (m) of every pixel of the zone grid to static land (s1lib.static_land: S2 SCL majority, else ESA WorldCover)."""
     if z in _coast: return _coast[z]
@@ -101,7 +159,7 @@ def from_files(root, frm, to, cache=None, zones=NEW):
             o = json.load(open(f))
             if not (frm <= o['date'] <= to): continue
             reg = o.get('regions', {}).get('count', {}); u = usable(o) and o['sensor'] == 's1'
-            tk = sorted((s for s in o.get('ships', []) if s.get('n')), key=lambda s: s['n']) if u else []
+            tk = remeasure(z, o, cache) if u else []
             if tk:
                 D = coast_dist(z, cache); h, w = D.shape
                 tk = [s for s in tk if D[min(max(int(s['cy']), 0), h - 1), min(max(int(s['cx']), 0), w - 1)] >= COAST_M]
