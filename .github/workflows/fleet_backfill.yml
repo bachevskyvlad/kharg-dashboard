@@ -22,6 +22,10 @@ on:
         description: "Write to Supabase (true) or dry run (false)"
         required: false
         default: "true"
+      daily_only:
+        description: "Skip the zone counts: only rebuild the daily series, site JSON, checks and gate passes"
+        required: false
+        default: "false"
 
 concurrency:
   group: fleet-backfill
@@ -29,6 +33,7 @@ concurrency:
 
 jobs:
   zone:
+    if: inputs.daily_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     permissions:
