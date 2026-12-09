@@ -82,26 +82,18 @@ def write_obs(db, obs, ships):
 
 
 def changes(dl):
-    """Change by class per week (Monday) and month: the coast at the end of the period minus the coast at the end of the one before."""
-    by = {r['date']: r for r in dl}; days = sorted(by)
-    if not days: return dict(weekly=[], monthly=[])
-    def at(d):     # the coast on day d (last row on or before it)
-        k = max((x for x in days if x <= d), default=None); return by[k] if k else None
-    first, last = dt.date.fromisoformat(days[0]), dt.date.fromisoformat(days[-1])
-    wk, mo = [], []
-    m = first - dt.timedelta(days=first.weekday()) + dt.timedelta(days=7)        # first full week
-    while m <= last:
-        e, s = min(m + dt.timedelta(days=6), last), m - dt.timedelta(days=1)
-        a, b = at(s.isoformat()), at(e.isoformat())
-        if a and b: wk.append([m.isoformat()] + [b[f'n_{k.lower()}'] - a[f'n_{k.lower()}'] for k in CLS])
-        m += dt.timedelta(days=7)
-    y, mm = (first.year, first.month + 1) if first.month < 12 else (first.year + 1, 1)
-    while dt.date(y, mm, 1) <= last:
-        s = dt.date(y, mm, 1) - dt.timedelta(days=1); n = dt.date(y + (mm == 12), mm % 12 + 1, 1); e = min(n - dt.timedelta(days=1), last)
-        a, b = at(s.isoformat()), at(e.isoformat())
-        if a and b: mo.append([f'{y}-{mm:02d}'] + [b[f'n_{k.lower()}'] - a[f'n_{k.lower()}'] for k in CLS])
-        y, mm = n.year, n.month
-    return dict(cols=['period', 'vlcc', 'suez', 'afra', 'pmax'], weekly=wk, monthly=mo, last_date=days[-1])
+    """Change by class per week (Monday) and month = sum of the daily changes (d_*: each tile's change between its passes), so a tile
+    that enters the series does not count as tankers coming in."""
+    if not dl: return dict(cols=['period', 'vlcc', 'suez', 'afra', 'pmax'], weekly=[], monthly=[], last_date=None)
+    wk, mo = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
+    for r in dl:
+        if r['d_total'] is None: continue
+        d = dt.date.fromisoformat(r['date']); m = (d - dt.timedelta(days=d.weekday())).isoformat()
+        for k in CLS: wk[m][k] += r[f'd_{k.lower()}'] or 0; mo[r['date'][:7]][k] += r[f'd_{k.lower()}'] or 0
+    first = dt.date.fromisoformat(dl[0]['date']); w0 = (first - dt.timedelta(days=first.weekday()) + dt.timedelta(days=7)).isoformat()
+    row = lambda p, c: [p] + [c[k] for k in CLS]
+    return dict(cols=['period', 'vlcc', 'suez', 'afra', 'pmax'], weekly=[row(p, wk[p]) for p in sorted(wk) if p >= w0],
+                monthly=[row(p, mo[p]) for p in sorted(mo) if p > dl[0]['date'][:7]], last_date=dl[-1]['date'])
 
 
 def export(path, dl):
