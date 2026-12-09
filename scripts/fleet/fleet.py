@@ -111,11 +111,32 @@ def from_anchorage(db, frm, to):
     return obs, ships
 
 
+def spikes(obs, days=8, frac=0.3, least=5):
+    """Snapshots that jump away from both neighbours of the same zone and sensor while the neighbours agree (a bad pass, e.g. Bandar
+    Abbas S1 2026-01-21: 50 -> 18 -> 50). Kept in rv_fleet_obs, left out of the daily fleet and the site."""
+    by = collections.defaultdict(list); bad = set()
+    for o in obs:
+        if o['usable'] and o['n_total'] is not None: by[(o['zone'], o['sensor'])].append(o)
+    for L in by.values():
+        L.sort(key=lambda o: (o['date'], o['time_utc'] or ''))
+        for a, b, c in zip(L, L[1:], L[2:]):
+            da = (dt.date.fromisoformat(b['date']) - dt.date.fromisoformat(a['date'])).days
+            dc = (dt.date.fromisoformat(c['date']) - dt.date.fromisoformat(b['date'])).days
+            if da > days or dc > days: continue
+            x, y, z = a['n_total'], b['n_total'], c['n_total']
+            j1, j2 = y - x, y - z
+            if (j1 > 0) != (j2 > 0) or 0 in (j1, j2): continue
+            if min(abs(j1), abs(j2)) < max(least, frac * max(x, z)): continue
+            if abs(x - z) > 0.5 * min(abs(j1), abs(j2)): continue
+            bad.add(b['obs_id'])
+    return bad
+
+
 def daily(obs, frm, to):
     """rv_fleet_daily rows (see the module doc)."""
-    by = collections.defaultdict(list)
+    by = collections.defaultdict(list); bad = spikes(obs)
     for o in obs:
-        if o['usable'] and o['n_total'] is not None: by[o['zone']].append(o)
+        if o['usable'] and o['n_total'] is not None and o['obs_id'] not in bad: by[o['zone']].append(o)
     for z in by: by[z].sort(key=lambda o: (o['date'], o['time_utc'] or ''))
     zones = sorted(by); cur = {}; out = []; prev_tot = None
     d, end = dt.date.fromisoformat(frm), dt.date.fromisoformat(to)
@@ -149,6 +170,7 @@ def daily(obs, frm, to):
 
 def export(path, obs, dl):
     """Site JSON: the daily fleet (total and classes, change of the day) and each zone's latest usable snapshot."""
+    bad = spikes(obs); obs = [o for o in obs if o['obs_id'] not in bad]
     last = {}
     for o in sorted((o for o in obs if o['usable'] and o['n_total'] is not None), key=lambda o: (o['date'], o['time_utc'] or '')):
         last[o['zone']] = o
@@ -191,6 +213,7 @@ def main():
     print('obs', len(obs), 'ships', len(ships), 'daily', len(dl))
     for z in OLD + NEW:
         print(f"  {z:13s} s1 {zc[(z,'s1',True)]:4d}/{zc[(z,'s1',True)]+zc[(z,'s1',False)]:4d}  s2 {zc[(z,'s2',True)]:4d}/{zc[(z,'s2',True)]+zc[(z,'s2',False)]:4d}")
+    print('spikes left out:', sorted(spikes(obs)))
     for r in dl[::30][-30:]:
         print(' ', r['date'], 'fleet', r['n_total'], 'VLCC', r['n_vlcc'], 'zones fresh', r['zones_fresh'], '/', r['zones_total'])
     if a.csv:
