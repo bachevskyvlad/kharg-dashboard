@@ -151,20 +151,39 @@ def coast_dist(z, cache):
     return _coast[z]
 
 
-def from_files(root, frm, to, cache=None, zones=NEW):
-    """Observation JSON of the 8 new zones -> (obs rows, ship rows). Radar only; targets < COAST_M from land dropped."""
-    obs, ships = [], []
+DET_N = 1000      # rv_fleet_ships rows with n > DET_N: every other radar target >= 150 m (not a tanker), kept to follow ships between snapshots
+
+
+def from_files(root, frm, to, cache=None, zones=NEW, det_zones=()):
+    """Observation JSON -> (obs rows, ship rows, det rows). zones: the 8 new zones, radar only, targets < COAST_M from land dropped.
+    det_zones (the 4 roadsteads, whose counts come from rv_anchorage): radar detections only. det rows = every other target >= 150 m on
+    a usable radar snapshot (n > DET_N), so that departures can tell 'gone' from 'measured under 220 m this time'."""
+    obs, ships, dets, det_obs = [], [], [], []
     cache = cache or os.path.join(root, '..', 'cache')
-    for z in zones:
+    for z in list(zones) + [d for d in det_zones if d not in zones]:
+        only_dets = z not in zones
         for f in sorted(glob.glob(os.path.join(root, z, '*_s[12].json'))):
             o = json.load(open(f))
             if not (frm <= o['date'] <= to): continue
             reg = o.get('regions', {}).get('count', {}); u = usable(o) and o['sensor'] == 's1'
-            tk = remeasure(z, o, cache) if u else []
-            if tk:
-                D = coast_dist(z, cache); h, w = D.shape
-                tk = [s for s in tk if D[min(max(int(s['cy']), 0), h - 1), min(max(int(s['cx']), 0), w - 1)] >= COAST_M]
             i = oid(z, o['date'], o['sensor'], o.get('time_utc'))
+            if only_dets:
+                if u:
+                    det_obs.append(i)
+                    dets += [dict(obs_id=i, n=DET_N + k + 1, lat=round(t['lat'], 6), lon=round(t['lon'], 6), length_m=int(round(t['len'])),
+                                  width_m=int(round(t.get('wid') or 0)), cls=None, motion='det', heading=None, dwell_days=None)
+                             for k, t in enumerate(t for t in o['ships'] if t.get('len', 0) >= 150 and not t.get('static') and 'count' in (t.get('regions') or []))]
+                continue
+            tk = remeasure(z, o, cache) if u else []
+            D = coast_dist(z, cache) if u else None
+            near_coast = lambda t: D is not None and D[min(max(int(t['cy']), 0), D.shape[0] - 1), min(max(int(t['cx']), 0), D.shape[1] - 1)] < COAST_M
+            tk = [t for t in tk if not near_coast(t)]
+            if u:
+                det_obs.append(i); taken = {(int(t['cx']), int(t['cy'])) for t in tk}
+                dets += [dict(obs_id=i, n=DET_N + k + 1, lat=round(t['lat'], 6), lon=round(t['lon'], 6), length_m=int(round(t['len'])),
+                              width_m=int(round(t.get('wid') or 0)), cls=None, motion='det', heading=None, dwell_days=None)
+                         for k, t in enumerate(t for t in o['ships'] if t.get('len', 0) >= 150 and not t.get('static') and 'count' in (t.get('regions') or [])
+                                               and not near_coast(t) and (int(t['cx']), int(t['cy'])) not in taken)]
             c = collections.Counter(s.get('tcls') for s in tk)
             obs.append(dict(obs_id=i, zone=z, date=o['date'], time_utc=o.get('time_utc'), sensor=o['sensor'], coverage=reg.get('cov'),
                             clear_frac=reg.get('clear'), usable=u, n_total=len(tk) if u else None,
@@ -174,7 +193,7 @@ def from_files(root, frm, to, cache=None, zones=NEW):
                 ships.append(dict(obs_id=i, n=s['n'], lat=round(s['lat'], 6), lon=round(s['lon'], 6), length_m=s.get('len_r'),
                                   width_m=int(round(s.get('wid') or 0)), cls=s.get('tcls'), motion=None, heading=None,
                                   dwell_days=s.get('dwell_days')))
-    return obs, ships
+    return obs, ships, (dets, det_obs)
 
 
 def from_anchorage(db, frm, to):
@@ -295,12 +314,15 @@ def main():
     ap.add_argument('--no-daily', action='store_true', help='with --write: do not rebuild rv_fleet_daily (parallel per-zone jobs)')
     ap.add_argument('--checks', help='with --write: upsert the validation rounds in DIR/round*.json into rv_fleet_checks')
     ap.add_argument('--passes', help='with --write: upsert the gate passes in this JSON (scripts/fleet/gate_passes.py) into rv_fleet_passes')
+    ap.add_argument('--det-zones', default='', help='roadsteads (kharg,...) whose radar files in --obs give only the detections for tracking')
     ap.add_argument('--cache', help='count.py cache dir (static land); default OBS/../cache')
     ap.add_argument('--daily-from', help='daily series from this date (default --from); with --write it is rebuilt from rv_fleet_obs')
     a = ap.parse_args()
     db = DB(a.write)
     zs = [z for z in a.zones.split(',') if z in NEW]
-    o1, s1 = from_files(a.obs, a.frm, a.to, a.cache, zs)
+    dz = [z for z in (a.det_zones or '').split(',') if z in OLD]
+    o1, s1, (dets, det_obs) = from_files(a.obs, a.frm, a.to, a.cache, zs, dz)
+    print('radar detections kept for tracking:', len(dets), 'on', len(det_obs), 'snapshots')
     o2, s2 = ([], []) if a.no_anchorage else from_anchorage(db, a.frm, a.to)
     obs, ships = o1 + o2, s1 + s2
     dl = daily(obs, a.frm, a.to)
@@ -334,8 +356,16 @@ def main():
     ids = sorted({s['obs_id'] for s in ships})
     for k in range(0, len(ids), 50):      # ships of the rewritten snapshots are replaced as a whole
         q = ','.join(urllib.parse.quote(x) for x in ids[k:k + 50])
-        db.req('DELETE', f'rv_fleet_ships?obs_id=in.({q})', prefer='return=minimal')
+        db.req('DELETE', f'rv_fleet_ships?obs_id=in.({q})&n=lt.{DET_N}', prefer='return=minimal')
     db.upsert('rv_fleet_ships', ships, 'obs_id,n')
+    if det_obs:      # detections of a snapshot are replaced as a whole; only snapshots that exist in rv_fleet_obs (roadsteads: copied from rv_anchorage)
+        have = set()
+        for k in range(0, len(det_obs), 50):
+            q = ','.join(urllib.parse.quote(x) for x in det_obs[k:k + 50])
+            have |= {r['obs_id'] for r in db.get_all(f'rv_fleet_obs?obs_id=in.({q})&select=obs_id&order=obs_id')}
+            db.req('DELETE', f'rv_fleet_ships?obs_id=in.({q})&n=gt.{DET_N}', prefer='return=minimal')
+        db.upsert('rv_fleet_ships', [d for d in dets if d['obs_id'] in have], 'obs_id,n')
+        print('detections written:', sum(1 for d in dets if d['obs_id'] in have), 'snapshots without a matching rv_fleet_obs row:', len(set(det_obs) - have))
     if a.no_daily: print('written: rv_fleet_obs', len(obs), 'rv_fleet_ships', len(ships)); return
     # the daily series is always rebuilt from everything in the table (incremental runs bring only the last weeks)
     d0 = a.daily_from or HISTORY_FROM

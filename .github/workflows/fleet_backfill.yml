@@ -40,9 +40,10 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 12
       matrix:
-        zone: [bushehr, assaluyeh, lavan, kish_lengeh, sirri, qeshm, larak_east, gwatr]
+        # the 4 roadsteads: radar detections only (their counts come from rv_anchorage), for following ships between snapshots
+        zone: [bushehr, assaluyeh, lavan, kish_lengeh, sirri, qeshm, larak_east, gwatr, kharg, bandar_abbas, jask, chabahar]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,7 +77,9 @@ jobs:
         run: |
           END="${{ inputs.end }}"; [ -z "$END" ] && END=$(date -u +%Y-%m-%d)
           W=""; [ "${{ inputs.write }}" = "true" ] && W="--write"
-          python scripts/fleet/fleet.py --obs "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" --zones ${{ matrix.zone }} \
+          Z="--zones ${{ matrix.zone }}"
+          case "${{ matrix.zone }}" in kharg|bandar_abbas|jask|chabahar) Z="--zones '' --det-zones ${{ matrix.zone }}";; esac
+          eval python scripts/fleet/fleet.py --obs "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" $Z \
             --no-anchorage --no-daily --from "${{ inputs.start }}" --to "$END" $W
       - name: Commit the static mask
         run: |
