@@ -92,11 +92,11 @@ def coast_dist(z, cache):
     return _coast[z]
 
 
-def from_files(root, frm, to, cache=None):
+def from_files(root, frm, to, cache=None, zones=NEW):
     """Observation JSON of the 8 new zones -> (obs rows, ship rows). Radar only; targets < COAST_M from land dropped."""
     obs, ships = [], []
     cache = cache or os.path.join(root, '..', 'cache')
-    for z in NEW:
+    for z in zones:
         for f in sorted(glob.glob(os.path.join(root, z, '*_s[12].json'))):
             o = json.load(open(f))
             if not (frm <= o['date'] <= to): continue
@@ -226,12 +226,16 @@ def main():
     ap.add_argument('--to', default=dt.date.today().isoformat()); ap.add_argument('--write', action='store_true')
     ap.add_argument('--csv', help='write the rows as CSV here (dry run evidence / backup)')
     ap.add_argument('--export', help='write the site JSON (daily fleet + zones) here, e.g. site/data/fleet.json')
+    ap.add_argument('--zones', default=','.join(NEW), help='new zones to read from --obs (empty = none)')
+    ap.add_argument('--no-anchorage', action='store_true', help='do not copy the 4 roadsteads from rv_anchorage')
+    ap.add_argument('--no-daily', action='store_true', help='with --write: do not rebuild rv_fleet_daily (parallel per-zone jobs)')
     ap.add_argument('--cache', help='count.py cache dir (static land); default OBS/../cache')
     ap.add_argument('--daily-from', help='daily series from this date (default --from); with --write it is rebuilt from rv_fleet_obs')
     a = ap.parse_args()
     db = DB(a.write)
-    o1, s1 = from_files(a.obs, a.frm, a.to, a.cache)
-    o2, s2 = from_anchorage(db, a.frm, a.to)
+    zs = [z for z in a.zones.split(',') if z in NEW]
+    o1, s1 = from_files(a.obs, a.frm, a.to, a.cache, zs)
+    o2, s2 = ([], []) if a.no_anchorage else from_anchorage(db, a.frm, a.to)
     obs, ships = o1 + o2, s1 + s2
     dl = daily(obs, a.frm, a.to)
     zc = collections.Counter((o['zone'], o['sensor'], o['usable']) for o in obs)
@@ -257,6 +261,7 @@ def main():
         q = ','.join(urllib.parse.quote(x) for x in ids[k:k + 50])
         db.req('DELETE', f'rv_fleet_ships?obs_id=in.({q})', prefer='return=minimal')
     db.upsert('rv_fleet_ships', ships, 'obs_id,n')
+    if a.no_daily: print('written: rv_fleet_obs', len(obs), 'rv_fleet_ships', len(ships)); return
     # the daily series is always rebuilt from everything in the table (incremental runs bring only the last weeks)
     d0 = a.daily_from or HISTORY_FROM
     allobs = db.get_all(f'rv_fleet_obs?date=gte.{d0}&select=obs_id,zone,date,time_utc,sensor,usable,n_total,n_vlcc,n_suez,n_afra,n_pmax&order=obs_id')

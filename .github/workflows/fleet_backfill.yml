@@ -1,9 +1,10 @@
 name: Fleet — history backfill
 
 # Skill oilradar-fleet: tankers >= 220 m in the 8 Iranian zones that the anchorage skill does not cover
-# (bushehr, assaluyeh, lavan, kish_lengeh, sirri, qeshm, larak_east, gwatr), radar S1 + optics S2, same detector as the
-# roadsteads (scripts/anchorage/count.py). One job per zone and sensor, then one job merges the snapshots, numbers the tankers,
-# and writes rv_fleet_obs / rv_fleet_ships / rv_fleet_daily (the 4 roadsteads come from rv_anchorage).
+# (bushehr, assaluyeh, lavan, kish_lengeh, sirri, qeshm, larak_east, gwatr), radar S1 (optics are not used there after validation
+# round 1), same detector as the roadsteads (scripts/anchorage/count.py). One job per zone counts, builds the static mask, numbers
+# the tankers and writes its rows to rv_fleet_obs / rv_fleet_ships itself (no artifacts); the last job copies the 4 roadsteads
+# from rv_anchorage, rebuilds rv_fleet_daily and site/data/fleet.json.
 # Started by hand only (workflow_dispatch). The daily update rides in pipeline.yml (step "fleet").
 
 on:
@@ -27,47 +28,66 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  count:
+  zone:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 240
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 8
       matrix:
         zone: [bushehr, assaluyeh, lavan, kish_lengeh, sirri, qeshm, larak_east, gwatr]
-        sensor: [s1, s2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: |
-          pip install scipy numpy Pillow rasterio shapely requests pystac-client planetary-computer pyproj scikit-image --quiet
-      - name: Count ${{ matrix.zone }} ${{ matrix.sensor }}
+        run: pip install scipy numpy Pillow rasterio shapely requests pystac-client planetary-computer pyproj scikit-image --quiet
+      - name: Count ${{ matrix.zone }} (radar)
         env:
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
         run: |
           END="${{ inputs.end }}"; [ -z "$END" ] && END=$(date -u +%Y-%m-%d)
           python scripts/anchorage/count.py --location ${{ matrix.zone }} --from "${{ inputs.start }}" --to "$END" \
-            --sensor ${{ matrix.sensor }} --out "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" --workers 4 --no-overview \
+            --sensor s1 --out "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" --workers 4 --no-overview \
             > "$RUNNER_TEMP/count.log" 2>&1 || true
-          tail -5 "$RUNNER_TEMP/count.log"
-          echo "snapshots: $(grep -c '^s[12] ' "$RUNNER_TEMP/count.log")  errors: $(grep -c ERROR "$RUNNER_TEMP/count.log")"
-          cp "$RUNNER_TEMP/count.log" "$RUNNER_TEMP/out/${{ matrix.zone }}/count_${{ matrix.sensor }}.log" || true
+          tail -3 "$RUNNER_TEMP/count.log"
+          echo "snapshots: $(grep -c '^s1 ' "$RUNNER_TEMP/count.log")  errors: $(grep -c ERROR "$RUNNER_TEMP/count.log")"
+      - name: Static mask + numbering
+        run: |
+          cd scripts/anchorage && python - <<'EOF'
+          import os, count
+          out = os.path.join(os.environ['RUNNER_TEMP'], 'out'); z = '${{ matrix.zone }}'
+          if not os.path.exists(count.static_file(z)): print(z, 'static', count.build_static(z, out) is not None)
+          count.finalize_s1(z, out); count.states(z, out)
+          print(z, len(count.observations(out, z)), 'snapshots')
+          EOF
+      - name: Write rv_fleet_obs / rv_fleet_ships (or dry run)
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: |
+          END="${{ inputs.end }}"; [ -z "$END" ] && END=$(date -u +%Y-%m-%d)
+          W=""; [ "${{ inputs.write }}" = "true" ] && W="--write"
+          python scripts/fleet/fleet.py --obs "$RUNNER_TEMP/out" --cache "$RUNNER_TEMP/cache" --zones ${{ matrix.zone }} \
+            --no-anchorage --no-daily --from "${{ inputs.start }}" --to "$END" $W
+      - name: Commit the static mask
+        run: |
           f=scripts/anchorage/config/${{ matrix.zone }}_s1_static.json
-          [ -f "$f" ] && cp "$f" "$RUNNER_TEMP/out/${{ matrix.zone }}/" || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: fleet-${{ matrix.zone }}-${{ matrix.sensor }}
-          path: ${{ runner.temp }}/out/
-          retention-days: 14
+          [ -f "$f" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$f"; git diff --cached --quiet && exit 0
+          git commit -m "data: fleet static mask ${{ matrix.zone }} [run ${{ github.run_id }}]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((RANDOM % 20 + 5)); done; exit 1
 
-  load:
-    needs: count
+  daily:
+    needs: zone
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -77,48 +97,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: pip install scipy numpy Pillow rasterio shapely requests pystac-client planetary-computer pyproj scikit-image --quiet
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: fleet-*
-          path: ${{ runner.temp }}/out
-          merge-multiple: true
-      - name: Number the tankers (S1 static mask + states)
-        run: |
-          for z in bushehr assaluyeh lavan kish_lengeh sirri qeshm larak_east gwatr; do
-            [ -f "$RUNNER_TEMP/out/$z/${z}_s1_static.json" ] && cp "$RUNNER_TEMP/out/$z/${z}_s1_static.json" scripts/anchorage/config/
-            rm -f "$RUNNER_TEMP/out/$z/${z}_s1_static.json"
-          done
-          cd scripts/anchorage && python - <<'EOF'
-          import os, count
-          out = os.path.join(os.environ['RUNNER_TEMP'], 'out')
-          for z in ['bushehr', 'assaluyeh', 'lavan', 'kish_lengeh', 'sirri', 'qeshm', 'larak_east', 'gwatr']:
-              if not os.path.isdir(os.path.join(out, z)): print(z, 'no data'); continue
-              if not os.path.exists(count.static_file(z)): print(z, 'static', count.build_static(z, out) is not None)
-              count.finalize_s1(z, out); count.states(z, out)
-              print(z, len(count.observations(out, z)), 'snapshots')
-          EOF
-      - name: Write rv_fleet_* (or dry run)
+      - name: Roadsteads + daily fleet + site JSON
         env:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           END="${{ inputs.end }}"; [ -z "$END" ] && END=$(date -u +%Y-%m-%d)
-          W=""; [ "${{ inputs.write }}" = "true" ] && W="--write"
-          python scripts/fleet/fleet.py --obs "$RUNNER_TEMP/out" --from "${{ inputs.start }}" --to "$END" $W \
-            --csv "$RUNNER_TEMP/fleet_csv" --export site/data/fleet.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: fleet-rows
-          path: ${{ runner.temp }}/fleet_csv/
-          retention-days: 30
-      - name: Commit static masks and site data
+          [ "${{ inputs.write }}" = "true" ] || { echo "dry run: nothing to rebuild"; exit 0; }
+          python scripts/fleet/fleet.py --obs "$RUNNER_TEMP/none" --zones "" --from "${{ inputs.start }}" --to "$END" \
+            --write --export site/data/fleet.json
+      - name: Commit site data
         run: |
+          [ -f site/data/fleet.json ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add scripts/anchorage/config/*_s1_static.json site/data/fleet.json || true
-          git diff --cached --quiet && exit 0
-          git commit -m "data: fleet backfill ${{ inputs.start }} [run ${{ github.run_id }}]"
-          git pull --rebase && git push
+          git add site/data/fleet.json; git diff --cached --quiet && exit 0
+          git commit -m "data: fleet daily ${{ inputs.start }} [run ${{ github.run_id }}]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep 10; done; exit 1
