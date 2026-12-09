@@ -229,6 +229,7 @@ def main():
     ap.add_argument('--zones', default=','.join(NEW), help='new zones to read from --obs (empty = none)')
     ap.add_argument('--no-anchorage', action='store_true', help='do not copy the 4 roadsteads from rv_anchorage')
     ap.add_argument('--no-daily', action='store_true', help='with --write: do not rebuild rv_fleet_daily (parallel per-zone jobs)')
+    ap.add_argument('--checks', help='with --write: upsert the validation rounds in DIR/round*.json into rv_fleet_checks')
     ap.add_argument('--cache', help='count.py cache dir (static land); default OBS/../cache')
     ap.add_argument('--daily-from', help='daily series from this date (default --from); with --write it is rebuilt from rv_fleet_obs')
     a = ap.parse_args()
@@ -247,6 +248,10 @@ def main():
         print(' ', r['date'], 'fleet', r['n_total'], 'VLCC', r['n_vlcc'], 'zones fresh', r['zones_fresh'], '/', r['zones_total'])
     if a.csv:
         write_csv(a.csv, 'rv_fleet_obs.csv', obs); write_csv(a.csv, 'rv_fleet_ships.csv', ships); write_csv(a.csv, 'rv_fleet_daily.csv', dl)
+    if a.checks:
+        rows = [r for f in sorted(glob.glob(os.path.join(a.checks, 'round*.json'))) for r in json.load(open(f))['rows']]
+        print('validation rows', len(rows))
+        if a.write: db.upsert('rv_fleet_checks', rows, 'check_id')
     if not a.write:
         if a.export: export(a.export, obs, dl)
         print('dry run: nothing written'); return
