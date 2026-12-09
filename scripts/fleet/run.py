@@ -1,7 +1,7 @@
 """Fleet step of pipeline.yml: tankers leaving Iran (scripts/coast/coast.py).
 
-  1. count the last DAYS days of Sentinel-1 radar over the Iranian coastal strip (60 tiles: sea within 22 km of Iranian land,
-     nearer to Iran than to any other country) and write the tankers >= 220 m by class to rv_fleet_obs / rv_fleet_ships;
+  1. count the last DAYS days of Sentinel-1 radar over the Iranian coastal strip (60 tiles of the 22 km strip; only
+     tankers within 15 km of Iran, Abu Musa and Farur lanes left out, are kept) and write the tankers >= 220 m by class to rv_fleet_obs / rv_fleet_ships;
   2. rebuild the coast (each tile = middle of its last three passes within 12 days) into rv_fleet_daily and the change by class per
      week and month into site/data/fleet.json; queue the weekly Telegram message (Mondays).
 usage: python scripts/fleet/run.py [--days 14] [--to YYYY-MM-DD] [--dry-run]"""

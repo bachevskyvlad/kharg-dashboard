@@ -1,9 +1,10 @@
 """Tankers leaving Iran: every tanker >= 220 m in Iranian coastal waters, counted on each radar pass; the change by class between
 passes is the number of tankers that left (minus) or came (plus).
 
-Iranian coastal waters = sea within 22 km (12 nautical miles) of Iranian land, islands included, and nearer to Iran than to any
-other country: one continuous strip from the Iraqi border to the Pakistani border, 51 300 km2, cut into 60 tiles of 0.5 degree
-(scripts/coast/strip.py -> config/locations.json). A ship that moves along the coast stays inside the strip, so only ships that
+Iranian coastal waters = sea within 15 km of the Iranian coast and its islands (Abu Musa and Farur left out: the international
+lanes and the anchorage for the UAE ports run inside their 22 km), nearer to Iran than to any other country, from the Iraqi border
+to the Pakistani border, 34 700 km2 (config/iran_waters.geojson). The radar reads the 22 km strip in 60 tiles of 0.5 degree
+(scripts/coast/strip.py -> config/locations.json); only tankers inside iran_waters are counted. A ship that moves along the coast stays inside the strip, so only ships that
 leave Iranian waters (or come in) change the count.
 
 Detector: Sentinel-1 radar only (scripts/anchorage/count.py with LOCATIONS_JSON = config/locations.json), tanker length as in
@@ -22,8 +23,20 @@ sys.path.insert(0, os.path.join(REPO, 'scripts', 'fleet')); import fleet
 TILES = sorted(json.load(open(os.environ['LOCATIONS_JSON']))['locations'])
 CLS = fleet.CLS
 COAST_M = 800
+WATERS = os.path.join(HERE, 'config', 'iran_waters.geojson')
+_inside = None
+
+
+def inside(lon, lat):
+    """True when the point lies in Iranian coastal waters (15 km, no Abu Musa / Farur)."""
+    global _inside
+    if _inside is None:
+        from shapely.geometry import shape, Point
+        from shapely.prepared import prep
+        m = prep(shape(json.load(open(WATERS))['geometry'])); _inside = lambda x, y: m.contains(Point(x, y))
+    return _inside(lon, lat)
 HISTORY_FROM = '2024-01-01'
-DETECTOR = 'oilradar-coast v1 (Iranian coastal strip 22 km, 60 tiles, Sentinel-1 only, fleet v4 tanker length, >= 800 m from land)'
+DETECTOR = 'oilradar-coast v2 (Iranian coastal waters 15 km, no Abu Musa/Farur, 60 tiles, Sentinel-1 only, fleet v4 tanker length, >= 800 m from land)'
 MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 
 
@@ -57,6 +70,7 @@ def from_files(root, cache, tiles, frm, to):
             if u and tk:
                 D = D if D is not None else fleet.coast_dist(z, cache)
                 tk = [t for t in tk if D[min(max(int(t['cy']), 0), D.shape[0] - 1), min(max(int(t['cx']), 0), D.shape[1] - 1)] >= COAST_M]
+            tk = [t for t in tk if inside(t['lon'], t['lat'])]
             for i, t in enumerate(tk, 1): t['n'] = i
             c = collections.Counter(t['tcls'] for t in tk); i = fleet.oid(z, o['date'], 's1', o.get('time_utc'))
             obs.append(dict(obs_id=i, zone=z, date=o['date'], time_utc=o.get('time_utc'), sensor='s1', coverage=reg.get('cov'),
@@ -81,6 +95,22 @@ def write_obs(db, obs, ships):
     print('written: rv_fleet_obs', len(obs), 'rv_fleet_ships', len(ships), 'reviewed left as they are', len(kept))
 
 
+def recount(db, allobs):
+    """Count each snapshot again from its tankers, keeping only those inside Iranian coastal waters (rows written before the
+    15 km zone hold the whole 22 km strip)."""
+    sh = db.get_all('rv_fleet_ships?obs_id=like.coast*&select=obs_id,lat,lon,cls&order=obs_id,n')
+    c = collections.defaultdict(collections.Counter)
+    for r in sh:
+        if inside(r['lon'], r['lat']): c[r['obs_id']][r['cls']] += 1
+    out = 0
+    for o in allobs:
+        if not o['usable']: continue
+        k = c.get(o['obs_id'], collections.Counter()); n = sum(k.values()); out += (o['n_total'] or 0) - n
+        o['n_total'] = n
+        for x in CLS: o[f'n_{x.lower()}'] = k[x]
+    print('tankers outside Iranian coastal waters dropped', out, 'of', len(sh))
+
+
 def changes(dl):
     """Change by class per week (Monday) and month = sum of the daily changes (d_*: each tile's change between its passes), so a tile
     that enters the series does not count as tankers coming in."""
@@ -98,7 +128,7 @@ def changes(dl):
 
 def export(path, dl):
     js = dict(generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), history_from=dl[0]['date'] if dl else None,
-              tiles=len(TILES), area_km2=51300, exits=changes(dl))
+              tiles=len(TILES), area_km2=34700, exits=changes(dl))
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     json.dump(js, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('site json', path, len(js['exits']['weekly']), 'weeks'); return js
@@ -144,6 +174,7 @@ def main():
     if a.daily:
         allobs = db.get_all(f'rv_fleet_obs?zone=like.coast_*&sensor=eq.s1&date=gte.{HISTORY_FROM}'
                             '&select=obs_id,zone,date,time_utc,sensor,usable,n_total,n_vlcc,n_suez,n_afra,n_pmax&order=obs_id')
+        recount(db, allobs)
         dl = fleet.daily(allobs, HISTORY_FROM, to)
         print('coast snapshots', len(allobs), 'days', len(dl), 'tiles', len({o['zone'] for o in allobs}))
         for r in dl[::30][-12:]: print(' ', r['date'], {k: r[f'n_{k.lower()}'] for k in ['total'] + CLS}, 'tiles fresh', r['zones_fresh'])
