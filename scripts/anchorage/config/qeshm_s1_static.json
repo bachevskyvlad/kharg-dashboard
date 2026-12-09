@@ -1,0 +1,19 @@
+{
+ "location": "qeshm",
+ "n_passes": 246,
+ "radius_m": 50,
+ "min_frac": 0.8,
+ "points": [
+  {
+   "lat": 26.61273,
+   "lon": 55.82873,
+   "frac": 1.0
+  },
+  {
+   "lat": 26.96376,
+   "lon": 55.74623,
+   "frac": 0.93
+  }
+ ],
+ "built": "2026-12-09"
+}
