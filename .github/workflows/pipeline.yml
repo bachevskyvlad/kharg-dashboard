@@ -198,6 +198,21 @@ jobs:
           cp site/data/balance.json "$RUNNER_TEMP/balance_prev.json" 2>/dev/null || true
           python scripts/balance/balance.py --json site/data/balance.json --telegram "$RUNNER_TEMP/balance_prev.json"
 
+      # ── step 3b3: fleet — every tanker >= 220 m in 12 Iranian zones (skill oilradar-fleet) ─────
+      # Counts the last 10 days in the 8 zones the anchorage step does not cover (same detector), adds the 4 roadsteads from
+      # rv_anchorage_obs, writes rv_fleet_obs / rv_fleet_ships (status auto) and rebuilds rv_fleet_daily -> site/data/fleet.json.
+      - name: Fleet — tankers in 12 Iranian zones
+        id: fleet
+        continue-on-error: true
+        timeout-minutes: 50
+        if: contains(inputs.steps || '', 'anchorage') || steps.guard.outputs.skills == 'true'
+        env:
+          SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          FLEET_WORK:           ${{ runner.temp }}/fleet
+          PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
+        run: python scripts/fleet/run.py
+
       # ── step 3c: Telegram for the three skills at once (anchorage -> berths -> STS) ──
       - name: Telegram — anchorage, berths, STS together
         id: tg_skills

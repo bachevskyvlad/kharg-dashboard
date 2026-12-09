@@ -156,8 +156,12 @@ def export(path, obs, dl):
                   n_total=o['n_total'], **{f'n_{k.lower()}': o[f'n_{k.lower()}'] for k in CLS}) for z, o in last.items()]
     zones.sort(key=lambda r: (OLD + NEW).index(r['zone']) if r['zone'] in OLD + NEW else 99)
     keep = ['date', 'n_total', 'n_vlcc', 'n_suez', 'n_afra', 'n_pmax', 'd_total', 'd_vlcc', 'd_suez', 'd_afra', 'd_pmax', 'zones_fresh', 'zones_total']
+    series = collections.defaultdict(list)   # zone -> [[date, sensor, total, vlcc, suez, afra, pmax]], usable snapshots only
+    for o in sorted((o for o in obs if o['usable'] and o['n_total'] is not None), key=lambda o: (o['date'], o['time_utc'] or '')):
+        series[o['zone']].append([o['date'], o['sensor'], o['n_total']] + [o[f'n_{k.lower()}'] for k in CLS])
     js = dict(generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), history_from=dl[0]['date'] if dl else None,
-              zones=zones, daily=[[r[k] for k in keep] for r in dl], daily_cols=keep)
+              zones=zones, daily=[[r[k] for k in keep] for r in dl], daily_cols=keep,
+              series=series, series_cols=['date', 'sensor', 'total', 'vlcc', 'suez', 'afra', 'pmax'])
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     json.dump(js, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('site json', path, len(dl), 'days')
@@ -194,6 +198,11 @@ def main():
     if not a.write:
         if a.export: export(a.export, obs, dl)
         print('dry run: nothing written'); return
+    # rows a person has approved or corrected are never overwritten
+    kept = {r['obs_id'] for r in db.get_all(f'rv_fleet_obs?status=neq.auto&date=gte.{a.frm}&date=lte.{a.to}&select=obs_id&order=obs_id')}
+    if kept:
+        print('reviewed, left as they are:', len(kept))
+        obs = [o for o in obs if o['obs_id'] not in kept]; ships = [s for s in ships if s['obs_id'] not in kept]
     db.upsert('rv_fleet_obs', obs, 'obs_id')
     ids = sorted({s['obs_id'] for s in ships})
     for k in range(0, len(ids), 50):      # ships of the rewritten snapshots are replaced as a whole
