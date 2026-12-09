@@ -1,72 +1,62 @@
-"""Insert (or replace) the Fleet section in site/product/dashboard.html and zh-dashboard.html. Idempotent: the block between
-<!-- FLEET:START --> / <!-- FLEET:END --> and the script between // FLEET-JS:START / // FLEET-JS:END are rewritten each run.
+"""Insert (or replace) the "Tankers leaving Iran" section in site/product/dashboard.html and zh-dashboard.html. Idempotent: the block
+between <!-- FLEET:START --> / <!-- FLEET:END --> and the script between // FLEET-JS:START / // FLEET-JS:END are rewritten each run.
   python scripts/fleet/site_patch.py"""
 import os, re
 HERE = os.path.dirname(os.path.abspath(__file__)); PROD = os.path.join(HERE, '..', '..', 'site', 'product')
 
 T = {
  'en': dict(
-  nav='Fleet', title='Tanker fleet in Iranian waters',
-  desc='Every tanker 220 m and longer in twelve Iranian zones, from Bushehr and Kharg to Gwatr, counted on radar and optical satellite images. '
-       'When the count falls, tankers have left Iranian waters; when it rises, they have arrived or are staying.',
-  all='All zones', tilesHead='Latest images', total='Tankers', vlcc='VLCC', w7='Change, 7 days', d30='Change, 30 days',
-  sum='sum of the twelve zones', vs='vs ', t300='300 m and longer', chart='Tankers in Iranian waters, by week',
-  chartDesc='Weekly average of the daily fleet, by size class.', chartZone='Weekly average of every count in the week, by size class.',
-  tbl='Day by day', tblDesc='Days on which a new image changed the count: the fleet by size and the change since the day before.',
-  tblZone='Each count, newest first.', thDate='Date', thTotal='Total', thChange='Change', thImg='Image', radar='radar', optical='optical',
-  pay='Day-by-day fleet — paid plan only', paySub='Every count by zone and size class is available on the full plan.', req='Request full access →',
-  note='Tankers 220 m and longer, at anchor or under way, in twelve zones: '
-       'Bushehr, Kharg, Assaluyeh, Lavan, Kish – Lengeh, Sirri, Qeshm / Hengam, Bandar Abbas (with Larak and Hormuz), east of Larak, Jask, Chabahar, Gwatr. '
-       'Counted on Sentinel-1 radar in every zone, and also on Sentinel-2 optical images at Kharg, Bandar Abbas, Jask and Chabahar. '
-       'Outside those four roadsteads ships within 800 m of the shore (berths, harbours) are not included. '
-       'Length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m. '
-       'Each zone counts as the middle of its last three images within 12 days, so one image more or less does not move the fleet; a single image far off both neighbours is left out. The fleet is the sum of the zones; a day’s change is the sum of the zones’ changes.',
+  nav='Leaving Iran', title='Tankers leaving Iran',
+  desc='Tankers 220 m and longer in Iranian waters, by size class: minus is the number that left Iranian waters, plus the number that came in. '
+       'Ships moving from one Iranian port or anchorage to another stay inside and do not change the figures.',
+  tilesHead='Last 4 weeks', prev='previous 4 weeks: ', chart='Tankers leaving (−) and entering (+) Iranian waters', chartW='By week, by size class.', chartM='By month, by size class.',
+  week='Week', month='Month', tbl='Week by week', tblDesc='Change in tankers in Iranian waters each week (Monday to Sunday), newest first.',
+  thWeek='Week of', thTotal='Total', soFar='so far', pay='Week-by-week figures — paid plan only',
+  paySub='Every week by size class is available on the full plan.', req='Request full access →',
+  note='Iranian waters: the sea within 22 km (12 nautical miles) of the Iranian coast and islands, from the Iraqi border to the Pakistani border, '
+       '51,300 km². Every tanker 220 m and longer in it is counted on each Sentinel-1 radar image; each stretch of coast is imaged every 2–6 days, '
+       'and the whole coast is the sum of the latest images of each stretch. The change of that sum by size class is the number of tankers '
+       'that left (−) or came in (+). Length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m.',
   from_='Series from ', upd='Updated ', locale='en-GB', weekOf='Week of ',
-  zones=dict(kharg='Kharg', bushehr='Bushehr', assaluyeh='Assaluyeh', lavan='Lavan', kish_lengeh='Kish – Lengeh', sirri='Sirri',
-             qeshm='Qeshm / Hengam', bandar_abbas='Bandar Abbas', larak_east='East of Larak', jask='Jask', chabahar='Chabahar', gwatr='Gwatr'),
  ),
  'zh': dict(
-  nav='油轮船队', title='伊朗水域的油轮船队',
-  desc='从布什尔、哈尔格到瓜塔尔，伊朗十二个水域内所有220米及以上油轮，依据卫星图像计数。数量下降表示油轮驶离伊朗水域；上升表示油轮到达或滞留。',
-  all='全部水域', tilesHead='最新图像', total='油轮', vlcc='VLCC', w7='7天变化', d30='30天变化',
-  sum='十二个水域合计', vs='相比 ', t300='300米及以上', chart='伊朗水域油轮数量（每周）',
-  chartDesc='每日船队数量的每周平均值，按船型分列。', chartZone='按船型分列的每周平均值。',
-  tbl='逐日数据', tblDesc='新图像改变计数的日期：按船型分列的船队数量及与前一天相比的变化。',
-  tblZone='每次计数，最新在前。', thDate='日期', thTotal='总计', thChange='变化', thImg='图像', radar='雷达', optical='光学',
-  pay='逐日船队数据 — 仅限付费版', paySub='完整版提供按水域和船型分列的每次计数。', req='申请完整访问 →',
-  note='统计锚泊或航行中的220米及以上油轮，覆盖十二个水域：布什尔、哈尔格、阿萨卢耶、拉万、基什—伦格、锡里、格什姆/亨加姆、阿巴斯港（含拉腊克和霍尔木兹）、拉腊克以东、贾斯克、恰巴哈尔、瓜塔尔。'
-       '所有水域使用Sentinel-1雷达图像，哈尔格、阿巴斯港、贾斯克和恰巴哈尔另加Sentinel-2光学图像。这四个锚地以外，距岸800米以内的船只（泊位、港口）不计入。'
-       '船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。每个水域取12天内最近三张图像的中间值，单张图像不会改变船队数量；与前后两张图像相差悬殊的单张图像不计入。船队为各水域之和，当日变化为各水域变化之和。',
+  nav='驶离伊朗', title='驶离伊朗的油轮',
+  desc='伊朗水域内220米及以上油轮按船型分列的变化：负数为驶离伊朗水域的数量，正数为驶入的数量。在伊朗港口或锚地之间移动的船只仍在水域内，不影响数字。',
+  tilesHead='最近4周', prev='前4周：', chart='驶离（−）与驶入（+）伊朗水域的油轮', chartW='按周、按船型分列。', chartM='按月、按船型分列。',
+  week='周', month='月', tbl='逐周数据', tblDesc='每周（周一至周日）伊朗水域油轮数量的变化，最新在前。',
+  thWeek='当周', thTotal='总计', soFar='截至目前', pay='逐周数据 — 仅限付费版',
+  paySub='完整版提供按船型分列的每周数据。', req='申请完整访问 →',
+  note='伊朗水域：伊朗海岸及岛屿22公里（12海里）以内的海域，自伊拉克边界至巴基斯坦边界，面积51,300平方公里。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；'
+       '每段海岸每2–6天成像一次，整个海岸为各段最新图像之和。该总和按船型的变化即驶离（−）或驶入（+）的油轮数量。'
+       '船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。',
   from_='数据始于 ', upd='更新于 ', locale='zh-CN', weekOf='当周：',
-  zones=dict(kharg='哈尔格', bushehr='布什尔', assaluyeh='阿萨卢耶', lavan='拉万', kish_lengeh='基什—伦格', sirri='锡里',
-             qeshm='格什姆/亨加姆', bandar_abbas='阿巴斯港', larak_east='拉腊克以东', jask='贾斯克', chabahar='恰巴哈尔', gwatr='瓜塔尔'),
  ),
 }
 
 
 def section(t):
-    tile = lambda lab, idv, sub_id, sub, color='var(--text)': f'''
+    tile = lambda k, lab: f'''
                 <div>
                     <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.25rem">{lab}</div>
-                    <div style="font-size:2rem;font-weight:700;color:{color};font-family:Archivo,sans-serif" id="{idv}">—</div>
-                    <div style="font-size:0.7rem;color:var(--muted)" id="{sub_id}">{sub}</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="fl-{k}">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="fl-{k}-sub">—</div>
                 </div>'''
     return f'''<!-- FLEET:START -->
     <div class="section" id="sec-fleet">
         <div class="sec-title">{t['title']}</div>
         <p class="sec-desc">{t['desc']}</p>
-        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1rem" id="fl-zone-btns"></div>
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem" id="fl-tiles-head">{t['tilesHead']}</div>
-            <div style="display:flex;gap:2rem;flex-wrap:wrap;">{tile(t['total'], 'fl-total', 'fl-date', '—', 'var(--accent)')}{tile(t['vlcc'], 'fl-vlcc', 'fl-vlcc-sub', t['t300'])}{tile(t['w7'], 'fl-w7', 'fl-w7-sub', '—')}{tile(t['d30'], 'fl-d30', 'fl-d30-sub', '—')}
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;">{tile('vlcc', 'VLCC')}{tile('suez', 'Suezmax')}{tile('afra', 'Aframax')}{tile('pmax', 'Panamax')}
             </div>
         </div>
         <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
-                <div><div class="chart-ttl" id="fl-chart-ttl">{t['chart']}</div><p class="chart-desc" id="fl-chart-desc">{t['chartDesc']}</p></div>
-                <div style="display:flex;gap:4px" id="fl-range-btns">
-                    <button class="aq-rbtn" data-r="3m">3M</button><button class="aq-rbtn" data-r="6m">6M</button>
-                    <button class="aq-rbtn" data-r="1y">1Y</button><button class="aq-rbtn aq-rbtn-active" data-r="all">ALL</button>
+                <div><div class="chart-ttl">{t['chart']}</div><p class="chart-desc" id="fl-chart-desc">{t['chartW']}</p></div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                    <span style="display:flex;gap:4px" id="fl-step-btns"><button class="aq-rbtn aq-rbtn-active" data-s="w">{t['week']}</button><button class="aq-rbtn" data-s="m">{t['month']}</button></span>
+                    <span style="display:flex;gap:4px;margin-left:8px" id="fl-range-btns"><button class="aq-rbtn" data-r="3m">3M</button><button class="aq-rbtn" data-r="6m">6M</button>
+                    <button class="aq-rbtn aq-rbtn-active" data-r="1y">1Y</button><button class="aq-rbtn" data-r="all">ALL</button></span>
                 </div>
             </div>
             <div style="position:relative;height:300px"><canvas id="flChart"></canvas></div>
@@ -74,7 +64,7 @@ def section(t):
         </div>
         <div style="position:relative;" id="fl-table-wrap">
             <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
-                <div style="margin-bottom:1rem"><div class="chart-ttl" id="fl-tbl-ttl">{t['tbl']}</div><p class="chart-desc" id="fl-tbl-desc">{t['tblDesc']}</p></div>
+                <div style="margin-bottom:1rem"><div class="chart-ttl">{t['tbl']}</div><p class="chart-desc">{t['tblDesc']}</p></div>
                 <div style="overflow-x:auto;"><table id="fl-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;"><thead></thead><tbody></tbody></table></div>
             </div>
             <div id="fl-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
@@ -89,98 +79,74 @@ def section(t):
 '''
 
 
-def script(t):
-    import json
-    J = json.dumps(t, ensure_ascii=False)
-    return '''// FLEET-JS:START
-// Fleet: /data/fleet.json (scripts/fleet/fleet.py). daily = [date, total, vlcc, suez, afra, pmax, d_total, d_vlcc, d_suez, d_afra, d_pmax,
-// zones_fresh, zones_total] for the whole fleet; series[zone] = [date, sensor, total, vlcc, suez, afra, pmax] per image.
-const FL_T = ''' + J + ''';
+JS = r'''// FLEET-JS:START
+// Tankers leaving Iran: /data/fleet.json -> exits.weekly / exits.monthly = [period, vlcc, suez, afra, pmax], change of the tankers in
+// Iranian waters (minus = left, plus = came in), scripts/coast/coast.py.
+const FL_T = __T__;
 const FL_CLS = ['vlcc','suez','afra','pmax'], FL_LAB = {vlcc:'VLCC', suez:'Suezmax', afra:'Aframax', pmax:'Panamax'};
 const FL_COL = { vlcc:'#000000', suez:'#4d4d4d', afra:'#8c8c8c', pmax:'#c9c9c9' };
-const FL_ZONES = ['bushehr','kharg','assaluyeh','lavan','kish_lengeh','sirri','qeshm','bandar_abbas','larak_east','jask','chabahar','gwatr'];
-let _flD = null, _flZone = 'all', _flRange = 'all', _flChart = null, _flInited = false;
+let _flD = null, _flStep = 'w', _flRange = '1y', _flChart = null, _flInited = false;
 function flDate(s, y) { try { return new Date(s + 'T00:00:00Z').toLocaleDateString(FL_T.locale, Object.assign({day:'numeric', month:'short', timeZone:'UTC'}, y === false ? {} : {year:'numeric'})); } catch (e) { return s; } }
+function flMonth(s) { try { return new Date(s + '-01T00:00:00Z').toLocaleDateString(FL_T.locale, {month:'short', year:'numeric', timeZone:'UTC'}); } catch (e) { return s; } }
 function flSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
-function flSigned(v) { return v === null || v === undefined ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v); }
-function flRows() {   // [{date, total, vlcc, suez, afra, pmax, change, sensor}]
-  if (_flZone === 'all') return _flD.daily.map(r => ({date:r[0], total:r[1], vlcc:r[2], suez:r[3], afra:r[4], pmax:r[5], change:r[6]}));
-  return (_flD.series[_flZone] || []).map((r, i, a) => ({date:r[0], sensor:r[1], total:r[2], vlcc:r[3], suez:r[4], afra:r[5], pmax:r[6], change: i ? r[2] - a[i-1][2] : null}));
-}
-function flAt(rows, days) {   // value of the series `days` before its last date (last row on or before that day)
-  if (!rows.length) return null;
-  const c = new Date(rows[rows.length-1].date + 'T00:00:00Z'); c.setUTCDate(c.getUTCDate() - days); const cs = c.toISOString().slice(0,10);
-  let v = null; for (const r of rows) { if (r.date <= cs) v = r; else break; } return v;
-}
-function flWeekly(rows) {
-  const m = new Map();
-  rows.forEach(r => { const d = new Date(r.date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); const w = d.toISOString().slice(0,10);
-    let a = m.get(w); if (!a) { a = {week:w, n:0, vlcc:0, suez:0, afra:0, pmax:0}; m.set(w, a); } a.n++; FL_CLS.forEach(k => a[k] += r[k] || 0); });
-  const out = [...m.values()].sort((a, b) => a.week < b.week ? -1 : 1);
-  out.forEach(a => { FL_CLS.forEach(k => a[k] = a[k] / a.n); a.total = FL_CLS.reduce((s, k) => s + a[k], 0); });
-  if (_flRange === 'all' || !out.length) return out;
-  const c = new Date(out[out.length-1].week + 'T00:00:00Z'); c.setUTCMonth(c.getUTCMonth() - ({'3m':3,'6m':6,'1y':12}[_flRange] || 12));
-  const cs = c.toISOString().slice(0,10); return out.filter(w => w.week > cs);
+function flSg(v) { return v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0'; }
+function flRows(step) { return ((_flD.exits || {})[step === 'm' ? 'monthly' : 'weekly'] || []).map(r => ({p:r[0], vlcc:r[1], suez:r[2], afra:r[3], pmax:r[4], total:r[1]+r[2]+r[3]+r[4]})); }
+function flWeeksFilled() {   // every week from the first to the current one, zeros where nothing left
+  const m = new Map(flRows('w').map(r => [r.p, r])); const out = []; if (!m.size) return out;
+  const d = new Date([...m.keys()].sort()[0] + 'T00:00:00Z'), end = new Date(); end.setUTCDate(end.getUTCDate() - ((end.getUTCDay() + 6) % 7));
+  for (; d <= end; d.setUTCDate(d.getUTCDate() + 7)) { const k = d.toISOString().slice(0,10); out.push(m.get(k) || {p:k, vlcc:0, suez:0, afra:0, pmax:0, total:0}); }
+  return out;
 }
 function flDraw() {
   const cv = document.getElementById('flChart'); if (!cv || !_flD || typeof Chart === 'undefined') return;
-  const weeks = flWeekly(flRows());
-  flSet('fl-chart-ttl', _flZone === 'all' ? FL_T.chart : FL_T.zones[_flZone]);
-  flSet('fl-chart-desc', _flZone === 'all' ? FL_T.chartDesc : FL_T.chartZone);
+  let rows = _flStep === 'm' ? flRows('m') : flWeeksFilled();
+  if (_flRange !== 'all' && rows.length) { const n = {'3m':3,'6m':6,'1y':12}[_flRange]; rows = _flStep === 'm' ? rows.slice(-n) : rows.slice(-Math.round(n * 4.35)); }
+  flSet('fl-chart-desc', _flStep === 'm' ? FL_T.chartM : FL_T.chartW);
   if (_flChart) { _flChart.destroy(); _flChart = null; }
+  const lab = p => _flStep === 'm' ? flMonth(p) : flDate(p, rows.length > 30);
   _flChart = new Chart(cv.getContext('2d'), { type:'bar',
-    data: { labels: weeks.map(w => w.week), datasets: FL_CLS.map(k => ({ label: FL_LAB[k], data: weeks.map(w => Math.round(w[k] * 10) / 10), backgroundColor: FL_COL[k], stack:'f', barPercentage:0.92, categoryPercentage:0.92 })) },
+    data: { labels: rows.map(r => r.p), datasets: FL_CLS.map(k => ({ label: FL_LAB[k], data: rows.map(r => r[k]), backgroundColor: FL_COL[k], stack:'f', barPercentage:0.92, categoryPercentage:0.92 })) },
     options: { responsive:true, maintainAspectRatio:false, animation:false, interaction:{mode:'index', intersect:false},
-      scales: { x:{ stacked:true, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:8, callback: function (v) { return flDate(this.getLabelForValue(v), weeks.length > 30); } } }, y:{ stacked:true, beginAtZero:true, ticks:{precision:0} } },
-      plugins: { legend:{position:'top', align:'start'}, tooltip:{ callbacks:{ title: it => it.length ? FL_T.weekOf + flDate(weeks[it[0].dataIndex].week) : '',
-        label: c => ' ' + c.dataset.label + ': ' + c.raw.toFixed(1), footer: it => it.length ? 'Σ ' + weeks[it[0].dataIndex].total.toFixed(1) : '' } } } } });
+      scales: { x:{ stacked:true, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:8, callback: function (v) { return lab(this.getLabelForValue(v)); } } }, y:{ stacked:true, ticks:{precision:0}, grid:{ color: c => c.tick.value === 0 ? '#000' : 'rgba(0,0,0,0.08)' } } },
+      plugins: { legend:{position:'top', align:'start'}, tooltip:{ callbacks:{ title: it => it.length ? (_flStep === 'm' ? flMonth(rows[it[0].dataIndex].p) : FL_T.weekOf + flDate(rows[it[0].dataIndex].p)) : '',
+        label: c => ' ' + c.dataset.label + ': ' + flSg(c.raw), footer: it => it.length ? 'Σ ' + flSg(rows[it[0].dataIndex].total) : '' } } } } });
 }
 function flTiles() {
-  const rows = flRows(); if (!rows.length) return; const L = rows[rows.length - 1];
-  flSet('fl-total', L.total); flSet('fl-vlcc', L.vlcc);
-  if (_flZone === 'all') {
-    const zs = _flD.zones.map(z => z.date).sort();
-    flSet('fl-tiles-head', FL_T.tilesHead + ' · ' + flDate(zs[0], false) + ' – ' + flDate(zs[zs.length-1]));
-    flSet('fl-date', FL_T.sum);
-  } else {
-    flSet('fl-tiles-head', FL_T.tilesHead + ' · ' + FL_T.zones[_flZone]);
-    flSet('fl-date', flDate(L.date) + ' · ' + (L.sensor === 's1' ? FL_T.radar : FL_T.optical));
-  }
-  const a7 = flAt(rows, 7), a30 = flAt(rows, 30);
-  flSet('fl-w7', a7 ? flSigned(L.total - a7.total) : '—'); flSet('fl-w7-sub', a7 ? FL_T.vs + flDate(a7.date) : '—');
-  flSet('fl-d30', a30 ? flSigned(L.total - a30.total) : '—'); flSet('fl-d30-sub', a30 ? FL_T.vs + flDate(a30.date) : '—');
+  const w = flWeeksFilled(); if (!w.length) return;
+  const cur = w.slice(-4), prv = w.slice(-8, -4), sum = (a, k) => a.reduce((s, r) => s + r[k], 0);
+  flSet('fl-tiles-head', FL_T.tilesHead + ' · ' + flDate(cur[0].p, false) + ' – ' + flDate(new Date().toISOString().slice(0,10)));
+  FL_CLS.forEach(k => { flSet('fl-' + k, flSg(sum(cur, k))); flSet('fl-' + k + '-sub', FL_T.prev + flSg(sum(prv, k))); });
 }
 function flTable() {
   const tb = document.getElementById('fl-table'); if (!tb) return;
-  const all = _flZone === 'all';
-  let rows = flRows(); if (all) rows = rows.filter((r, i) => i && r.change); rows = rows.slice().reverse().slice(0, 90);
-  flSet('fl-tbl-desc', all ? FL_T.tblDesc : FL_T.tblZone);
+  const rows = flWeeksFilled().reverse().slice(0, 104), now = rows.length ? rows[0].p : '';
   const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;text-align:right';
-  tb.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);"><th style="text-align:left;${th}">${FL_T.thDate}</th>` +
-    (all ? '' : `<th style="text-align:left;${th}">${FL_T.thImg}</th>`) + `<th style="${th}">${FL_T.thTotal}</th>` + FL_CLS.map(k => `<th style="${th}">${FL_LAB[k]}</th>`).join('') + `<th style="${th}">${FL_T.thChange}</th></tr>`;
-  tb.querySelector('tbody').innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${r.date}</td>` +
-    (all ? '' : `<td style="padding:0.35rem 0.6rem;color:var(--muted)">${r.sensor === 's1' ? FL_T.radar : FL_T.optical}</td>`) +
-    `<td style="${td};font-weight:600">${r.total}</td>` + FL_CLS.map(k => `<td style="${td}">${r[k]}</td>`).join('') + `<td style="${td}">${flSigned(r.change)}</td></tr>`).join('');
+  tb.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:right;border-bottom:1px solid var(--border);"><th style="text-align:left;${th}">${FL_T.thWeek}</th>` +
+    FL_CLS.map(k => `<th style="${th}">${FL_LAB[k]}</th>`).join('') + `<th style="${th}">${FL_T.thTotal}</th></tr>`;
+  tb.querySelector('tbody').innerHTML = rows.map(r => `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="padding:0.35rem 0.6rem;color:var(--muted);white-space:nowrap">${flDate(r.p)}${r.p === now ? ' · ' + FL_T.soFar : ''}</td>` +
+    FL_CLS.map(k => `<td style="${td}">${flSg(r[k])}</td>`).join('') + `<td style="${td};font-weight:600">${flSg(r.total)}</td></tr>`).join('');
 }
 function flRender() { flTiles(); flTable(); flDraw(); }
 async function initFleet() {
   if (_flInited) { flDraw(); return; }
   try { _flD = await fetch('/data/fleet.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('fleet.json ' + r.status); return r.json(); }); } catch (e) { return; }
-  if (!_flD || !_flD.daily || !_flD.daily.length) return;
+  if (!_flD || !_flD.exits || !_flD.exits.weekly || !_flD.exits.weekly.length) return;
   _flInited = true;
-  const have = FL_ZONES.filter(z => _flD.series && _flD.series[z] && _flD.series[z].length);
-  const zb = document.getElementById('fl-zone-btns');
-  zb.innerHTML = `<button class="aq-rbtn" data-z="all">${FL_T.all}</button>` + have.map(z => `<button class="aq-rbtn" data-z="${z}">${FL_T.zones[z]}</button>`).join('');
-  const mark = () => zb.querySelectorAll('.aq-rbtn').forEach(b => b.classList.toggle('aq-rbtn-active', b.dataset.z === _flZone)); mark();
-  zb.addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (!b) return; _flZone = b.dataset.z; mark(); flRender(); });
-  const rb = document.getElementById('fl-range-btns');
+  const sb = document.getElementById('fl-step-btns'), rb = document.getElementById('fl-range-btns');
+  sb.addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; sb.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); _flStep = b.dataset.s; flDraw(); });
   rb.addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; rb.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); _flRange = b.dataset.r; flDraw(); });
-  flSet('fl-note', FL_T.note + (_flD.history_from ? ' ' + FL_T.from_ + flDate(_flD.history_from) + '.' : '') + (_flD.generated ? ' ' + FL_T.upd + flDate(_flD.generated.slice(0,10)) + '.' : ''));
+  const first = _flD.exits.weekly[0][0];
+  flSet('fl-note', FL_T.note + ' ' + FL_T.from_ + flDate(first) + '.' + (_flD.generated ? ' ' + FL_T.upd + flDate(_flD.generated.slice(0,10)) + '.' : ''));
   flRender();
   if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('fl-paywall'); if (pw) pw.style.display = 'flex'; }
 }
 // FLEET-JS:END
 '''
+
+
+def script(t):
+    import json
+    return JS.replace('__T__', json.dumps(t, ensure_ascii=False))
 
 
 def patch(fn, lang):
