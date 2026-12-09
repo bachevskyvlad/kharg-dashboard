@@ -1,0 +1,14 @@
+{
+ "location": "coast_570_255",
+ "n_passes": 253,
+ "radius_m": 50,
+ "min_frac": 0.8,
+ "points": [
+  {
+   "lat": 25.84597,
+   "lon": 57.24229,
+   "frac": 0.89
+  }
+ ],
+ "built": "2026-12-09"
+}
