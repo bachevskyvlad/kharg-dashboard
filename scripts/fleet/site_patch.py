@@ -20,7 +20,7 @@ T = {
        'Counted on Sentinel-1 radar in every zone, and also on Sentinel-2 optical images at Kharg, Bandar Abbas, Jask and Chabahar. '
        'Outside those four roadsteads ships within 800 m of the shore (berths, harbours) are not included. '
        'Length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m. '
-       'Each zone keeps its latest image (radar first when it is less than a week old); the fleet is the sum. A single image far off both neighbours is left out. A day’s change is the sum of the changes in the zones that got a new image that day.',
+       'Each zone counts as the middle of its last three images within 12 days, so one image more or less does not move the fleet; a single image far off both neighbours is left out. The fleet is the sum of the zones; a day’s change is the sum of the zones’ changes.',
   from_='Series from ', upd='Updated ', locale='en-GB', weekOf='Week of ',
   zones=dict(kharg='Kharg', bushehr='Bushehr', assaluyeh='Assaluyeh', lavan='Lavan', kish_lengeh='Kish – Lengeh', sirri='Sirri',
              qeshm='Qeshm / Hengam', bandar_abbas='Bandar Abbas', larak_east='East of Larak', jask='Jask', chabahar='Chabahar', gwatr='Gwatr'),
@@ -36,7 +36,7 @@ T = {
   pay='逐日船队数据 — 仅限付费版', paySub='完整版提供按水域和船型分列的每次计数。', req='申请完整访问 →',
   note='统计锚泊或航行中的220米及以上油轮，覆盖十二个水域：布什尔、哈尔格、阿萨卢耶、拉万、基什—伦格、锡里、格什姆/亨加姆、阿巴斯港（含拉腊克和霍尔木兹）、拉腊克以东、贾斯克、恰巴哈尔、瓜塔尔。'
        '所有水域使用Sentinel-1雷达图像，哈尔格、阿巴斯港、贾斯克和恰巴哈尔另加Sentinel-2光学图像。这四个锚地以外，距岸800米以内的船只（泊位、港口）不计入。'
-       '船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。每个水域取最新图像（一周内的雷达图像优先），船队为各水域之和。与前后两张图像相差悬殊的单张图像不计入。当日变化为当天获得新图像的水域变化之和。',
+       '船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。每个水域取12天内最近三张图像的中间值，单张图像不会改变船队数量；与前后两张图像相差悬殊的单张图像不计入。船队为各水域之和，当日变化为各水域变化之和。',
   from_='数据始于 ', upd='更新于 ', locale='zh-CN', weekOf='当周：',
   zones=dict(kharg='哈尔格', bushehr='布什尔', assaluyeh='阿萨卢耶', lavan='拉万', kish_lengeh='基什—伦格', sirri='锡里',
              qeshm='格什姆/亨加姆', bandar_abbas='阿巴斯港', larak_east='拉腊克以东', jask='贾斯克', chabahar='恰巴哈尔', gwatr='瓜塔尔'),

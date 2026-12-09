@@ -20,6 +20,7 @@ OLD = ['kharg', 'bandar_abbas', 'jask', 'chabahar']
 NEW = ['bushehr', 'assaluyeh', 'lavan', 'kish_lengeh', 'sirri', 'qeshm', 'larak_east', 'gwatr']
 CLS = ['VLCC', 'SUEZ', 'AFRA', 'PMAX']
 FRESH_DAYS = 6
+SMOOTH, WINDOW_DAYS = 3, 12
 DETECTOR = 'oilradar-fleet v4 (anchorage detector, radar only off the roadsteads, >= 800 m from land, grown hull length, sidelobe guard)'
 # Validation round 1 (5 independent checkers, 50 unmarked tiles, 2026-12-09): in the 8 new zones optics gave 15 "tankers" where the
 # checkers saw 1 (turbid-water edge along the coast, wakes counted as hull, a breakwater, cloud); radar gave 10 where they saw 8, and
@@ -194,53 +195,58 @@ def from_anchorage(db, frm, to):
 
 
 def spikes(obs, days=8, frac=0.3, least=5):
-    """Snapshots that jump away from both neighbours of the same zone and sensor while the neighbours agree (a bad pass, e.g. Bandar
-    Abbas S1 2026-01-21: 50 -> 18 -> 50). Kept in rv_fleet_obs, left out of the daily fleet and the site."""
-    by = collections.defaultdict(list); bad = set()
-    for o in obs:
-        if o['usable'] and o['n_total'] is not None: by[(o['zone'], o['sensor'])].append(o)
-    for L in by.values():
-        L.sort(key=lambda o: (o['date'], o['time_utc'] or ''))
-        for a, b, c in zip(L, L[1:], L[2:]):
-            da = (dt.date.fromisoformat(b['date']) - dt.date.fromisoformat(a['date'])).days
-            dc = (dt.date.fromisoformat(c['date']) - dt.date.fromisoformat(b['date'])).days
-            if da > days or dc > days: continue
-            x, y, z = a['n_total'], b['n_total'], c['n_total']
-            j1, j2 = y - x, y - z
-            if (j1 > 0) != (j2 > 0) or 0 in (j1, j2): continue
-            if min(abs(j1), abs(j2)) < max(least, frac * max(x, z)): continue
-            if abs(x - z) > 0.5 * min(abs(j1), abs(j2)): continue
-            bad.add(b['obs_id'])
+    """Snapshots that jump away from both neighbours while the neighbours agree (a bad pass, e.g. Bandar Abbas S1 2026-01-21:
+    50 -> 18 -> 50; 2024-12-11: S2 44 -> S1 20 -> S1 49). Checked within each sensor and across both sensors of a zone.
+    Kept in rv_fleet_obs, left out of the daily fleet and the site."""
+    bad = set()
+    for key in (lambda o: (o['zone'], o['sensor']), lambda o: o['zone']):
+        by = collections.defaultdict(list)
+        for o in obs:
+            if o['usable'] and o['n_total'] is not None and o['obs_id'] not in bad: by[key(o)].append(o)
+        for L in by.values():
+            L.sort(key=lambda o: (o['date'], o['time_utc'] or ''))
+            for a, b, c in zip(L, L[1:], L[2:]):
+                da = (dt.date.fromisoformat(b['date']) - dt.date.fromisoformat(a['date'])).days
+                dc = (dt.date.fromisoformat(c['date']) - dt.date.fromisoformat(b['date'])).days
+                if da > days or dc > days: continue
+                x, y, z = a['n_total'], b['n_total'], c['n_total']
+                j1, j2 = y - x, y - z
+                if (j1 > 0) != (j2 > 0) or 0 in (j1, j2): continue
+                if min(abs(j1), abs(j2)) < max(least, frac * max(x, z)): continue
+                if abs(x - z) > 0.5 * min(abs(j1), abs(j2)): continue
+                bad.add(b['obs_id'])
     return bad
 
 
 def daily(obs, frm, to):
-    """rv_fleet_daily rows (see the module doc)."""
+    """rv_fleet_daily rows. Each zone counts as the middle (by total) of its last SMOOTH usable snapshots within WINDOW_DAYS
+    (one pass more or less is detector noise: Bandar Abbas swings 40-70 between passes; a real change shows after two passes);
+    with nothing that recent, its latest snapshot stands. Fleet = sum over zones; change of a day = sum of the zones' changes."""
     by = collections.defaultdict(list); bad = spikes(obs)
     for o in obs:
         if o['usable'] and o['n_total'] is not None and o['obs_id'] not in bad: by[o['zone']].append(o)
     for z in by: by[z].sort(key=lambda o: (o['date'], o['time_utc'] or ''))
     zones = sorted(by); cur = {}; out = []; prev_tot = None
     d, end = dt.date.fromisoformat(frm), dt.date.fromisoformat(to)
-    idx = {z: 0 for z in zones}; last = {z: {} for z in zones}   # last[z][sensor] = latest obs of that sensor
+    idx = {z: 0 for z in zones}
     while d <= end:
         ds = d.isoformat(); fresh = []; delta = collections.Counter()
+        lo = (d - dt.timedelta(days=WINDOW_DAYS)).isoformat()
         for z in zones:
             L = by[z]
             while idx[z] < len(L) and L[idx[z]]['date'] <= ds:
-                o = L[idx[z]]; last[z][o['sensor']] = o; idx[z] += 1
-            s1 = last[z].get('s1'); s2 = last[z].get('s2')
-            age = lambda o: (d - dt.date.fromisoformat(o['date'])).days if o else 10 ** 6
-            pick = s1 if s1 and age(s1) <= FRESH_DAYS else (s2 if s2 and age(s2) <= FRESH_DAYS else (s1 if age(s1) <= age(s2) else s2))
-            if pick is None: continue
+                if L[idx[z]]['date'] == ds: fresh.append(L[idx[z]]['obs_id'])
+                idx[z] += 1
+            seen = L[:idx[z]]
+            if not seen: continue
+            win = [o for o in seen[-SMOOTH:] if o['date'] > lo] or seen[-1:]
+            pick = sorted(win, key=lambda o: (o['n_total'], o['date']))[(len(win) - 1) // 2] if len(win) != 2 else win[-1]
             old = cur.get(z)
-            if old is None or old['obs_id'] != pick['obs_id']:
-                if old is not None:
-                    for k in ['total'] + CLS: delta[k] += (pick[f'n_{k.lower()}'] or 0) - (old[f'n_{k.lower()}'] or 0)
-                if pick['date'] == ds: fresh.append(pick['obs_id'])
-                cur[z] = pick
+            if old is not None and old['obs_id'] != pick['obs_id']:
+                for k in ['total'] + CLS: delta[k] += (pick[f'n_{k.lower()}'] or 0) - (old[f'n_{k.lower()}'] or 0)
+            cur[z] = pick
         if cur:
-            row = dict(date=ds, zones_total=len(zones), zones_fresh=sum(1 for o in cur.values() if (d - dt.date.fromisoformat(o['date'])).days <= FRESH_DAYS),
+            row = dict(date=ds, zones_total=len(zones), zones_fresh=sum(1 for z in cur if by[z][idx[z] - 1]['date'] > (d - dt.timedelta(days=FRESH_DAYS + 1)).isoformat()),
                        fresh_obs=fresh or None, updated_at=dt.datetime.now(dt.timezone.utc).isoformat())
             for k in ['total'] + CLS:
                 row[f'n_{k.lower()}'] = sum(o[f'n_{k.lower()}'] or 0 for o in cur.values())
