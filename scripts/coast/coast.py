@@ -1,9 +1,10 @@
 """Tankers leaving Iran: every tanker >= 220 m in Iranian coastal waters, counted on each radar pass; the change by class between
 passes is the number of tankers that left (minus) or came (plus).
 
-Iranian coastal waters = sea within 15 km of the Iranian coast and its islands (Abu Musa and Farur left out: the international
-lanes and the anchorage for the UAE ports run inside their 22 km), nearer to Iran than to any other country, from the Iraqi border
-to the Pakistani border, 34 700 km2 (config/iran_waters.geojson). The radar reads the 22 km strip in 60 tiles of 0.5 degree
+Iranian coastal waters (config/iran_waters.geojson, 42 300 km2) = sea nearer to Iran than to any other country, from the Iraqi
+border to the Pakistani border: within 22 km of the coast at 49.2-52.9E (Kharg, Bushehr, Assaluyeh) and east of 57.4E (Jask,
+Chabahar), where the anchorages reach past 15 km; within 15 km elsewhere, where international lanes run inside 22 km. Abu Musa and
+Farur are left out. Supabase keeps every tanker of the 22 km strip; the zone is applied when the series is built (recount). The radar reads the 22 km strip in 60 tiles of 0.5 degree
 (scripts/coast/strip.py -> config/locations.json); only tankers inside iran_waters are counted. A ship that moves along the coast stays inside the strip, so only ships that
 leave Iranian waters (or come in) change the count.
 
@@ -28,7 +29,7 @@ _inside = None
 
 
 def inside(lon, lat):
-    """True when the point lies in Iranian coastal waters (15 km, no Abu Musa / Farur)."""
+    """True when the point lies in Iranian coastal waters (config/iran_waters.geojson)."""
     global _inside
     if _inside is None:
         from shapely.geometry import shape, Point
@@ -36,7 +37,7 @@ def inside(lon, lat):
         m = prep(shape(json.load(open(WATERS))['geometry'])); _inside = lambda x, y: m.contains(Point(x, y))
     return _inside(lon, lat)
 HISTORY_FROM = '2024-01-01'
-DETECTOR = 'oilradar-coast v2 (Iranian coastal waters 15 km, no Abu Musa/Farur, 60 tiles, Sentinel-1 only, fleet v4 tanker length, >= 800 m from land)'
+DETECTOR = 'oilradar-coast v3 (22 km strip, 60 tiles, zone iran_waters applied in the daily series, Sentinel-1 only, fleet v4 tanker length, >= 800 m from land)'
 MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 
 
@@ -70,7 +71,6 @@ def from_files(root, cache, tiles, frm, to):
             if u and tk:
                 D = D if D is not None else fleet.coast_dist(z, cache)
                 tk = [t for t in tk if D[min(max(int(t['cy']), 0), D.shape[0] - 1), min(max(int(t['cx']), 0), D.shape[1] - 1)] >= COAST_M]
-            tk = [t for t in tk if inside(t['lon'], t['lat'])]
             for i, t in enumerate(tk, 1): t['n'] = i
             c = collections.Counter(t['tcls'] for t in tk); i = fleet.oid(z, o['date'], 's1', o.get('time_utc'))
             obs.append(dict(obs_id=i, zone=z, date=o['date'], time_utc=o.get('time_utc'), sensor='s1', coverage=reg.get('cov'),
@@ -96,8 +96,8 @@ def write_obs(db, obs, ships):
 
 
 def recount(db, allobs):
-    """Count each snapshot again from its tankers, keeping only those inside Iranian coastal waters (rows written before the
-    15 km zone hold the whole 22 km strip)."""
+    """Count each snapshot again from its tankers, keeping only those inside Iranian coastal waters (the rows hold the whole
+    22 km strip)."""
     sh = db.get_all('rv_fleet_ships?obs_id=like.coast*&select=obs_id,lat,lon,cls&order=obs_id,n')
     c = collections.defaultdict(collections.Counter)
     for r in sh:
@@ -128,7 +128,7 @@ def changes(dl):
 
 def export(path, dl):
     js = dict(generated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), history_from=dl[0]['date'] if dl else None,
-              tiles=len(TILES), area_km2=34700, exits=changes(dl))
+              tiles=len(TILES), area_km2=42300, exits=changes(dl))
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     json.dump(js, open(path, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('site json', path, len(js['exits']['weekly']), 'weeks'); return js

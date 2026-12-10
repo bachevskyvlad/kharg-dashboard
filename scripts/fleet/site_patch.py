@@ -13,8 +13,8 @@ T = {
   week='Week', month='Month', tbl='Week by week', tblDesc='Change in tankers in Iranian waters each week (Monday to Sunday), newest first.',
   thWeek='Week of', thTotal='Total', soFar='so far', pay='Week-by-week figures — paid plan only',
   paySub='Every week by size class is available on the full plan.', req='Request full access →',
-  note='Iranian waters: the sea within 15 km of the Iranian coast and islands, from the Iraqi border to the Pakistani border, '
-       '34,700 km²; the international shipping lanes off Abu Musa and Farur are left out. Every tanker 220 m and longer in it is counted on each Sentinel-1 radar image; each stretch of coast is imaged every 2–6 days, '
+  note='Iranian waters: the sea within 15–22 km of the Iranian coast and islands, from the Iraqi border to the Pakistani border, '
+       '42,300 km²; the waters around Abu Musa and Farur, crossed by international traffic, are left out. Every tanker 220 m and longer in it is counted on each Sentinel-1 radar image; each stretch of coast is imaged every 2–6 days, '
        'and the whole coast is the sum of the latest images of each stretch. The change of that sum by size class is the number of tankers '
        'that left (−) or came in (+). Length is rounded up to the next 10 m: VLCC 300 m and longer, Suezmax 260–290 m, Aframax 240–250 m, Panamax 220–230 m.',
   from_='Series from ', upd='Updated ', locale='en-GB', weekOf='Week of ',
@@ -26,7 +26,7 @@ T = {
   week='周', month='月', tbl='逐周数据', tblDesc='每周（周一至周日）伊朗水域油轮数量的变化，最新在前。',
   thWeek='当周', thTotal='总计', soFar='截至目前', pay='逐周数据 — 仅限付费版',
   paySub='完整版提供按船型分列的每周数据。', req='申请完整访问 →',
-  note='伊朗水域：伊朗海岸及岛屿15公里以内的海域，自伊拉克边界至巴基斯坦边界，面积34,700平方公里，不含阿布穆萨岛和法鲁尔岛附近的国际航道。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；'
+  note='伊朗水域：伊朗海岸及岛屿15–22公里以内的海域，自伊拉克边界至巴基斯坦边界，面积42,300平方公里，不含国际航运经过的阿布穆萨岛和法鲁尔岛周边海域。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；'
        '每段海岸每2–6天成像一次，整个海岸为各段最新图像之和。该总和按船型的变化即驶离（−）或驶入（+）的油轮数量。'
        '船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。',
   from_='数据始于 ', upd='更新于 ', locale='zh-CN', weekOf='当周：',

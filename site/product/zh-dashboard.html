@@ -905,7 +905,7 @@
 
 
 
-            <!-- FLEET:START -->
+                <!-- FLEET:START -->
     <div class="section" id="sec-fleet">
         <div class="sec-title">驶离伊朗的油轮</div>
         <p class="sec-desc">伊朗水域内220米及以上油轮按船型分列的变化：负数为驶离伊朗水域的数量，正数为驶入的数量。在伊朗港口或锚地之间移动的船只仍在水域内，不影响数字。</p>
@@ -944,7 +944,7 @@
                 </div>
             </div>
             <div style="position:relative;height:300px"><canvas id="flChart"></canvas></div>
-            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="fl-note">伊朗水域：伊朗海岸及岛屿15公里以内的海域，自伊拉克边界至巴基斯坦边界，面积34,700平方公里，不含阿布穆萨岛和法鲁尔岛附近的国际航道。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；每段海岸每2–6天成像一次，整个海岸为各段最新图像之和。该总和按船型的变化即驶离（−）或驶入（+）的油轮数量。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。</div>
+            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="fl-note">伊朗水域：伊朗海岸及岛屿15–22公里以内的海域，自伊拉克边界至巴基斯坦边界，面积42,300平方公里，不含国际航运经过的阿布穆萨岛和法鲁尔岛周边海域。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；每段海岸每2–6天成像一次，整个海岸为各段最新图像之和。该总和按船型的变化即驶离（−）或驶入（+）的油轮数量。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。</div>
         </div>
         <div style="position:relative;" id="fl-table-wrap">
             <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
@@ -2892,7 +2892,7 @@ function stRenderAll() { stRenderTiles(); stDraw(); stRenderSnaps(); stRenderTab
 // FLEET-JS:START
 // Tankers leaving Iran: /data/fleet.json -> exits.weekly / exits.monthly = [period, vlcc, suez, afra, pmax], change of the tankers in
 // Iranian waters (minus = left, plus = came in), scripts/coast/coast.py.
-const FL_T = {"nav": "驶离伊朗", "title": "驶离伊朗的油轮", "desc": "伊朗水域内220米及以上油轮按船型分列的变化：负数为驶离伊朗水域的数量，正数为驶入的数量。在伊朗港口或锚地之间移动的船只仍在水域内，不影响数字。", "tilesHead": "最近4周", "prev": "前4周：", "chart": "驶离（−）与驶入（+）伊朗水域的油轮", "chartW": "按周、按船型分列。", "chartM": "按月、按船型分列。", "week": "周", "month": "月", "tbl": "逐周数据", "tblDesc": "每周（周一至周日）伊朗水域油轮数量的变化，最新在前。", "thWeek": "当周", "thTotal": "总计", "soFar": "截至目前", "pay": "逐周数据 — 仅限付费版", "paySub": "完整版提供按船型分列的每周数据。", "req": "申请完整访问 →", "note": "伊朗水域：伊朗海岸及岛屿15公里以内的海域，自伊拉克边界至巴基斯坦边界，面积34,700平方公里，不含阿布穆萨岛和法鲁尔岛附近的国际航道。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；每段海岸每2–6天成像一次，整个海岸为各段最新图像之和。该总和按船型的变化即驶离（−）或驶入（+）的油轮数量。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。", "from_": "数据始于 ", "upd": "更新于 ", "locale": "zh-CN", "weekOf": "当周："};
+const FL_T = {"nav": "驶离伊朗", "title": "驶离伊朗的油轮", "desc": "伊朗水域内220米及以上油轮按船型分列的变化：负数为驶离伊朗水域的数量，正数为驶入的数量。在伊朗港口或锚地之间移动的船只仍在水域内，不影响数字。", "tilesHead": "最近4周", "prev": "前4周：", "chart": "驶离（−）与驶入（+）伊朗水域的油轮", "chartW": "按周、按船型分列。", "chartM": "按月、按船型分列。", "week": "周", "month": "月", "tbl": "逐周数据", "tblDesc": "每周（周一至周日）伊朗水域油轮数量的变化，最新在前。", "thWeek": "当周", "thTotal": "总计", "soFar": "截至目前", "pay": "逐周数据 — 仅限付费版", "paySub": "完整版提供按船型分列的每周数据。", "req": "申请完整访问 →", "note": "伊朗水域：伊朗海岸及岛屿15–22公里以内的海域，自伊拉克边界至巴基斯坦边界，面积42,300平方公里，不含国际航运经过的阿布穆萨岛和法鲁尔岛周边海域。每张Sentinel-1雷达图像上统计其中所有220米及以上油轮；每段海岸每2–6天成像一次，整个海岸为各段最新图像之和。该总和按船型的变化即驶离（−）或驶入（+）的油轮数量。船长向上取整到10米：VLCC 300米及以上，Suezmax 260–290米，Aframax 240–250米，Panamax 220–230米。", "from_": "数据始于 ", "upd": "更新于 ", "locale": "zh-CN", "weekOf": "当周："};
 const FL_CLS = ['vlcc','suez','afra','pmax'], FL_LAB = {vlcc:'VLCC', suez:'Suezmax', afra:'Aframax', pmax:'Panamax'};
 const FL_COL = { vlcc:'#000000', suez:'#4d4d4d', afra:'#8c8c8c', pmax:'#c9c9c9' };
 let _flD = null, _flStep = 'w', _flRange = '1y', _flChart = null, _flInited = false;
