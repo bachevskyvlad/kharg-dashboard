@@ -1,0 +1,6 @@
+auto_cls,cls,counted,decision,dwell_days,in_db_frame,lat,length_m,length_raw_m,lon,n,obs_id,since,since_first,source,state,width_m
+PMAX,PMAX,True,auto,2,True,29.30795,230,224,50.40215,1,kharg_2026-12-11_s1_0238,2026-12-09,False,auto,стоит,66
+PMAX,PMAX,True,auto,0,True,29.23415,220,215,50.40585,2,kharg_2026-12-11_s1_0238,2026-12-11,False,auto,новый,88
+VLCC,VLCC,True,auto,146,True,29.16355,330,326,50.37325,3,kharg_2026-12-11_s1_0238,2026-07-18,False,auto,стоит,79
+VLCC,VLCC,True,auto,207,True,29.10345,330,322,50.31295,4,kharg_2026-12-11_s1_0238,2026-05-18,False,auto,стоит,85
+VLCC,VLCC,True,auto,80,False,29.05355,370,361,50.47335,5,kharg_2026-12-11_s1_0238,2026-09-22,False,auto,стоит,88
