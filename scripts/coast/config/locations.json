@@ -31181,7 +31181,7 @@
 "tanker_min": 220
 },
 "detector_s1": {
-"thr_db": 10.0,
+"thr_db": 10.0, "rough_db": -16.0, "calm_db": -4.0, "grow_db": 7.0, "grow_peak_db": 20.0,
 "thr_sigma": 5.0,
 "core_db": 10.0,
 "min_px": 6,

@@ -52,12 +52,21 @@ for p in ports:
 # 3. count
 written, starts, failed = [], {}, set()
 fresh_from = (today - dt.timedelta(days=2)).isoformat()
+recheck_from = (today - dt.timedelta(days=C.REVIEW_DAYS)).isoformat()
+S1 = json.load(open(os.path.join(C.HERE, 'config', 'locations.json')))['detector_s1']
 for p in ports:
     for f in C.obs_files(p):                       # a scene of the last 2 days that was missing / partial may be complete now
         o = C.load_obs(f)
         if o['date'] >= fresh_from and o.get('regions', {}).get('count', {}).get('status') != 'ok': os.remove(f)
+    stale = []                                      # radar scenes still under review that an older detector setting counted: count again
+    for f in C.obs_files(p):
+        o = C.load_obs(f); det = o.get('detector')
+        if o['sensor'] == 's1' and 'skip' not in o and o['date'] >= recheck_from and isinstance(det, dict) \
+                and any(det.get(k) != S1.get(k) for k in ('thr_db', 'thr_sigma', 'rough_db', 'calm_db', 'grow_db', 'grow_peak_db')):
+            os.remove(f); stale.append(o['date'])
     have = [C.load_obs(f)['date'] for f in C.obs_files(p)]
     start = (dt.date.fromisoformat(max(have)) - dt.timedelta(days=3)) if have else today - dt.timedelta(days=10)
+    if stale: start = min(start, dt.date.fromisoformat(min(stale)))
     starts[p] = start.isoformat(); first = db.first_date(p) or starts[p]
     cmd = [sys.executable, os.path.join(C.HERE, 'count.py'), '--location', p, '--sensor', 'both', '--from', starts[p], '--to', today.isoformat(),
            '--out', C.OBS, '--cache', C.CACHE, '--workers', '4', '--states-from', starts[p], '--first', first]

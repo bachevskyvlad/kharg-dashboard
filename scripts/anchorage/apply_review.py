@@ -22,6 +22,26 @@ def inpoly(lon, lat, P):
     return c
 
 
+def relink(store, obs, ships, same_m=1000):
+    """After a FIX the tankers are compared with the previous snapshot again: an added tanker, or one the count called new, that stood
+    within 1 km on the previous snapshot is 'стоит' (since = as there), otherwise 'новый'. Returns how many tankers of the previous
+    snapshot have left, None when there is no previous snapshot to compare with."""
+    prev = store.get(obs['prev_obs'])[1] if obs.get('prev_obs') else None
+    if not prev: return None
+    prev = [p for p in prev if p['decision'] != 'rejected']; now = [s for s in ships if s['decision'] != 'rejected']
+    near = lambda a, B: min(((C.dist_m(a['lat'], a['lon'], b['lat'], b['lon']), i) for i, b in enumerate(B)), default=(1e9, None))
+    for s in now:
+        if s.get('state') == 'стоит' and s['decision'] not in ('corrected', 'added'): continue
+        m, i = near(s, prev)
+        if m <= same_m:
+            if not s.get('since') or (prev[i].get('since') or '9') < s['since']:
+                s.update(since=prev[i].get('since'), since_first=bool(prev[i].get('since_first')))
+            s['state'] = 'стоит'
+        else: s.update(state='новый', since=obs['date'], since_first=False)
+        s['dwell_days'] = (dt.date.fromisoformat(obs['date']) - dt.date.fromisoformat(s['since'])).days if s['since'] else None
+    return sum(near(p, now)[0] > same_m for p in prev)
+
+
 def decision_lines(text):
     """Every OK/FIX line in a block of text (a paste or a Telegram message)."""
     return [l.strip() for l in text.splitlines() if LINE.match(l.strip())]
@@ -88,7 +108,8 @@ def _apply(line, store, dry):
             new = [by[k] for k in sorted(by)]
             for s in new:
                 if s['decision'] == 'auto': s['decision'] = 'ok'
-            c = C.recount(new)
+            gone = relink(store, obs, new); c = C.recount(new)
+            if gone is not None: c['n_gone'] = gone
             store.patch(oid, {**c, 'status': 'corrected', 'reviewed_at': now, 'review_line': line.strip(), 'updated_at': now}, new)
             report.append(f"{C.PORT_RU.get(port, port)} {date} {sensor}: исправлено ({'; '.join(changes) or 'без правок'}); "
                           f"было {obs['n_total']}, стало {c['n_total']}")

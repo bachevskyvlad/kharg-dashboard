@@ -87,7 +87,7 @@ def one_s1(loc, key, out, cache, force=False):
     for g in reg.values(): g['status'] = 'ok' if g['cov'] >= c['status_cov'] else 'skip'
     res = dict(location=loc, date=d, key=key, sensor='s1', time_utc=meta['time_utc'], orbit=meta['orbit'], platform=meta['platform'],
                direction=meta['direction'], tiles=meta['tiles'], polarisation='VV', regions=reg, automatic=True, validated=False,
-               detector={k: c[k] for k in ('thr_db', 'thr_sigma', 'min_px', 'dedupe_m', 'len_min', 'len_max', 'static_radius_m', 'static_frac')})
+               detector={k: c.get(k) for k in ('thr_db', 'rough_db', 'calm_db', 'grow_db', 'grow_peak_db', 'thr_sigma', 'min_px', 'dedupe_m', 'len_min', 'len_max', 'static_radius_m', 'static_frac')})
     if all(g['status'] == 'skip' for g in reg.values()):
         res.update(skip='pass does not cover the location', blobs=[], ships=[], counts={})
     else:

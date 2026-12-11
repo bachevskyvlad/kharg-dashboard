@@ -134,6 +134,16 @@ def detect_s1(L, q, excl, regs):
     B = np.kron(bgs, np.ones((4, 4), np.float32))[:h, :w]; TH = np.kron(thr_s, np.ones((4, 4), np.float32))[:h, :w]
     dd = np.where(sea, d - B, 0)
     det = sea & (np.nan_to_num(d, nan=-99) > TH)
+    # Rough sea (median of the sea above rough_db): background + 10 dB climbs above the hull itself and cuts it into pieces under 220 m.
+    # There a blob found above the normal threshold grows over its neighbours down to calm_db, never closer than grow_db to the
+    # background. On a calm sea this step is off and nothing changes.
+    if c.get('rough_db') is not None and med > c['rough_db']:
+        TL = np.minimum(TH, np.maximum(B + c['grow_db'], c['calm_db']))
+        ll, k = ndi.label(ndi.binary_closing(sea & (np.nan_to_num(d, nan=-99) > TL)))
+        keep_ = np.zeros(k + 1, bool); keep_[np.unique(ll[det])] = True; keep_[0] = False
+        if k:                                                          # sandbars at low tide peak at 14-19 dB over the sea, hulls at 21+
+            keep_[1:] &= ndi.maximum(dd, ll, range(1, k + 1)) >= c['grow_peak_db']
+        det = det | (keep_[ll] & sea)
     lab, n = ndi.label(ndi.binary_closing(det)); out = []
     anyreg = np.zeros((h, w), bool)
     for m in regs.values(): anyreg |= m
