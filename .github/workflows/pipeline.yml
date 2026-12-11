@@ -30,6 +30,10 @@ concurrency:
   group: pipeline-${{ (contains(inputs.steps || '', 'sts') && 'skills') || 'data' }}
   cancel-in-progress: false
 
+# Telegram messages of this pipeline are off; repository variable TG_ALL=1 turns them on (the new Kharg reading comes from monitor.yml)
+env:
+  TG_ALL: ${{ vars.TG_ALL }}
+
 jobs:
 
   # One job, sequential steps on a shared filesystem — no artifacts to merge.

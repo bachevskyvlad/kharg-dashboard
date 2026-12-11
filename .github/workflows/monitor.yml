@@ -13,6 +13,8 @@ on:
 
 env:
   REVISIT_GATE_DAYS: "5"
+  # Telegram: only the new Kharg reading is sent (step "new Kharg reading"). Repository variable TG_ALL=1 turns the other messages on.
+  TG_ALL: ${{ vars.TG_ALL }}
   TG_BOT: ${{ secrets.TG_BOT }}
   TG_CHAT: ${{ secrets.TG_CHAT }}
 
@@ -60,7 +62,7 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
       - name: Telegram — Ingest FAILED
-        if: failure()
+        if: failure() && env.TG_ALL == '1'
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TG_BOT}/sendMessage" -d chat_id="$TG_CHAT" -d parse_mode="HTML" \
             --data-urlencode text="&#10060; <b>Ingest FAILED</b>
@@ -93,7 +95,7 @@ jobs:
             site/data/_terminal_daily.pkl
           key: kharg-compute-${{ github.run_id }}
       - name: Telegram — Compute FAILED
-        if: failure()
+        if: failure() && env.TG_ALL == '1'
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TG_BOT}/sendMessage" -d chat_id="$TG_CHAT" -d parse_mode="HTML" \
             --data-urlencode text="&#10060; <b>Compute FAILED</b>
@@ -147,7 +149,7 @@ jobs:
           path: site/public/volume_graph.png
           key: kharg-volume-graph-${{ github.run_id }}
       - name: Telegram — Export FAILED
-        if: failure()
+        if: failure() && env.TG_ALL == '1'
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TG_BOT}/sendMessage" -d chat_id="$TG_CHAT" -d parse_mode="HTML" \
             --data-urlencode text="&#10060; <b>Export FAILED</b>
@@ -204,7 +206,7 @@ jobs:
         continue-on-error: true
         run: python3 scripts/tg_kharg.py --prev "${{ steps.kharg_prev.outputs.date }}" --send
       - name: Telegram — Commit FAILED
-        if: failure()
+        if: failure() && env.TG_ALL == '1'
         run: |
           curl -s -X POST "https://api.telegram.org/bot${TG_BOT}/sendMessage" -d chat_id="$TG_CHAT" -d parse_mode="HTML" \
             --data-urlencode text="&#10060; <b>Commit FAILED</b>

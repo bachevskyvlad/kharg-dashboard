@@ -54,7 +54,7 @@ ORBITS = {166, 57}
 
 # ── Telegram alert ────────────────────────────────────────────────────────────
 def tg_alert(text):
-    if not TG_BOT or not TG_CHAT:
+    if not TG_BOT or not TG_CHAT or os.environ.get('TG_ALL') != '1':   # only the Kharg tank reading is sent (scripts/tg_kharg.py)
         print("[TG-SKIP]", text)
         return
     payload = json.dumps({"chat_id": TG_CHAT, "text": text}).encode()

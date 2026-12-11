@@ -214,6 +214,7 @@ def _tg(method, params=None, files=None):
 
 
 def tg_send(text, photo=None):
+    if os.environ.get('TG_ALL') != '1': return 'telegram: выключено (TG_ALL)'   # only the Kharg tank reading is sent (scripts/tg_kharg.py)
     box = os.environ.get('TG_OUTBOX', '').strip()
     if box:   # pipeline.yml: anchorage, berths and STS messages are queued and go out together at the end (scripts/tg_outbox.py)
         import time, shutil
