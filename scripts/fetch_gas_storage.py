@@ -2,12 +2,17 @@
 fetch_gas_storage.py
 ────────────────────
 Тянет данные уровня ПХГ Европы с GIE AGSI+
-и сохраняет в data/gas_storage.json
+и сохраняет в site/data/gas_storage.json
+
+History goes back to HISTORY_START (2011) so the page can build a 5-year norm.
+The backfill runs once per series; a series is marked "history_from" only after
+its backfill succeeded, so a failed run is retried next time and leaves no gap.
 """
 
 import json
 import os
 import sys
+import time
 import requests
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -17,6 +22,8 @@ if not API_KEY:
     sys.exit("FATAL: GIE_KEY secret is not set")
 BASE_URL = "https://agsi.gie.eu/api"
 HEADERS  = {"x-key": API_KEY}
+
+HISTORY_START = "2011-01-01"
 
 COUNTRIES = {
     "DE": "Germany",
@@ -30,41 +37,37 @@ COUNTRIES = {
     "UA": "Ukraine",
 }
 
-
 OUTPUT_PATH = Path(__file__).parent.parent / "site" / "data" / "gas_storage.json"
 
 
-def fetch_country(country_code: str, date_from: str = None) -> list:
-    if date_from is None:
-        date_from = (datetime.today() - timedelta(days=1095)).strftime("%Y-%m-%d")
-    date_to = datetime.today().strftime("%Y-%m-%d")
-
-    all_rows = []
-    page = 1
-
+def fetch_range(code: str, date_from: str, date_to: str):
+    """All rows for one series between two dates, or None if any page failed."""
+    rows, page = [], 1
     while True:
         params = {
             # "EU" is GIE's own total for all EU storage (type=eu), not a country
-            **({"type": "eu"} if country_code == "EU" else {"country": country_code}),
-            "from":    date_from,
-            "to":      date_to,
-            "size":    300,
-            "page":    page,
+            **({"type": "eu"} if code == "EU" else {"country": code}),
+            "from": date_from,
+            "to":   date_to,
+            "size": 300,
+            "page": page,
         }
-        try:
-            r = requests.get(BASE_URL, headers=HEADERS, params=params, timeout=60)
-            r.raise_for_status()
-        except requests.exceptions.RequestException as e:
-            print(f"  ⚠️  {country_code}: {e}")
-            break
+        data = None
+        for attempt in range(3):
+            try:
+                r = requests.get(BASE_URL, headers=HEADERS, params=params, timeout=60)
+                r.raise_for_status()
+                data = r.json()
+                break
+            except (requests.exceptions.RequestException, ValueError) as e:
+                print(f"  ⚠️  {code} page {page} attempt {attempt + 1}: {e}")
+                time.sleep(5 * (attempt + 1))
+        if data is None:
+            return None
 
-        data  = r.json()
         items = data.get("data", [])
-        if not items:
-            break
-
         for item in items:
-            all_rows.append({
+            rows.append({
                 "date":         item.get("gasDayStart", ""),
                 "full":         _num(item.get("full")),
                 "gasInStorage": _num(item.get("gasInStorage")),
@@ -72,14 +75,11 @@ def fetch_country(country_code: str, date_from: str = None) -> list:
                 "withdrawal":   _num(item.get("withdrawal")),
                 "trend":        item.get("trend", ""),
             })
-
-        last_page = int(data.get("last_page", 1))
-        if page >= last_page:
+        if not items or page >= int(data.get("last_page", 1) or 1):
             break
         page += 1
-
-    all_rows.sort(key=lambda x: x["date"])
-    return all_rows
+        time.sleep(0.3)
+    return rows
 
 
 def _num(val):
@@ -89,76 +89,72 @@ def _num(val):
         return None
 
 
-def main():
-    print(f"🔄  Loading GIE AGSI+  ({datetime.today().strftime('%Y-%m-%d')})")
+def update_series(code: str, old: dict, today: str) -> dict:
+    rows = {r["date"]: r for r in old.get("data", []) if r.get("date")}
+    history_from = old.get("history_from")
 
-    # Load existing data for incremental update
+    # 1) one-time backfill back to HISTORY_START
+    if history_from != HISTORY_START:
+        end = min(rows) if rows else today
+        print(f"     backfill {HISTORY_START} → {end}")
+        back = fetch_range(code, HISTORY_START, end)
+        if back is None:
+            print("     backfill failed, will retry next run")
+        else:
+            for r in back:
+                rows.setdefault(r["date"], r)
+            history_from = HISTORY_START
+            print(f"     backfill +{len(back)} rows")
+
+    # 2) latest days (re-read the last 3 in case GIE revised them)
+    start = (datetime.strptime(max(rows), "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d") if rows else HISTORY_START
+    new = fetch_range(code, start, today) or []
+    for r in new:
+        rows[r["date"]] = r
+
+    out = {"data": sorted(rows.values(), key=lambda x: x["date"])}
+    if history_from:
+        out["history_from"] = history_from
+    print(f"     {len(out['data'])} records, {out['data'][0]['date'] if out['data'] else '-'} → "
+          f"{out['data'][-1]['date'] if out['data'] else '-'} (+{len(new)} recent)")
+    return out
+
+
+def main():
+    today = datetime.today().strftime("%Y-%m-%d")
+    print(f"🔄  Loading GIE AGSI+  ({today})")
+
     existing = {}
     if OUTPUT_PATH.exists():
         with open(OUTPUT_PATH, encoding="utf-8") as f:
-            old = json.load(f)
-        existing = old.get("countries", {})
+            existing = json.load(f).get("countries", {})
         print(f"  Loaded existing data ({OUTPUT_PATH.name})")
 
     result = {
         "updated_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source":     "GIE AGSI+  https://agsi.gie.eu",
-        "countries":  {}
+        "countries":  {},
     }
 
     for code, name in COUNTRIES.items():
         print(f"  → {name} ({code})")
-        old_rows = existing.get(code, {}).get("data", [])
-
-        # Find latest date already stored, fetch only new data
-        if old_rows:
-            last_date = max(r["date"] for r in old_rows)
-            date_from = (datetime.strptime(last_date, "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d")
-            print(f"     last stored: {last_date} — fetching from {date_from}")
-        else:
-            date_from = None
-
-        new_rows = fetch_country(code, date_from=date_from)
-
-        if old_rows and new_rows:
-            # Merge: keep old, overwrite/add new dates
-            old_by_date = {r["date"]: r for r in old_rows}
-            for r in new_rows:
-                old_by_date[r["date"]] = r
-            merged = sorted(old_by_date.values(), key=lambda x: x["date"])
-        else:
-            merged = new_rows or old_rows
-
-        result["countries"][code] = {"name": name, "data": merged}
-        print(f"     {len(merged)} records total (+{len(new_rows)} fetched)")
+        result["countries"][code] = {"name": name, **update_series(code, existing.get(code, {}), today)}
 
     # EU total: GIE's official figure for all EU storage sites.
-    # (Our own sum of the tracked countries left out Germany and added Ukraine.)
+    # (An old self-computed aggregate, without "source", is dropped and refetched.)
     print("  → EU total (GIE)")
     old_eu = existing.get("EU", {})
-    old_rows = old_eu.get("data", []) if old_eu.get("source") == "gie_eu" else []
-    # first run: start where the country series start
-    starts = [v["data"][0]["date"] for v in result["countries"].values() if v["data"]]
-    date_from = min(starts) if starts else None
-    if old_rows:
-        last_date = max(r["date"] for r in old_rows)
-        date_from = (datetime.strptime(last_date, "%Y-%m-%d") - timedelta(days=3)).strftime("%Y-%m-%d")
-    new_rows = fetch_country("EU", date_from=date_from)
-    by_date = {r["date"]: r for r in old_rows}
-    for r in new_rows:
-        by_date[r["date"]] = r
-    eu_rows = sorted(by_date.values(), key=lambda x: x["date"])
-    if not eu_rows:
+    eu = update_series("EU", old_eu if old_eu.get("source") == "gie_eu" else {}, today)
+    if not eu["data"]:
         sys.exit("FATAL: GIE returned no EU total")
-    result["countries"]["EU"] = {"name": "Europe (aggregate)", "source": "gie_eu", "data": eu_rows}
-    print(f"     {len(eu_rows)} records total (+{len(new_rows)} fetched)")
+    result["countries"]["EU"] = {"name": "Europe (aggregate)", "source": "gie_eu", **eu}
 
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, separators=(",", ":"))
 
     size_kb = OUTPUT_PATH.stat().st_size / 1024
-    eu_last = eu_rows[-1] if eu_rows else {}
+    eu_last = eu["data"][-1]
     print(f"\n✅  Saved: {OUTPUT_PATH}  ({size_kb:.1f} KB)")
     print(f"   EU latest: {eu_last.get('date')} — {eu_last.get('full')}% full")
 
