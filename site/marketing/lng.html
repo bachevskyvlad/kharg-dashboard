@@ -118,14 +118,16 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 @media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
 </style>
 <style>
-.period{display:flex;gap:2px;align-self:flex-end}
-.period button{font-family:Archivo,sans-serif;font-size:13px;font-weight:600;padding:9px 16px;border:1px solid var(--border);background:#fff;color:#000;cursor:pointer}
-.period button.on{background:#000;color:#fff;border-color:#000}
-.heat-wrap{position:relative;width:100%}
-.heat-tip{position:absolute;display:none;background:#fff;border:1px solid #000;padding:7px 9px;font-size:12px;line-height:1.45;pointer-events:none;z-index:5;min-width:170px;color:#000}
-.heat-legend{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:12px}
-.heat-legend i{display:inline-block;width:160px;height:10px}
-.heat-legend .nd{margin-left:16px;display:flex;align-items:center;gap:6px}.heat-legend .nd b{display:inline-block;width:12px;height:10px;background:#efefef}
+.story{margin-top:56px;padding-top:28px;border-top:1px solid #000}
+.ch-title{font-family:Archivo,sans-serif;font-stretch:90%;font-weight:800;font-size:28px;line-height:1.15;color:#000;max-width:900px}
+.ch-sub{font-size:14px;color:#3a3a3a;margin:10px 0 22px;line-height:1.5;max-width:900px}
+.ch-src{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.m-h{font-size:13px;color:#3a3a3a;margin-bottom:6px}.m-h b{color:#000;margin-left:6px}
+.more{margin-top:56px;border-top:1px solid #000;padding-top:18px}
+.more summary{cursor:pointer;font-weight:700;font-size:15px;color:#000;margin-bottom:14px}
+.tiles .tile:first-child .tile-val{color:var(--accent)}
+@media(max-width:960px){.multi{grid-template-columns:1fr}.ch-title{font-size:22px}}
 </style>
 </head>
 <body>
@@ -139,53 +141,60 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
     <div class="hero-left">
       <span class="hero-eyebrow">Europe LNG Monitor</span>
       <h1 class="hero-title">Europe<br><em>LNG</em></h1>
-      <p class="hero-sub">Daily send-out of every EU LNG terminal, who supplies Europe, what the US ships and which terminals are down. Data from ENTSOG, Eurostat, EIA and GIE.</p>
-    </div>
-    <div class="period" id="period" role="group" aria-label="Period">
-      <button data-p="30" class="on">30 days</button><button data-p="90">90 days</button><button data-p="season">Season</button><button data-p="365">Year</button>
+      <p class="hero-sub">How much liquefied gas reaches the EU, who ships it and how full the terminals are. Updated daily.</p>
     </div>
   </div>
   <div class="loading" id="loadingState"><div class="loading-spinner"></div><div class="loading-text">Loading LNG data</div></div>
   <div id="mainContent" style="display:none">
     <p class="day-line" id="dayLine">—</p>
     <div class="tiles">
-      <div class="tile"><div class="tile-label" id="tDayL">EU regasification</div><div class="tile-val" id="tDay">—</div><div class="tile-sub" id="tDayS">—</div></div>
-      <div class="tile"><div class="tile-label">Last 30 days vs a year ago</div><div class="tile-val" id="t30">—</div><div class="tile-sub" id="t30S">—</div></div>
-      <div class="tile"><div class="tile-label">Terminal utilisation, 30 days</div><div class="tile-val" id="tUtil">—</div><div class="tile-sub" id="tUtilS">—</div></div>
-      <div class="tile"><div class="tile-label">US share of EU LNG imports</div><div class="tile-val" id="tUS">—</div><div class="tile-sub" id="tUSS">—</div></div>
+      <div class="tile"><div class="tile-label">LNG into the EU grid, last 30 days</div><div class="tile-val" id="k1">—</div><div class="tile-sub" id="k1s">—</div></div>
+      <div class="tile"><div class="tile-label" id="k2l">2026 so far</div><div class="tile-val" id="k2">—</div><div class="tile-sub" id="k2s">—</div></div>
+      <div class="tile"><div class="tile-label">US share of EU LNG imports</div><div class="tile-val" id="k3">—</div><div class="tile-sub" id="k3s">—</div></div>
+      <div class="tile"><div class="tile-label">Terminal capacity in use</div><div class="tile-val" id="k4">—</div><div class="tile-sub" id="k4s">—</div></div>
     </div>
 
-    <div class="section-label">EU regasification — daily send-out into the grid</div>
-    <div class="panel reveal"><div class="panel-title">All EU LNG terminals, GWh per day<span id="regasDate">—</span></div><div class="chart-wrap" style="height:340px;"><canvas id="chartRegas"></canvas></div><div class="note" id="regasNote">—</div></div>
+    <section class="story reveal">
+      <h2 class="ch-title" id="c1t">—</h2>
+      <p class="ch-sub" id="c1s">—</p>
+      <div class="chart-wrap" style="height:330px"><canvas id="c1"></canvas></div>
+      <p class="ch-src">Source: ENTSOG Transparency Platform, send-out of all EU LNG terminals into the gas grid. <span id="c1u"></span></p>
+    </section>
 
-    <div class="section-label">Terminals — utilisation by day</div>
-    <div class="panel reveal"><div class="panel-title">Send-out as % of technical capacity<span id="heatDate">—</span></div>
-      <div class="heat-wrap" id="heatWrap"><canvas id="heat"></canvas><div class="heat-tip" id="heatTip"></div></div>
-      <div class="heat-legend"><span>0%</span><i id="heatScale"></i><span>100%+</span><span class="nd"><b></b>no data</span></div>
-    </div>
+    <section class="story reveal">
+      <h2 class="ch-title" id="c2t">—</h2>
+      <p class="ch-sub" id="c2s">—</p>
+      <div class="multi"><div><div class="m-h" id="m1h">United States</div><div class="chart-wrap" style="height:200px"><canvas id="c2a"></canvas></div></div>
+        <div><div class="m-h" id="m2h">Qatar</div><div class="chart-wrap" style="height:200px"><canvas id="c2b"></canvas></div></div>
+        <div><div class="m-h" id="m3h">Algeria</div><div class="chart-wrap" style="height:200px"><canvas id="c2c"></canvas></div></div></div>
+      <p class="ch-src" id="c2src">Source: Eurostat, nrg_ti_gasm.</p>
+    </section>
 
-    <div class="section-label">Terminals</div>
-    <div class="panel reveal" style="overflow-x:auto"><div class="panel-title" id="tblTitle">Send-out over the period<span id="tblDate">—</span></div>
-      <table class="data-table"><thead><tr><th>Terminal</th><th>Country</th><th>Operator</th><th class="num" id="thTwh">TWh</th><th class="num">vs a year ago</th><th class="num">Utilisation</th><th>Signal</th></tr></thead><tbody id="termTable"></tbody></table>
-      <div class="note">Utilisation: send-out divided by firm technical capacity published by the grid operator. At limit: above 90%. Idle: below 20%. Spain is shown terminal by terminal, without its virtual tank.</div>
-    </div>
+    <section class="story reveal">
+      <h2 class="ch-title" id="c3t">—</h2>
+      <p class="ch-sub" id="c3s">—</p>
+      <div class="chart-wrap" style="height:300px"><canvas id="c3"></canvas></div>
+      <p class="ch-src" id="c3src">Source: EIA, U.S. LNG exports by country of destination.</p>
+    </section>
 
-    <div class="section-label">Who supplies EU LNG — monthly imports by country of origin</div>
-    <div class="panel reveal"><div class="panel-title">EU27 LNG imports, bcm per month<span id="esDate">—</span></div><div class="chart-wrap" style="height:360px;"><canvas id="chartSupply"></canvas></div><div class="note" id="esNote">—</div></div>
+    <section class="story reveal">
+      <h2 class="ch-title" id="c4t">—</h2>
+      <p class="ch-sub" id="c4s">—</p>
+      <div class="chart-wrap" id="c4w" style="height:360px"><canvas id="c4"></canvas></div>
+      <p class="ch-src">Source: ENTSOG, send-out against firm technical capacity published by grid operators.</p>
+    </section>
 
-    <div class="section-label">US LNG exports — where the cargoes go</div>
-    <div class="panel reveal"><div class="panel-title">US LNG exports, bcm per month<span id="eiaDate">—</span></div><div class="chart-wrap" style="height:340px;"><canvas id="chartUS"></canvas></div><div class="note" id="eiaNote">—</div></div>
+    <section class="story reveal">
+      <h2 class="ch-title" id="c5t">—</h2>
+      <p class="ch-sub" id="c5s">—</p>
+      <p class="ch-src">Source: GIE ALSI, outage notices published by terminal operators under REMIT.</p>
+    </section>
 
-    <div class="section-label">Terminal outages — last 30 days and next 90</div>
-    <div class="panel reveal"><div class="panel-title">Send-out capacity out of service, GWh per day<span id="outDate">—</span></div><div class="chart-wrap" style="height:220px;"><canvas id="chartLost"></canvas></div>
-      <div class="chart-wrap" id="ganttWrap" style="margin-top:18px"><canvas id="chartGantt"></canvas></div><div class="note" id="outNote">—</div></div>
-
-    <div id="tankBlock" style="display:none">
-      <div class="section-label">LNG in terminal tanks</div>
-      <div class="panel reveal"><div class="panel-title">EU LNG stock, GWh, and days of send-out it covers<span id="tankDate">—</span></div><div class="chart-wrap" style="height:300px;"><canvas id="chartTank"></canvas></div><div class="note" id="tankNote">—</div></div>
-    </div>
-
-    <div class="note" style="margin-top:28px">Sources: ENTSOG Transparency Platform (physical flow and firm technical capacity at LNG entry points, gas day 06:00–06:00 CET); Eurostat nrg_ti_gasm; EIA U.S. LNG exports by country and Short-Term Energy Outlook table 5a; GIE ALSI outage notices. Updated daily.</div>
+    <details class="more reveal">
+      <summary>All terminals, last 30 days</summary>
+      <table class="data-table"><thead><tr><th>Terminal</th><th>Country</th><th>Operator</th><th class="num">TWh</th><th class="num">vs a year ago</th><th class="num">Capacity used</th></tr></thead><tbody id="termTable"></tbody></table>
+      <p class="ch-src">Spain is shown terminal by terminal, without its virtual tank. Gas day 06:00–06:00 CET. Spain reports about a day later than other countries, so EU totals run to the last day every terminal has reported.</p>
+    </details>
   </div>
 </div>
 <footer>
@@ -201,179 +210,155 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 <script src="/assets/js/chart-theme.js"></script>
 <script>
 const DATA_URL="/data/lng.json?v="+Date.now();
-const C={accent:"#7a2ff2",red:"#c4262e",hl:"#e0312f",gold:"#b45309",green:"#1f7a3f",muted:"#767676",grey:"#a6a6a6",band:"rgba(0,0,0,0.07)"};
+const C={accent:"#7a2ff2",hl:"#e0312f",grey:"#a6a6a6",light:"#d9d9d9",ink:"#000",muted:"#767676"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const MONL=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const CN={BE:"Belgium",DE:"Germany",ES:"Spain",FI:"Finland",FR:"France",GR:"Greece",HR:"Croatia",IT:"Italy",LT:"Lithuania",NL:"Netherlands",PL:"Poland",PT:"Portugal"};
 const D=s=>new Date(s+"T00:00:00Z"),S=d=>d.toISOString().slice(0,10);
 const add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return S(d);};
-const yAgo=(s,k)=>{let md=s.slice(5);if(md==="02-29")md="02-28";return(+s.slice(0,4)-k)+"-"+md;};
+const yAgo=(s,k=1)=>{let md=s.slice(5);if(md==="02-29")md="02-28";return(+s.slice(0,4)-k)+"-"+md;};
 const fmt=s=>D(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
 const fmtS=s=>D(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-const mlab=m=>MON[+m.slice(5)-1]+" "+m.slice(0,4);
-const pct=(v,dp=0)=>v==null||!isFinite(v)?"—":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(dp)+"%";
-const tip={backgroundColor:"#fff",borderColor:"#d9d9d9",borderWidth:1,titleColor:"#767676",bodyColor:"#000"};
-let RAW,E,T0,charts={};
-// --- helpers on ENTSOG arrays
+const mName=m=>MONL[+m.slice(5)-1];const mLab=m=>MON[+m.slice(5)-1]+" "+m.slice(0,4);
+const signed=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(0)+"%";
+const nf=v=>Math.round(v).toLocaleString("en-GB");
+const tip={backgroundColor:"#fff",borderColor:"#000",borderWidth:1,titleColor:"#000",bodyColor:"#1d1d1d"};
+const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+// label each line at its right end instead of a legend
+const endLabels={id:"endLabels",afterDatasetsDraw(ch){const cx=ch.ctx;ch.data.datasets.forEach((ds,i)=>{if(!ds.endLabel)return;const m=ch.getDatasetMeta(i);let j=ds.data.length-1;while(j>=0&&ds.data[j]==null)j--;if(j<0)return;const p=m.data[j];cx.save();cx.font="700 12px Archivo, sans-serif";cx.fillStyle=ds.borderColor;cx.textBaseline="middle";cx.fillText(ds.endLabel,p.x+6,p.y+(ds.labelDy||0));cx.restore();});}};
+let RAW,E,T0;
 const ix=s=>Math.round((D(s)-T0)/864e5);
-const at=(arr,s)=>{const i=ix(s);return i>=0&&i<arr.length?arr[i]:null;};
+const at=(a,s)=>{const i=ix(s);return i>=0&&i<a.length?a[i]:null;};
+const sumR=(a,from,to)=>{let s=0;for(let d=from;d<=to;d=add(d,1))s+=at(a,d)||0;return s;};
 function capOn(t,s){if(!t.cap_periods||!t.cap_periods.length)return t.cap;let v=0,hit=false;for(const[a,b,c]of t.cap_periods)if(a<=s&&s<b){v+=c;hit=true;}return hit?v:t.cap;}
-function periodDays(p,last){let a;if(p==="season"){const m=+last.slice(5,7),y=+last.slice(0,4);a=(m>=10?y:m<=3?y-1:y)+(m>=4&&m<=9?"-04-01":"-10-01");}else a=add(last,-(+p)+1);const out=[];for(let d=a;d<=last;d=add(d,1))out.push(d);return out;}
-function sumT(t,days){let s=0,n=0;for(const d of days){const v=at(t.flow,d);if(v!=null){s+=v;n++;}}return{s,n};}
+
 async function init(){
 try{const r=await fetch(DATA_URL,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);RAW=await r.json();}
-catch(e){document.getElementById("loadingState").innerHTML=`<div class="loading-text" style="color:var(--red)">Failed to load data · ${e.message}</div>`;return;}
+catch(e){document.getElementById("loadingState").innerHTML=`<div class="loading-text" style="color:#c4262e">Failed to load data · ${e.message}</div>`;return;}
 try{
 document.getElementById("loadingState").style.display="none";document.getElementById("mainContent").style.display="block";
-E=RAW.entsog;T0=D(E.start);
-const last=E.complete_through;window.__lng={RAW,E};
-tiles(last);supply();usExports();outages();tanks();
-render("30");
-document.querySelectorAll("#period button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#period button").forEach(x=>x.classList.toggle("on",x===b));render(b.dataset.p);});
+E=RAW.entsog;T0=D(E.start);window.__lng={RAW};
+const L=E.complete_through,eu=E.eu;
+// ---------- key numbers
+const f30=add(L,-29),n30=sumR(eu,f30,L),p30=sumR(eu,yAgo(f30),yAgo(L)),g30=(n30/p30-1)*100;
+const y=L.slice(0,4),ytd=sumR(eu,y+"-01-01",L),pytd=sumR(eu,yAgo(y+"-01-01"),yAgo(L)),gY=(ytd/pytd-1)*100;
+const sm=[y+"-04-01",y+"-09-30"],sumNow=sumR(eu,...sm),sumLy=sumR(eu,yAgo(sm[0]),yAgo(sm[1])),gS=(sumNow/sumLy-1)*100,summerDone=L>sm[1];
+set("k1",nf(n30/1000*10)/10+" TWh");document.getElementById("k1").textContent=(n30/1000).toFixed(0)+" TWh";
+set("k1s",`${signed(g30)} vs a year ago · to ${fmtS(L)}`);
+set("k2l",`${y} so far`);set("k2",signed(gY));document.getElementById("k2").style.color=gY>=0?"var(--green)":"#c4262e";
+set("k2s",`${nf(ytd/1000)} TWh vs ${nf(pytd/1000)} TWh in ${+y-1}`);
+// Eurostat
+const es=RAW.eurostat,em=es.months,ei=em.length-1,usSh=es.series.US[ei]/es.series.TOTAL[ei]*100;
+const lyM=yAgo(em[ei]+"-01").slice(0,7),li=em.indexOf(lyM),usShLy=li>=0?es.series.US[li]/es.series.TOTAL[li]*100:null;
+set("k3",usSh.toFixed(0)+"%");set("k3s",`${mName(em[ei])} ${em[ei].slice(0,4)}`+(usShLy!=null?`, ${usShLy.toFixed(0)}% a year earlier`:"")+" · Eurostat");
+// utilisation, 30 days, by country
+const byC={};let fs=0,cs=0;
+for(const t of Object.values(E.terminals)){for(let d=f30;d<=L;d=add(d,1)){const f=at(t.flow,d),c=capOn(t,d);if(f!=null&&c){fs+=f;cs+=c;const o=byC[t.country]||(byC[t.country]={f:0,c:0});o.f+=f;o.c+=c;}}}
+const util=fs/cs*100;set("k4",util.toFixed(0)+"%");set("k4s",`of ${nf(cs/30)} GWh a day the terminals can send out · 30 days`);
+// ---------- line of the day
+const qa=es.series.QA;let qz=ei;while(qz>=0&&qa[qz]===0)qz--;const qatarStop=ei-qz>=3?em[qz+1]:null;
+let line=Math.abs(g30)<3?`Europe is receiving about as much LNG as a year ago`:`Europe is receiving ${Math.abs(g30).toFixed(0)}% ${g30>0?"more":"less"} LNG than a year ago`;
+line+=` (last 30 days)`;
+if(summerDone&&gS<-5)line+=`, after a summer when supply ran ${Math.abs(gS).toFixed(0)}% below ${+y-1}`;
+line+=".";
+if(qatarStop)line+=` Qatar has shipped no LNG to the EU since ${mName(qatarStop)}, and the US now supplies ${usSh.toFixed(0)}% of it.`;
+else line+=` The US supplies ${usSh.toFixed(0)}% of EU LNG imports.`;
+set("dayLine",line);
+chart1(L,g30,gS,summerDone);chart2(qatarStop,usSh);chart3();chart4(byC,util);outages();table(f30,L);
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on");}),{threshold:0.05});
 document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
-}catch(err){console.error(err);document.getElementById("loadingState").style.display="flex";document.getElementById("loadingState").innerHTML=`<div class="loading-text" style="color:var(--red)">JS error: ${err.message}</div>`;}
+}catch(err){console.error(err);document.getElementById("loadingState").style.display="flex";document.getElementById("loadingState").innerHTML=`<div class="loading-text" style="color:#c4262e">JS error: ${err.message}</div>`;}
 }
-// --- tiles and line of the day
-function tiles(last){
-const eu=E.eu,v=at(eu,last),ly=at(eu,yAgo(last,1));
-document.getElementById("tDayL").textContent="EU regasification, "+fmtS(last);
-document.getElementById("tDay").textContent=Math.round(v).toLocaleString("en-GB")+" GWh/d";
-document.getElementById("tDayS").textContent=`${pct(ly?(v/ly-1)*100:null)} vs ${fmtS(yAgo(last,1))} ${yAgo(last,1).slice(0,4)}`;
-const d30=periodDays("30",last);const s30=d30.reduce((a,d)=>a+(at(eu,d)||0),0),l30=d30.reduce((a,d)=>a+(at(eu,yAgo(d,1))||0),0);
-const g30=(s30/l30-1)*100;const el=document.getElementById("t30");el.textContent=pct(g30);el.style.color=g30>=0?"var(--green)":"var(--red)";
-document.getElementById("t30S").textContent=`${(s30/1000).toFixed(1)} TWh vs ${(l30/1000).toFixed(1)} TWh`;
-let fs=0,cs=0;for(const t of Object.values(E.terminals)){for(const d of d30){const f=at(t.flow,d),c=capOn(t,d);if(f!=null&&c){fs+=f;cs+=c;}}}
-const u=fs/cs*100;document.getElementById("tUtil").textContent=u.toFixed(0)+"%";document.getElementById("tUtilS").textContent=`of ${Math.round(cs/d30.length).toLocaleString("en-GB")} GWh/d technical capacity`;
-const es=RAW.eurostat;let usLine="";
-if(es){const i=es.months.length-1,us=es.series.US[i],tot=es.series.TOTAL[i];document.getElementById("tUS").textContent=(us/tot*100).toFixed(0)+"%";
-document.getElementById("tUSS").textContent=`${us.toFixed(1)} of ${tot.toFixed(1)} bcm · ${mlab(es.months[i])}, Eurostat`;
-const ru=es.series.RU[i];usLine=` In ${MON[+es.months[i].slice(5)-1]} the US supplied ${(us/tot*100).toFixed(0)}% of EU LNG imports, Russia ${(ru/tot*100).toFixed(0)}%.`;}
-// biggest mover over 30 days
-const mv=Object.values(E.terminals).map(t=>{const a=sumT(t,d30).s,b=d30.reduce((x,d)=>x+(at(t.flow,yAgo(d,1))||0),0);return{t,a,b,d:a-b};}).sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))[0];
-let line=`EU LNG terminals sent out ${Math.abs(g30).toFixed(0)}% more gas into the grid over the past 30 days than a year earlier.`;
-if(g30<0)line=`EU LNG terminals sent out ${Math.abs(g30).toFixed(0)}% less gas into the grid over the past 30 days than a year earlier.`;
-if(mv&&Math.abs(mv.d)>500)line+=` The biggest change is at ${mv.t.name}, ${CN[mv.t.country]}: ${(mv.a/1000).toFixed(1)} TWh against ${(mv.b/1000).toFixed(1)} TWh.`;
-document.getElementById("dayLine").textContent=line+usLine;
+
+// 1. This year vs last year, 7-day average
+function chart1(L,g30,gS,summerDone){
+const y=+L.slice(0,4),eu=E.eu,days=[];for(let d=`${y}-01-01`;d<=`${y}-12-31`;d=add(d,1))days.push(d);
+const avg=s=>{const v=[];for(let k=0;k<7;k++){const x=at(eu,add(s,-k));if(x!=null)v.push(x);}return v.length>=5?v.reduce((a,b)=>a+b,0)/v.length/1000:null;};
+const cur=days.map(d=>d<=L?avg(d):null),prev=days.map(d=>avg(yAgo(d)));
+let t;if(summerDone&&gS<-5&&g30>-3)t=`LNG supply is back to last year's level after a weak summer`;
+else if(Math.abs(g30)<3)t=`Europe is receiving as much LNG as a year ago`;
+else t=`Europe is receiving ${Math.abs(g30).toFixed(0)}% ${g30>0?"more":"less"} LNG than a year ago`;
+set("c1t",t);
+set("c1s",`LNG sent out into the EU gas grid, TWh per day, 7-day average. ${summerDone?`April–September: ${signed(gS)} on ${y-1}. `:""}Last 30 days: ${signed(g30)}.`);
+set("c1u",`Data to ${fmt(L)}.`);
+const band={id:"band",beforeDatasetsDraw(ch){if(!summerDone)return;const x=ch.scales.x,a=ch.chartArea,cx=ch.ctx;const i0=days.indexOf(`${y}-04-01`),i1=days.indexOf(`${y}-09-30`);cx.save();cx.fillStyle="rgba(122,47,242,0.06)";cx.fillRect(x.getPixelForValue(i0),a.top,x.getPixelForValue(i1)-x.getPixelForValue(i0),a.bottom-a.top);cx.fillStyle=C.accent;cx.font="600 12px Archivo, sans-serif";cx.fillText(`Summer ${signed(gS)}`,x.getPixelForValue(i0)+8,a.top+14);cx.restore();}};
+new Chart(document.getElementById("c1"),{type:"line",plugins:[band,endLabels],data:{labels:days,datasets:[
+ {label:String(y-1),endLabel:String(y-1),data:prev,borderColor:C.grey,borderWidth:2,pointRadius:0},
+ {label:String(y),endLabel:String(y),data:cur,borderColor:C.accent,borderWidth:3,pointRadius:0,labelDy:-10}]},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:44}},interaction:{mode:"index",intersect:false},
+ scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>days[i].slice(8)==="01"?MON[+days[i].slice(5,7)-1]:null}},y:{beginAtZero:true,ticks:{callback:v=>v+" TWh"}}},
+ plugins:{legend:{display:false},tooltip:{...tip,filter:i=>i.parsed.y!=null,callbacks:{title:it=>fmtS(days[it[0].dataIndex]),label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(2)} TWh a day`}}}}});
 }
-// --- period-driven blocks
-function render(p){
-const last=E.complete_through,days=periodDays(p,last);
-regas(days,last);heat(days);table(days,last,p);
+
+// 2. Who supplies: three panels on the same scale
+function chart2(qatarStop,usSh){
+const es=RAW.eurostat,em=es.months,ei=em.length-1;
+const from=String(+em[ei].slice(0,4)-1)+"-01",months=[];let m=from;while(m<=em[ei]){months.push(m);const y=+m.slice(0,4),mo=+m.slice(5);m=mo===12?`${y+1}-01`:`${y}-${String(mo+1).padStart(2,"0")}`;}
+const g=k=>months.map(x=>{const i=em.indexOf(x);return i<0?null:es.series[k][i];});
+set("c2t",qatarStop?`The US supplies ${usSh.toFixed(0)}% of EU LNG; Qatar has sent none since ${mName(qatarStop)}`:`The US supplies ${usSh.toFixed(0)}% of EU LNG imports`);
+set("c2s",`EU LNG imports from the three largest suppliers, bcm per month since January ${+em[ei].slice(0,4)-1}; ${em[ei].slice(0,4)} in colour.`);
+set("c2src",`Source: Eurostat (nrg_ti_gasm), EU27 imports by country of origin, customs basis. Some member states report part of their cargoes as "not specified". Published 2–3 months after the month ends; latest ${mLab(em[ei])}.`);
+const vals=["US","QA","DZ"].flatMap(k=>g(k)).filter(v=>v!=null),ymax=Math.ceil(Math.max(...vals));
+const mk=(id,k,col,extra)=>{const d=g(k);let li=d.length-1;while(li>=0&&d[li]==null)li--;
+ new Chart(document.getElementById(id),{type:"bar",plugins:extra?[extra]:[],data:{labels:months,datasets:[{data:d,backgroundColor:d.map((v,i)=>months[i].slice(0,4)===em[ei].slice(0,4)?col:C.light)}]},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>months[i].slice(5)==="01"?months[i].slice(0,4):null}},y:{min:0,max:ymax,ticks:{stepSize:Math.max(1,Math.round(ymax/3))}}},
+ plugins:{legend:{display:false},tooltip:{...tip,filter:i=>i.parsed.y!=null,callbacks:{title:it=>mLab(months[it[0].dataIndex]),label:c=>` ${c.parsed.y.toFixed(2)} bcm`}}}}});
+ return d[li];};
+const u=mk("c2a","US",C.accent),q=mk("c2b","QA",C.accent),r=mk("c2c","DZ",C.accent);
+document.getElementById("m1h").innerHTML=`United States <b>${u.toFixed(1)} bcm</b>`;
+document.getElementById("m2h").innerHTML=`Qatar <b>${q.toFixed(1)} bcm</b>`;
+document.getElementById("m3h").innerHTML=`Algeria <b>${r.toFixed(1)} bcm</b>`;
 }
-function regas(days,last){
-const eu=E.eu;const cur=days.map(d=>at(eu,d)),prev=days.map(d=>at(eu,yAgo(d,1)));
-const rng=days.map(d=>{const v=[];for(let k=1;k<=5;k++){const x=at(eu,yAgo(d,k));if(x!=null)v.push(x);}return v.length>=3?{min:Math.min(...v),max:Math.max(...v),mean:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}:null;});
-const n5=Math.min(...rng.filter(Boolean).map(r=>r.n));
-const y=+last.slice(0,4);
-document.getElementById("regasDate").textContent="to "+fmt(last);
-document.getElementById("regasNote").textContent=`Gas days ${fmt(days[0])} – ${fmt(last)}. Shaded: lowest to highest send-out on each date over the previous ${n5} years (ENTSOG data start in 2021). The newest day is the last one all terminals have reported; Spain reports about a day later than the rest.`+(E.eu_estimated.some(d=>d>=days[0])?" A few missing days of single terminals are filled by interpolation in the EU total.":"");
-const lab=days.map((d,i)=>days.length<=31?(i%5===0?fmtS(d):""):(d.slice(8)==="01"?MON[+d.slice(5,7)-1]:""));
-const ds=[{label:"max",data:rng.map(r=>r&&r.max),borderWidth:0,pointRadius:0,fill:false},
- {label:`Range, previous ${n5} years`,data:rng.map(r=>r&&r.min),borderWidth:0,pointRadius:0,backgroundColor:C.band,fill:"-1"},
- {label:"A year earlier",data:prev,borderColor:C.grey,borderWidth:2,pointRadius:0},
- {label:"This year",data:cur,borderColor:C.accent,borderWidth:3,pointRadius:0}];
-charts.regas&&charts.regas.destroy();
-charts.regas=new Chart(document.getElementById("chartRegas"),{type:"line",data:{labels:days,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},
- scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>lab[i]||null}},y:{beginAtZero:true,ticks:{callback:v=>v.toLocaleString("en-GB")}}},
- plugins:{legend:{labels:{boxWidth:14,filter:i=>i.text!=="max"}},tooltip:{...tip,filter:i=>i.dataset.label!=="max"&&i.parsed.y!=null,callbacks:{title:it=>fmt(days[it[0].dataIndex]),label:c=>{const L=c.dataset.label;if(L.startsWith("Range")){const r=rng[c.dataIndex];return ` Previous years: ${Math.round(r.min).toLocaleString("en-GB")}–${Math.round(r.max).toLocaleString("en-GB")} GWh/d`;}return ` ${L}: ${Math.round(c.parsed.y).toLocaleString("en-GB")} GWh/d`;}}}}}});
+
+// 3. Share of US LNG going to Europe
+function chart3(){
+const e=RAW.eia;const k=e.months.length-1;const from=String(+e.months[k].slice(0,4)-2)+"-01";
+const idx=e.months.map((m,i)=>[m,i]).filter(([m])=>m>=from);const months=idx.map(x=>x[0]),sh=idx.map(([,i])=>e.europe[i]/e.total[i]*100);
+const y=e.months[k].slice(0,4),thisY=months.map((m,i)=>[m,sh[i]]).filter(([m])=>m.startsWith(y));
+const hi=thisY.reduce((a,b)=>b[1]>a[1]?b:a),lo=thisY.reduce((a,b)=>b[1]<a[1]?b:a),last=sh[sh.length-1];
+let t;if(hi[1]-lo[1]>=20&&hi[0]<lo[0])t=`Asia outbid Europe for US LNG: Europe's share fell from ${hi[1].toFixed(0)}% to ${lo[1].toFixed(0)}% by ${mName(lo[0])}`;
+else t=`Europe takes ${last.toFixed(0)}% of US LNG exports`;
+set("c3t",t);
+set("c3s",`Share of US LNG exports shipped to Europe (EU, UK and Türkiye), % per month. ${mName(e.months[k])}: ${last.toFixed(0)}%.`);
+set("c3src",`Source: EIA, U.S. LNG exports by country of destination. Published about 3 months after the month ends; latest ${mLab(e.months[k])}.`);
+const pts={id:"pts",afterDatasetsDraw(ch){const m=ch.getDatasetMeta(0),cx=ch.ctx;cx.save();cx.font="700 12px Archivo, sans-serif";cx.textAlign="center";
+ for(const [mm,v,dy] of [[hi[0],hi[1],-12],[lo[0],lo[1],18],[months[months.length-1],last,-12]]){const i=months.indexOf(mm),p=m.data[i];if(!p)continue;cx.fillStyle=C.accent;cx.beginPath();cx.arc(p.x,p.y,4,0,7);cx.fill();cx.fillStyle="#000";cx.fillText(v.toFixed(0)+"%",p.x,p.y+dy);}cx.restore();}};
+new Chart(document.getElementById("c3"),{type:"line",plugins:[pts],data:{labels:months,datasets:[{data:sh,borderColor:C.accent,borderWidth:3,pointRadius:0}]},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>months[i].slice(5)==="01"?months[i].slice(0,4):null}},y:{min:0,max:100,ticks:{stepSize:25,callback:v=>v+"%"}}},
+ plugins:{legend:{display:false},tooltip:{...tip,callbacks:{title:it=>mLab(months[it[0].dataIndex]),label:c=>` To Europe: ${c.parsed.y.toFixed(0)}%`}}}}});
 }
-function order(){return Object.entries(E.terminals).sort((a,b)=>a[1].country===b[1].country?(b[1].cap||0)-(a[1].cap||0):CN[a[1].country]<CN[b[1].country]?-1:1);}
-function col(u){if(u==null)return"#efefef";const x=Math.max(0,Math.min(1.1,u))/1.1;const a=[243,237,254],b=[122,47,242],c=[38,9,92];const m=x<0.8?[a,b,x/0.8]:[b,c,(x-0.8)/0.2];const k=m[2];return`rgb(${m[0].map((v,i)=>Math.round(v+(m[1][i]-v)*k)).join(",")})`;}
-function heat(days){
-const rows=order().filter(([k,t])=>days.some(d=>(at(t.flow,d)||0)>0));
-const wrap=document.getElementById("heatWrap"),cv=document.getElementById("heat"),tipEl=document.getElementById("heatTip");
-const L=190,R=8,top=22,rh=15,W=wrap.clientWidth,H=top+rows.length*rh+4,dpr=window.devicePixelRatio||1;
-cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+"px";cv.style.height=H+"px";const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
-const cw=(W-L-R)/days.length;g.font="11px Archivo, sans-serif";g.textBaseline="middle";
-const cells=[];
-rows.forEach(([k,t],r)=>{const y=top+r*rh;g.fillStyle="#3a3a3a";g.textAlign="right";g.fillText(`${t.name} · ${t.country}`,L-8,y+rh/2);
- days.forEach((d,i)=>{const f=at(t.flow,d),c=capOn(t,d);const u=f==null?null:c?f/c:null;g.fillStyle=f==null?"#efefef":c?col(u):"#d9d9d9";g.fillRect(L+i*cw,y+1,Math.max(cw-(cw>3?1:0),0.6),rh-2);});
- cells.push([k,t]);});
-g.fillStyle="#767676";g.textAlign="center";days.forEach((d,i)=>{const lbl=days.length<=31?(i%5===0?fmtS(d):""):(d.slice(8)==="01"?MON[+d.slice(5,7)-1]:"");if(lbl)g.fillText(lbl,L+i*cw+cw/2,10);});
-cv.onmousemove=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const i=Math.floor((x-L)/cw),r=Math.floor((y-top)/rh);
- if(i<0||i>=days.length||r<0||r>=cells.length){tipEl.style.display="none";return;}
- const[k,t]=cells[r],d=days[i],f=at(t.flow,d),c=capOn(t,d);
- tipEl.innerHTML=`<b>${t.name}</b>, ${CN[t.country]}<br>${fmt(d)}<br>${f==null?"no data":Math.round(f).toLocaleString("en-GB")+" GWh/d"}${f!=null&&c?` · ${(f/c*100).toFixed(0)}% of ${Math.round(c)}`:""}`;
- tipEl.style.display="block";tipEl.style.left=Math.min(x+14,W-200)+"px";tipEl.style.top=(y+14)+"px";};
-cv.onmouseleave=()=>tipEl.style.display="none";
-document.getElementById("heatScale").style.background=`linear-gradient(90deg,${[0,.2,.4,.6,.8,1,1.1].map(col).join(",")})`;
-document.getElementById("heatDate").textContent=`${fmt(days[0])} – ${fmt(days[days.length-1])}`;
+
+// 4. Capacity in use by country
+function chart4(byC,util){
+const rows=Object.entries(byC).map(([c,o])=>[CN[c],o.f/o.c*100]).sort((a,b)=>b[1]-a[1]);
+const hi=rows[0],lo=rows[rows.length-1];
+set("c4t",`Europe's LNG terminals ran at ${util.toFixed(0)}% of capacity in the last 30 days`);
+set("c4s",`Send-out as % of technical capacity, by country, last 30 days. ${hi[0]} ${hi[1].toFixed(0)}%, ${lo[0]} ${lo[1].toFixed(0)}%.`);
+document.getElementById("c4w").style.height=(rows.length*28+40)+"px";
+const avgLine={id:"avg",afterDatasetsDraw(ch){const x=ch.scales.x.getPixelForValue(util),a=ch.chartArea,cx=ch.ctx;cx.save();cx.strokeStyle="#000";cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(x,a.top);cx.lineTo(x,a.bottom);cx.stroke();cx.fillStyle="#000";cx.font="600 11px Archivo, sans-serif";cx.fillText(`EU ${util.toFixed(0)}%`,x+4,a.bottom-4);cx.restore();}};
+const vals={id:"vals",afterDatasetsDraw(ch){const m=ch.getDatasetMeta(0),cx=ch.ctx;cx.save();cx.font="600 12px Archivo, sans-serif";cx.fillStyle="#000";cx.textBaseline="middle";m.data.forEach((b,i)=>cx.fillText(rows[i][1].toFixed(0)+"%",b.x+6,b.y));cx.restore();}};
+new Chart(document.getElementById("c4"),{type:"bar",plugins:[avgLine,vals],data:{labels:rows.map(r=>r[0]),datasets:[{data:rows.map(r=>r[1]),backgroundColor:C.accent,barThickness:16}]},
+ options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:40}},scales:{x:{min:0,max:100,ticks:{stepSize:25,callback:v=>v+"%"}},y:{grid:{display:false}}},
+ plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>` ${c.parsed.x.toFixed(0)}% of capacity`}}}}});
 }
-function table(days,last,p){
-const name={"30":"last 30 days","90":"last 90 days","season":"this season","365":"last 12 months"}[p];
-document.getElementById("tblTitle").firstChild.textContent=`Send-out, ${name}`;document.getElementById("tblDate").textContent=`${fmt(days[0])} – ${fmt(last)}`;
-document.getElementById("thTwh").textContent=`TWh, ${name}`;
-const rows=Object.values(E.terminals).map(t=>{const{s,n}=sumT(t,days);const ly=days.reduce((a,d)=>a+(at(t.flow,yAgo(d,1))||0),0);let fs=0,cs=0;for(const d of days){const f=at(t.flow,d),c=capOn(t,d);if(f!=null&&c){fs+=f;cs+=c;}}return{t,s,n,ly,u:cs?fs/cs*100:null};}).filter(r=>r.s>0||r.ly>0).sort((a,b)=>b.s-a.s);
-const sig=u=>u==null?"—":u>90?`<span class="signal-badge red" style="font-size:10.5px;padding:2px 8px;">AT LIMIT</span>`:u<20?`<span class="signal-badge amber" style="font-size:10.5px;padding:2px 8px;">IDLE</span>`:"—";
-const tot=rows.reduce((a,r)=>a+r.s,0),totLy=rows.reduce((a,r)=>a+r.ly,0);
-let h=`<tr class="eu"><td>EU total</td><td></td><td></td><td class="num">${(tot/1000).toFixed(1)}</td><td class="num">${pct((tot/totLy-1)*100)}</td><td class="num"></td><td></td></tr>`;
-for(const r of rows){const g=r.ly>100?(r.s/r.ly-1)*100:null;h+=`<tr><td>${r.t.name}</td><td>${CN[r.t.country]}</td><td style="color:var(--muted)">${r.t.operator}</td><td class="num">${(r.s/1000).toFixed(2)}</td><td class="num" style="color:${g==null?"var(--muted)":g>=0?"var(--green)":"var(--red)"}">${g==null?(r.s>0?"new":"—"):pct(g)}</td><td class="num">${r.u==null?"—":r.u.toFixed(0)+"%"}</td><td>${sig(r.u)}</td></tr>`;}
-document.getElementById("termTable").innerHTML=h;
-}
-// --- Eurostat supply mix
-function supply(){
-const es=RAW.eurostat;if(!es)return;
-const BAN="2027-01";const months=[...es.months];for(let m=months[months.length-1];m<BAN;){const y=+m.slice(0,4),mo=+m.slice(5);m=mo===12?`${y+1}-01`:`${y}-${String(mo+1).padStart(2,"0")}`;months.push(m);}
-const k=es.months.length;const g=key=>months.map((m,i)=>i<k?es.series[key][i]:null);
-const P=[["US","United States","#000000"],["QA","Qatar","#7a2ff2"],["DZ","Algeria","#b39af5"],["NG","Nigeria","#767676"],["NO","Norway","#4d4d4d"],["OTHER","Other and not specified","#d0d0d0"],["RU","Russia",C.hl],["NOSPLIT","Total only, no split published","#ffffff"]];
-const ban={id:"ban",afterDatasetsDraw(ch){const i=months.indexOf(BAN);if(i<0)return;const x=ch.scales.x.getPixelForValue(i),a=ch.chartArea,cx=ch.ctx;cx.save();cx.strokeStyle=C.hl;cx.setLineDash([4,3]);cx.beginPath();cx.moveTo(x,a.top);cx.lineTo(x,a.bottom);cx.stroke();cx.fillStyle=C.hl;cx.font="600 11px Archivo, sans-serif";cx.textAlign="right";cx.fillText("1 Jan 2027: EU ban on Russian LNG",x-6,a.top+12);cx.restore();}};
-new Chart(document.getElementById("chartSupply"),{type:"bar",data:{labels:months,datasets:P.filter(([k2])=>es.series[k2]&&es.series[k2].some(v=>v!=null)).map(([k2,l,c])=>({label:l,data:g(k2),backgroundColor:c,stack:"s",...(k2==="NOSPLIT"?{borderColor:"#767676",borderWidth:1}:{})}))},plugins:[ban],
- options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>months[i].slice(5)==="01"?months[i].slice(0,4):null}},y:{stacked:true,ticks:{callback:v=>v+" bcm"}}},
- plugins:{legend:{labels:{boxWidth:12}},tooltip:{...tip,filter:i=>i.parsed.y!=null,callbacks:{title:it=>mlab(months[it[0].dataIndex]),label:c=>` ${c.dataset.label}: ${c.parsed.y.toFixed(2)} bcm`,footer:it=>{const i=it[0].dataIndex;return i<k?`Total ${es.series.TOTAL[i].toFixed(2)} bcm`:"";}}}}}});
-const lm=es.months[k-1];document.getElementById("esDate").textContent="latest "+mlab(lm);
-document.getElementById("esNote").textContent=`Eurostat publishes monthly imports 2–3 months after the month ends: the latest month is ${mlab(lm)}. Russia in red. "Other and not specified" includes cargoes a member state does not attribute to a country.`;
-}
-// --- EIA US exports
-function usExports(){
-const e=RAW.eia;if(!e)return;const st=e.steo;
-const from="2022-01";const months=[];let m=from;const end=st?st.months[st.months.length-1]:e.months[e.months.length-1];
-while(m<=end){months.push(m);const y=+m.slice(0,4),mo=+m.slice(5);m=mo===12?`${y+1}-01`:`${y}-${String(mo+1).padStart(2,"0")}`;}
-const E2=Object.fromEntries(e.months.map((x,i)=>[x,i]));const g=k=>months.map(x=>E2[x]!=null?e[k][E2[x]]:null);
-const SI=st?Object.fromEntries(st.months.map((x,i)=>[x,i])):{};
-const stH=months.map(x=>SI[x]!=null&&!st.forecast[SI[x]]?st.bcm[SI[x]]:null),stF=months.map(x=>{const i=SI[x];if(i==null)return null;if(st.forecast[i])return st.bcm[i];return i+1<st.forecast.length&&st.forecast[i+1]?st.bcm[i]:null;});
-new Chart(document.getElementById("chartUS"),{type:"bar",data:{labels:months,datasets:[
- {label:"Europe",data:g("europe"),backgroundColor:C.accent,stack:"s"},{label:"Asia",data:g("asia"),backgroundColor:"#4d4d4d",stack:"s"},{label:"Other",data:g("other"),backgroundColor:"#c8c8c8",stack:"s"},
- {type:"line",label:"EIA STEO, history",stack:"l1",data:stH,borderColor:"#000",borderWidth:1.5,pointRadius:0},
- {type:"line",label:"EIA STEO forecast",stack:"l2",data:stF,borderColor:"#000",borderDash:[6,4],borderWidth:2,pointRadius:0}]},
- options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>months[i].slice(5)==="01"?months[i].slice(0,4):null}},y:{stacked:true,beginAtZero:true,ticks:{callback:v=>v+" bcm"}}},
- plugins:{legend:{labels:{boxWidth:12}},tooltip:{...tip,filter:i=>i.parsed.y!=null,callbacks:{title:it=>mlab(months[it[0].dataIndex]),label:c=>{const i=E2[months[c.dataIndex]];const sh=(c.dataset.label==="Europe"&&i!=null)?` (${(e.europe[i]/e.total[i]*100).toFixed(0)}%)`:"";return ` ${c.dataset.label}: ${c.parsed.y.toFixed(2)} bcm${sh}`;}}}}}});
-const lm=e.months[e.months.length-1],i=e.months.length-1;
-document.getElementById("eiaDate").textContent="latest "+mlab(lm);
-document.getElementById("eiaNote").textContent=`Bars: EIA monthly exports by destination, published about 3 months after the month ends; the latest is ${mlab(lm)}, when Europe took ${(e.europe[i]/e.total[i]*100).toFixed(0)}% of US LNG and Asia ${(e.asia[i]/e.total[i]*100).toFixed(0)}%. Europe includes the UK and Türkiye. Line: total US LNG exports from EIA's Short-Term Energy Outlook${st?" ("+st.edition.replace(/.*Outlook\s*-\s*/,"")+" edition)":""}, dashed where it is a forecast, to ${st?mlab(st.months[st.months.length-1]):""}. Destination is the one declared at loading, so it can differ from what Eurostat books on arrival.`;
-}
-// --- outages
+
+// 5. Outages, in words
 function outages(){
-const o=RAW.outages;if(!o)return;const L=o.lost;
-document.getElementById("outDate").textContent=`${fmt(L.dates[0])} – ${fmt(L.dates[L.dates.length-1])}`;
-const t0=L.dates[0],tEnd=L.dates[L.dates.length-1],today=L.today||t0,span=L.dates.length;
-const todayLine={id:"today",afterDatasetsDraw(ch){const sc=ch.scales.x,a=ch.chartArea,cx=ch.ctx;const v=ch.config.type==="bar"&&ch.options.indexAxis==="y"?(D(today)-D(t0))/864e5:L.dates.indexOf(today);const x=sc.getPixelForValue(v);cx.save();cx.strokeStyle="#000";cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(x,a.top);cx.lineTo(x,a.bottom);cx.stroke();cx.fillStyle="#000";cx.font="600 11px Archivo, sans-serif";cx.fillText("today",x+4,a.top+11);cx.restore();}};
-// (todayLine defined below)
-new Chart(document.getElementById("chartLost"),{type:"bar",plugins:[todayLine],data:{labels:L.dates,datasets:[{label:"Planned",data:L.planned,backgroundColor:"#b39af5",stack:"s"},{label:"Unplanned",data:L.unplanned,backgroundColor:C.hl,stack:"s"}]},
- options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},scales:{x:{stacked:true,grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>L.dates[i].slice(8)==="01"?MON[+L.dates[i].slice(5,7)-1]:null}},y:{stacked:true,beginAtZero:true}},
- plugins:{legend:{labels:{boxWidth:12}},tooltip:{...tip,callbacks:{title:it=>fmt(L.dates[it[0].dataIndex]),label:c=>` ${c.dataset.label}: ${Math.round(c.parsed.y)} GWh/d`}}}}});
-const ev=o.events.filter(e=>(e.end||e.start).slice(0,10)>=t0&&e.start.slice(0,10)<=tEnd).sort((a,b)=>a.start<b.start?-1:1);
-const dd=s=>(D(s.slice(0,10))-D(t0))/864e5;
-const labels=ev.map(e=>`${e.facility.replace(/ ?\(.*?\)/g,"").slice(0,38)} · ${e.country}`);
-document.getElementById("ganttWrap").style.height=Math.max(120,ev.length*22+50)+"px";
-new Chart(document.getElementById("chartGantt"),{type:"bar",plugins:[todayLine],data:{labels,datasets:[{label:"Outage",data:ev.map(e=>[Math.max(0,dd(e.start)),Math.min(span,dd(e.end||tEnd)+1)]),backgroundColor:ev.map(e=>e.type==="Unplanned"?C.hl:"#b39af5"),borderSkipped:false,barThickness:12}]},
- options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,animation:false,scales:{x:{min:0,max:span,grid:{color:"#eee"},ticks:{stepSize:1,autoSkip:false,maxRotation:0,callback:v=>{const s=add(t0,v);return s.slice(8)==="01"?MON[+s.slice(5,7)-1]:null;}}},y:{grid:{display:false},ticks:{font:{size:11}}}},
- plugins:{legend:{display:false},tooltip:{...tip,callbacks:{title:it=>labels[it[0].dataIndex],label:c=>{const e=ev[c.dataIndex];return[` ${e.type}: ${e.start.slice(0,10)} → ${(e.end||"open").slice(0,10)}${e.end_flag==="Estimate"?" (end estimated)":""}`,` Capacity out: ${Math.round(e.lost)} GWh/d`];},afterLabel:c=>{const n=ev[c.dataIndex].note;return n?" "+n.slice(0,110):"";}}}}}});
-const ti=L.dates.indexOf(today);const ahead=ev.filter(e=>(e.end||e.start).slice(0,10)>=today);const peak=Math.max(0,...L.planned.slice(ti).map((v,i)=>v+L.unplanned[ti+i]));
-document.getElementById("outNote").textContent=`Outage notices that terminal operators publish under REMIT, via GIE ALSI. `+(ahead.length?`${ahead.length} outages are announced from today; at peak ${Math.round(peak)} GWh/d of send-out capacity is out. `:`No outages are announced for the next 90 days: operators keep maintenance out of winter. `)+`Purple: planned. Red: unplanned.`;
+const o=RAW.outages;if(!o)return;const today=o.lost.today||o.lost.dates[0];
+const ahead=o.events.filter(e=>(e.end||e.start).slice(0,10)>=today);
+const past=o.events.filter(e=>(e.end||e.start).slice(0,10)<today&&e.type==="Unplanned");
+if(!ahead.length){set("c5t","No terminal outages are announced for the next 90 days");
+ const dur=e=>D((e.end||e.start).slice(0,10))-D(e.start.slice(0,10));const big=past.sort((a,b)=>dur(b)-dur(a))[0];
+ set("c5s",big?`In the last 30 days the longest unplanned outage was at ${big.facility.replace(/ ?\(.*?\)/g,"")}, ${fmtS(big.start.slice(0,10))} to ${fmtS(big.end.slice(0,10))}.`:"No unplanned outages in the last 30 days either.");}
+else{const tot=Math.max(...o.lost.planned.map((v,i)=>v+o.lost.unplanned[i]));
+ set("c5t",`${ahead.length} terminal outage${ahead.length>1?"s are":" is"} announced for the next 90 days`);
+ set("c5s",ahead.slice(0,4).map(e=>`${e.facility.replace(/ ?\(.*?\)/g,"")}, ${fmtS(e.start.slice(0,10))}–${fmtS((e.end||e.start).slice(0,10))} (${e.type.toLowerCase()})`).join("; ")+".");}
 }
-// --- tanks (only if ALSI data is in)
-function tanks(){
-const a=RAW.alsi;if(!a||!a.available||!a.dates||!a.dates.length)return;
-document.getElementById("tankBlock").style.display="block";
-const n=a.dates.length,from=Math.max(0,n-730),dates=a.dates.slice(from),inv=a.inventory_gwh.slice(from),so=a.sendout.slice(from);
-const cover=dates.map((d,i)=>{const w=so.slice(Math.max(0,i-6),i+1).filter(x=>x!=null);const m=w.length>=5?w.reduce((x,y)=>x+y,0)/w.length:null;return inv[i]!=null&&m?inv[i]/m:null;});
-new Chart(document.getElementById("chartTank"),{type:"line",data:{labels:dates,datasets:[{label:"LNG in tanks, GWh",data:inv,borderColor:C.accent,borderWidth:2.5,pointRadius:0,yAxisID:"y"},{label:"Days of send-out covered",data:cover,borderColor:"#000",borderWidth:1.5,pointRadius:0,yAxisID:"y2"}]},
- options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>dates[i].slice(5)==="01-01"?dates[i].slice(0,4):dates[i].slice(8)==="01"&&["04","07","10"].includes(dates[i].slice(5,7))?MON[+dates[i].slice(5,7)-1]:null}},y:{beginAtZero:true,ticks:{callback:v=>v.toLocaleString("en-GB")}},y2:{position:"right",beginAtZero:true,grid:{display:false},ticks:{callback:v=>v+" d"}}},
- plugins:{legend:{labels:{boxWidth:12}},tooltip:{...tip,callbacks:{title:it=>fmt(dates[it[0].dataIndex]),label:c=>c.parsed.y==null?null:` ${c.dataset.label}: ${c.datasetIndex?c.parsed.y.toFixed(1):Math.round(c.parsed.y).toLocaleString("en-GB")}`}}}}});
-const i=dates.length-1;document.getElementById("tankDate").textContent=fmt(dates[i]);
-document.getElementById("tankNote").textContent=`GIE ALSI, all EU terminals. Days covered: stock divided by the 7-day average send-out. Latest: ${Math.round(inv[i]).toLocaleString("en-GB")} GWh, ${cover[i]?cover[i].toFixed(1):"—"} days.`;
+
+function table(f30,L){
+const rows=Object.values(E.terminals).map(t=>{let s=0,ly=0,fs=0,cs=0;for(let d=f30;d<=L;d=add(d,1)){const f=at(t.flow,d),c=capOn(t,d);s+=f||0;ly+=at(t.flow,yAgo(d))||0;if(f!=null&&c){fs+=f;cs+=c;}}return{t,s,ly,u:cs?fs/cs*100:null};}).filter(r=>r.s>0||r.ly>0).sort((a,b)=>b.s-a.s);
+document.getElementById("termTable").innerHTML=rows.map(r=>{const g=r.ly>100?(r.s/r.ly-1)*100:null;return`<tr><td>${r.t.name}</td><td>${CN[r.t.country]}</td><td style="color:var(--muted)">${r.t.operator}</td><td class="num">${(r.s/1000).toFixed(2)}</td><td class="num">${g==null?(r.s>0?"new":"—"):signed(g)}</td><td class="num">${r.u==null?"—":r.u.toFixed(0)+"%"}</td></tr>`;}).join("");
 }
-let rt;window.addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{const b=document.querySelector("#period button.on");if(b&&E)heat(periodDays(b.dataset.p,E.complete_through));},200);});
 init();
 </script>
 </body>
