@@ -20,18 +20,21 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests -q
+        run: pip install requests numpy -q
 
       - name: Fetch EU gas storage
         env:
           GIE_KEY: ${{ secrets.GIE_KEY }}
         run: python scripts/fetch_gas_storage.py
 
+      - name: Weather forecast model
+        run: python scripts/gas_forecast.py
+
       - name: Commit and push
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git add site/data/gas_storage.json
+          git add site/data/gas_storage.json site/data/gas_forecast.json data/gas_weather.json
           git diff --cached --quiet && echo "No changes" || git commit -m "data: update EU gas storage $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main
           git push origin main
