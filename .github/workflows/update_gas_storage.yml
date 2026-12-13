@@ -1,4 +1,4 @@
-name: Update EU Gas Storage
+name: Update EU Gas Storage and LNG
 
 on:
   workflow_dispatch:
@@ -20,7 +20,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests numpy -q
+        run: pip install requests numpy xlrd openpyxl -q
 
       - name: Fetch EU gas storage
         env:
@@ -30,11 +30,17 @@ jobs:
       - name: Weather forecast model
         run: python scripts/gas_forecast.py
 
+      - name: Europe LNG data (ENTSOG, Eurostat, EIA, GIE ALSI)
+        continue-on-error: true   # an LNG source outage must not block the gas update
+        env:
+          GIE_KEY: ${{ secrets.GIE_KEY }}
+        run: python scripts/fetch_lng.py
+
       - name: Commit and push
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git add site/data/gas_storage.json site/data/gas_forecast.json data/gas_weather.json
+          git add site/data/gas_storage.json site/data/gas_forecast.json data/gas_weather.json site/data/lng.json
           git diff --cached --quiet && echo "No changes" || git commit -m "data: update EU gas storage $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main
           git push origin main
