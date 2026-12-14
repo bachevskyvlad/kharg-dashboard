@@ -324,7 +324,7 @@ set("c3src",`Source: EIA, U.S. LNG exports by country of destination. Published 
 const pts={id:"pts",afterDatasetsDraw(ch){const m=ch.getDatasetMeta(0),cx=ch.ctx;cx.save();cx.font="700 12px Archivo, sans-serif";cx.textAlign="center";
  for(const [mm,v,dy] of [[hi[0],hi[1],-12],[lo[0],lo[1],18],[months[months.length-1],last,-12]]){const i=months.indexOf(mm),p=m.data[i];if(!p)continue;cx.fillStyle=C.accent;cx.beginPath();cx.arc(p.x,p.y,4,0,7);cx.fill();cx.fillStyle="#000";cx.fillText(v.toFixed(0)+"%",p.x,p.y+dy);}cx.restore();}};
 new Chart(document.getElementById("c3"),{type:"line",plugins:[pts],data:{labels:months,datasets:[{data:sh,borderColor:C.accent,borderWidth:3,pointRadius:0}]},
- options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>months[i].slice(5)==="01"?months[i].slice(0,4):null}},y:{min:0,max:100,ticks:{stepSize:25,callback:v=>v+"%"}}},
+ options:{responsive:true,maintainAspectRatio:false,animation:false,layout:{padding:{right:28,top:18}},interaction:{mode:"index",intersect:false},scales:{x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:(v,i)=>months[i].slice(5)==="01"?months[i].slice(0,4):null}},y:{min:0,max:100,ticks:{stepSize:25,callback:v=>v+"%"}}},
  plugins:{legend:{display:false},tooltip:{...tip,callbacks:{title:it=>mLab(months[it[0].dataIndex]),label:c=>` To Europe: ${c.parsed.y.toFixed(0)}%`}}}}});
 }
 
