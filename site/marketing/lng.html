@@ -133,6 +133,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
 .or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
+@media (max-width:680px){.or-mast .or-wrap{flex-wrap:wrap;row-gap:10px}.or-mast .or-nav{width:100%;overflow-x:auto;gap:18px}}
 </style>
 <style>
 .story{margin-top:56px;padding-top:28px;border-top:1px solid #000}
@@ -142,6 +143,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .multi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .m-h{font-size:13px;color:#3a3a3a;margin-bottom:6px}.m-h b{color:#000;margin-left:6px}
 .more{margin-top:56px;border-top:1px solid #000;padding-top:18px}
+.more{overflow-x:auto}
 .more summary{cursor:pointer;font-weight:700;font-size:15px;color:#000;margin-bottom:14px}
 .tiles .tile:first-child .tile-val{color:var(--accent)}
 @media(max-width:960px){.multi{grid-template-columns:1fr}.ch-title{font-size:22px}}

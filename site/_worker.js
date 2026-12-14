@@ -54,7 +54,6 @@ export default {
       const mobileMap = {
         '/dashboard':     '/product/dashboard.html',
         '/':              '/marketing/mobile-index.html',
-        '/gas-storage':   '/marketing/mobile-gas-storage.html',
         '/team':          '/marketing/mobile-team.html',
         '/tanks':         '/marketing/mobile-tanks.html',
         '/bosphorus':     '/marketing/mobile-bosphorus.html',

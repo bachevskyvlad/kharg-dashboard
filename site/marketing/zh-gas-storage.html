@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>欧洲天然气储量监控 | OilRadar能源数据</title>
-<meta name="description" content="实时追踪欧洲天然气储量数据。覆盖10个国家，GIE AGSI+数据源，每日更新。">
+<meta name="description" content="实时追踪欧洲天然气储量数据。覆盖欧盟8个国家及欧盟总计，GIE AGSI+数据源，每日更新。">
 <meta name="keywords" content="欧洲天然气储量,天然气监控,GIE AGSI,欧洲能源数据,天然气库存">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://oilradar.io/zh/gas-storage">
@@ -18,14 +18,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/zh/gas-storage">
 <meta property="og:title" content="欧洲天然气储量监控 — GIE实时数据 | OilRadar">
-<meta property="og:description" content="10个国家实时欧洲地下天然气储量。追踪TTF价格驱动因素、冬季供应风险和LNG进口需求。">
+<meta property="og:description" content="欧盟8个国家及欧盟总计的地下天然气储量。追踪TTF价格驱动因素、冬季供应风险和LNG进口需求。">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="OilRadar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@IberianLobos">
 <meta name="twitter:title" content="欧洲天然气储量监控 | OilRadar">
-<meta name="twitter:description" content="10个国家实时欧洲地下天然气储量，追踪TTF价格驱动因素和冬季供应风险。">
+<meta name="twitter:description" content="欧盟8个国家及欧盟总计的地下天然气储量，追踪TTF价格驱动因素和冬季供应风险。">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <style>
 :root{--black:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:#d9d9d9;--accent:#7a2ff2;--accent-glow:rgba(122,47,242,0.10);--red:#c4262e;--gold:#b45309;--green:#1f7a3f;--text:#3a3a3a;--muted:#767676;--white:#000000;}
@@ -113,12 +113,16 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
 <meta name="baidu_union_verify" content="oilradar">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/report.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQ5VH3GPY"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "欧洲天然气储量 — GIE AGSI+ 每日数据", "description": "欧盟8个国家及欧盟总计的地下天然气储量，每日根据GIE AGSI+数据更新。", "url": "https://oilradar.io/zh/gas-storage", "inLanguage": "zh-CN", "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "spatialCoverage": {"@type": "Place", "name": "European Union"}, "temporalCoverage": "2011/..", "updateFrequency": "Daily"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "OilRadar", "item": "https://oilradar.io/zh"}, {"@type": "ListItem", "position": 2, "name": "欧洲天然气储量", "item": "https://oilradar.io/zh/gas-storage"}]}</script>
 </head>
 <body>
 <nav>
   <a class="nav-logo" href="https://oilradar.io/zh">Oil<em>Radar</em></a>
   <ul class="nav-links">
-    <li><a href="https://oilradar.io/zh/monitor">哈尔格监控</a></li>
+    <li><a href="/zh">哈尔格监控</a></li>
     <li><a href="#" class="active">天然气储量</a></li>
     <li><a href="/zh/team">团队</a></li>
     <li><a href="javascript:openWechat()">微信联系我们</a></li>
@@ -138,7 +142,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
     <div class="hero-left">
       <span class="hero-eyebrow">欧洲天然气储量监控</span>
       <div class="hero-title">欧洲<br><em>天然气储量</em></div>
-      <p class="hero-sub">10个国家的地下储量——TTF定价、冬季供应风险和LNG进口需求的主要领先指标。</p>
+      <p class="hero-sub">欧盟8个国家及欧盟总计的地下储量——TTF定价、冬季供应风险和LNG进口需求的主要领先指标。</p>
     </div>
     <div class="hero-right" id="heroStats">
       <div class="hero-stat"><div class="hero-stat-label">欧盟总计</div><div class="hero-stat-val" id="statEU">—</div><div class="hero-stat-sub">% 满</div></div>
@@ -173,7 +177,7 @@ body{font-family:"PingFang SC","Microsoft YaHei","微软雅黑","Hiragino Sans G
 <footer>
   <div class="footer-logo">Oil<em>Radar</em></div>
   <div class="footer-center">
-    <a href="/zh/monitor" class="footer-nav">监控</a>
+    <a href="/zh" class="footer-nav">监控</a>
     <a href="/zh/team" class="footer-nav">团队</a>
     <div class="footer-text">数据来源: GIE AGSI+ · 每日08:00 UTC更新<br>欧洲天然气储量监控 · oilradar.io/gas-storage<br><span style="opacity:0.7;">我们谨慎选择合作伙伴。</span></div>
   </div>
@@ -195,9 +199,9 @@ function calcWinterReadiness(data){if(!data||data.length<10)return null;const la
 async function init(){let raw;try{const r=await fetch(DATA_URL,{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);raw=await r.json();}catch(e){document.getElementById("loadingState").innerHTML=`<div class="loading-text" style="color:var(--red)">数据加载失败 · ${e.message}</div>`;return;}
 try{
 document.getElementById("loadingState").style.display="none";document.getElementById("mainContent").style.display="block";
-const countries=raw.countries;const countryKeys=Object.keys(countries);const parsed={};
+delete raw.countries.UA;const countries=raw.countries;const countryKeys=Object.keys(countries);const parsed={};
 countryKeys.forEach(code=>{parsed[code]={name:countries[code].name,data:countries[code].data.map(d=>({date:new Date(d.date),full:d.full,gasInStorage:d.gasInStorage,injection:d.injection,withdrawal:d.withdrawal,trend:d.trend})).filter(d=>d.full!==null&&!isNaN(new Date(d.date).getTime()))};});
-const AGGREGATE_KEYS=["IT","FR","NL","AT","PL","HU","ES","UA"];
+const AGGREGATE_KEYS=["IT","FR","NL","AT","PL","HU","ES"];
 function computeAggregate(keys,name){const dateMap={};keys.forEach(code=>{if(!parsed[code]||!parsed[code].data.length)return;parsed[code].data.forEach(d=>{const key=d.date.toISOString().slice(0,10);if(!dateMap[key])dateMap[key]={date:d.date,totalGas:0,totalCapacity:0,count:0};if(d.full>0&&d.gasInStorage!=null){const capacity=d.gasInStorage/(d.full/100);dateMap[key].totalGas+=d.gasInStorage;dateMap[key].totalCapacity+=capacity;dateMap[key].count++;}});});return{name,data:Object.values(dateMap).filter(d=>d.totalCapacity>0&&d.count>=3).map(d=>({date:d.date,full:parseFloat(((d.totalGas/d.totalCapacity)*100).toFixed(2)),gasInStorage:parseFloat(d.totalGas.toFixed(4)),injection:0,withdrawal:0,trend:"0"})).sort((a,b)=>a.date-b.date)};}
 if(!parsed["EU"]||parsed["EU"].data.length===0)parsed["EU"]=computeAggregate(AGGREGATE_KEYS,"欧洲（总计）");
 if(!parsed["DE"]||parsed["DE"].data.length===0){delete parsed["DE"];const idx=countryKeys.indexOf("DE");if(idx>-1)countryKeys.splice(idx,1);}
