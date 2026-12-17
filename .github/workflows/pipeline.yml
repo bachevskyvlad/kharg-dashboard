@@ -2,7 +2,7 @@ name: Pipeline
 run-name: "Pipeline — ${{ inputs.steps || 'all (schedule)' }}"
 
 # Two kinds of run (the balance step = skill oilradar-exits rides with the three review skills):
-#  * schedule 04:00 UTC (GitHub may start it hours late) or steps=all: tanks, hormuz_queue, gulf_exit, exports, freshness.
+#  * schedule 04:00 UTC (GitHub may start it hours late) or steps=all: tanks, hormuz_queue, gulf_exit, exports, qatar, freshness.
 #  * steps=anchorage,berths,sts — the three review skills TOGETHER, started by the analyst's Mac at 12:00 and 23:00 Kyiv
 #    (10:00 / 21:00 UTC in winter) by the Claude task "oilradar-review-3", which then builds the three review pages. One start,
 #    one run, Telegram for all three at the end of it — so scenes, counts, messages and pages share the same moment.
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static). The three review skills only by name, together: anchorage,berths,sts"
+        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar). The three review skills only by name, together: anchorage,berths,sts"
         required: false
         default: "all"
       hormuz_backfill_since:
@@ -311,6 +311,23 @@ jobs:
           SUPABASE_URL:         ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: python scripts/berths/export_site.py
+
+      # ── step 6b: qatar — ships at the six LNG berths of Ras Laffan ───────────
+      # Sentinel-2 + Sentinel-1 from Planetary Computer, last 20 days, frozen footprints and thresholds (scripts/qatar/config.json).
+      # Merges into site/data/lng_qatar.json, renews site/data/lng_qatar_latest.jpg; touches nothing when there is no new pass.
+      # No Supabase, no Telegram. Skill .claude/skills/oilradar-qatar-lng.
+      # ─────────────────────────────────────────────────────────────────────────
+      - name: Qatar — ships at LNG berths
+        id: qatar
+        continue-on-error: true
+        timeout-minutes: 20
+        if: >
+          (inputs.steps || 'all') == 'all' ||
+          contains(inputs.steps || 'all', 'qatar')
+        env:
+          QATAR_WORK:              ${{ runner.temp }}/qatar
+          PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
+        run: python scripts/qatar/run.py
 
       # ── step 7: freshness ─────────────────────────────────────────────────────
       - name: Freshness check (sources vs SLA)
