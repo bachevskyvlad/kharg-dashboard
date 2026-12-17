@@ -3533,7 +3533,7 @@ function qaCsv() {
 async function initQatar() {
   if (_qaInited) { qaDraw(); return; }
   _qaInited = true;
-  try { const d = await fetch('/data/lng_qatar.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('lng_qatar.json ' + r.status); return r.json(); }); if (!d.passes || !d.passes.length) throw new Error('empty'); _qaD = d; }
+  try { const d = await fetch('/data/lng_qatar.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('lng_qatar.json ' + r.status); return r.json(); }); d.passes = (d.passes || []).filter(p => p[4].some(v => v !== null)); if (!d.passes.length) throw new Error('empty'); _qaD = d; }
   catch (e) { _qaInited = false; qaSet('qa-tiles-head', QA_T.failed); return; }
   const bind = (id, attr, fn) => { const box = document.getElementById(id); box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
     box.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); fn(b.dataset[attr]); }); };
