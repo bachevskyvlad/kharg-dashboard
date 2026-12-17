@@ -1,4 +1,4 @@
-/* Shared by /lng/asia and /lng/suppliers. Data: /data/lng_world.json (monthly, bcm). */
+/* Shared by /lng, /lng/asia and /lng/suppliers. Data: /data/lng_world.json (monthly, bcm). */
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const C={violet:"#7a2ff2",red:"#e0312f",teal:"#0a84a8",orange:"#e08a00",green:"#5a8f29",black:"#000000",grey:"#9a9a9a"};
 const $=id=>document.getElementById(id);

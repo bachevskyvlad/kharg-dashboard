@@ -37,6 +37,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://oilradar.io/lng/europe</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://oilradar.io/lng/suppliers</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>

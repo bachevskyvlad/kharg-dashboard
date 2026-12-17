@@ -85,3 +85,4 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .part+.story{margin-top:20px}
 @media(max-width:960px){.two{grid-template-columns:1fr}.part{font-size:34px}}
 @media(max-width:560px){.tile{padding:16px 14px}.tile-val{font-size:29px;white-space:nowrap}}
+a.tile{display:block;text-decoration:none}a.tile:hover{border-color:#000}
