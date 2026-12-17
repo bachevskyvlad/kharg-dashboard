@@ -76,6 +76,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .lng-tabs{display:flex;gap:26px;border-bottom:1px solid #d9d9d9;overflow-x:auto;margin-top:4px}
 .lng-tabs a{font:600 15px Archivo,sans-serif;color:#767676;text-decoration:none;padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap}
 .lng-tabs a:hover{color:#000}.lng-tabs a.on{color:#000;border-bottom-color:#7a2ff2}
+@media(max-width:700px){.lng-tabs{gap:16px}}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .two h3{font-size:14px;font-weight:700;color:#000;margin-bottom:6px}
 .tiles{margin-top:28px}

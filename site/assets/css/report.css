@@ -68,3 +68,14 @@ footer { border-top: 1px solid #000 !important; }
 
 /* No scanline / CRT overlays on the white page */
 body::before, body::after { background: none !important; }
+
+/* "About the data" block at the end of the gas and LNG pages: static text that crawlers read without JavaScript */
+.or-about{margin-top:64px;padding-top:28px;border-top:1px solid #000;font-family:Archivo,sans-serif}
+.or-about p,.or-about ul{max-width:920px}
+.or-about h2{font-stretch:90%;font-weight:800;font-size:24px;line-height:1.2;color:#000;margin:0}
+.or-about h3{font-weight:700;font-size:14px;color:#000;margin:22px 0 8px}
+.or-about p,.or-about li{font-size:13.5px;line-height:1.65;color:#3a3a3a}
+.or-about ul{margin:0;padding-left:18px;list-style:disc}
+.or-about li{margin:5px 0}
+.or-about a{color:#000;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:700px){.or-about{margin-top:40px}.or-about h2{font-size:21px}}

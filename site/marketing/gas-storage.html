@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Europe Gas Storage — GIE AGSI+ Data & Storage Levels | OilRadar</title>
-<meta name="description" content="Is Europe ready for the gas season? Track underground gas storage across Europe using GIE AGSI+ data, updated daily, with each country compared with its 5-year norm.">
-<meta name="keywords" content="Europe gas storage, EU gas storage levels, gas storage europe, gas storage by country Europe, how much gas does Europe have, is europe ready for gas season, european gas storage winter, GIE AGSI+ data, gas storage europe agsi+, GIE based gas monitor, GIE gas storage monitor, TTF gas price indicator, European underground gas storage, winter gas supply risk, gas storage monitor, European natural gas storage, TTF price leading indicator, underground gas storage Europe, gas storage capacity Europe, natural gas market intelligence, how much gas does Germany have in storage, Germany gas storage levels, France gas storage, Italy gas storage, Netherlands gas storage, Poland gas storage, Austria gas storage, Hungary gas storage, Spain gas storage, eu gas storage levels, european gas storage levels">
-<meta name="robots" content="index, follow">
+<title>Europe Gas Storage Levels by Country — Daily | OilRadar</title>
+<meta name="description" content="EU gas storage today: % full and TWh for the EU and 8 countries against the 5-year norm, with a 60-day weather forecast. GIE AGSI+ data, updated daily.">
+<meta name="keywords" content="Europe gas storage, EU gas storage levels, European gas storage today, gas storage by country, Germany gas storage, Italy gas storage, France gas storage, Netherlands gas storage, EU gas storage 5-year average, gas storage forecast, GIE AGSI+, AGSI data, TTF, winter gas supply">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://oilradar.io/gas-storage">
 <link rel="alternate" hreflang="en" href="https://oilradar.io/gas-storage">
 <link rel="alternate" hreflang="zh-CN" href="https://oilradar.io/zh/gas-storage">
@@ -17,18 +17,18 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/gas-storage">
-<meta property="og:title" content="Europe Gas Storage Monitor — Live GIE Data | OilRadar">
-<meta property="og:description" content="European underground gas storage in 8 EU countries and the EU total, against the 5-year norm. Track TTF price drivers, winter supply risk, and LNG import demand.">
+<meta property="og:title" content="Europe Gas Storage Levels by Country — Daily | OilRadar">
+<meta property="og:description" content="How full Europe's gas storage is today, by country, against the 5-year norm, with a 60-day forecast. GIE AGSI+ data, updated daily.">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="OilRadar">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@IberianLobos">
 <meta name="twitter:creator" content="@IberianLobos">
-<meta name="twitter:title" content="Europe Gas Storage Monitor — Live GIE Data | OilRadar">
-<meta name="twitter:description" content="European underground gas storage in 8 EU countries and the EU total, against the 5-year norm. Track TTF price drivers, winter supply risk, and LNG import demand.">
+<meta name="twitter:title" content="Europe Gas Storage Levels by Country — Daily | OilRadar">
+<meta name="twitter:description" content="How full Europe's gas storage is today, by country, against the 5-year norm, with a 60-day forecast. GIE AGSI+ data, updated daily.">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og-image-v2.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"Europe Gas Storage Levels — GIE AGSI+ Daily Data","description":"European underground gas storage in 8 EU countries and the EU total, updated daily from GIE AGSI+. Fill levels, 5-year norm and range, net withdrawal and country-level storage fill percentages.","url":"https://oilradar.io/gas-storage","creator":{"@type":"Organization","name":"OilRadar","url":"https://oilradar.io"},"provider":{"@type":"Organization","name":"OilRadar","url":"https://oilradar.io"},"license":"https://oilradar.io/gas-storage","spatialCoverage":{"@type":"Place","name":"Europe"},"temporalCoverage":"2011/..","updateFrequency":"Daily"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Europe Gas Storage Levels — GIE AGSI+ Daily Data", "description": "EU gas storage today: % full and TWh for the EU and 8 countries against the 5-year norm, with a 60-day weather forecast. GIE AGSI+ data, updated daily.", "url": "https://oilradar.io/gas-storage", "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "provider": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "spatialCoverage": {"@type": "Place", "name": "Europe"}, "temporalCoverage": "2011/..", "updateFrequency": "Daily", "keywords": ["Europe gas storage", "EU gas storage levels", "European gas storage today", "gas storage by country", "Germany gas storage", "Italy gas storage", "France gas storage", "Netherlands gas storage", "EU gas storage 5-year average", "gas storage forecast", "GIE AGSI+", "AGSI data", "TTF", "winter gas supply"], "isAccessibleForFree": true, "inLanguage": "en", "isBasedOn": ["https://agsi.gie.eu"], "variableMeasured": ["Gas storage fill, % of capacity", "Gas in storage, TWh", "5-year norm, %", "Net withdrawal, TWh per day"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_storage.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_forecast.json"}], "dateModified": "2026-12-17"}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -263,21 +263,16 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
     <div class="section-label">All countries — storage level</div>
     <div class="panel reveal"><div class="chart-wrap" style="height:380px;"><canvas id="chartAllCountries"></canvas></div></div>
   </div>
-</div>
-<section aria-label="About Europe Gas Storage Monitor" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">
-<h2>Europe Gas Storage Levels — Live GIE AGSI+ Data</h2>
-<p>OilRadar's Europe Gas Storage Monitor tracks underground natural gas storage in 8 EU countries and the EU total. Data is sourced from GIE AGSI+ (Gas Infrastructure Europe) and updated daily at 08:00 UTC. The monitor covers Germany, France, Italy, Netherlands, Poland, Austria, Hungary, Spain and the EU total.</p>
-<h3>Is Europe Ready for the Gas Season?</h3>
-<p>Each country is benchmarked against its 5-year norm: the average fill on the same date over the previous five years. At or above the norm the signal is AHEAD; up to 10 percentage points below it is WATCH; further below is TIGHT, which points to tighter supply and higher TTF price risk.</p>
-<h3>Germany Gas Storage Levels</h3>
-<p>Germany has the largest underground gas storage capacity in Europe and is the primary driver of TTF natural gas prices. German gas storage levels are the most-watched indicator for European gas market participants. A full German storage entering winter typically corresponds to lower spot TTF prices.</p>
-<h3>How to Read the Europe Gas Storage Monitor</h3>
-<p>The EU aggregate storage percentage is the fill level of all EU storage sites, as published by GIE AGSI+. The week change is the difference in fill over 7 days, in percentage points. The forecast projects EU storage 30 and 60 days ahead from each country's withdrawal at a given temperature, the weather forecast and past winters. The 20% date projects when storage would fall to 20% at that pace, as a linear estimate.</p>
-<h3>GIE AGSI+ Data Source</h3>
-<p>All gas storage data on this page is sourced from GIE AGSI+ (Gas Infrastructure Europe Aggregated Gas Storage Inventory). GIE is the authoritative source for European underground gas storage statistics, covering working gas volumes in TWh and percentage full for all major EU member states.</p>
-<h3>TTF Gas Price Leading Indicator</h3>
-<p>European gas storage levels are a leading indicator for TTF natural gas futures prices. Low European gas storage entering the heating season typically leads to higher TTF prices; high storage provides a buffer and suppresses spot prices. Traders and macro funds use storage trajectory — the rate of injection or withdrawal — alongside absolute fill levels to anticipate price moves 4–8 weeks ahead.</p>
+<section class="or-about" id="about">
+  <h2>About the data</h2>
+  <h3>Latest figures</h3>
+  <!--facts--><ul><li>EU gas storage on 15 Dec 2026: 56.8% full, 643 TWh. 5-year norm for the date: 76.2%, so 19.4 points below it. Change over 7 days: −2.6 points.</li><li>By country, % full on 15 Dec 2026: Germany 44.9% (norm 77.0%); Italy 74.5% (norm 81.8%); France 53.7% (norm 76.1%); Netherlands 48.5% (norm 66.4%); Austria 52.3% (norm 74.1%); Poland 82.0% (norm 90.7%); Hungary 61.1% (norm 72.3%); Spain 71.0% (norm 84.4%).</li><li>Source: GIE AGSI+. Norm: average fill on the same date over the previous five years.</li></ul><!--/facts-->
+  <h3>Sources and method</h3>
+  <p>Daily data from GIE AGSI+ (Gas Infrastructure Europe), refreshed at 08:00 UTC. The EU figure is the fill of all EU storage sites as GIE publishes it. Norm: average fill on the same date over the previous five years. A country is AHEAD at or above its norm, WATCH up to 10 points below it and TIGHT further below. The forecast projects storage 30 and 60 days ahead from each country's withdrawal at a given temperature, the weather forecast and past winters.</p>
+  <h3>Related pages</h3>
+  <p><a href="/lng/europe">LNG in Europe</a> · <a href="/lng">LNG overview</a> · <a href="/lng/balance">World LNG balance</a> · <a href="/zh/gas-storage" lang="zh-CN" style="white-space:nowrap">中文</a></p>
 </section>
+</div>
 <footer>
   <div class="footer-logo">Oil<em>Radar</em></div>
   <div class="footer-center">

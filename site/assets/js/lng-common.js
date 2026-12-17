@@ -1,4 +1,4 @@
-/* Shared by /lng, /lng/asia and /lng/suppliers. Data: /data/lng_world.json (monthly, bcm). */
+/* Shared by /lng, /lng/asia, /lng/suppliers and /lng/balance. Data: /data/lng_world.json (monthly, bcm). */
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const C={violet:"#7a2ff2",red:"#e0312f",teal:"#0a84a8",orange:"#e08a00",green:"#5a8f29",black:"#000000",grey:"#9a9a9a"};
 const $=id=>document.getElementById(id);
@@ -13,6 +13,7 @@ const pct=(a,b)=>{if(!b)return"—";const p=(a/b-1)*100;return Math.abs(p)>=300?
 const lastOf=v=>Object.keys(v).sort().pop();
 // sum over months; null when any month is missing, so a gap never looks like a fall
 const sumM=(v,ms)=>{let s=0;for(const m of ms){if(v[m]==null)return null;s+=v[m];}return s;};
+const addUp=(list,from)=>{const o={};for(const m of Object.keys(list[0]))if(m>=from&&list.every(v=>v[m]!=null))o[m]=list.reduce((s,v)=>s+v[m],0);return o;};
 const prevY=ms=>ms.map(m=>mAdd(m,-12));
 const span=ms=>ms.length===1?mLab(ms[0]):ms[0].slice(0,4)===ms[ms.length-1].slice(0,4)?`${MON[+ms[0].slice(5)-1]}–${mLab(ms[ms.length-1])}`:`${mLab(ms[0])} – ${mLab(ms[ms.length-1])}`;
 const tip={backgroundColor:"#fff",borderColor:"#000",borderWidth:1,titleColor:"#000",bodyColor:"#1d1d1d"};
@@ -65,6 +66,22 @@ function yearLines(id,v,years=3){
     plugins:{legend:{display:true,position:"top",align:"start",reverse:true},tooltip:{...tip,filter:i=>i.parsed.y!=null,callbacks:{label:c=>` ${c.dataset.label}: ${num(c.parsed.y)} bcm`}}}}});
 }
 
+/* Change against a year earlier, one bar per country. rows:[{n,a,b}] */
+function changeBars(id,wrap,rows,lim){
+  rows=rows.map(r=>({...r,d:r.a-r.b})).sort((x,y)=>y.d-x.d);
+  $(wrap).style.height=(rows.length*30+36)+"px";
+  const labels={id:"v",afterDatasetsDraw(ch){const x=ch.ctx,z=ch.scales.x.getPixelForValue(0);x.save();x.fillStyle="#000";x.fillRect(z-.5,ch.chartArea.top,1,ch.chartArea.height);x.font="600 12px Archivo, sans-serif";x.fillStyle="#000";x.textBaseline="middle";
+    ch.getDatasetMeta(0).data.forEach((b,i)=>{const pos=rows[i].d>=0;x.textAlign=pos?"left":"right";x.fillText(diff(rows[i].d)+(innerWidth<700?"":` (${pct(rows[i].a,rows[i].b)})`),pos?Math.max(b.x,z)+6:Math.min(b.x,z)-6,b.y);});x.restore();}};
+  const ch=draw(id,{type:"bar",plugins:[labels],data:{labels:rows.map(r=>r.n),datasets:[{data:rows.map(r=>r.d),backgroundColor:rows.map(r=>r.d>=0?C.violet:C.black),barThickness:16}]},
+    options:{indexAxis:"y",responsive:true,maintainAspectRatio:false,animation:false,
+      scales:{x:{min:lim[0],max:lim[1],ticks:{includeBounds:false,callback:v=>diff(v,0)}},y:{border:{display:false},grid:{display:false},ticks:{color:"#000",autoSkip:false}}},
+      plugins:{legend:{display:false},tooltip:{...tip,callbacks:{label:c=>{const r=rows[c.dataIndex];return` ${num(r.a)} bcm, a year earlier ${num(r.b)} bcm`;}}}}}});
+  ch.options.scales.y.border.display=false;ch.update(); // the axis line is the zero line, not the left edge
+}
+// axis limits with room for the value labels
+function limits(rows){const d=rows.map(r=>r.a-r.b),lo=Math.min(0,...d),hi=Math.max(0,...d),r=hi-lo||1,k=innerWidth<700?.3:.36;
+  return[Math.floor(lo-(lo<0?r*k:r*.04)),Math.ceil(hi+r*k)];}
+
 async function start(build,urls=["/data/lng_world.json"]){
   const fail=t=>{$("loadingState").style.display="flex";$("loadingState").innerHTML=`<div class="loading-text" style="color:#c4262e">${t}</div>`;};
   let d;
@@ -75,3 +92,5 @@ async function start(build,urls=["/data/lng_world.json"]){
   run();
   let w=innerWidth,t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{if((w<700)!==(innerWidth<700)){w=innerWidth;run();}},200);});
 }
+
+const qatarNote=o=>`Qatar: JODI reports a higher level than the GIIGNL annual tonnage, so its monthly series is scaled to the GIIGNL total for ${o.coverage.year} (factor ${o.qatar_factor.toFixed(2)}).`;

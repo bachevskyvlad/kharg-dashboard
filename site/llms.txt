@@ -51,8 +51,67 @@ Kharg Island (Iran) handles approximately 90% of Iranian crude oil exports. It i
 - **LNG Suppliers** (`https://oilradar.io/lng/suppliers`): Monthly US LNG exports by destination with the EIA forecast, and LNG from Qatar arriving in the EU and Japan (EIA, Eurostat, Trade Statistics of Japan)
 - **Ships at Qatar's LNG berths** (client dashboard): ships at the six LNG berths of Ras Laffan on Sentinel-1 and Sentinel-2 images, every one to five days since 2018
 - **LNG Asia** (`https://oilradar.io/lng/asia`): Monthly LNG imports of Japan and India, Japan's imports by origin, weekly LNG stocks of Japan's power utilities (METI) and gas prices (World Bank)
+- **LNG Balance** (`https://oilradar.io/lng/balance`): Monthly LNG exports of 10 countries (US, Qatar, Australia, Malaysia, Nigeria, Algeria, Trinidad and Tobago, Brunei, Norway, Canada) and imports of 12 (EU, UK, Türkiye, China, Japan, South Korea, India, Taiwan, Thailand, Singapore, Egypt, Kuwait), with the change from a year earlier (EIA, Eurostat, Japan customs, PPAC, JODI-Gas)
 - **Dardanelles Vessel Queue Monitor** (`https://oilradar.io/dardanelles`): Satellite-derived vessel queue index for both Dardanelles anchorage zones — Aegean entrance (Bozcaada) and Marmara Sea exit (Şarköy). Tracks Capesize, Post-Panamax, Panamax, and Handymax vessels waiting to transit the Turkish Straits. Sentinel-1 SAR, ~6-day revisit, historical data since 2016.
 - **Custom Country Coverage** (on request): Same SAR methodology applied to additional terminals — Saudi Arabia, Iraq (Basra), Kuwait, UAE (Fujairah), Qatar. Scoped per engagement.
+
+## Gas and LNG data
+
+The gas and LNG pages are free. Their figures are also published as JSON, rebuilt every day at 08:00 UTC:
+
+- `https://oilradar.io/data/gas_storage.json`: daily EU and country gas storage from GIE AGSI+ (% full, TWh, injection, withdrawal), since 2011
+- `https://oilradar.io/data/lng.json`: daily send-out of 32 EU LNG terminals (ENTSOG, GWh/d), monthly EU LNG imports by supplier (Eurostat, bcm), US LNG exports by region (EIA, bcm), terminal outages (GIE ALSI)
+- `https://oilradar.io/data/lng_world.json`: US LNG exports by destination country (EIA), Japan LNG imports by origin (Trade Statistics of Japan), India LNG imports (PPAC), Japan LNG stocks (METI), TTF, Japan LNG and Henry Hub prices (World Bank)
+
+Units: bcm = billion cubic metres; 1 million tonnes of LNG = 1.36 bcm.
+
+## Latest gas and LNG figures
+
+Written from the data above every day; each figure names its month and source.
+
+<!-- facts:start -->
+### Europe gas storage (https://oilradar.io/gas-storage)
+
+- EU gas storage on 15 Dec 2026: 56.8% full, 643 TWh. 5-year norm for the date: 76.2%, so 19.4 points below it. Change over 7 days: −2.6 points.
+- By country, % full on 15 Dec 2026: Germany 44.9% (norm 77.0%); Italy 74.5% (norm 81.8%); France 53.7% (norm 76.1%); Netherlands 48.5% (norm 66.4%); Austria 52.3% (norm 74.1%); Poland 82.0% (norm 90.7%); Hungary 61.1% (norm 72.3%); Spain 71.0% (norm 84.4%).
+- Source: GIE AGSI+. Norm: average fill on the same date over the previous five years.
+
+### LNG overview (https://oilradar.io/lng)
+
+- EU LNG imports, Sep 2026: 10.6 bcm, −11% from a year earlier (Eurostat).
+- Japan LNG imports, Oct 2026: 5.8 bcm, −26% from a year earlier (Trade Statistics of Japan).
+- India LNG imports, Oct 2026 (provisional): 3.1 bcm, −6% from a year earlier (PPAC).
+- US LNG exports, Sep 2026: 15.1 bcm, +18% from a year earlier (EIA).
+- Gas prices, Nov 2026: TTF $28.37 per MMBtu, LNG import price in Japan $16.66, Henry Hub $2.94 (World Bank Pink Sheet, monthly averages).
+
+### LNG in Europe (https://oilradar.io/lng/europe)
+
+- LNG send-out from EU terminals into the gas grid, 30 days to 15 Dec 2026: 133 TWh, +4% from the same days a year earlier. Since 1 January: 1,343 TWh, −5% (ENTSOG).
+- EU LNG imports, Sep 2026: 10.6 bcm, −11% from a year earlier. By supplier: United States 49%, Algeria 17%, Nigeria 11%, Norway 4%, Russia 1%, Qatar 0% (Eurostat).
+- Share of US LNG exports going to Europe (EU, UK and Türkiye), Sep 2026: 55%, against 63% a year earlier (EIA).
+
+### LNG in Asia (https://oilradar.io/lng/asia)
+
+- Japan LNG imports, Oct 2026: 5.8 bcm (4.27 million tonnes), −26% from a year earlier. Largest suppliers that month: Australia 32%, Malaysia 17%, United States 11% (Trade Statistics of Japan).
+- India LNG imports, Oct 2026 (provisional): 3.1 bcm, −6% from a year earlier (PPAC).
+- LNG stocks of Japan's power utilities on 13 Dec 2026: 2.48 million tonnes, +0.56 million tonnes over four weeks (METI).
+- US LNG exports to Asia, Sep 2026: 4.5 bcm, +84% from a year earlier (EIA).
+- Gas prices, Nov 2026: TTF $28.37 per MMBtu, LNG import price in Japan $16.66, Henry Hub $2.94 (World Bank Pink Sheet, monthly averages).
+
+### LNG suppliers (https://oilradar.io/lng/suppliers)
+
+- US LNG exports, Sep 2026: 15.1 bcm, +18% from a year earlier. Jan–Sep 2026: 134.0 bcm, +21% from a year earlier (EIA).
+- Largest destinations of US LNG, Sep 2026: Netherlands 2.3 bcm, Spain 1.6 bcm, Egypt 1.4 bcm, France 1.4 bcm, Italy 1.1 bcm.
+- Where US LNG went, Sep 2026: Europe 55%, Asia 30%, Middle East and Africa 10%, Americas 6%.
+- EIA forecast of US LNG exports for 2027: 199 bcm (Short-Term Energy Outlook, December 2026 edition).
+- LNG from Qatar arriving in the EU and Japan, Jan–Sep 2026: 3.2 bcm, −70% from a year earlier; Sep 2026 alone: 0.00 bcm (Eurostat, Trade Statistics of Japan).
+
+### World LNG balance (https://oilradar.io/lng/balance)
+
+- Change in LNG exports, Jan–Aug 2026 against a year earlier: United States +21.0 bcm (+21%), Canada +8.6 bcm (×10.1), Nigeria +3.8 bcm (+27%), Norway +2.1 bcm (+99%), Australia +1.3 bcm (+2%), Brunei 0.0 bcm (0%), Trinidad and Tobago −0.1 bcm (−2%), Algeria −1.2 bcm (−15%), Qatar −44.2 bcm (−60%). Total of these exporters: −8.7 bcm.
+- Change in LNG imports, Jan–Aug 2026 against a year earlier: Egypt +6.1 bcm (+87%), India +2.5 bcm (+11%), Taiwan +1.1 bcm (+5%), Türkiye +0.7 bcm (+7%), United Kingdom +0.6 bcm (+7%), Singapore −0.7 bcm (−13%), Kuwait −0.9 bcm (−14%), South Korea −2.2 bcm (−5%), Japan −2.6 bcm (−4%), China −3.9 bcm (−7%), EU −6.0 bcm (−6%). Total of these importers: −5.2 bcm.
+- Sources: EIA (United States), Eurostat (EU), Trade Statistics of Japan, PPAC (India), JODI-Gas (other countries). Qatar is scaled to the GIIGNL total for 2025. These exporters shipped 79% of world LNG in 2025 and these importers received 91%.
+<!-- facts:end -->
 
 ## Articles
 
@@ -80,5 +139,6 @@ Kharg Island (Iran) handles approximately 90% of Iranian crude oil exports. It i
 - [LNG Europe](https://oilradar.io/lng/europe): How much LNG reaches the EU each day, who supplies it and how full the terminals are
 - [LNG Suppliers](https://oilradar.io/lng/suppliers): US LNG exports by destination and LNG from Qatar
 - [LNG Asia](https://oilradar.io/lng/asia): LNG imports of Japan and India, LNG stocks in Japan and prices
+- [LNG Balance](https://oilradar.io/lng/balance): World LNG exports and imports by country, monthly, against a year earlier
 - [Dardanelles Vessel Queue Monitor](https://oilradar.io/dardanelles): Satellite-derived vessel queue index at Dardanelles Strait — Aegean entrance anchorage (Bozcaada) and Marmara Sea exit (Şarköy). 10-year SAR history, vessel class breakdown (Capesize, Post-Panamax, Panamax, Handymax), Queue Index vs baseline.
 - [Team](https://oilradar.io/team): About the OilRadar team

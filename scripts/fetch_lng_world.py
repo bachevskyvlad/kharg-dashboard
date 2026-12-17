@@ -7,18 +7,26 @@ LNG suppliers and Asia data -> site/data/lng_world.json
   3. Trade Statistics of Japan (e-Stat files): LNG imports by country of origin, HS 2711.11. No key. Commercial use allowed.
   4. METI (Japan): weekly LNG stocks of the large power utilities. No key. Public Data License 1.0.
   5. World Bank Pink Sheet: TTF, LNG Japan and Henry Hub monthly prices. CC BY 4.0.
+  6. JODI-Gas World Database: LNG exports and imports of the other countries, for the balance page only.
+     Free download, no key. The JODI terms reserve all rights; published by decision of the owner.
 
 Everything is stored in bcm. Tonnes are converted at 1 Mt = 1.36 bcm.
-JODI-Gas is not used: its terms reserve all rights and give no licence to republish.
+
+Balance page (site/data/lng_balance.json): US from EIA, EU from Eurostat (site/data/lng.json), Japan from
+e-Stat, India from PPAC, everyone else from JODI. Qatar: JODI's level is well above the GIIGNL annual
+tonnage (142.5 bcm against 80.5 Mt, or 109.5 bcm, in 2025), so the monthly profile is kept and the level
+is scaled to the GIIGNL total for 2025. The factor is computed on every run and stored in the JSON.
 
 Each block is fetched on its own: if one source fails, its previous data is kept.
 """
-import calendar, csv, datetime as dt, io, json, re, sys, time
+import calendar, csv, datetime as dt, io, json, re, sys, time, zipfile
 from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/data/lng_world.json"
+BAL = ROOT / "site/data/lng_balance.json"
+LNG = ROOT / "site/data/lng.json"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; lng-monitor/1.0)"}
 TODAY = dt.date.today()
 START = "2021-01"
@@ -28,6 +36,15 @@ MMCF_PER_BCM = 35314.67
 # GIIGNL Annual Report 2026, "LNG trade in 2025", Mt. Only a sanity check of the yearly totals, never published.
 GIIGNL_YEAR = "2025"
 GIIGNL = {"US exports": 109.1, "Japan imports": 65.9, "India imports": 25.3}
+# Same report, by country, Mt. Scales Qatar on the balance page and states how much of world trade it covers. Update once a year.
+TRADE = {"total": 427.9,
+         "exp": {"US": 109.1, "QA": 80.5, "AU": 78.8, "MY": 27.3, "NG": 14.2, "DZ": 9.4, "TT": 6.7, "BN": 5.0, "NO": 3.2, "CA": 2.0},
+         "imp": {"EU": 104.7, "TR": 12.0, "GB": 9.6, "CN": 67.0, "JP": 65.9, "KR": 48.7, "IN": 25.3, "TW": 23.5, "TH": 10.5,
+                 "EG": 9.2, "KW": 6.8, "SG": 5.7}}
+EXPORTERS = {"US": "United States", "QA": "Qatar", "AU": "Australia", "MY": "Malaysia", "NG": "Nigeria", "DZ": "Algeria",
+             "TT": "Trinidad and Tobago", "BN": "Brunei", "NO": "Norway", "CA": "Canada"}
+IMPORTERS = {"EU": "EU", "TR": "Türkiye", "GB": "United Kingdom", "CN": "China", "JP": "Japan", "KR": "South Korea",
+             "IN": "India", "TW": "Taiwan", "TH": "Thailand", "SG": "Singapore", "EG": "Egypt", "KW": "Kuwait"}
 
 
 def get(url, tries=4, timeout=120, **kw):
@@ -221,6 +238,102 @@ def fetch_prices():
     return {"source": "World Bank Commodity Price Data (Pink Sheet), CC BY 4.0", "unit": "USD/MMBtu", **out}
 
 
+# ----------------------------------------------------------------- 6. JODI-Gas (balance page)
+def fetch_jodi():
+    meta = get("https://api.publisher.jodidata.org/web/files/gas").json()
+    fn = next(f["filename"] for f in meta["files"] if f["format"] == "CSV")
+    r = get(f"https://www.jodidata.org/jodi-publisher/gas/{int(meta['publicationId'])}/{fn}", timeout=300)
+    z = zipfile.ZipFile(io.BytesIO(r.content))
+    rows = csv.DictReader(io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8-sig"))
+    raw = {}
+    for x in rows:
+        if x["FLOW_BREAKDOWN"] not in ("EXPLNG", "IMPLNG") or x["TIME_PERIOD"] < START:
+            continue
+        try:
+            v = float(x["OBS_VALUE"])
+        except ValueError:
+            continue
+        raw.setdefault((x["FLOW_BREAKDOWN"], x["REF_AREA"]), {}).setdefault(x["UNIT_MEASURE"], {})[x["TIME_PERIOD"]] = v
+
+    def series(flow, cc):
+        u = raw.get((flow, cc), {})
+        # Countries that report tonnes: tonnes are the original figure, JODI fills m3 with 0 or a factor
+        if any(u.get("KTONS", {}).values()):
+            return {m: round(v / 1000 * BCM_PER_MT, 3) for m, v in u["KTONS"].items()}
+        return {m: round(v / 1000, 3) for m, v in u.get("M3", {}).items()}
+
+    def trim(s):  # a trailing zero in a large flow is a missing report, not a zero
+        for m in sorted(s, reverse=True):
+            if s[m] > 0:
+                break
+            del s[m]
+        return s
+    exp = {c: trim(series("EXPLNG", c)) for c in EXPORTERS if c != "US"}
+    imp = {c: trim(series("IMPLNG", c)) for c in IMPORTERS if c != "EU"}
+    qa = exp["QA"]
+    months = [f"{GIIGNL_YEAR}-{i:02d}" for i in range(1, 13)]
+    if not all(m in qa for m in months):
+        raise RuntimeError("JODI: Qatar year for scaling is incomplete")
+    factor = TRADE["exp"]["QA"] * BCM_PER_MT / sum(qa[m] for m in months)
+    exp["QA"] = {m: round(v * factor, 3) for m, v in qa.items()}
+    return {"source": "JODI-Gas World Database", "published": r.headers.get("Last-Modified"), "unit": "bcm",
+            "exp": exp, "imp": imp, "qatar_factor": round(factor, 4)}
+
+
+# ----------------------------------------------------------------- balance page
+def assemble(o, J):
+    """One table of monthly bcm per country, with the source and last month of each."""
+    jp, ind = o.get("japan"), o.get("india")
+    es = json.load(open(LNG)).get("eurostat") if LNG.exists() else None
+    exp = {"US": {"name": EXPORTERS["US"], "src": "EIA", "v": o["eia"]["total"]},
+           **{c: {"name": n, "src": "JODI", "v": J["exp"].get(c, {})} for c, n in EXPORTERS.items() if c != "US"}}
+    exp["QA"]["src"] = "JODI, scaled to GIIGNL"
+    imp = {c: {"name": n, "src": "JODI", "v": dict(J["imp"].get(c, {}))} for c, n in IMPORTERS.items()}
+    if es:
+        imp["EU"].update(src="Eurostat", v={m: v for m, v in zip(es["months"], es["series"]["TOTAL"]) if v is not None})
+    if jp and jp["total"]:
+        imp["JP"].update(src="Japan customs", v=jp["total"])
+    if ind:
+        imp["IN"].update(src="PPAC", v={**{m: v for m, v in imp["IN"]["v"].items() if m not in ind["v"]}, **ind["v"]},
+                         provisional=ind.get("provisional"))
+    for g in (exp, imp):
+        for x in g.values():
+            x["v"] = dict(sorted((m, v) for m, v in x["v"].items() if m >= START))
+            x["last"] = max(x["v"]) if x["v"] else None
+    # last month the large traders all have: the balance is compared up to here
+    core = [exp[c] for c in ("US", "QA", "AU")] + [imp[c] for c in ("EU", "CN", "JP", "KR", "IN")]
+    return {"unit": "bcm", "bcm_per_mt": BCM_PER_MT, "jodi": J, "qatar_factor": J["qatar_factor"],
+            "exp": exp, "imp": imp, "common": min(x["last"] for x in core),
+            "coverage": {"year": GIIGNL_YEAR, "source": "GIIGNL Annual Report 2026",
+                         "exp": round(sum(TRADE["exp"][c] for c in exp) / TRADE["total"], 3),
+                         "imp": round(sum(TRADE["imp"][c] for c in imp) / TRADE["total"], 3)}}
+
+
+def balance(o):
+    old = json.load(open(BAL)) if BAL.exists() else {}
+    try:
+        J = fetch_jodi(); print("jodi: ok")
+    except Exception as e:
+        J = old.get("jodi")
+        print(f"jodi: FAILED ({e.__class__.__name__}: {str(e)[:200]}), {'keeping previous data' if J else 'no previous data'}")
+        if not J:
+            return
+    b = json.loads(json.dumps(assemble(o, J)))
+    for side in ("exp", "imp"):
+        for c, x in b[side].items():
+            ms = [m for m in x["v"] if m.startswith(GIIGNL_YEAR)]
+            if len(ms) < 12:
+                print(f"CHECK {side} {c}: {len(ms)} months in {GIIGNL_YEAR}"); continue
+            mt = sum(x["v"][m] for m in ms) / BCM_PER_MT; ref = TRADE[side][c]
+            print(f"CHECK {side} {c}: {mt:.1f} Mt vs GIIGNL {ref} ({mt/ref-1:+.0%}), last {x['last']}{'  <-- look' if abs(mt/ref-1) > .10 else ''}")
+    if {k: v for k, v in old.items() if k != "updated"} == b:
+        print("balance: nothing new"); return
+    b = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **b}
+    json.dump(b, open(BAL, "w"), ensure_ascii=False, separators=(",", ":"))
+    print(f"wrote {BAL.relative_to(ROOT)} ({BAL.stat().st_size/1e3:.0f} kB), common month {b['common']}, "
+          f"coverage exp {b['coverage']['exp']:.0%}, imp {b['coverage']['imp']:.0%}")
+
+
 # ----------------------------------------------------------------- write
 def main():
     old = json.load(open(OUT)) if OUT.exists() else {}
@@ -241,11 +354,12 @@ def main():
         sys.exit(f"{', '.join(missing)} missing and no previous data, not writing lng_world.json")
     out = json.loads(json.dumps(out))
     if {k: v for k, v in old.items() if k != "updated"} == out:
-        print("nothing new"); return checks(out)
+        print("nothing new"); checks(out); return balance(out)
     out = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), **out}
     json.dump(out, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size/1e3:.0f} kB){', failed: ' + ', '.join(failed) if failed else ''}")
     checks(out)
+    balance(out)
 
 
 def checks(o):

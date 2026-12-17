@@ -36,15 +36,20 @@ jobs:
           GIE_KEY: ${{ secrets.GIE_KEY }}
         run: python scripts/fetch_lng.py
 
-      - name: LNG suppliers and Asia data (EIA, PPAC, Japan customs, METI, World Bank)
+      - name: LNG suppliers, Asia and balance data (EIA, PPAC, Japan customs, METI, World Bank, JODI)
         continue-on-error: true
         run: python scripts/fetch_lng_world.py
+
+      - name: Latest figures as text in the gas and LNG pages, sitemap and llms.txt
+        continue-on-error: true
+        run: python scripts/seo_facts.py
 
       - name: Commit and push
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git add site/data/gas_storage.json site/data/gas_forecast.json data/gas_weather.json site/data/lng.json site/data/lng_world.json
+          git add site/data/gas_storage.json site/data/gas_forecast.json data/gas_weather.json site/data/lng.json site/data/lng_world.json site/data/lng_balance.json \
+            site/marketing/gas-storage.html site/marketing/lng*.html site/sitemap.xml site/llms.txt
           git diff --cached --quiet && echo "No changes" || git commit -m "data: update EU gas storage $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main
           git push origin main
