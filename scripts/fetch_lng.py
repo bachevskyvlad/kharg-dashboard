@@ -73,6 +73,18 @@ TERMINALS = {
 FALLBACK = {("DE-TSO-0018", "LNG-00079"): ("DE-TSO-0001", "LNG-00079")}  # Mukran, 2nd reporter
 # ENTSOG publishes no technical capacity for these: GIE LNG Database (Aug 2026), hourly max x 24 x 11.5 kWh/m3
 CAP_FALLBACK = {"FI_INKOO": 140.0}
+# Grid operators keep publishing the two-FSRU capacity for Mukran (360 GWh/d, 720 in winter 2025/26), but only
+# one FSRU has been in place since 11 Feb 2025. GIE ALSI notice of Deutsche ReGas, 30 Dec 2025 ("One of the FSRU
+# available"): 205.3 GWh/d unavailable, 206.4 GWh/d available. Remove when the second FSRU arrives.
+CAP_OVERRIDE = {"DE_MUKRAN": ("2025-02-11", 206.4)}
+
+
+def override_caps(key, periods):
+    """Replace the published capacity from the given day on."""
+    if key not in CAP_OVERRIDE:
+        return periods
+    day, cap = CAP_OVERRIDE[key]
+    return [[a, min(b, day), v] for a, b, v in periods if a < day] + [[day, "2100-01-01", cap]]
 
 
 def entsog_get(params, tries=10):
@@ -147,7 +159,7 @@ def fetch_entsog(old):
             if series.get((r["operatorKey"], r["pointKey"])) == k and r.get("value") not in (None, ""):
                 key = (r["periodFrom"][:10], r["periodTo"][:10])
                 cp[key] = cp.get(key, 0.0) + r["value"] / 1e6
-        periods = sorted([a, b, round(v, 1)] for (a, b), v in cp.items())
+        periods = override_caps(k, sorted([a, b, round(v, 1)] for (a, b), v in cp.items()))
         cur = sum(v for a, b, v in periods if a <= S(YDAY) < b) if periods else None
         if not cur and k in CAP_FALLBACK:
             cur = CAP_FALLBACK[k]

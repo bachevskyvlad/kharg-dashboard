@@ -158,6 +158,11 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .ch-note{font-size:12.5px;color:var(--muted);min-height:18px;margin-bottom:6px}
 .tbl{overflow-x:auto}
 @media(max-width:960px){.multi{grid-template-columns:1fr}.ch-title{font-size:22px}}
+/* Section tabs under the title */
+.lng-tabs{display:flex;gap:26px;border-bottom:1px solid #d9d9d9;overflow-x:auto;margin-top:4px}
+.lng-tabs a{font:600 15px Archivo,sans-serif;color:#767676;text-decoration:none;padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap}
+.lng-tabs a:hover{color:#000}.lng-tabs a.on{color:#000;border-bottom-color:#7a2ff2}
+.tiles{margin-top:28px}
 </style>
 </head>
 <body>
@@ -174,6 +179,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
       <p class="hero-sub">LNG send-out into the EU gas grid, imports by supplier, US exports and terminal use. Updated daily.</p>
     </div>
   </div>
+  <div class="lng-tabs" role="navigation" aria-label="LNG pages"><a href="/lng" class="on" aria-current="page">Europe</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/asia">Asia</a></div>
   <div class="loading" id="loadingState"><div class="loading-spinner"></div><div class="loading-text">Loading LNG data</div></div>
   <div id="mainContent" style="display:none">
     <div class="tiles">
@@ -206,7 +212,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
       <h2 class="ch-title">LNG terminal utilisation by country, last 30 days</h2>
       <p class="ch-sub">Send-out as % of firm technical send-out capacity.</p>
       <div class="chart-wrap" id="c4w" style="height:360px"><canvas id="c4"></canvas></div>
-      <p class="ch-src">Source: ENTSOG, send-out and firm technical capacity published by grid operators.</p>
+      <p class="ch-src">Source: ENTSOG, send-out and firm technical capacity published by grid operators. Mukran is counted with one FSRU (206.4 GWh a day, GIE notice of Deutsche ReGas): the second one left in February 2025.</p>
     </section>
 
     <section class="story reveal">

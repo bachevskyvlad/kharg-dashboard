@@ -1,0 +1,87 @@
+/* OilRadar LNG pages: suppliers and Asia. Same look as the Europe page. */
+:root{--black:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:#d9d9d9;--accent:#7a2ff2;--accent-glow:rgba(122,47,242,0.10);--red:#c4262e;--gold:#b45309;--green:#1f7a3f;--text:#3a3a3a;--muted:#767676;--white:#000000;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:Archivo,sans-serif;overflow-x:hidden;min-height:100vh;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);}
+.page{padding:80px 48px 60px;max-width:1400px;margin:0 auto;}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:48px 0 40px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:24px;}
+.hero-eyebrow{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:16px;display:block;}
+.hero-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(48px,6vw,88px);line-height:.92;color:var(--white);}
+.hero-title em{color:inherit;font-style:normal;}
+.hero-sub{margin-top:14px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.8;}
+.chart-wrap{position:relative;width:100%;}.chart-wrap canvas{width:100%!important;}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;gap:16px;}
+.loading-spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);}
+.data-table{width:100%;border-collapse:collapse;font-family:Archivo,sans-serif;font-size:11px;}
+.data-table th{text-align:left;color:var(--muted);font-size:10.5px;letter-spacing:0;text-transform:none;padding:8px 0;border-bottom:1px solid var(--border);}
+.data-table td{padding:9px 0;border-bottom:1px solid rgba(217,217,217,.4);color:var(--text);}
+.data-table td.accent{color:var(--accent);}.data-table td.up{color:var(--gold);}.data-table td.down{color:var(--red);}.data-table td.green{color:var(--green);}
+footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1400px;margin:40px auto 0;}
+.footer-logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:18px;letter-spacing:0;color:var(--muted);}
+.footer-logo em{color:var(--accent);font-style:normal;}
+.footer-center{display:flex;align-items:center;gap:24px;}
+.footer-text{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;color:var(--muted);text-transform:none;line-height:2;}
+.footer-nav{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-nav:hover{color:var(--accent);}
+.footer-link{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;transition:all .2s;}
+.footer-link:hover{border-color:var(--accent);color:var(--accent);}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+@media(max-width:960px){.page{padding:72px 20px 40px;}.hero{flex-direction:column;align-items:flex-start;}footer{flex-direction:column;text-align:center;}.footer-center{flex-direction:column;gap:12px;}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.tile{background:var(--panel);border:1px solid var(--border);padding:20px 24px;}
+.tile-label{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.tile-val{font-stretch:84%;font-weight:800;font-size:38px;color:#000;line-height:1;}
+.tile-sub{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4;}
+.note{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.6;}
+.data-table th.num,.data-table td.num{text-align:right;padding-right:14px;}
+.data-table tr.eu td{font-weight:700;color:#000;}
+.data-table td{font-variant-numeric:tabular-nums;font-size:12px;}
+.data-table th{font-size:11px;}
+@media(max-width:960px){.tiles{grid-template-columns:1fr 1fr;}}
+/* Same masthead as the landing page */
+.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
+.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
+.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
+.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
+.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
+@media (max-width:680px){.or-mast .or-wrap{flex-wrap:wrap;row-gap:10px}.or-mast .or-nav{width:100%;overflow-x:auto;gap:18px}}
+.story{margin-top:56px;padding-top:28px;border-top:1px solid #000}
+.ch-title{font-family:Archivo,sans-serif;font-stretch:90%;font-weight:800;font-size:26px;line-height:1.15;color:#000;max-width:900px}
+.ch-sub{font-size:14px;color:#3a3a3a;margin:10px 0 22px;line-height:1.5;max-width:900px}
+.ch-src{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.m-h{font-size:13px;color:#3a3a3a;margin-bottom:6px}.m-h b{color:#000;margin-left:6px}
+.more{margin-top:56px;border-top:1px solid #000;padding-top:18px}
+.more{overflow-x:auto}
+.more summary{cursor:pointer;font-weight:700;font-size:15px;color:#000;margin-bottom:14px}
+.tiles .tile:first-child .tile-val{color:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid #000}
+.seg button{font:600 13px Archivo,sans-serif;background:#fff;color:#000;border:0;border-right:1px solid #000;padding:7px 14px;cursor:pointer}
+.seg button:last-child{border-right:0}.seg button.on{background:#000;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 13px Archivo,sans-serif;background:#fff;color:#000;border:1px solid #bdbdbd;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;display:inline-block;background:var(--c);opacity:.25}
+.chip.on{border-color:#000}.chip.on i{opacity:1}
+.chip:disabled{color:#b0b0b0;cursor:default;border-color:#e3e3e3}
+.ch-note{font-size:12.5px;color:var(--muted);min-height:18px;margin-bottom:6px}
+.tbl{overflow-x:auto}
+@media(max-width:960px){.multi{grid-template-columns:1fr}.ch-title{font-size:22px}}
+/* Section tabs under the title */
+.lng-tabs{display:flex;gap:26px;border-bottom:1px solid #d9d9d9;overflow-x:auto;margin-top:4px}
+.lng-tabs a{font:600 15px Archivo,sans-serif;color:#767676;text-decoration:none;padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap}
+.lng-tabs a:hover{color:#000}.lng-tabs a.on{color:#000;border-bottom-color:#7a2ff2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.two h3{font-size:14px;font-weight:700;color:#000;margin-bottom:6px}
+.tiles{margin-top:28px}
+.data-table td,.data-table th{padding-right:14px;white-space:nowrap}
+.data-table tr.grp td{font-weight:700;color:#000;padding-top:20px;border-bottom:1px solid #000}
+.part{margin-top:72px;font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:44px;line-height:1;color:#000}
+.part+.story{margin-top:20px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.part{font-size:34px}}
+@media(max-width:560px){.tile{padding:16px 14px}.tile-val{font-size:29px;white-space:nowrap}}
