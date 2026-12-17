@@ -1,0 +1,2 @@
+berth,clear_frac,coverage,created_at,date,detector,med_dwell_days,n_afra,n_gone,n_long,n_new,n_pmax,n_small,n_stay,n_sts_pairs,n_suez,n_total,n_unknown,n_vlcc,obs_id,orbit,platform,prev_obs,review_line,reviewed_at,scenes,sensor,site,status,time_utc,updated_at
+jask_spm,1,1,2026-12-16T06:10:51.204662+00:00,2026-12-15,oilradar-berths v1,,0,0,0,0,0,0,0,0,0,0,0,0,jask_spm_2026-12-15_s2_0642,,sentinel-2b,jask_spm_2026-12-15_s1_0206,,,['S2B_MSIL2A_20261215T064259_R120_T40REP_20261215T101109'],s2,jask,auto,06:42,2026-12-16T06:10:51.204662+00:00
