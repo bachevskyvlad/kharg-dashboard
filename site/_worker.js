@@ -12,6 +12,7 @@ import * as apiStorageWeeklyFn from './product/functions/api/v1/storage/weekly.j
 import * as apiStorageMetricsFn from './product/functions/api/v1/storage/metrics.js';
 import * as apiTanksFn from './product/functions/api/v1/tanks.js';
 import * as apiQatarLngFn from './product/functions/api/v1/qatar-lng.js';
+import * as requestAccessFn from './product/functions/api/request-access.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -28,6 +29,7 @@ export default {
     if (path === '/auth/notify-sar') return notifySarFn.onRequest(context);
 
     if (path === '/api/key')                  return apiKeyFn.onRequest(context);
+    if (path === '/api/request-access')       return requestAccessFn.onRequest(context);
     if (path === '/api/v1/tanker-queue')      return apiTankerQueueFn.onRequest(context);
     if (path === '/api/v1/storage/daily')     return apiStorageDailyFn.onRequest(context);
     if (path === '/api/v1/storage/weekly')    return apiStorageWeeklyFn.onRequest(context);
@@ -77,6 +79,7 @@ export default {
     // Desktop routing
     const desktopMap = {
       '/':              '/marketing/index.html',
+      '/access':        '/marketing/access.html',
       '/gas-storage':   '/marketing/gas-storage.html',
       '/team':          '/marketing/team.html',
       '/tanks':         '/marketing/tanks.html',

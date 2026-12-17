@@ -159,30 +159,30 @@ footer .wrap div:last-child{text-align:right}
   </section>
 
   <section class="cta">
-    <a class="btn" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request access</a>
+    <a class="btn" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="trial" data-price="0" data-placement="hero">Request access</a>
     <p>A short call with the analyst, then a free seven-day trial.</p>
   </section>
 
-  <section class="pricing" id="pricing">
+  <section class="pricing" id="pricing" data-pricing>
     <h2 class="h2">Pricing</h2>
     <div class="tiers">
       <div class="tier">
         <div class="name">Trial</div>
         <div class="price">Free <small>for 7 days</small></div>
         <ul><li>Kharg storage, berths and tanker queue in the dashboard</li><li>Weekly signal</li><li>No card required</li></ul>
-        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Request a trial</a>
+        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="trial" data-price="0" data-placement="pricing">Request a trial</a>
       </div>
       <div class="tier key">
         <div class="name">Pro</div>
         <div class="price">$1,500 <small>a month, or $15,000 a year</small></div>
         <ul><li>Oil in the tanks at Kharg, Jask and Goreh-Omid, every six days</li><li>Tankers at Kharg’s berths and at the anchorage, every three days</li><li>Tankers leaving the Gulf through Hormuz</li><li>Ship-to-ship transfers in Iranian waters and their volumes</li><li>Ships at Qatar’s LNG berths, every one to five days</li><li>Dashboard, CSV export and API</li><li>Weekly signal and anomaly alerts</li></ul>
-        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Get Pro</a>
+        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="pro" data-price="15000" data-placement="pricing">Get Pro</a>
       </div>
       <div class="tier">
         <div class="name">Enterprise</div>
         <div class="price">Let’s talk<small>for a team or a firm</small></div>
         <ul><li>Oil in the tanks at Kharg, Jask and Goreh-Omid, every six days</li><li>Tankers at Kharg’s berths and at the anchorage, every three days</li><li>Tankers leaving the Gulf through Hormuz</li><li>Ship-to-ship transfers in Iranian waters and their volumes</li><li>Ships at Qatar’s LNG berths, every one to five days</li><li>Dashboard, CSV export and API</li><li>Weekly signal and anomaly alerts</li><li>More terminals and custom research</li><li>Data delivered to your own systems</li><li>Direct analyst calls</li></ul>
-        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Contact us</a>
+        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="enterprise" data-price="0" data-placement="pricing">Contact us</a>
       </div>
     </div>
   </section>
@@ -193,6 +193,7 @@ footer .wrap div:last-child{text-align:right}
   <div><a href="/team">Team</a> · <a href="/gas-storage">EU gas storage</a> · <a href="/zh">中文</a></div>
 </div></footer>
 
+<script src="/assets/js/funnel.js"></script>
 <script>
 (async function(){
   const GATE_DAYS = 14;
