@@ -11,6 +11,7 @@ import * as apiStorageDailyFn from './product/functions/api/v1/storage/daily.js'
 import * as apiStorageWeeklyFn from './product/functions/api/v1/storage/weekly.js';
 import * as apiStorageMetricsFn from './product/functions/api/v1/storage/metrics.js';
 import * as apiTanksFn from './product/functions/api/v1/tanks.js';
+import * as apiQatarLngFn from './product/functions/api/v1/qatar-lng.js';
 
 export default {
   async fetch(request, env, ctx) {
@@ -32,6 +33,7 @@ export default {
     if (path === '/api/v1/storage/weekly')    return apiStorageWeeklyFn.onRequest(context);
     if (path === '/api/v1/storage/metrics')   return apiStorageMetricsFn.onRequest(context);
     if (path === '/api/v1/tanks')             return apiTanksFn.onRequest(context);
+    if (path === '/api/v1/qatar-lng')         return apiQatarLngFn.onRequest(context);
 
     // The public monitor page was retired: send old links to the landing page
     if (path === '/monitor')    return Response.redirect(url.origin + '/', 301);

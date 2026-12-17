@@ -504,6 +504,9 @@
         <div class="nav-item" onclick="showSection('sts')">
             <span class="nav-icon">⇄</span> 船对船
         </div>
+        <div class="nav-item" onclick="showSection('qatar')">
+            <span class="nav-icon">▤</span> 卡塔尔 LNG
+        </div>
         <hr class="nav-divider">
         <div class="nav-group-label">文档</div>
         <div class="nav-item" onclick="showSection('api')">
@@ -532,6 +535,7 @@
         <div class="nav-item" id="mob-nav-berth" onclick="showSection('berth');closeMobMenu()"><span class="nav-icon">⊥</span> 泊位</div>
         <div class="nav-item" id="mob-nav-anchorage" onclick="showSection('anchorage');closeMobMenu()"><span class="nav-icon">⚓</span> 油轮队列</div>
         <div class="nav-item" id="mob-nav-sts" onclick="showSection('sts');closeMobMenu()"><span class="nav-icon">⇄</span> 船对船</div>
+        <div class="nav-item" id="mob-nav-qatar" onclick="showSection('qatar');closeMobMenu()"><span class="nav-icon">▤</span> 卡塔尔 LNG</div>
         <div class="nav-item" id="mob-nav-api" onclick="showSection('api');closeMobMenu()"><span class="nav-icon">⌥</span> API</div>
         <div class="mob-dropdown-footer">
             <button class="logout-btn" onclick="logout()">退出登录</button>
@@ -803,6 +807,12 @@
                     <td class="ep-desc-cell">单罐储量 · 全部47个储罐 · 每次SAR轨道</td>
                     <td class="ep-fields-cell">date · tank_id · vol_mn_bbl &nbsp;·&nbsp; ?tank_id=t60_0</td>
                 </tr>
+                <tr class="ep-row" data-ep="qa" onclick="selectEp('qa')">
+                    <td><span class="ep-method">GET</span></td>
+                    <td class="ep-path-cell">/api/v1/qatar-lng</td>
+                    <td class="ep-desc-cell">卡塔尔六个 LNG 泊位的船舶 · 每张图像，或 ?by=week / ?by=month</td>
+                    <td class="ep-fields-cell">date · time_utc · sensor · ships · berth_1 … berth_6</td>
+                </tr>
             </tbody>
         </table>
         </div>
@@ -960,6 +970,85 @@
         </div>
     </div>
     <!-- FLEET:END -->
+    <!-- QATAR-LNG:START -->
+    <div class="section" id="sec-qatar">
+        <div class="sec-title">卡塔尔 LNG 泊位的船舶</div>
+        <p class="sec-desc">依据卫星雷达和光学图像，统计卡塔尔 LNG 港口拉斯拉凡六个 LNG 泊位上的船舶。卡塔尔的 LNG 全部在此装船，靠泊船舶越多，意味着外运的 LNG 越多。</p>
+
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:0.75rem" id="qa-tiles-head"></div>
+            <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">靠泊船舶，4 周平均</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--accent);font-family:Archivo,sans-serif" id="qa-v0">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="qa-s0"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">最新图像</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="qa-v1">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="qa-s1"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">靠泊船舶，上一完整月份</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="qa-v2">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="qa-s2"></div>
+                </div>
+                <div>
+                    <div style="font-size:0.72rem;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:0.25rem">最近 4 周图像数</div>
+                    <div style="font-size:2rem;font-weight:700;color:var(--text);font-family:Archivo,sans-serif" id="qa-v3">—</div>
+                    <div style="font-size:0.7rem;color:var(--muted)" id="qa-s3"></div>
+                </div>
+            </div>
+        </div>
+
+        <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;margin-bottom:1.25rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+                <div><div class="chart-ttl" id="qa-chart-ttl"></div><p class="chart-desc" id="qa-chart-desc"></p></div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap">
+                    <div style="display:flex;gap:4px" id="qa-step">
+                        <button class="aq-rbtn" data-s="w">按周</button>
+                        <button class="aq-rbtn aq-rbtn-active" data-s="m">按月</button>
+                    </div>
+                    <div style="display:flex;gap:4px" id="qa-range">
+                        <button class="aq-rbtn" data-r="1y">1Y</button>
+                        <button class="aq-rbtn aq-rbtn-active" data-r="3y">3Y</button>
+                        <button class="aq-rbtn" data-r="5y">5Y</button>
+                        <button class="aq-rbtn" data-r="all">ALL</button>
+                    </div>
+                </div>
+            </div>
+            <div style="position:relative;height:300px"><canvas id="qa-chart"></canvas></div>
+            <div style="font-size:0.72rem;color:var(--dim);margin-top:0.75rem;line-height:1.6" id="qa-note"></div>
+        </div>
+
+        <div id="qa-snap-wrap" style="display:none;margin-bottom:1.25rem">
+            <div style="border-top:1.5px solid #000;padding-top:1.25rem;margin-bottom:0.75rem">
+                <div class="chart-ttl">拉斯拉凡，最新清晰图像</div>
+                <p class="chart-desc" id="qa-snap-desc">Sentinel-2 光学图像上的六个 LNG 泊位。</p>
+            </div>
+            <a id="qa-snap-a" target="_blank" rel="noopener"><img id="qa-snap" alt="拉斯拉凡，最新清晰图像" style="width:100%;max-width:900px;display:block" loading="lazy"></a>
+        </div>
+
+        <div style="position:relative;" id="qa-table-wrap">
+            <div style="border-top:1.5px solid #000;padding:1.25rem 0 1rem;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;margin-bottom:1rem"><div><div class="chart-ttl">逐张图像</div><p class="chart-desc">每张图像，最新在前：六个泊位上的船舶数量及被占用的泊位。</p></div><button class="aq-rbtn" id="qa-csv" style="white-space:nowrap">导出 CSV</button></div>
+                <div style="overflow-x:auto;">
+                    <table id="qa-table" style="width:100%;border-collapse:collapse;font-size:0.75rem;font-family:Archivo,sans-serif;">
+                        <thead></thead>
+                        <tbody id="qa-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="qa-paywall" style="display:none;position:absolute;inset:0;backdrop-filter:blur(6px);background:rgba(255,255,255,0.7);align-items:center;justify-content:center;flex-direction:column;gap:0.75rem;">
+                <div style="font-size:1.1rem">🔒</div>
+                <div style="font-size:0.85rem;font-weight:600;color:var(--text)">逐张图像明细 — 仅限付费计划</div>
+                <div style="font-size:0.72rem;color:var(--muted);text-align:center;max-width:280px">2018 年以来的每张图像及 CSV 导出可在完整计划中查看。</div>
+                <a href="javascript:openWechat()" style="background:var(--accent);color:#fff;padding:0.5rem 1.25rem;font-size:0.75rem;text-decoration:none;margin-top:0.25rem">微信联系我们 →</a>
+            </div>
+        </div>
+    </div>
+    <!-- QATAR-LNG:END -->
+
     <div class="section" id="sec-sts">
         <div class="sec-title">伊朗水域船对船过驳</div>
         <p class="sec-desc">依据卫星雷达和光学图像，在从哈尔克到瓜特尔的九个伊朗水域发现的海上并靠的两艘船。一次过驳无论出现在多少张图像上都只计一次。过驳增多意味着更多原油在账外易手。</p>
@@ -1329,6 +1418,7 @@ function showSection(id) {
     if (id === 'berth') { initBerths(); }
     if (id === 'fleet') { initFleet(); }
     if (id === 'sts') { initSts(); }
+    if (id === 'qatar') { initQatar(); }
     if (id === 'flows') {
         if (!window._flowsInited) { window._flowsInited = true; _flowsRange = 90; loadFlows(); }
         else if (_flowsData) { renderFlows(_flowsData); }
@@ -2334,6 +2424,7 @@ const EP_MAP = {
   sw: { path: '/api/v1/storage/weekly',                 label: 'GET /api/v1/storage/weekly' },
   sm: { path: '/api/v1/storage/metrics?from=2024-01-01',label: 'GET /api/v1/storage/metrics' },
   tk: { path: '/api/v1/tanks?from=2025-01-01',          label: 'GET /api/v1/tanks' },
+  qa: { path: '/api/v1/qatar-lng?from=2026-01-01',         label: 'GET /api/v1/qatar-lng' },
 };
 
 function buildCurl(ep, key) {
@@ -2951,6 +3042,84 @@ async function initFleet() {
   if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('fl-paywall'); if (pw) pw.style.display = 'flex'; }
 }
 // FLEET-JS:END
+// QATAR-JS:START
+// Ships at the six LNG berths of Ras Laffan: /data/lng_qatar.json (scripts/qatar/run.py).
+// passes = [date, time UTC, s1 radar | s2 optical, ships or null, [berth 1..6: 1 / 0 / null]]; weekly / monthly = [period, average ships, images].
+const QA_T = {
+  failed: '无法加载卡塔尔数据。', radar: '雷达', optical: '光学',
+  head: (a, b) => '拉斯拉凡，' + a + ' – ' + b, ya: v => '一年前：' + v, of: n => ' / ' + n,
+  ttl: s => '拉斯拉凡 LNG 泊位的船舶，' + (s === 'w' ? '按周' : '按月'), descr: n => n + ' 个泊位上的平均船舶数量。',
+  avg: '平均', imgs: n => n + ' 张图像', partial: '（截至目前）', weekOf: '周起始 ', csv: 'CSV 导出',
+  th: ['日期', '时间 (UTC)', '图像', '船舶', '被占用泊位'], none: '无', unread: n => ' · ' + n + ' 个无法判读',
+  note: (a, b) => '当 Sentinel-2 光学图像或 Sentinel-1 雷达图像显示有船停靠时，该泊位计为被占用。拉斯拉凡每一至五天成像一次，船舶靠泊约一天，因此两张图像之间的个别装船会被遗漏：应看平均值，而非单张图像。周平均的随机波动约为一艘船，月平均约为半艘船。被云遮挡的泊位不计入。泊位编号见表格上方图像。货量和目的地无法从图像判断。' + (a ? ' 数据始于 ' + a + '。' : '') + (b ? ' 更新于 ' + b + '。' : ''),
+};
+let _qaD = null, _qaInited = false, _qaStep = 'm', _qaRange = '3y', _qaChart = null;
+function qaSet(id, v) { const e = document.getElementById(id); if (e) e.textContent = v; }
+const qaAdd = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const qaNum = v => v == null ? '—' : v.toFixed(1);
+const qaMon = (k, full) => new Date(k + '-01T00:00:00Z').toLocaleDateString(AQ_T.locale, { month: full ? 'long' : 'short', year: 'numeric', timeZone: 'UTC' });
+function qaWindow(a, b) {   // average over the images of a..b: the share of images with a ship, added up over the berths
+  const P = _qaD.passes.filter(p => p[0] >= a && p[0] <= b); let s = 0;
+  for (let i = 0; i < _qaD.berths; i++) { const v = P.map(p => p[4][i]).filter(x => x !== null); if (!v.length) return { avg: null, n: P.length }; s += v.reduce((x, y) => x + y, 0) / v.length; }
+  return { avg: P.length >= 3 ? s : null, n: P.length };
+}
+function qaTiles() {
+  const P = _qaD.passes, end = P[P.length - 1][0], a = qaAdd(end, -27), cur = qaWindow(a, end), ya = qaWindow(qaAdd(a, -364), qaAdd(end, -364));
+  qaSet('qa-tiles-head', QA_T.head(aqFmtDate(a, false), aqFmtDate(end)));
+  qaSet('qa-v0', qaNum(cur.avg)); qaSet('qa-s0', QA_T.ya(qaNum(ya.avg)));
+  const l = P.slice().reverse().find(p => p[3] !== null);
+  if (l) { qaSet('qa-v1', l[3] + QA_T.of(_qaD.berths)); qaSet('qa-s1', aqFmtDate(l[0]) + ' · ' + (l[2] === 's1' ? QA_T.radar : QA_T.optical)); }
+  const M = _qaD.monthly.filter(m => m[0] < end.slice(0, 7) && m[1] !== null), m = M[M.length - 1];
+  if (m) { const y = (+m[0].slice(0, 4) - 1) + m[0].slice(4), p = _qaD.monthly.find(x => x[0] === y); qaSet('qa-v2', qaNum(m[1])); qaSet('qa-s2', qaMon(m[0], true) + ' · ' + QA_T.ya(qaNum(p ? p[1] : null))); }
+  qaSet('qa-v3', String(cur.n)); qaSet('qa-s3', QA_T.ya(String(ya.n)));
+}
+function qaDraw() {
+  const cv = document.getElementById('qa-chart'); if (!cv || !_qaD || typeof Chart === 'undefined') return;
+  const w = _qaStep === 'w', yrs = { '1y': 1, '3y': 3, '5y': 5 }[_qaRange]; let R = w ? _qaD.weekly : _qaD.monthly;
+  if (yrs) R = R.slice(-(w ? 52 : 12) * yrs);
+  const end = _qaD.passes[_qaD.passes.length - 1][0], lastKey = w ? aqWeekStart(end) : end.slice(0, 7);
+  qaSet('qa-chart-ttl', QA_T.ttl(_qaStep)); qaSet('qa-chart-desc', QA_T.descr(_qaD.berths));
+  if (_qaChart) { _qaChart.destroy(); _qaChart = null; }
+  _qaChart = new Chart(cv.getContext('2d'), { type: 'bar',
+    data: { labels: R.map(r => r[0]), datasets: [{ label: QA_T.avg, data: R.map(r => r[1]), backgroundColor: '#000000', barPercentage: 0.92, categoryPercentage: 0.92 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
+      scales: { x: { ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 8, callback: function (v) { return qaMon(this.getLabelForValue(v).slice(0, 7), false); } } },
+                y: { beginAtZero: true, suggestedMax: 4, ticks: { callback: v => Number.isInteger(v) ? v : null } } },
+      plugins: { legend: { display: false }, tooltip: { callbacks: {
+        title: it => { if (!it.length) return ''; const k = R[it[0].dataIndex][0]; return (w ? QA_T.weekOf + aqFmtDate(k) : qaMon(k, true)) + (k === lastKey ? QA_T.partial : ''); },
+        label: c => ' ' + QA_T.avg + ': ' + qaNum(c.raw), footer: it => it.length ? QA_T.imgs(R[it[0].dataIndex][2]) : '' } } } } });
+}
+function qaTable() {
+  const t = document.getElementById('qa-table'); if (!t) return;
+  const th = 'padding:0.4rem 0.6rem;font-weight:500', td = 'padding:0.35rem 0.6rem;white-space:nowrap';
+  t.querySelector('thead').innerHTML = `<tr style="color:var(--dim);text-align:left;border-bottom:1px solid var(--border);">` + QA_T.th.map((h, i) => `<th style="${th}${i === 3 ? ';text-align:right' : ''}">${h}</th>`).join('') + '</tr>';
+  document.getElementById('qa-table-body').innerHTML = _qaD.passes.slice(-120).reverse().map(p => {
+    const b = p[4].map((v, i) => v === 1 ? i + 1 : 0).filter(Boolean).join(', ') || QA_T.none, u = p[4].filter(v => v === null).length;
+    return `<tr style="border-bottom:1px solid rgba(0,0,0,0.064);"><td style="${td};color:var(--muted)">${p[0]}</td><td style="${td};color:var(--muted)">${p[1]}</td><td style="${td}">${p[2] === 's1' ? QA_T.radar : QA_T.optical}</td>` +
+      `<td style="${td};text-align:right;font-weight:600">${p[3] === null ? '—' : p[3]}</td><td style="${td}">${b}${u ? QA_T.unread(u) : ''}</td></tr>`; }).join('');
+}
+function qaCsv() {
+  if (typeof _userTier !== 'undefined' && _userTier === 'trial') { if (typeof showUpgradeToast === 'function') showUpgradeToast(QA_T.csv); return; }
+  const csv = 'date,time_utc,sensor,ships,' + _qaD.passes[0][4].map((_, i) => 'berth_' + (i + 1)).join(',') + '\n' + _qaD.passes.map(p => [p[0], p[1], p[2], p[3] === null ? '' : p[3], ...p[4].map(v => v === null ? '' : v)].join(',')).join('\n') + '\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'qatar_lng_berths_' + _qaD.passes[_qaD.passes.length - 1][0] + '.csv'; a.click();
+}
+async function initQatar() {
+  if (_qaInited) { qaDraw(); return; }
+  _qaInited = true;
+  try { const d = await fetch('/data/lng_qatar.json?v=' + Date.now()).then(r => { if (!r.ok) throw new Error('lng_qatar.json ' + r.status); return r.json(); }); if (!d.passes || !d.passes.length) throw new Error('empty'); _qaD = d; }
+  catch (e) { _qaInited = false; qaSet('qa-tiles-head', QA_T.failed); return; }
+  const bind = (id, attr, fn) => { const box = document.getElementById(id); box.addEventListener('click', e => { const b = e.target.closest('[data-' + attr + ']'); if (!b) return;
+    box.querySelectorAll('.aq-rbtn').forEach(x => x.classList.toggle('aq-rbtn-active', x === b)); fn(b.dataset[attr]); }); };
+  bind('qa-step', 's', v => { _qaStep = v; qaDraw(); });
+  bind('qa-range', 'r', v => { _qaRange = v; qaDraw(); });
+  document.getElementById('qa-csv').addEventListener('click', qaCsv);
+  qaSet('qa-note', QA_T.note(aqFmtDate(_qaD.first_date), _qaD.updated ? aqFmtDate(String(_qaD.updated).slice(0, 10)) : ''));
+  qaTiles(); qaDraw(); qaTable();
+  const im = _qaD.image;
+  if (im && im.file) { const u = im.file + '?v=' + im.date; document.getElementById('qa-snap').src = u; document.getElementById('qa-snap-a').href = u; qaSet('qa-snap-desc', document.getElementById('qa-snap-desc').textContent + ' ' + aqFmtDate(im.date) + '.'); document.getElementById('qa-snap-wrap').style.display = ''; }
+  if (typeof _userTier !== 'undefined' && _userTier === 'trial') { const pw = document.getElementById('qa-paywall'); if (pw) pw.style.display = 'flex'; }
+}
+// QATAR-JS:END
 async function initSts() {
   if (_stInited) return;
   _stInited = true;
