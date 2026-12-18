@@ -108,21 +108,20 @@
   @media(max-width:768px){nav{padding:16px 24px}main{padding:100px 24px 60px}.about-wrap{grid-template-columns:1fr;gap:32px}.about-photo{width:120px;height:120px}footer{flex-direction:column;gap:16px;text-align:center}}
 </style>
 <link rel="stylesheet" href="/assets/css/report.css">
-<style id="or-mast-css">
-/* Same masthead as the landing page */
-.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
-.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
-.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
-.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
-.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
-</style>
+<link rel="stylesheet" href="/assets/css/nav.css?v=1">
 </head>
 <body>
 <header class="or-mast"><div class="or-wrap">
   <a class="or-logo" href="/">OILRADAR</a>
-  <div class="or-nav"><a href="/#pricing">Pricing</a><a href="/team">Team</a><a href="/app">Sign in</a></div>
+  <button class="or-burger" type="button" aria-expanded="false" aria-controls="or-nav" onclick="var m=this.closest('.or-mast'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?'Close':'Menu'"><span>Menu</span></button>
+  <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
+    <a href="/">Iran oil</a>
+    <a href="/gas-storage">Gas storage</a>
+    <div class="or-dd"><a href="/lng">LNG</a><div class="or-ddm"><div><a href="/lng">LNG overview</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a></div></div></div>
+    <a href="/#pricing">Pricing</a>
+    <a href="/team" aria-current="page">Team</a>
+    <a href="/app">Sign in</a>
+  </div>
 </div></header>
 <main>
   <div class="section-label">About</div>

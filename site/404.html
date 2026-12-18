@@ -17,14 +17,6 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#fff;color:#3a3a3a;font-family:Archivo,'PingFang SC','Microsoft YaHei',sans-serif}
-.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
-.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
-.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
-.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
-.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
-@media (max-width:680px){.or-mast .or-wrap{flex-wrap:wrap;row-gap:10px}.or-mast .or-nav{width:100%;overflow-x:auto;gap:18px}}
 main{max-width:1180px;margin:0 auto;padding:96px 40px 120px}
 h1{font-stretch:84%;font-weight:800;font-size:clamp(44px,6vw,80px);line-height:1;color:#000}
 main p{margin-top:20px;font-size:17px;line-height:1.6}
@@ -34,11 +26,20 @@ li a{display:block;padding:14px 0;font-size:17px;font-weight:600;color:#000;text
 li a:hover{color:#7a2ff2}
 @media (max-width:680px){main{padding:56px 20px 80px}}
 </style>
+<link rel="stylesheet" href="/assets/css/nav.css?v=1">
 </head>
 <body>
 <header class="or-mast"><div class="or-wrap">
   <a class="or-logo" href="https://oilradar.io/">OILRADAR</a>
-  <div class="or-nav"><a href="https://oilradar.io/gas-storage">Gas storage</a><a href="https://oilradar.io/lng">LNG</a><a href="https://oilradar.io/#pricing">Pricing</a><a href="https://oilradar.io/team">Team</a><a href="https://app.oilradar.io/app">Sign in</a></div>
+  <button class="or-burger" type="button" aria-expanded="false" aria-controls="or-nav" onclick="var m=this.closest('.or-mast'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?'Close':'Menu'"><span>Menu</span></button>
+  <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
+    <a href="https://oilradar.io/">Iran oil</a>
+    <a href="https://oilradar.io/gas-storage">Gas storage</a>
+    <div class="or-dd"><a href="https://oilradar.io/lng">LNG</a><div class="or-ddm"><div><a href="https://oilradar.io/lng">LNG overview</a><a href="https://oilradar.io/lng/europe">Europe</a><a href="https://oilradar.io/lng/asia">Asia</a><a href="https://oilradar.io/lng/suppliers">Suppliers</a><a href="https://oilradar.io/lng/balance">Balance</a></div></div></div>
+    <a href="https://oilradar.io/#pricing">Pricing</a>
+    <a href="https://oilradar.io/team">Team</a>
+    <a href="https://oilradar.io/app">Sign in</a>
+  </div>
 </div></header>
 <main>
   <h1>Page not found</h1>

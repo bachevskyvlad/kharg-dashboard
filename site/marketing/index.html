@@ -46,15 +46,7 @@ body{background:#fff;color:var(--ink);font-family:'Archivo',sans-serif;font-vari
 a{color:inherit}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
 
-/* masthead */
-.mast{border-bottom:3px solid var(--ink)}
-.mast .wrap{display:flex;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:12px}
-.logo{font-weight:900;font-stretch:112%;font-size:26px;letter-spacing:-.01em;line-height:1;text-decoration:none}
-.nav{display:flex;gap:28px;align-items:baseline;font-size:15px;font-weight:600}
 .br{display:inline}
-.nav a{text-decoration:none}
-.nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.nav .date{color:var(--faint);font-weight:500}
 
 /* lead */
 .lead{padding-top:56px}
@@ -157,11 +149,6 @@ footer .wrap div:last-child{text-align:right}
 @media (max-width:980px){.multiples{grid-template-columns:repeat(2,1fr)}.faq{grid-template-columns:1fr}}
 @media (max-width:680px){
   .wrap{padding:0 20px}
-  .nav{gap:14px;font-size:14px}
-  .nav a{white-space:nowrap}
-  .logo{font-size:21px}
-  .mast .wrap{padding-top:20px}
-  .nav .date{display:none}
   .br{display:none}
   .lead{padding-top:32px}
   .body{grid-template-columns:1fr}
@@ -186,15 +173,20 @@ footer .wrap div:last-child{text-align:right}
   .mcta{display:block}
 }
 </style>
+<link rel="stylesheet" href="/assets/css/nav.css?v=1">
 </head>
 <body>
-<header class="mast"><div class="wrap">
-  <a class="logo" href="/">OILRADAR</a>
-  <nav class="nav">
-    <a href="#pricing">Pricing</a>
+<header class="or-mast"><div class="or-wrap">
+  <a class="or-logo" href="/">OILRADAR</a>
+  <button class="or-burger" type="button" aria-expanded="false" aria-controls="or-nav" onclick="var m=this.closest('.or-mast'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?'Close':'Menu'"><span>Menu</span></button>
+  <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
+    <a href="/" aria-current="page">Iran oil</a>
+    <a href="/gas-storage">Gas storage</a>
+    <div class="or-dd"><a href="/lng">LNG</a><div class="or-ddm"><div><a href="/lng">LNG overview</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a></div></div></div>
+    <a href="/#pricing">Pricing</a>
     <a href="/team">Team</a>
-    <a class="keep" href="/app">Sign in</a>
-  </nav>
+    <a href="/app">Sign in</a>
+  </div>
 </div></header>
 
 <main class="wrap">

@@ -42,14 +42,6 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .data-table th{font-size:11px;}
 @media(max-width:960px){.tiles{grid-template-columns:1fr 1fr;}}
 /* Same masthead as the landing page */
-.or-mast{border-bottom:3px solid #000 !important;background:#fff;position:relative;z-index:50}
-.or-mast .or-wrap{max-width:1180px;margin:0 auto;padding:22px 40px 12px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.or-mast .or-logo{font-family:'Archivo',sans-serif !important;font-weight:900 !important;font-stretch:112% !important;font-size:26px !important;letter-spacing:-.01em !important;line-height:1 !important;color:#000 !important;text-decoration:none !important;text-transform:uppercase}
-.or-mast .or-nav{display:flex;gap:28px;align-items:baseline;font-family:'Archivo',sans-serif;font-size:15px;font-weight:600;border:0 !important;position:static !important;background:none !important;padding:0 !important;height:auto !important}
-.or-mast .or-nav a{color:#000 !important;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
-.or-mast .or-nav a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:680px){.or-mast .or-wrap{padding:20px 20px 12px}.or-mast .or-logo{font-size:21px !important}.or-mast .or-nav{gap:14px}.or-mast .or-nav a{font-size:14px;white-space:nowrap}}
-@media (max-width:680px){.or-mast .or-wrap{flex-wrap:wrap;row-gap:10px}.or-mast .or-nav{width:100%;overflow-x:auto;gap:18px}}
 .story{margin-top:56px;padding-top:28px;border-top:1px solid #000}
 .ch-title{font-family:Archivo,sans-serif;font-stretch:90%;font-weight:800;font-size:26px;line-height:1.15;color:#000;max-width:900px}
 .ch-sub{font-size:14px;color:#3a3a3a;margin:10px 0 22px;line-height:1.5;max-width:900px}

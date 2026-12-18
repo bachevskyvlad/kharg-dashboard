@@ -39,11 +39,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/report.css">
 <link rel="stylesheet" href="/assets/css/lng.css">
+<link rel="stylesheet" href="/assets/css/nav.css?v=1">
 </head>
 <body>
 <header class="or-mast"><div class="or-wrap">
   <a class="or-logo" href="/">OILRADAR</a>
-  <div class="or-nav"><a href="/gas-storage">Gas storage</a><a href="/lng">LNG</a><a href="/#pricing">Pricing</a><a href="/team">Team</a><a href="/app">Sign in</a></div>
+  <button class="or-burger" type="button" aria-expanded="false" aria-controls="or-nav" onclick="var m=this.closest('.or-mast'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?'Close':'Menu'"><span>Menu</span></button>
+  <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
+    <a href="/">Iran oil</a>
+    <a href="/gas-storage">Gas storage</a>
+    <div class="or-dd"><a href="/lng" class="on">LNG</a><div class="or-ddm"><div><a href="/lng">LNG overview</a><a href="/lng/europe">Europe</a><a href="/lng/asia" aria-current="page">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a></div></div></div>
+    <a href="/#pricing">Pricing</a>
+    <a href="/team">Team</a>
+    <a href="/app">Sign in</a>
+  </div>
 </div></header>
 <noscript><div style="padding:32px;margin:80px 48px 0;font-family:Archivo,sans-serif;font-size:13px;line-height:2;border:1px solid #d9d9d9;"><h1 style="font-size:24px;color:#000;margin-bottom:16px;">LNG Asia — OilRadar</h1><p>Monthly LNG imports of Japan and India, Japan's LNG imports by origin, LNG stocks of Japan's power utilities and gas prices.</p></div></noscript>
 <div class="page">
