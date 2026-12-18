@@ -6,14 +6,15 @@
  *   view_pricing           the [data-pricing] block reaches the upper two thirds of the screen, once per page view
  *
  *   click_request_access   any [data-tier] button; params tier, price (USD a month), placement, button
- *   <data-event>           the same click under the button's own name, so each button is its own event:
- *     /access   click_hero_individual   hero "Get the payment link"
- *               click_hero_trial        hero "Or try 7 days free"
+ *   <data-event>           the same click under the button's own name, so each button is its own event.
+ *                          Landing page oilradar.io (desktop and phone):
+ *               click_hero_trial        "Start 7-day free trial" under the intro text
+ *               click_hero_individual   "get the payment link" next to it
  *               click_table_trial       pricing table "Start free trial"
  *               click_table_individual  pricing table "Get the payment link"
  *               click_table_pro         pricing table "Request access"
  *               click_mobile_trial / click_mobile_individual / click_mobile_pro   the same three under the table on phones
- *     /         click_home_hero / click_home_trial / click_home_pro / click_home_enterprise   (Calendly)
+ *               click_table_enterprise  "talk to us" for firms (Calendly)
  *
  *   submit_email           the access form was accepted by the server (request reached Telegram); params tier, price, button, role
  *   submit_trial           the same, per plan: trial $0,

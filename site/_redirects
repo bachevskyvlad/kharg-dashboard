@@ -5,7 +5,7 @@
 /lng/suppliers /marketing/lng-suppliers.html 200
 /lng/asia /marketing/lng-asia.html 200
 /team /marketing/team.html 200
-/access /marketing/access.html 200
+/access /#pricing 301
 /app /product/index.html 200
 /dashboard /product/dashboard.html 200
 /dashboard.html /product/dashboard.html 200

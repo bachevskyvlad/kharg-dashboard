@@ -40,6 +40,8 @@ export default {
     // The public monitor page was retired: send old links to the landing page
     if (path === '/monitor')    return Response.redirect(url.origin + '/', 301);
     if (path === '/zh/monitor') return Response.redirect(url.origin + '/zh', 301);
+    // The separate access page was folded into the landing page (pricing and request form live there)
+    if (path === '/access' || path === '/access/') return Response.redirect(url.origin + '/#pricing', 301);
 
     const ua = request.headers.get('User-Agent') || '';
     const forceDesktop = url.searchParams.get('desktop') === '1';
@@ -79,7 +81,6 @@ export default {
     // Desktop routing
     const desktopMap = {
       '/':              '/marketing/index.html',
-      '/access':        '/marketing/access.html',
       '/gas-storage':   '/marketing/gas-storage.html',
       '/team':          '/marketing/team.html',
       '/tanks':         '/marketing/tanks.html',

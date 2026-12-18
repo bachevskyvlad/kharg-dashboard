@@ -31,7 +31,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"OilRadar","url":"https://oilradar.io","description":"Satellite intelligence platform tracking Iran crude oil exports from Kharg Island using Sentinel-1 SAR imagery. 4–7 week lead over EIA and JODI.","contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://calendly.com/bachevsky/intro"},"founders":[{"@type":"Person","name":"Vladislav Bachevsky","jobTitle":"Founder","sameAs":"https://www.linkedin.com/in/bachevsky/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is OilRadar?","acceptedAnswer":{"@type":"Answer","text":"OilRadar tracks crude oil storage at Kharg Island, Iran using Sentinel-1 SAR satellite imagery. Kharg handles ~90% of Iranian crude exports. We deliver storage signals 4–7 weeks before EIA and JODI reports."}},{"@type":"Question","name":"What is Kharg Island?","acceptedAnswer":{"@type":"Answer","text":"Kharg Island handles approximately 90% of Iran's crude oil exports. Storage builds at Kharg signal export friction; drawdowns signal active VLCC loading."}},{"@type":"Question","name":"How does OilRadar track oil storage?","acceptedAnswer":{"@type":"Answer","text":"We use Sentinel-1 SAR radar. The signal bounces off the internal walls of floating-roof tanks. A low roof returns a brighter reflection. We invert this — inverse crescent radiometry — to calculate fill volume across all 47 tanks."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is OilRadar?","acceptedAnswer":{"@type":"Answer","text":"OilRadar tracks crude oil storage at Kharg Island, Iran using Sentinel-1 SAR satellite imagery. Kharg handles ~90% of Iranian crude exports. We deliver storage signals 4–7 weeks before EIA and JODI reports."}},{"@type":"Question","name":"What is Kharg Island?","acceptedAnswer":{"@type":"Answer","text":"Kharg Island handles approximately 90% of Iran's crude oil exports. Storage builds at Kharg signal export friction; drawdowns signal active VLCC loading."}},{"@type":"Question","name":"How does OilRadar track oil storage?","acceptedAnswer":{"@type":"Answer","text":"We use Sentinel-1 SAR radar. The signal bounces off the internal walls of floating-roof tanks. A low roof returns a brighter reflection. We invert this — inverse crescent radiometry — to calculate fill volume across all 47 tanks."}},{"@type":"Question","name":"How much does OilRadar cost and how do I pay?","acceptedAnswer":{"@type":"Answer","text":"Individual access is $150 a month or $1,500 a year for one person; Pro is $1,500 a month or $15,000 a year for a team. You can start with a 7-day free trial on your card. Leave your email on oilradar.io and the link comes by email the same working day."}}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQ5VH3GPY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
@@ -90,26 +90,70 @@ h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.6vw,84px);line-height
 .cta{margin-top:40px;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.01em;padding:22px 44px}
 .btn:hover{background:var(--accent)}
+button.btn{border:0;cursor:pointer;font-family:'Archivo',sans-serif;line-height:1}
+.lnk{background:none;border:0;padding:0;cursor:pointer;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.blk{margin-top:72px}
 .cta p{font-family:'Source Serif 4',serif;font-size:19px;color:var(--soft)}
 
 /* pricing */
 .pricing{margin-top:72px;padding-bottom:16px}
 .h2{font-weight:800;font-stretch:84%;font-size:40px;letter-spacing:-.025em;line-height:1}
-.tiers{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px}
-.tier{border-top:2px solid var(--ink);padding-top:12px}
-.tier.key{border-top-color:var(--accent)}
-.tier .name{font-weight:800;font-size:19px}
-.tier .price{margin-top:14px;font-weight:800;font-stretch:88%;font-size:clamp(48px,5.4vw,68px);letter-spacing:-.035em;line-height:.95}
-.tier .price small{display:block;margin-top:8px;font-size:16px;font-weight:600;font-stretch:100%;letter-spacing:0;color:var(--soft)}
-.tier ul{margin-top:18px;list-style:none;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.5;color:#1d1d1d}
-.tier li{padding:6px 0;border-bottom:1px solid #ececec}
-.tier .go{display:inline-block;margin-top:16px;font-weight:700;font-size:15px;text-underline-offset:4px}
+.plans{width:100%;margin-top:24px;border-collapse:collapse;table-layout:fixed}
+.plans col.f{width:40%}
+.plans th,.plans td{text-align:left;padding:11px 18px;border-bottom:1px solid #e6e6e6;vertical-align:middle}
+.plans thead th{vertical-align:top;padding-top:14px;padding-bottom:16px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.plans thead th.k{border-top:6px solid var(--accent);padding-top:12px}
+.plans .k{background:#f6f1ff}
+.plans .pn{font-weight:800;font-size:17px}
+.plans .pp{margin-top:10px;font-weight:800;font-stretch:88%;font-size:46px;letter-spacing:-.035em;line-height:.95}
+.plans .k .pp{color:var(--accent)}
+.plans .pu{margin-top:6px;font-size:14px;font-weight:600;color:var(--soft)}
+.plans .py{margin-top:2px;font-size:13px;color:var(--faint)}
+.plans tbody td:first-child{font-family:'Source Serif 4',serif;font-size:17px;line-height:1.35;color:#1d1d1d;padding-left:0}
+.plans thead th:first-child,.plans tfoot td:first-child{padding-left:0}
+.plans .y{color:var(--accent);font-weight:800;font-size:19px}
+.plans .n{color:#c2c2c2}
+.plans .w{font-weight:700;font-size:15px}
+.plans tfoot td{border-bottom:0;padding-top:18px;padding-bottom:20px}
+.pbtn{display:flex;align-items:center;justify-content:center;min-height:52px;width:100%;border:2px solid var(--ink);background:#fff;color:#000;cursor:pointer;font:800 15px/1.15 'Archivo',sans-serif;letter-spacing:-.01em;padding:10px 8px;text-align:center}
+.pbtn:hover{background:#000;color:#fff}
+.pbtn.solid{background:var(--ink);color:#fff}
+.pbtn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.mcta{display:none;margin-top:20px}
+.mcta .pbtn+.pbtn{margin-top:10px}
+.note{margin-top:22px;font-size:14px;color:var(--faint);max-width:80ch;line-height:1.5}
+.more{margin-top:10px;font-size:15px;font-weight:600;color:var(--soft)}
+.more a{color:var(--ink);text-underline-offset:4px}
+.faq{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;row-gap:24px}
+.faq div{border-top:1px solid var(--ink);padding-top:12px}
+.faq h3{font-weight:800;font-size:17px}
+.faq p{margin-top:8px;font-family:'Source Serif 4',serif;font-size:17px;line-height:1.5;color:#1d1d1d}
+
+/* form */
+dialog{border:0;padding:0;max-width:520px;width:calc(100% - 32px);margin:auto;background:#fff;color:#000}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.fm{border-top:6px solid var(--accent);padding:26px 30px 30px}
+.fm .x{float:right;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--faint);margin:-6px -8px 0 0;padding:4px 8px}
+.fm h2{font-weight:800;font-stretch:88%;font-size:34px;letter-spacing:-.02em;line-height:1}
+.fm .t{margin-top:8px;font-weight:700;font-size:16px;color:var(--accent)}
+.fm label{display:block;margin-top:20px;font-weight:700;font-size:14px}
+.fm input[type=email],.fm select{display:block;width:100%;margin-top:6px;font:500 18px 'Archivo',sans-serif;padding:13px 12px;border:2px solid #000;border-radius:0;background:#fff;color:#000;-webkit-appearance:none;appearance:none}
+.fm select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+.fm input:focus,.fm select:focus{outline:3px solid var(--accent);outline-offset:0}
+.fm .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.fm .btn{width:100%;margin-top:24px;font-size:21px;padding:21px 38px}
+.fm .btn[disabled]{background:#767676;cursor:wait}
+.fm .small{margin-top:14px;font-size:14px;color:var(--faint);line-height:1.5}
+.fm .err{margin-top:14px;font-size:15px;color:#b3261e;font-weight:600;display:none}
+.fm .err a{color:inherit}
+.fm .done{display:none}
+.fm .done p{margin-top:14px;font-family:'Source Serif 4',serif;font-size:19px;line-height:1.5}
 
 footer{margin-top:72px;border-top:1px solid var(--ink)}
 footer .wrap{padding-top:16px;padding-bottom:40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--faint);line-height:1.6}
 footer .wrap div:last-child{text-align:right}
 
-@media (max-width:980px){.multiples{grid-template-columns:repeat(2,1fr)}.tiers{grid-template-columns:1fr;row-gap:28px}}
+@media (max-width:980px){.multiples{grid-template-columns:repeat(2,1fr)}.faq{grid-template-columns:1fr}}
 @media (max-width:680px){
   .wrap{padding:0 20px}
   .nav{gap:14px;font-size:14px}
@@ -122,7 +166,23 @@ footer .wrap div:last-child{text-align:right}
   .body{grid-template-columns:1fr}
   .m .val{font-size:44px}
   .multiples{column-gap:20px}
+  .h2{font-size:34px}
+  .cta .btn{width:100%;text-align:center}
+  .fm{padding:22px 20px 24px}
   footer .wrap div:last-child{text-align:left}
+}
+@media (max-width:680px){
+  .plans col.f{width:35%}
+  .plans th,.plans td{padding:9px 4px}
+  .plans .pn{font-size:12.5px}
+  .plans .pp{margin-top:6px;font-size:18px;letter-spacing:-.02em}
+  .plans .pu{font-size:11px;font-weight:500;line-height:1.3}
+  .plans .py{font-size:10.5px;line-height:1.3}
+  .plans tbody td:first-child{font-family:'Archivo',sans-serif;font-size:13px;line-height:1.3}
+  .plans .y{font-size:16px}
+  .plans .w{font-size:12px}
+  .plans tfoot{display:none}
+  .mcta{display:block}
 }
 </style>
 </head>
@@ -159,31 +219,53 @@ footer .wrap div:last-child{text-align:right}
   </section>
 
   <section class="cta">
-    <a class="btn" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="trial" data-price="0" data-placement="hero" data-event="click_home_hero">Request access</a>
-    <p>A short call with the analyst, then a free seven-day trial.</p>
+    <button class="btn" type="button" data-tier="trial" data-price="0" data-placement="hero" data-event="click_hero_trial">Start 7-day free trial</button>
+    <p>Seven days free on your card, then $150 a month. Or <button class="lnk" type="button" data-tier="individual" data-price="150" data-placement="hero" data-event="click_hero_individual">get the payment link</button> and pay straight away.</p>
   </section>
 
-  <section class="pricing" id="pricing" data-pricing>
+  <section class="blk" id="pricing" data-pricing>
     <h2 class="h2">Pricing</h2>
-    <div class="tiers">
-      <div class="tier">
-        <div class="name">Trial</div>
-        <div class="price">Free <small>for 7 days</small></div>
-        <ul><li>Kharg storage, berths and tanker queue in the dashboard</li><li>Weekly signal</li><li>No card required</li></ul>
-        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="trial" data-price="0" data-placement="pricing" data-event="click_home_trial">Request a trial</a>
-      </div>
-      <div class="tier key">
-        <div class="name">Pro</div>
-        <div class="price">$1,500 <small>a month, or $15,000 a year</small></div>
-        <ul><li>Oil in the tanks at Kharg, Jask and Goreh-Omid, every six days</li><li>Tankers at Kharg’s berths and at the anchorage, every three days</li><li>Tankers leaving the Gulf through Hormuz</li><li>Ship-to-ship transfers in Iranian waters and their volumes</li><li>Ships at Qatar’s LNG berths, every one to five days</li><li>Dashboard, CSV export and API</li><li>Weekly signal and anomaly alerts</li></ul>
-        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="pro" data-price="1500" data-placement="pricing" data-event="click_home_pro">Get Pro</a>
-      </div>
-      <div class="tier">
-        <div class="name">Enterprise</div>
-        <div class="price">Let’s talk<small>for a team or a firm</small></div>
-        <ul><li>Oil in the tanks at Kharg, Jask and Goreh-Omid, every six days</li><li>Tankers at Kharg’s berths and at the anchorage, every three days</li><li>Tankers leaving the Gulf through Hormuz</li><li>Ship-to-ship transfers in Iranian waters and their volumes</li><li>Ships at Qatar’s LNG berths, every one to five days</li><li>Dashboard, CSV export and API</li><li>Weekly signal and anomaly alerts</li><li>More terminals and custom research</li><li>Data delivered to your own systems</li><li>Direct analyst calls</li></ul>
-        <a class="go" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="enterprise" data-price="0" data-placement="pricing" data-event="click_home_enterprise">Contact us</a>
-      </div>
+    <table class="plans">
+      <colgroup><col class="f"><col><col><col></colgroup>
+      <thead><tr>
+        <th></th>
+        <th><div class="pn">Free trial</div><div class="pp">$0</div><div class="pu">7 days, with a card</div><div class="py">then $150 a month</div></th>
+        <th class="k"><div class="pn">Individual</div><div class="pp">$150</div><div class="pu">a month, 1 person</div><div class="py">or $1,500 a year</div></th>
+        <th><div class="pn">Pro</div><div class="pp">$1,500</div><div class="pu">a month, a team</div><div class="py">or $15,000 a year</div></th>
+      </tr></thead>
+      <tbody>
+      <tr><td>Every new pass, no two-week delay</td><td><span class="y">✓</span></td><td class="k"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Oil in the tanks: Kharg, Jask, Goreh-Omid</td><td><span class="y">✓</span></td><td class="k"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Tankers at berths and anchorages</td><td><span class="y">✓</span></td><td class="k"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Tankers leaving through Hormuz</td><td><span class="y">✓</span></td><td class="k"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Ship-to-ship transfers and volumes</td><td><span class="y">✓</span></td><td class="k"><span class="y">✓</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Ships at Qatar’s LNG berths</td><td><span class="n">—</span></td><td class="k"><span class="n">—</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>CSV export and API</td><td><span class="n">—</span></td><td class="k"><span class="n">—</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Weekly signal and alerts</td><td><span class="n">—</span></td><td class="k"><span class="n">—</span></td><td><span class="y">✓</span></td></tr>
+      <tr><td>Users</td><td><span class="w">1</span></td><td class="k"><span class="w">1</span></td><td><span class="w">Team</span></td></tr>
+      </tbody>
+      <tfoot><tr>
+        <td></td>
+        <td><button class="pbtn" type="button" data-tier="trial" data-price="0" data-placement="table" data-event="click_table_trial">Start free trial</button></td>
+        <td class="k"><button class="pbtn solid" type="button" data-tier="individual" data-price="150" data-placement="table" data-event="click_table_individual">Get the payment link</button></td>
+        <td><button class="pbtn" type="button" data-tier="pro" data-price="1500" data-placement="table" data-event="click_table_pro">Request access</button></td>
+      </tr></tfoot>
+    </table>
+    <div class="mcta">
+      <button class="pbtn solid" type="button" data-tier="individual" data-price="150" data-placement="mobile" data-event="click_mobile_individual">Individual · Get the payment link</button>
+      <button class="pbtn" type="button" data-tier="trial" data-price="0" data-placement="mobile" data-event="click_mobile_trial">Start 7-day free trial</button>
+      <button class="pbtn" type="button" data-tier="pro" data-price="1500" data-placement="mobile" data-event="click_mobile_pro">Pro · Request access</button>
+    </div>
+    <p class="more">A firm, more terminals or data in your own systems: <a href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener" data-tier="enterprise" data-price="0" data-placement="table" data-event="click_table_enterprise">talk to us</a>.</p>
+    <p class="note">Free trial: we email you a link to add your card. Nothing is charged for 7 days, then $150 a month; cancel before day 7 and you pay nothing. No payment is taken on this site. Not investment advice.</p>
+  </section>
+
+  <section class="blk">
+    <h2 class="h2">Questions</h2>
+    <div class="faq">
+      <div><h3>Is this a forecast?</h3><p>No. OilRadar reports what the images show: barrels in the tanks, ships at the berths, ships leaving. What it means for price is your call.</p></div>
+      <div><h3>Where does the data come from?</h3><p>Copernicus Sentinel-1 radar, which sees through cloud and at night, and Sentinel-2 optical imagery. Ship counts are checked by eye before they are published.</p></div>
+      <div><h3>How do I pay?</h3><p>Leave your email and the link comes the same working day. Start with seven days free on your card, or pay straight away, by the month or for the year.</p></div>
     </div>
   </section>
 </main>
@@ -193,8 +275,95 @@ footer .wrap div:last-child{text-align:right}
   <div><a href="/team">Team</a> · <a href="/gas-storage">EU gas storage</a> · <a href="/zh">中文</a></div>
 </div></footer>
 
-<script src="/assets/js/funnel.js?v=2"></script>
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <div class="fm">
+    <button class="x" type="button" aria-label="Close" data-close>×</button>
+    <form id="form" novalidate>
+      <h2 id="dlg-h">Get the payment link</h2>
+      <div class="t" id="dlg-t">Individual · $150 a month</div>
+      <label for="f-email">Work or personal email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="f-role">What describes you <span style="font-weight:500;color:var(--faint)">(optional)</span></label>
+      <select id="f-role" name="role">
+        <option value="">Choose one</option>
+        <option value="trader">Independent trader</option>
+        <option value="analyst">Analyst</option>
+        <option value="journalist">Journalist</option>
+        <option value="desk">Fund or trading desk</option>
+        <option value="other">Other</option>
+      </select>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" type="submit" id="f-go">Send me the link</button>
+      <p class="err" id="f-err"></p>
+      <p class="small" id="f-small">The link comes from the OilRadar analyst, not a robot, usually the same working day. Nothing is charged until you open it and pay.</p>
+    </form>
+    <div class="done" id="done">
+      <h2>Request received</h2>
+      <p><span id="done-what">The payment link</span> will come to <b id="done-email"></b> the same working day. If it does not arrive, check spam or <a href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">book a short call</a>.</p>
+    </div>
+  </div>
+</dialog>
+
+<script src="/assets/js/funnel.js?v=3"></script>
 <script>
+/* Request form: every <button data-tier> opens it; the request goes to /api/request-access → Telegram. */
+(function(){
+  const TIERS = {
+    trial:      {label: 'Free for 7 days · then $150 a month', price: 0, h: 'Start your 7-day free trial', go: 'Send me the trial link', what: 'The link to start your trial',
+                 small: 'We email you a link to add your card, usually the same working day. Nothing is charged for 7 days; cancel before day 7 and you pay nothing.'},
+    individual: {label: 'Individual · $150 a month or $1,500 a year', price: 150, h: 'Get the payment link', go: 'Send me the link', what: 'The payment link',
+                 small: 'The link comes from the OilRadar analyst, not a robot, usually the same working day. Nothing is charged until you open it and pay.'},
+    pro:        {label: 'Pro · $1,500 a month or $15,000 a year', price: 1500, h: 'Request Pro access', go: 'Send me the link', what: 'Our reply',
+                 small: 'The OilRadar analyst replies by email, usually the same working day.'},
+  };
+  const dlg = document.getElementById('dlg'), form = document.getElementById('form');
+  const go = document.getElementById('f-go'), err = document.getElementById('f-err');
+  let tier = 'individual', button = '';
+
+  document.querySelectorAll('button[data-tier]').forEach(b => b.addEventListener('click', () => {
+    tier = TIERS[b.dataset.tier] ? b.dataset.tier : 'individual';
+    button = b.dataset.event || '';
+    const t = TIERS[tier];
+    document.getElementById('dlg-h').textContent = t.h;
+    document.getElementById('dlg-t').textContent = t.label;
+    go.textContent = t.go;
+    document.getElementById('f-small').textContent = t.small;
+    form.style.display = ''; document.getElementById('done').style.display = 'none';
+    err.style.display = 'none';
+    dlg.showModal();
+    setTimeout(() => document.getElementById('f-email').focus(), 30);
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const q = new URLSearchParams(location.search);
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showErr('Please enter a valid email.'); return; }
+    go.disabled = true; err.style.display = 'none';
+    const body = {
+      email, tier, button, role: form.role.value, website: form.website.value,
+      utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '',
+      referrer: document.referrer || '',
+    };
+    try {
+      const r = await fetch('/api/request-access', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(j.error || 'send');
+      ORfunnel.submit(tier, TIERS[tier].price, {button, role: form.role.value || 'none'});
+      document.getElementById('done-what').textContent = TIERS[tier].what;
+      document.getElementById('done-email').textContent = email;
+      form.style.display = 'none'; document.getElementById('done').style.display = 'block';
+      form.reset();
+    } catch (x) {
+      showErr(x.message === 'Please enter a valid email.' ? x.message
+        : 'The request did not go through. Try again, or <a href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">book a short call</a>.');
+    } finally { go.disabled = false; }
+  });
+  function showErr(html){ err.innerHTML = html; err.style.display = 'block'; }
+})();
+
 (async function(){
   const GATE_DAYS = 14;
   const get = u => fetch(u + '?v=' + Date.now()).then(r => r.json());
