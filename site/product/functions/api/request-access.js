@@ -1,11 +1,13 @@
-// POST /api/request-access — a visitor on oilradar.io/access asks for the payment link.
+// POST /api/request-access — a visitor on oilradar.io/access asks for a trial link (card, 7 days free),
+// the payment link, or Pro access.
 // Nothing is charged and nothing is stored here: the request goes to the OilRadar Telegram
-// chat (TG_BOT → TG_CHAT) and the payment link is sent by hand.
+// chat (TG_BOT → TG_CHAT) and the link is sent by hand.
 // Not gated by TG_ALL (lib/telegram.js): every request must reach the chat.
 
 const TIERS = {
-  individual: 'Individual · $1,500/yr',
-  pro:        'Pro · $15,000/yr',
+  trial:      { head: '🆓 Trial request · $0',           line: '7 days free with a card, then Individual $150/mo' },
+  individual: { head: '💳 Payment link request · $150', line: 'Individual · $150/mo or $1,500/yr' },
+  pro:        { head: '🏢 Pro access request · $1,500',  line: 'Pro · $1,500/mo or $15,000/yr' },
 };
 const ROLES = {
   trader:     'Independent trader',
@@ -39,16 +41,18 @@ export async function onRequest({ request, env }) {
 
   const tier = TIERS[b.tier] ? b.tier : 'individual';
   const role = ROLES[b.role] || '';
+  const button = /^[a-z_]{1,40}$/.test(String(b.button || '')) ? b.button : '';
   const utm  = ['utm_source', 'utm_medium', 'utm_campaign']
     .map(k => clip(b[k], 80)).filter(Boolean).join(' / ');
   const ref  = refHost(b.referrer);
   const country = request.cf?.country || '';
 
   const lines = [
-    '💳 Payment link request',
-    TIERS[tier],
+    TIERS[tier].head,
+    TIERS[tier].line,
     email,
     role && `Role: ${role}`,
+    button && `Button: ${button}`,
     utm && `UTM: ${utm}`,
     ref && `From: ${ref}`,
     country && `Country: ${country}`,
