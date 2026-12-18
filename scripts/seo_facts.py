@@ -167,12 +167,14 @@ def lng_europe_facts():
     T = zipm(es["months"], es["series"]["TOTAL"])
     m = last(T)
     sh = []
-    for k, n in (("US", "United States"), ("QA", "Qatar"), ("RU", "Russia"), ("DZ", "Algeria"), ("NG", "Nigeria"), ("NO", "Norway")):
+    # no Russia: several member states (France among them) report Russian cargoes as "not specified", so Eurostat undercounts it
+    for k, n in (("US", "United States"), ("QA", "Qatar"), ("DZ", "Algeria"), ("NG", "Nigeria"), ("NO", "Norway")):
         v = zipm(es["months"], es["series"][k]).get(m)
         if v is not None:
             sh.append((v, f"{n} {v / T[m] * 100:.0f}%"))
     lines.append(f"EU LNG imports, {mlab(m)}: {num(T[m])} bcm{yoy(T[m], T.get(madd(m, -12)))}. By supplier: "
-                 + ", ".join(s for _, s in sorted(sh, reverse=True)) + " (Eurostat).")
+                 + ", ".join(s for _, s in sorted(sh, reverse=True))
+                 + " (Eurostat). Russia is left out: several member states report Russian cargoes as not specified.")
     tot, eur = zipm(ei["months"], ei["total"]), zipm(ei["months"], ei["europe"])
     m = last(tot)
     m0 = madd(m, -12)

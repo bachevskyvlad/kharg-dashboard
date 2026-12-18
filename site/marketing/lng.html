@@ -164,7 +164,7 @@ start((o,eu)=>{
   for(const k of ["US","QA","RU"])O[k]=Object.fromEntries(both.filter(m=>E[k][m]!=null).map(m=>[m,E[k][m]+(J[jn[k]][m]||0)]));
   O.X=Object.fromEntries(both.filter(m=>O.US[m]!=null&&O.QA[m]!=null&&O.RU[m]!=null).map(m=>[m,Math.max(0,V.EU[m]+V.JP[m]-O.US[m]-O.QA[m]-O.RU[m])]));
   lineChips({id:"o3",per:"p_o3",chips:"s_o3",unit:"bcm",series:[{k:"US",n:"United States",c:C.violet,v:O.US},{k:"QA",n:"Qatar",c:C.red,v:O.QA},{k:"RU",n:"Russia",c:C.teal,v:O.RU},{k:"X",n:"Other",c:C.grey,v:O.X}],on:["US","QA","RU"]});
-  set("o3src",`Sources: Eurostat nrg_ti_gasm; Trade Statistics of Japan, Ministry of Finance (e-Stat), converted to bcm by OilRadar. To ${mLab(lastOf(O.US))}. Eurostat has no split by supplier for March 2024.`);
+  set("o3src",`Sources: Eurostat nrg_ti_gasm; Trade Statistics of Japan, Ministry of Finance (e-Stat), converted to bcm by OilRadar. To ${mLab(lastOf(O.US))}. Eurostat has no split by supplier for March 2024. Russia is understated: several member states, France among them, report Russian cargoes as \"not specified\".`);
   // shares of US exports
   const sh=r=>Object.fromEntries(Object.keys(V.US).map(m=>[m,100*Object.values(o.eia.dest).reduce((s,x)=>s+(x.region===r?x.v[m]||0:0),0)/V.US[m]]));
   lineChips({id:"o4",per:"p_o4",chips:"s_o4",suffix:"%",dec:0,series:[{k:"E",n:"Europe",c:C.violet,v:sh("Europe")},{k:"A",n:"Asia",c:C.red,v:sh("Asia")}]});
