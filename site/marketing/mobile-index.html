@@ -31,7 +31,7 @@
 {"@context":"https://schema.org","@type":"Organization","name":"OilRadar","url":"https://oilradar.io","description":"Satellite radar data on Iran’s oil exports: storage at Kharg, Jask and upstream terminals, tanker loadings, queues at anchor, exits from Iranian waters and ship-to-ship transfers, independent of AIS.","contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://calendly.com/bachevsky/intro"},"founders":[{"@type":"Person","name":"Vladislav Bachevsky","jobTitle":"Founder","sameAs":"https://www.linkedin.com/in/bachevsky/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does OilRadar track?","acceptedAnswer":{"@type":"Answer","text":"Upstream storage at Goreh-Omid and Bahregan; all 47 Kharg tanks and Jask; tankers loading at Kharg, Lavan, Jask and Assaluyeh; tankers at anchor; tankers leaving Iranian waters; and ship-to-ship transfers in nine zones."}},{"@type":"Question","name":"Does OilRadar need AIS?","acceptedAnswer":{"@type":"Answer","text":"No. Sentinel-1 radar sees through cloud and at night, and sees tankers that switch AIS off. Each ship count comes with the satellite image it came from."}},{"@type":"Question","name":"Is this a forecast?","acceptedAnswer":{"@type":"Answer","text":"No. OilRadar reports what the images show: barrels in the tanks, ships at the berths, ships leaving. What it means for price is your call."}},{"@type":"Question","name":"How much does OilRadar cost and how do I pay?","acceptedAnswer":{"@type":"Answer","text":"Individual access is $150 a month or $1,500 a year for one person; Pro is $1,500 a month or $15,000 a year for a team. You can start with a 7-day free trial on your card. Leave your email on oilradar.io and the link comes by email the same working day."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does OilRadar track?","acceptedAnswer":{"@type":"Answer","text":"Upstream storage at Goreh-Omid and Bahregan, Kharg storage and Jask storage; tankers loaded at Kharg, Lavan, Jask and Assaluyeh; tankers at anchor off Kharg, Bandar Abbas, Jask and Chabahar; and ship-to-ship transfers in nine zones in Iranian waters."}},{"@type":"Question","name":"How does OilRadar measure oil and tankers?","acceptedAnswer":{"@type":"Answer","text":"The Sentinel-1 radar reflection off each floating roof gives the fill level of all 47 Kharg tanks, every six days. Loadings, queues and transfers are counted on Sentinel-1 radar and Sentinel-2 optical images, about every three days."}},{"@type":"Question","name":"Is this a forecast?","acceptedAnswer":{"@type":"Answer","text":"No. OilRadar reports what the images show: barrels in the tanks, ships at the berths, ships leaving. What it means for price is your call."}},{"@type":"Question","name":"How much does OilRadar cost and how do I pay?","acceptedAnswer":{"@type":"Answer","text":"Individual access is $150 a month or $1,500 a year for one person; Pro is $1,500 a month or $15,000 a year for a team. You can start with a 7-day free trial on your card. Leave your email on oilradar.io and the link comes by email the same working day."}}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQ5VH3GPY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
@@ -56,7 +56,7 @@ h1{font-weight:800;font-stretch:84%;font-size:clamp(44px,6.6vw,84px);line-height
 .credit{margin-top:8px;font-size:13px;color:var(--faint)}
 
 /* multiples */
-.multiples{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:32px;row-gap:40px}
+.multiples{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;row-gap:40px}
 .m{border-top:2px solid var(--ink);padding-top:12px}
 .m .lab{font-weight:800;font-size:17px;letter-spacing:-.005em}
 .m .st{margin-top:3px;font-size:15px;color:var(--soft);font-weight:500;min-height:1.3em}
@@ -198,27 +198,18 @@ footer .wrap div:last-child{text-align:right}
   <div class="band" role="img" aria-label="Kharg Island oil terminal from orbit"></div>
   <div class="credit">Kharg Island, Iran’s main crude export terminal. Sentinel-2.</div>
 
-  <section class="multiples" id="mult"></section>
-  <p class="asof" id="asof"></p>
-
   <section class="blk">
     <h2 class="h2">What you get</h2>
-    <div class="faq">
-      <div><h3>Upstream storage</h3><p>Goreh-Omid and Bahregan: the storage between Iran’s oil fields and its export terminals.</p></div>
-      <div><h3>Kharg and Jask terminals</h3><p>All 47 Kharg tanks, one by one, every six days: oil in from the fields, out to tankers. Plus Jask.</p></div>
-      <div><h3>Loadings</h3><p>Each tanker seen loading at Kharg, Lavan, Jask and Assaluyeh: size, typical cargo, value at Brent.</p></div>
-      <div><h3>Tanker queue</h3><p>Tankers at anchor off Kharg, Bandar Abbas, Jask and Chabahar, and how many weeks each has waited.</p></div>
-      <div><h3>Leaving Iran</h3><p>Tankers leaving and entering Iranian waters, by size class, week by week.</p></div>
-      <div><h3>Ship-to-ship transfers</h3><p>Transfers at sea in nine zones from Kharg to Gwatr, each counted once.</p></div>
-    </div>
+    <section class="multiples" id="mult"></section>
+    <p class="asof" id="asof"></p>
   </section>
 
   <section class="blk">
     <h2 class="h2">Why you can rely on it</h2>
     <div class="faq">
-      <div><h3>Radar, not AIS</h3><p>Sentinel-1 radar sees through cloud and at night, and sees tankers that switch AIS off.</p></div>
-      <div><h3>The image behind every count</h3><p>Each ship count comes with the satellite image it came from, ships marked on it.</p></div>
-      <div><h3>History back to 2015</h3><p>Kharg storage since 2015, berths and anchorages since 2017. Test it against what you know.</p></div>
+      <div><h3>Radar backscatter, tank by tank</h3><p>The Sentinel-1 radar reflection off each floating roof gives the fill level of all 47 Kharg tanks, every six days.</p></div>
+      <div><h3>Radar and optical for ships</h3><p>Loadings, queues and transfers are counted on Sentinel-1 radar and Sentinel-2 optical images, about every three days.</p></div>
+      <div><h3>History back to 2015</h3><p>Kharg storage since 2015, loadings and anchorages since 2017.</p></div>
     </div>
   </section>
 
@@ -376,10 +367,12 @@ footer .wrap div:last-child{text-align:right}
   const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const monOf = s => MON[+s.slice(5,7)-1];
 
-  let kh, ja, an, be;
-  try { [kh, ja, an, be] = await Promise.all([
+  let kh, ja, an, be, go, bh, sts;
+  try { [kh, ja, an, be, go, bh, sts] = await Promise.all([
     get('/data/data_daily.json'), get('/data/terminals/jask_daily.json'),
-    get('/data/anchorage.json'), get('/data/berths.json')]);
+    get('/data/anchorage.json'), get('/data/berths.json'),
+    get('/data/terminals/goreh_omid_daily.json'), get('/data/terminals/bahregan_daily.json'),
+    get('/data/sts.json')]);
   } catch(e) { return; }
 
   const last = new Date(kh.dates[kh.dates.length-1] + 'T00:00:00Z');
@@ -398,25 +391,46 @@ footer .wrap div:last-child{text-align:right}
 
   const khS = upTo(kh.dates, kh.values);
   const jaS = upTo(ja.dates, ja.values);
-  const recs = an.records.filter(r => r.date <= cutS);
-  const anS = { d: recs.map(r=>r.date), v: recs.map(r=>r.total) };
 
-  // loadings per month, last 9 months up to the gate: tankers that left a Kharg berth (berths.json, 3 Kharg berths)
-  const khRows = (be.berths||[]).filter(b => b.site === 'kharg').flatMap(b => (be.series||{})[b.key] || []).filter(r => r.date <= cutS);
-  const loads = khRows.flatMap(r => Array(r.gone || 0).fill({date: r.date}));
-  const months = []; { const c = new Date(cutS+'T00:00:00Z'); c.setUTCDate(1); for(let i=8;i>=0;i--){ const m=new Date(c); m.setUTCMonth(c.getUTCMonth()-i); months.push(iso(m).slice(0,7)); } }
-  const perMonth = months.map(m => loads.filter(l=>l.date.slice(0,7)===m).length);
-  const atBerth = khRows.filter(r => r.total > 0).map(r => r.date).sort();
-  const lastLoad = atBerth.length ? atBerth[atBerth.length-1] : null;
+  // upstream: Goreh-Omid + Bahregan on the passes both have
+  const bhAt = new Map(bh.dates.map((d,i) => [d, bh.values[i]]));
+  const upD = [], upV = [];
+  go.dates.forEach((d,i) => { const b = bhAt.get(d); if (go.values[i] != null && b != null) { upD.push(d); upV.push(go.values[i] + b); } });
+  const upS = upTo(upD, upV);
 
-  const K = tail(khS, 16), J = tail(jaS, 16), Q = tail(anS, 16);
-  const vlccNow = recs.length ? recs[recs.length-1].vlcc : null;
+  // complete months before the gate, oldest first
+  const monthsBack = n => { const c = new Date(cutS+'T00:00:00Z'); c.setUTCDate(1); const out = [];
+    for (let i=n; i>=1; i--) { const m = new Date(c); m.setUTCMonth(c.getUTCMonth()-i); out.push(iso(m).slice(0,7)); } return out; };
+  const perMonth = (rows, months) => months.map(m => rows.filter(r => r[0].slice(0,7) === m).length);
+
+  // tankers loaded at all four terminals (berths.json loadings: first image date, site, class)
+  const ldM = monthsBack(9);
+  const ldV = perMonth((be.loadings||[]).filter(l => l[0] <= cutS), ldM);
+  // ship-to-ship transfers in the nine zones (sts.json events: first image date)
+  const stM = monthsBack(12);
+  const stV = perMonth((sts.events||[]).filter(e => e[0] <= cutS), stM);
+
+  // tankers at anchor, four anchorages: weekly average per anchorage, summed
+  const wk = s => { const d = new Date(s+'T00:00:00Z'); d.setUTCDate(d.getUTCDate() - (d.getUTCDay()+6)%7); return iso(d); };
+  const ports = Object.keys(an.series||{});
+  const byWeek = {};
+  ports.forEach(p => (an.series[p]||[]).forEach(r => { if (r.date <= cutS && r.total != null) { const w = wk(r.date); ((byWeek[w] ||= {})[p] ||= []).push(r.total); } }));
+  const lastAvg = {}, qD = [], qV = [];
+  Object.keys(byWeek).sort().forEach(w => {
+    ports.forEach(p => { const a = byWeek[w][p]; if (a) lastAvg[p] = a.reduce((x,y) => x+y, 0) / a.length; });
+    if (ports.length && ports.every(p => p in lastAvg)) { qD.push(w); qV.push(Math.round(ports.reduce((s,p) => s + lastAvg[p], 0))); }
+  });
+
+  const U = tail(upS, 16), K = tail(khS, 16), J = tail(jaS, 16), Q = tail({d:qD, v:qV}, 16);
+  const mon = m => monOf(m+'-01');
 
   const M = [
+    {lab:'Upstream storage', val:U.v[U.v.length-1].toFixed(1), unit:'mln bbl', st:'Goreh-Omid and Bahregan', s:U, fmt:v=>v.toFixed(2)+' mln bbl'},
     {lab:'Kharg storage', val:K.v[K.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(khS,28),'mln bbl'), s:K, fmt:v=>v.toFixed(2)+' mln bbl'},
     {lab:'Jask storage', val:J.v[J.v.length-1].toFixed(1), unit:'mln bbl', st:word(change(jaS,28),'mln bbl'), s:J, key:true, fmt:v=>v.toFixed(2)+' mln bbl'},
-    {lab:'Kharg loadings', val:String(perMonth[perMonth.length-1]), unit:'in '+monOf(months[months.length-1]+'-01'), st: lastLoad ? 'Last seen '+fmtDay(lastLoad) : '', s:{d:months.map(m=>m+'-01'), v:perMonth}, bars:true, fmt:v=>v+(v===1?' loading':' loadings')},
-    {lab:'Tankers waiting at Kharg', val:String(Q.v[Q.v.length-1]), unit:'ships', st: vlccNow!=null ? vlccNow+' of them VLCC-size' : '', s:Q, fmt:v=>v+' tankers'},
+    {lab:'Tankers loaded', val:String(ldV[ldV.length-1]), unit:'in '+mon(ldM[ldM.length-1]), st:'Kharg, Lavan, Jask and Assaluyeh', s:{d:ldM.map(m=>m+'-01'), v:ldV}, bars:true, fmt:v=>v+(v===1?' tanker':' tankers')},
+    {lab:'Tankers at anchor', val:String(Q.v[Q.v.length-1]), unit:'ships', st:'Kharg, Bandar Abbas, Jask, Chabahar', s:Q, week:true, fmt:v=>v+' tankers'},
+    {lab:'Transfers at sea', val:String(stV[stV.length-1]), unit:'in '+mon(stM[stM.length-1]), st:'Ship to ship, nine zones', s:{d:stM.map(m=>m+'-01'), v:stV}, bars:true, fmt:v=>v+(v===1?' transfer':' transfers')},
   ];
 
   const el = document.getElementById('mult');
@@ -459,7 +473,7 @@ footer .wrap div:last-child{text-align:right}
     }
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}${lbl}</svg>`;
     const when = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB', c.bars ? {month:'long',year:'numeric',timeZone:'UTC'} : {day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-    hover(box, vals.map((v,i) => ({x:x(i), y:y(v), col: c.bars ? '#000' : col, html:`${when(c.s.d[i])}<b>${c.fmt(v)}</b>`})));
+    hover(box, vals.map((v,i) => ({x:x(i), y:y(v), col: c.bars ? '#000' : col, html:`${c.week?'Week of ':''}${when(c.s.d[i])}<b>${c.fmt(v)}</b>`})));
   }
   function hover(box, pts){
     const tip=document.createElement('div'); tip.className='tip';
