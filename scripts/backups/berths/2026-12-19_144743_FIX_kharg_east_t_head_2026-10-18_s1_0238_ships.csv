@@ -1,0 +1,2 @@
+auto_cls,cls,counted,decision,dwell_days,lat,length_m,length_raw_m,lon,n,obs_id,since,since_first,source,state,width_m
+SMALL,SMALL,True,auto,8,29.23055,200,193,50.33455,1,kharg_east_t_head_2026-10-18_s1_0238,2026-10-10,False,auto,стоит,29
