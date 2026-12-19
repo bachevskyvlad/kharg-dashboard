@@ -60,7 +60,7 @@ jobs:
           git config user.name  "OilRadar Pipeline"
           git config user.email "pipeline@oilradar.io"
           git add scripts/backups/berths/
-          git commit -m "backup: old berth_occupancy before the 6-berth recount [run ${{ github.run_id }}]"
+          git commit -m "backup: berths rows before the history load [run ${{ github.run_id }}]"
           git pull --rebase origin main
           git push
 
@@ -78,7 +78,7 @@ jobs:
         run: |
           git add site/data/berths.json
           if ! git diff --cached --quiet; then
-            git commit -m "data: berths.json from the 6-berth recount [run ${{ github.run_id }}]"
+            git commit -m "data: berths.json from the history recount [run ${{ github.run_id }}]"
             git pull --rebase origin main
             git push
           fi

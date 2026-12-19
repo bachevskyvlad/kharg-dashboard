@@ -4,7 +4,8 @@ Input: a bundle built from the recount 2017 → today (bundle.json.gz: {"obs": [
 and window.tar.gz (observation JSON of the last 40 days per berth, to seed the daily run).
 
 --dry-run (default): print what would be deleted and written, change nothing.
---apply: 1) backup CSV of the old tables -> scripts/backups/berths/ (the workflow commits it in a step before),
+--apply: 1) backup CSV of the old tables and of the current rv_berth_obs / rv_berth_ships rows of every berth in the bundle
+            -> scripts/backups/berths/ (--backup-only; the workflow commits it in a step before),
          2) write the new rows to rv_berth_obs / rv_berth_ships (status 'auto'; rows already reviewed are kept),
          3) delete all rows of the old table berth_occupancy (berth_v5),
          4) upload the observation window to Storage (bucket berths-obs), 5) export site/data/berths.json."""
@@ -24,12 +25,19 @@ db = C.DB()
 ORDER = {'berth_occupancy': 'date,orbit,berth'}
 def count_rows(t):
     h = {'apikey': db.key, 'Authorization': f'Bearer {db.key}', 'Prefer': 'count=exact', 'Range': '0-0'}
-    import urllib.request
-    with urllib.request.urlopen(urllib.request.Request(f'{db.base}/rest/v1/{t}?select=*', headers=h), timeout=60) as r:
-        return int(r.headers['Content-Range'].split('/')[-1])
+    import urllib.request, urllib.error
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f'{db.base}/rest/v1/{t}?select=*', headers=h), timeout=60) as r:
+            return int(r.headers['Content-Range'].split('/')[-1])
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return None      # old table already dropped
+        raise
 B = json.load(gzip.open(a.bundle)); obs, ships = B['obs'], B['ships']
 ids = {r['obs_id'] for r in obs}
 assert all(s['obs_id'] in ids for s in ships), 'ship rows without an observation'
+BERTHS = sorted({r['berth'] for r in obs})
+OLD = [t for t in OLD if count_rows(t) is not None]
+cur_obs = {b: db.get_all(f'rv_berth_obs?berth=eq.{b}&select=*&order=obs_id') for b in BERTHS}
 
 # summary
 old_n = {}
@@ -42,6 +50,10 @@ for r in obs: by[r['berth']][r['date'][:4]] += 1
 print('УДАЛИТЬ (старая таблица причалов berth_v5):')
 for t, (n, d0, d1) in old_n.items(): print(f'  {t}: {n} строк, {d0} … {d1}')
 print(f'ЗАПИСАТЬ: rv_berth_obs {len(obs)} снимков, rv_berth_ships {len(ships)} танкеров; уже проверенных и потому нетронутых: {len(ids & reviewed)}')
+for b in BERTHS:
+    have = {r['obs_id'] for r in cur_obs[b]}; new = {r['obs_id'] for r in obs if r['berth'] == b}
+    print(f'  {b}: в базе {len(have)} снимков; перезапишется {len(have & new - reviewed)}, добавится {len(new - have)}, '
+          f'останется как есть (проверены) {len(have & new & reviewed)}, есть только в базе {len(have - new)}')
 for p in C.PORTS:
     c = by[p]; ds = sorted(r['date'] for r in obs if r['berth'] == p)
     print(f'  {C.PORT_EN[p]}: {sum(c.values())} снимков, {ds[0] if ds else "-"} … {ds[-1] if ds else "-"}; по годам ' + ' '.join(f'{y}:{n}' for y, n in sorted(c.items())))
@@ -61,7 +73,16 @@ for t in OLD:
     with gzip.open(os.path.join(C.BACKUP, f'{ts}_old_{t}.csv.gz'), 'wt', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); [w.writerow(r) for r in rows]
     print(f'бэкап {t}: {len(rows)} строк')
-if a.backup_only: sys.exit()
+if a.backup_only:   # current rows of the berths being replaced (CLAUDE.md §C: backup CSV committed before any write)
+    for b in BERTHS:
+        ro = cur_obs[b]; rs = db.get_all(f'rv_berth_ships?obs_id=like.{b}_*&select=*&order=obs_id,n')
+        for name, rows in (('obs', ro), ('ships', rs)):
+            if not rows: continue
+            keys = sorted({k for r in rows for k in r})
+            with gzip.open(os.path.join(C.BACKUP, f'{ts}_load_{b}_{name}.csv.gz'), 'wt', newline='') as fh:
+                w = csv.DictWriter(fh, fieldnames=keys); w.writeheader(); [w.writerow(r) for r in rows]
+            print(f'бэкап rv_berth_{name} {b}: {len(rows)} строк')
+    sys.exit()
 # 2. write new rows (reviewed observations stay as they are); stale ship rows of the same observations go first
 obs_w = [r for r in obs if r['obs_id'] not in reviewed]; keep = [r['obs_id'] for r in obs_w]
 import urllib.parse
