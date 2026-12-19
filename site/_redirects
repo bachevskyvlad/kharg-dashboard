@@ -10,5 +10,5 @@
 /dashboard /product/dashboard.html 200
 /dashboard.html /product/dashboard.html 200
 /tutorial /product/tutorial.html 200
-/hormuz-strait /marketing/hormuz-strait.html 200
+/hormuz-strait / 301
 /lng/balance /marketing/lng-balance.html 200

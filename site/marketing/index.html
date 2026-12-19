@@ -28,10 +28,10 @@
 <meta name="twitter:description" content="How much oil is Iran exporting? OilRadar reads radar and optical satellite imagery over Kharg, Jask and Iranian waters: oil in the tanks every 6 days, tankers every 3 days.">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"OilRadar","url":"https://oilradar.io","description":"Satellite intelligence platform tracking Iran crude oil exports from Kharg Island using Sentinel-1 SAR imagery. 4–7 week lead over EIA and JODI.","contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://calendly.com/bachevsky/intro"},"founders":[{"@type":"Person","name":"Vladislav Bachevsky","jobTitle":"Founder","sameAs":"https://www.linkedin.com/in/bachevsky/"}]}
+{"@context":"https://schema.org","@type":"Organization","name":"OilRadar","url":"https://oilradar.io","description":"Satellite intelligence platform tracking Iran crude oil exports from Kharg Island using Sentinel-1 radar and Sentinel-2 optical imagery, independent of AIS.","contactPoint":{"@type":"ContactPoint","contactType":"sales","url":"https://calendly.com/bachevsky/intro"},"founders":[{"@type":"Person","name":"Vladislav Bachevsky","jobTitle":"Founder","sameAs":"https://www.linkedin.com/in/bachevsky/"}]}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is OilRadar?","acceptedAnswer":{"@type":"Answer","text":"OilRadar tracks crude oil storage at Kharg Island, Iran using Sentinel-1 SAR satellite imagery. Kharg handles ~90% of Iranian crude exports. We deliver storage signals 4–7 weeks before EIA and JODI reports."}},{"@type":"Question","name":"What is Kharg Island?","acceptedAnswer":{"@type":"Answer","text":"Kharg Island handles approximately 90% of Iran's crude oil exports. Storage builds at Kharg signal export friction; drawdowns signal active VLCC loading."}},{"@type":"Question","name":"How does OilRadar track oil storage?","acceptedAnswer":{"@type":"Answer","text":"We use Sentinel-1 SAR radar. The signal bounces off the internal walls of floating-roof tanks. A low roof returns a brighter reflection. We invert this — inverse crescent radiometry — to calculate fill volume across all 47 tanks."}},{"@type":"Question","name":"How much does OilRadar cost and how do I pay?","acceptedAnswer":{"@type":"Answer","text":"Individual access is $150 a month or $1,500 a year for one person; Pro is $1,500 a month or $15,000 a year for a team. You can start with a 7-day free trial on your card. Leave your email on oilradar.io and the link comes by email the same working day."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is OilRadar?","acceptedAnswer":{"@type":"Answer","text":"OilRadar tracks crude oil storage at Kharg Island, Iran using Sentinel-1 SAR satellite imagery. Kharg handles ~90% of Iranian crude exports. Storage is measured on every radar pass, about every six days, independent of AIS and official reporting."}},{"@type":"Question","name":"What is Kharg Island?","acceptedAnswer":{"@type":"Answer","text":"Kharg Island handles approximately 90% of Iran's crude oil exports. Storage builds at Kharg signal export friction; drawdowns signal active VLCC loading."}},{"@type":"Question","name":"How does OilRadar track oil storage?","acceptedAnswer":{"@type":"Answer","text":"We use Sentinel-1 SAR radar. The signal bounces off the internal walls of floating-roof tanks. A low roof returns a brighter reflection. We invert this — inverse crescent radiometry — to calculate fill volume across all 47 tanks."}},{"@type":"Question","name":"How much does OilRadar cost and how do I pay?","acceptedAnswer":{"@type":"Answer","text":"Individual access is $150 a month or $1,500 a year for one person; Pro is $1,500 a month or $15,000 a year for a team. You can start with a 7-day free trial on your card. Leave your email on oilradar.io and the link comes by email the same working day."}}]}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-TZQ5VH3GPY"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
@@ -191,8 +191,8 @@ footer .wrap div:last-child{text-align:right}
 
 <main class="wrap">
   <section class="lead">
-    <h1>Iran’s oil exports, seen weeks<br class="br"> before the official numbers</h1>
-    <p class="dek">OilRadar reads radar and optical satellite imagery over Iran’s terminals and waters. Oil in the tanks is measured every six days, tankers every three, and the numbers reach clients four to seven weeks before EIA and JODI report them.</p>
+    <h1>Iran’s oil exports, seen from orbit<br class="br"> every few days</h1>
+    <p class="dek">OilRadar reads radar and optical satellite imagery over Iran’s terminals and waters. Oil in the tanks is measured every six days, tankers every three, without relying on AIS, which many tankers carrying Iranian crude switch off.</p>
   </section>
 
   <div class="band" role="img" aria-label="Kharg Island oil terminal from orbit"></div>
@@ -207,7 +207,7 @@ footer .wrap div:last-child{text-align:right}
       <p>Tankers are counted from radar and optical images every three days: which of Kharg’s berths hold a ship, how many wait at the anchorage and of what size, how many leave the Gulf through Hormuz, and how often crude moves ship to ship in Iranian waters, with the volume of each transfer.</p>
     </div>
     <div>
-      <p>The numbers are built for desks that trade or report on Iranian supply: a level, its change, and the series behind it. Clients see every new pass in the dashboard and can pull it by API; this page shows data up to two weeks old.</p>
+      <p>The numbers are built for desks that trade or report on Iranian supply: a level, its change, and the series behind it. Clients see every new pass in the dashboard, and Pro clients can pull it by API; this page shows data up to two weeks old.</p>
     </div>
   </section>
 
@@ -257,7 +257,7 @@ footer .wrap div:last-child{text-align:right}
     <h2 class="h2">Questions</h2>
     <div class="faq">
       <div><h3>Is this a forecast?</h3><p>No. OilRadar reports what the images show: barrels in the tanks, ships at the berths, ships leaving. What it means for price is your call.</p></div>
-      <div><h3>Where does the data come from?</h3><p>Copernicus Sentinel-1 radar, which sees through cloud and at night, and Sentinel-2 optical imagery. Ship counts are checked by eye before they are published.</p></div>
+      <div><h3>Where does the data come from?</h3><p>Copernicus Sentinel-1 radar, which sees through cloud and at night, and Sentinel-2 optical imagery. Ship counts come from automatic detection and are checked by eye afterwards; not every image has been checked yet.</p></div>
       <div><h3>How do I pay?</h3><p>Leave your email and the link comes the same working day. Start with seven days free on your card, or pay straight away, by the month or for the year.</p></div>
     </div>
   </section>

@@ -1,59 +1,44 @@
 # OilRadar
 
-> OilRadar is the leading satellite intelligence platform for Kharg Island, Iran — the world's most critical crude oil export chokepoint. We track all 47 floating-roof tanks at Kharg Island via Sentinel-1 SAR imagery, providing 4–7 weeks of lead time over official EIA and JODI reports on Iranian crude exports.
+> OilRadar is satellite data on Iran's crude oil exports. It measures the oil in the tanks at Kharg Island, Jask and Goreh-Omid on Sentinel-1 radar images, and counts tankers at Iran's berths, anchorages and ship-to-ship transfer zones on Sentinel-1 and Sentinel-2 images, without relying on AIS.
 
-OilRadar is a data intelligence product for commodity traders, macro hedge funds, and energy analysts who need early signals on physical crude oil supply before official data is published.
+OilRadar is for traders, analysts and journalists who follow Iranian supply. It reports what the images show: barrels in the tanks, ships at the berths, ships at anchor, ships leaving. It is not a price forecast.
 
-## What OilRadar Does
+## What OilRadar measures
 
-OilRadar processes Sentinel-1 SAR (Synthetic Aperture Radar) satellite imagery to measure the fill level of floating-roof oil storage tanks at major export terminals. Unlike AIS vessel tracking or official government statistics, SAR imagery directly observes physical oil inventories at the source — before any tanker moves.
+- **Oil in the tanks:** all 47 floating-roof crude tanks at Kharg Island, plus Jask and Goreh-Omid (the route that avoids the Strait of Hormuz), in millions of barrels, on every Sentinel-1 pass, about every six days.
+- **Tankers at the berths:** Kharg (Sea Island, T-head, south-east pier), Lavan, and the single-point moorings at Jask and Assaluyeh. A tanker at a berth means loading.
+- **Tankers at anchor:** Kharg, Bandar Abbas, Jask and Chabahar, by class (VLCC, Suezmax, Aframax, Panamax), with how long each has been waiting.
+- **Ship-to-ship transfers** in nine zones of Iranian waters.
+- **Ships at Qatar's LNG berths:** the six LNG berths of Ras Laffan on Sentinel-1 and Sentinel-2 images, since 2018 (Pro plan).
+- **Europe gas storage and LNG:** free public pages built on official data (GIE AGSI+, ENTSOG, Eurostat, EIA and others), listed below.
 
-## Key Facts
+## How it works
 
-- **Lead time:** 4–7 weeks ahead of EIA, JODI, and IEA reports
-- **Update frequency:** on average every ~6 days (Sentinel-1 pass schedule)
-- **Primary coverage:** Kharg Island export terminal, Iran — 47 tanks, operational since March 2023
-- **Iran focus:** Kharg handles ~90% of Iranian crude exports (~3.5 Mb/d at peak)
-- **New metrics (2026):** Fill Rate, Storage Pressure Index, Export Pulse Score, Structural Idle Ratio, Tank Activity Index, Volatility Spike Alert
-- **Custom coverage on request:** Saudi Arabia, Iraq (Basra), Kuwait, UAE (Fujairah), Qatar
-- **Methodology:** Floating roof tank shadow analysis via C-band SAR backscatter
-- **Hit rate:** 86% accuracy on export bottleneck prediction when pre-event storage was rising
-- **Insurance shock impact:** Average +0.41M bbl storage accumulation within 5 weeks of insurance premium spike
-- **Sanctions lag:** Shadow fleet sanctions take 7 weeks to reach the exporter's berths in observed data
-
-## How It Works
-
-1. Sentinel-1 C-band radar images the terminal on average every ~6 days, penetrating clouds and darkness
-2. Floating roof tanks cast measurable radar shadows — shadow geometry reveals whether each roof is up (full) or down (near empty)
-3. Known tank diameter × fill ratio = approximate crude volume in million barrels
-4. Storage dynamics (build vs. drawdown) reveal the export signal 4–7 weeks before market consensus
+1. Sentinel-1 C-band radar images the terminals through cloud and at night, about every six days at each site.
+2. A floating roof sits high when a tank is full and low when it is empty; the radar return from the tank wall gives the fill level. Tank sizes turn fill levels into barrels.
+3. Tankers are detected on Sentinel-1 and Sentinel-2 images about every three days and sized by length.
+4. Ship counts come from automatic detection and are checked by eye afterwards; not every image has been checked yet.
 
 ## Why Kharg Island
 
-Kharg Island (Iran) handles approximately 90% of Iranian crude oil exports. It is the single most important choke point for Iranian supply. Storage builds at Kharg indicate export friction or tanker queuing; storage draws indicate active loading and supply entering the global market.
+Kharg Island handles about 90% of Iran's crude oil exports. Rising storage at Kharg means oil is arriving faster than it is loaded; falling storage means tankers are loading.
 
-## Information Lag Comparison
+## Plans
 
-| Source | Lag to market-moving signal |
-|---|---|
-| OilRadar (SAR) | ~6-day revisit |
-| AIS trackers | 1–2 weeks |
-| Shipping agents | 2–4 weeks |
-| EIA / JODI | 4–8 weeks |
-| IEA Reports | 6–10 weeks |
+- **Free trial:** 7 days, then $150 a month.
+- **Individual:** $150 a month or $1,500 a year, one person: every new pass, oil in the tanks, tankers at berths and anchorages, ship-to-ship transfers.
+- **Pro:** $1,500 a month or $15,000 a year, a team: adds ships at Qatar's LNG berths, CSV export and API.
+- The public landing page shows data up to two weeks old. Not investment advice.
 
-## Products
+## Free pages
 
-- **Kharg Monitor** (`https://oilradar.io/`): Live storage level dashboard updated on average every ~6 days via Sentinel-1 SAR
-- **Europe Gas Storage Monitor** (`https://oilradar.io/gas-storage`): Daily GIE AGSI+ data for 8 EU countries and the EU total, with a 60-day weather-based storage forecast — primary leading indicator for TTF pricing and winter supply risk
-- **LNG Monitor** (`https://oilradar.io/lng`): Monthly LNG imports of the EU, Japan and India, US LNG exports, LNG from the US, Qatar and Russia, and gas prices in Europe, Japan and the US
-- **LNG Europe** (`https://oilradar.io/lng/europe`): Daily LNG send-out at 32 EU terminals (ENTSOG), EU LNG imports by supplier (Eurostat), share of US LNG exports going to Europe (EIA) and terminal outages (GIE ALSI)
-- **LNG Suppliers** (`https://oilradar.io/lng/suppliers`): Monthly US LNG exports by destination with the EIA forecast, and LNG from Qatar arriving in the EU and Japan (EIA, Eurostat, Trade Statistics of Japan)
-- **Ships at Qatar's LNG berths** (client dashboard): ships at the six LNG berths of Ras Laffan on Sentinel-1 and Sentinel-2 images, every one to five days since 2018
-- **LNG Asia** (`https://oilradar.io/lng/asia`): Monthly LNG imports of Japan and India, Japan's imports by origin, weekly LNG stocks of Japan's power utilities (METI) and gas prices (World Bank)
-- **LNG Balance** (`https://oilradar.io/lng/balance`): Monthly LNG exports of 10 countries (US, Qatar, Australia, Malaysia, Nigeria, Algeria, Trinidad and Tobago, Brunei, Norway, Canada) and imports of 12 (EU, UK, Türkiye, China, Japan, South Korea, India, Taiwan, Thailand, Singapore, Egypt, Kuwait), with the change from a year earlier (EIA, Eurostat, Japan customs, PPAC, JODI-Gas)
-- **Dardanelles Vessel Queue Monitor** (`https://oilradar.io/dardanelles`): Satellite-derived vessel queue index for both Dardanelles anchorage zones — Aegean entrance (Bozcaada) and Marmara Sea exit (Şarköy). Tracks Capesize, Post-Panamax, Panamax, and Handymax vessels waiting to transit the Turkish Straits. Sentinel-1 SAR, ~6-day revisit, historical data since 2016.
-- **Custom Country Coverage** (on request): Same SAR methodology applied to additional terminals — Saudi Arabia, Iraq (Basra), Kuwait, UAE (Fujairah), Qatar. Scoped per engagement.
+- **Europe Gas Storage Monitor** (`https://oilradar.io/gas-storage`): daily GIE AGSI+ data for 8 EU countries and the EU total against the 5-year norm, with a 60-day weather-based storage forecast
+- **LNG Monitor** (`https://oilradar.io/lng`): monthly LNG imports of the EU, Japan and India, US LNG exports, LNG from the US, Qatar and Russia, and gas prices in Europe, Japan and the US
+- **LNG Europe** (`https://oilradar.io/lng/europe`): daily LNG send-out at 32 EU terminals (ENTSOG), EU LNG imports by supplier (Eurostat), share of US LNG exports going to Europe (EIA) and terminal outages (GIE ALSI)
+- **LNG Suppliers** (`https://oilradar.io/lng/suppliers`): monthly US LNG exports by destination with the EIA forecast, and LNG from Qatar arriving in the EU and Japan (EIA, Eurostat, Trade Statistics of Japan)
+- **LNG Asia** (`https://oilradar.io/lng/asia`): monthly LNG imports of Japan and India, Japan's imports by origin, weekly LNG stocks of Japan's power utilities (METI) and gas prices (World Bank)
+- **LNG Balance** (`https://oilradar.io/lng/balance`): monthly LNG exports of 10 countries (US, Qatar, Australia, Malaysia, Nigeria, Algeria, Trinidad and Tobago, Brunei, Norway, Canada) and imports of 12 (EU, UK, Türkiye, China, Japan, South Korea, India, Taiwan, Thailand, Singapore, Egypt, Kuwait), with the change from a year earlier (EIA, Eurostat, Japan customs, PPAC, JODI-Gas)
 
 ## Gas and LNG data
 
@@ -115,12 +100,11 @@ Written from the data above every day; each figure names its month and source.
 
 ## Articles
 
-- [How We Track Iranian Crude Oil Exports Using Sentinel-1 SAR Satellite Imagery](https://medium.com/p/2e550a114d90) — Full methodology: SAR data collection, floating roof tank analysis, calibration against EIA/JODI, and lead time validation. Published June 2026.
+- [How We Track Iranian Crude Oil Exports Using Sentinel-1 SAR Satellite Imagery](https://medium.com/p/2e550a114d90) — methodology: SAR data collection and floating-roof tank analysis. Published June 2026.
 
 ## Team
 
-- **Vladislav Bachevsky** — Founder & Lead Analyst. Deep background in SAR satellite imagery intelligence, OSINT, and oil markets data analysis. LinkedIn: https://www.linkedin.com/in/bachevsky/ | X/Twitter: https://x.com/IberianLobos | Medium: https://medium.com/@somewho
-- **Artem Bachevsky** — CTO & Lead Developer. Expertise in data pipelines, security, OSINT tooling, and infrastructure.
+- **Vladislav Bachevsky** — founder and analyst. Builds and runs OilRadar on his own: satellite processing, the data pipeline and the analysis. LinkedIn: https://www.linkedin.com/in/bachevsky/ | X/Twitter: https://x.com/IberianLobos | Medium: https://medium.com/@somewho
 
 ## Contact & Links
 
@@ -132,13 +116,11 @@ Written from the data above every day; each figure names its month and source.
 
 ## Pages
 
-- [Home](https://oilradar.io/): Main landing — methodology, signal vs. EIA comparison, coverage, pricing tiers
-- [Kharg Island Storage Monitor](https://oilradar.io/): Live SAR crude oil storage dashboard for Iran's primary export terminal
+- [Home](https://oilradar.io/): Iran's oil exports from satellite images — what is measured, plans and pricing
 - [Europe Gas Storage Monitor](https://oilradar.io/gas-storage): European underground gas storage levels in 8 EU countries and the EU total, against the 5-year norm
 - [LNG Monitor](https://oilradar.io/lng): LNG imports of the EU, Japan and India, US LNG exports and gas prices on one page
 - [LNG Europe](https://oilradar.io/lng/europe): How much LNG reaches the EU each day, who supplies it and how full the terminals are
 - [LNG Suppliers](https://oilradar.io/lng/suppliers): US LNG exports by destination and LNG from Qatar
 - [LNG Asia](https://oilradar.io/lng/asia): LNG imports of Japan and India, LNG stocks in Japan and prices
 - [LNG Balance](https://oilradar.io/lng/balance): World LNG exports and imports by country, monthly, against a year earlier
-- [Dardanelles Vessel Queue Monitor](https://oilradar.io/dardanelles): Satellite-derived vessel queue index at Dardanelles Strait — Aegean entrance anchorage (Bozcaada) and Marmara Sea exit (Şarköy). 10-year SAR history, vessel class breakdown (Capesize, Post-Panamax, Panamax, Handymax), Queue Index vs baseline.
-- [Team](https://oilradar.io/team): About the OilRadar team
+- [Team](https://oilradar.io/team): Who runs OilRadar

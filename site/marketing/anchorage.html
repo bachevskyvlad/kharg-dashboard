@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oilradar.io/anchorage">
 <meta property="og:title" content="Kharg Island Tanker Queue — Satellite Tanker Count | OilRadar">
-<meta property="og:description" content="Live tanker queue at Kharg Island — VLCC, Suezmax, Aframax and Panamax counts from Sentinel-1 radar and Sentinel-2 optical images since 2017. Leading indicator for Iranian crude exports.">
+<meta property="og:description" content="Live tanker queue at Kharg Island — VLCC, Suezmax, Aframax and Panamax counts from Sentinel-1 radar and Sentinel-2 optical images since 2017. Read together with loadings at the berths.">
 <meta property="og:image" content="https://oilradar.io/assets/images/og-image-v2.png">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="OilRadar">
@@ -77,8 +77,8 @@
     },
     {
       "@type": "Question",
-      "name": "Is the Kharg tanker queue a leading indicator for Iranian crude exports?",
-      "acceptedAnswer": {"@type": "Answer", "text": "Yes. A rising tanker queue at Kharg Island — especially an increase in VLCC and Suezmax count — signals higher upcoming Iranian crude exports. This satellite-derived signal leads official export data from EIA, JODI, and AIS-based trackers by 2–4 weeks, as vessels must queue before loading and transit time adds further lag to reported figures."}
+      "name": "What does the Kharg tanker queue tell you?",
+      "acceptedAnswer": {"@type": "Answer", "text": "How many large tankers wait off Kharg Island, and of what size. Read it together with loadings at the berths: in normal times a longer queue means more ships waiting to load, but when exports are blocked tankers sit idle at anchor, so a long queue can mean exports are stuck rather than rising."}
     },
     {
       "@type": "Question",
@@ -294,7 +294,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
 <h2>Kharg Island Tanker Queue — Satellite Tanker Count Since 2017</h2>
 <p>OilRadar tracks the tanker queue at Kharg Island, Iran's primary crude oil export terminal, using Sentinel-1 synthetic aperture radar (SAR) and Sentinel-2 optical satellite imagery. Tankers 220 m and longer at anchor off Kharg Island are counted every few days, with data going back to 2017. The queue is broken down by tanker class: VLCC (Very Large Crude Carrier), Suezmax, Aframax, and Panamax.</p>
 <h3>What is the Kharg Island Tanker Queue Index?</h3>
-<p>The Tanker Queue Index (TQI) is the latest tanker count at the Kharg Island anchorage as a percentage of the 95th percentile of all counts. A high TQI — elevated numbers of VLCCs and Suezmaxes waiting to load — is a leading indicator for Iranian crude oil exports. The index leads official export data from EIA, JODI, and AIS-based trackers by 2–4 weeks.</p>
+<p>The Tanker Queue Index (TQI) is the latest tanker count at the Kharg Island anchorage as a percentage of the 95th percentile of all counts. A high TQI means many VLCCs and Suezmaxes at anchor. Whether they are waiting to load or sitting idle shows in the loadings at the berths.</p>
 <h3>How Many Tankers Are Waiting at Kharg Island?</h3>
 <p>The tanker queue at Kharg Island is updated every few days. Historical data since 2017 allows comparison to seasonal averages and identification of unusual congestion events. A rising queue combined with falling storage levels at Kharg Island confirms active crude loading and high export pace.</p>
 <h3>Why Does the Kharg Tanker Queue Matter for Oil Markets?</h3>
@@ -310,7 +310,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:32px 4
     <a href="/monitor" class="footer-link">Monitor</a>
     <a href="/gas-storage" class="footer-link">Gas Storage</a>
     <a href="/team" class="footer-link">Team</a>
-    <span class="footer-text">© 2025 OilRadar</span>
+    <span class="footer-text">© 2026 OilRadar</span>
   </div>
 </footer>
 
@@ -574,7 +574,7 @@ window.addEventListener('resize', () => { if (ALL_RECORDS.length) drawChart(ALL_
 <div style="display:none" aria-hidden="true">
 OilRadar Kharg Island Tanker Queue Monitor. Tankers 220 m and longer at anchor off Kharg Island, Iran, counted on Sentinel-1 radar and Sentinel-2 optical satellite images, from 2017 to present.
 Tanker classes by length: VLCC (300 m and longer), Suezmax (260–290 m), Aframax (240–250 m), Panamax (220–230 m).
-The Tanker Queue Index (TQI) is the latest count as a percentage of the 95th percentile of all counts. A rising TQI with high VLCC and Suezmax counts indicates strong upcoming Iranian crude export demand, leading official EIA and JODI figures by 2–4 weeks.
+The Tanker Queue Index (TQI) is the latest count as a percentage of the 95th percentile of all counts. A high TQI means many VLCCs and Suezmaxes at anchor; loadings at the berths show whether they are waiting to load or sitting idle.
 Kharg Island handles approximately 90% of Iran's crude oil exports. Data source: Sentinel-1 and Sentinel-2 (Copernicus), processed by OilRadar. Updated every few days.
 </div>
 </noscript>
