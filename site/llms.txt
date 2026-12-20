@@ -57,8 +57,8 @@ Written from the data above every day; each figure names its month and source.
 <!-- facts:start -->
 ### Europe gas storage (https://oilradar.io/gas-storage)
 
-- EU gas storage on 17 Dec 2026: 56.2% full, 636 TWh. 5-year norm for the date: 75.3%, so 19.2 points below it. Change over 7 days: −2.3 points.
-- By country, % full on 17 Dec 2026: Germany 44.6% (norm 76.3%); Italy 73.5% (norm 81.0%); France 52.9% (norm 74.9%); Netherlands 47.9% (norm 65.3%); Austria 51.9% (norm 73.4%); Poland 81.8% (norm 90.2%); Hungary 60.8% (norm 71.6%); Spain 70.5% (norm 83.7%).
+- EU gas storage on 18 Dec 2026: 55.8% full, 632 TWh. 5-year norm for the date: 75.0%, so 19.2 points below it. Change over 7 days: −2.2 points.
+- By country, % full on 18 Dec 2026: Germany 44.5% (norm 76.1%); Italy 73.0% (norm 80.6%); France 52.1% (norm 74.3%); Netherlands 47.6% (norm 64.8%); Austria 51.6% (norm 73.2%); Poland 81.6% (norm 90.1%); Hungary 60.7% (norm 71.2%); Spain 70.3% (norm 83.3%).
 - Source: GIE AGSI+. Norm: average fill on the same date over the previous five years.
 
 ### LNG overview (https://oilradar.io/lng)
@@ -71,7 +71,7 @@ Written from the data above every day; each figure names its month and source.
 
 ### LNG in Europe (https://oilradar.io/lng/europe)
 
-- LNG send-out from EU terminals into the gas grid, 30 days to 16 Dec 2026: 134 TWh, +5% from the same days a year earlier. Since 1 January: 1,348 TWh, −5% (ENTSOG).
+- LNG send-out from EU terminals into the gas grid, 30 days to 18 Dec 2026: 136 TWh, +6% from the same days a year earlier. Since 1 January: 1,358 TWh, −5% (ENTSOG).
 - EU LNG imports, Oct 2026: 11.8 bcm, −10% from a year earlier. By supplier: United States 53%, Algeria 20%, Nigeria 7%, Norway 0%, Qatar 0% (Eurostat). Russia is left out: several member states report Russian cargoes as not specified.
 - Share of US LNG exports going to Europe (EU, UK and Türkiye), Sep 2026: 55%, against 63% a year earlier (EIA).
 
