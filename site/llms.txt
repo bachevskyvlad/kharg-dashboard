@@ -57,27 +57,27 @@ Written from the data above every day; each figure names its month and source.
 <!-- facts:start -->
 ### Europe gas storage (https://oilradar.io/gas-storage)
 
-- EU gas storage on 22 Dec 2026: 55.0% full, 622 TWh. 5-year norm for the date: 73.6%, so 18.6 points below it. Change over 7 days: −1.8 points.
-- By country, % full on 22 Dec 2026: Germany 44.3% (norm 75.1%); Italy 71.3% (norm 78.9%); France 51.1% (norm 72.4%); Netherlands 46.3% (norm 63.1%); Austria 51.6% (norm 72.0%); Poland 81.2% (norm 89.7%); Hungary 60.5% (norm 69.6%); Spain 69.2% (norm 82.1%).
+- EU gas storage on 23 Dec 2026: 54.8% full, 620 TWh. 5-year norm for the date: 73.3%, so 18.5 points below it. Change over 7 days: −1.7 points.
+- By country, % full on 23 Dec 2026: Germany 44.3% (norm 75.0%); Italy 70.9% (norm 78.6%); France 50.7% (norm 72.0%); Netherlands 46.1% (norm 62.7%); Austria 51.7% (norm 71.9%); Poland 81.2% (norm 89.4%); Hungary 60.5% (norm 69.3%); Spain 68.9% (norm 81.8%).
 - Source: GIE AGSI+. Norm: average fill on the same date over the previous five years.
 
 ### LNG overview (https://oilradar.io/lng)
 
 - EU LNG imports, Oct 2026: 11.8 bcm, −10% from a year earlier (Eurostat).
-- Japan LNG imports, Oct 2026: 5.8 bcm, −26% from a year earlier (Trade Statistics of Japan).
+- Japan LNG imports, Nov 2026: 6.7 bcm, +5% from a year earlier (Trade Statistics of Japan).
 - India LNG imports, Oct 2026 (provisional): 3.1 bcm, −6% from a year earlier (PPAC).
 - US LNG exports, Sep 2026: 15.1 bcm, +18% from a year earlier (EIA).
 - Gas prices, Nov 2026: TTF $28.37 per MMBtu, LNG import price in Japan $16.66, Henry Hub $2.94 (World Bank Pink Sheet, monthly averages).
 
 ### LNG in Europe (https://oilradar.io/lng/europe)
 
-- LNG send-out from EU terminals into the gas grid, 30 days to 22 Dec 2026: 138 TWh, +8% from the same days a year earlier. Since 1 January: 1,375 TWh, −5% (ENTSOG).
+- LNG send-out from EU terminals into the gas grid, 30 days to 23 Dec 2026: 139 TWh, +8% from the same days a year earlier. Since 1 January: 1,380 TWh, −5% (ENTSOG).
 - EU LNG imports, Oct 2026: 11.8 bcm, −10% from a year earlier. By supplier: United States 53%, Algeria 20%, Nigeria 7%, Norway 0%, Qatar 0% (Eurostat). Russia is left out: several member states report Russian cargoes as not specified.
 - Share of US LNG exports going to Europe (EU, UK and Türkiye), Sep 2026: 55%, against 63% a year earlier (EIA).
 
 ### LNG in Asia (https://oilradar.io/lng/asia)
 
-- Japan LNG imports, Oct 2026: 5.8 bcm (4.27 million tonnes), −26% from a year earlier. Largest suppliers that month: Australia 32%, Malaysia 17%, United States 11% (Trade Statistics of Japan).
+- Japan LNG imports, Nov 2026: 6.7 bcm (4.95 million tonnes), +5% from a year earlier. Largest suppliers that month: Australia 34%, Malaysia 19%, United States 9% (Trade Statistics of Japan).
 - India LNG imports, Oct 2026 (provisional): 3.1 bcm, −6% from a year earlier (PPAC).
 - LNG stocks of Japan's power utilities on 20 Dec 2026: 2.44 million tonnes, +0.62 million tonnes over four weeks (METI).
 - US LNG exports to Asia, Sep 2026: 4.5 bcm, +84% from a year earlier (EIA).
