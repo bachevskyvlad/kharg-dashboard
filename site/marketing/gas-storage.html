@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="How full Europe's gas storage is today, by country, against the 5-year norm, with a 60-day forecast. GIE AGSI+ data, updated daily.">
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og/gas-storage.png">
 <meta name="twitter:image:alt" content="Europe gas storage, % full: this season against last season and the 5-year average">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Europe Gas Storage Levels — GIE AGSI+ Daily Data", "description": "EU gas storage today: % full and TWh for the EU and 8 countries against the 5-year norm, with a 60-day weather forecast. GIE AGSI+ data, updated daily.", "url": "https://oilradar.io/gas-storage", "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "provider": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "spatialCoverage": {"@type": "Place", "name": "Europe"}, "temporalCoverage": "2011/..", "updateFrequency": "Daily", "keywords": ["Europe gas storage", "EU gas storage levels", "European gas storage today", "gas storage by country", "Germany gas storage", "Italy gas storage", "France gas storage", "Netherlands gas storage", "EU gas storage 5-year average", "gas storage forecast", "GIE AGSI+", "AGSI data", "TTF", "winter gas supply"], "isAccessibleForFree": true, "inLanguage": "en", "isBasedOn": ["https://agsi.gie.eu"], "variableMeasured": ["Gas storage fill, % of capacity", "Gas in storage, TWh", "5-year norm, %", "Net withdrawal, TWh per day"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_storage.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_forecast.json"}], "dateModified": "2026-12-24"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "Europe Gas Storage Levels — GIE AGSI+ Daily Data", "description": "EU gas storage today: % full and TWh for the EU and 8 countries against the 5-year norm, with a 60-day weather forecast. GIE AGSI+ data, updated daily.", "url": "https://oilradar.io/gas-storage", "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "provider": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "spatialCoverage": {"@type": "Place", "name": "Europe"}, "temporalCoverage": "2011/..", "updateFrequency": "Daily", "keywords": ["Europe gas storage", "EU gas storage levels", "European gas storage today", "gas storage by country", "Germany gas storage", "Italy gas storage", "France gas storage", "Netherlands gas storage", "EU gas storage 5-year average", "gas storage forecast", "GIE AGSI+", "AGSI data", "TTF", "winter gas supply"], "isAccessibleForFree": true, "inLanguage": "en", "isBasedOn": ["https://agsi.gie.eu"], "variableMeasured": ["Gas storage fill, % of capacity", "Gas in storage, TWh", "5-year norm, %", "Net withdrawal, TWh per day"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_storage.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_forecast.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/gas_price_outlook.json"}], "dateModified": "2026-12-24"}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -257,6 +257,18 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
       </div>
       <div class="chart-wrap" style="height:340px;"><canvas id="chartFc"></canvas></div>
       <div class="note" id="fcNote">—</div></div>
+    <div id="pxSection" style="display:none">
+    <div class="section-label">What it means for gas prices — TTF and JKM, next 1–3 months</div>
+    <div class="panel"><div class="panel-title">Price outlook from EU storage<span id="pxUpdated">—</span></div>
+      <div class="tiles" style="margin-bottom:18px">
+        <div class="tile"><div class="tile-label">TTF in 3 months</div><div class="tile-val" id="pxTtf3">—</div><div class="tile-sub" id="pxTtf3S">—</div></div>
+        <div class="tile"><div class="tile-label">JKM in 3 months</div><div class="tile-val" id="pxJkm3">—</div><div class="tile-sub" id="pxJkm3S">—</div></div>
+        <div class="tile"><div class="tile-label">TTF in 1 month</div><div class="tile-val" id="pxTtf1">—</div><div class="tile-sub" id="pxTtf1S">—</div></div>
+        <div class="tile"><div class="tile-label">Called right</div><div class="tile-val" id="pxHit">—</div><div class="tile-sub" id="pxHitS">—</div></div>
+      </div>
+      <div class="chart-wrap" style="height:300px;"><canvas id="chartPx"></canvas></div>
+      <div class="note" id="pxNote">—</div></div>
+    </div>
     <div class="section-label">Countries</div>
     <div class="panel reveal" style="overflow-x:auto"><div class="panel-title">Latest readings against the 5-year norm<span id="tableDate">—</span></div>
       <table class="data-table"><thead><tr><th>Country</th><th class="num">% full</th><th class="num">TWh</th><th class="num">5-yr norm</th><th class="num">vs norm, pp</th><th class="num">Week, pp</th><th class="num">Drawn per day, TWh</th><th class="num">Reaches 20%</th><th class="num">In 60 days</th><th>Signal</th></tr></thead><tbody id="countryTable"></tbody></table>
@@ -397,6 +409,38 @@ document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
 }catch(err){document.getElementById("loadingState").style.display="flex";document.getElementById("mainContent").style.display="none";document.getElementById("loadingState").innerHTML=`<div class="loading-text" style="color:var(--red)">JS error: ${err.message}</div>`;console.error(err);}
 }
 init();
+</script>
+<script>
+// Price outlook from EU storage vs its 5-year norm (scripts/gas_price_outlook.py)
+(async function(){try{
+const r=await fetch("/data/gas_price_outlook.json?v="+Date.now(),{cache:"no-store"});if(!r.ok)return;const O=await r.json();
+const T=O.markets&&O.markets.ttf,J=O.markets&&O.markets.jkm;if(!T||!J)return;
+const fd=s=>new Date(s+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const col=c=>c==="Up"?"var(--red)":c==="Down"?"var(--green)":"#000";
+const pct=v=>v==null?"—":Math.round(v*100)+"%";
+const yrs=h=>h.similar_years&&h.similar_years.length?h.similar_years.join(", "):"";
+function tile(id,h){const el=document.getElementById(id);el.textContent=h.call==="No clear signal"?"Unclear":h.call;el.style.color=col(h.call);
+ document.getElementById(id+"S").textContent=h.similar_n_days?`higher on ${pct(h.similar_up_share)} of similar days · ${yrs(h)}`:"no similar days in the record";}
+tile("pxTtf3",T.horizons["63"]);tile("pxJkm3",J.horizons["63"]);tile("pxTtf1",T.horizons["21"]);
+const t3=T.horizons["63"],j3=J.horizons["63"];
+document.getElementById("pxHit").textContent=pct(t3.walkforward_hit);
+document.getElementById("pxHitS").textContent=`TTF direction in 3 months, ${O.oos_from.slice(0,4)}–${T.price_date.slice(0,4)}; JKM ${pct(j3.walkforward_hit)}`;
+document.getElementById("pxUpdated").textContent=`storage ${fd(O.storage_date)} · prices ${fd(T.price_date)}`;
+const g=O.gap_pp,gs=(g>0?"+":g<0?"−":"")+Math.abs(g).toFixed(1);
+document.getElementById("pxNote").textContent=`EU storage is ${gs} pp against its 5-year norm. Similar days: storage gap within ${O.near_pp} pp of today's, since ${t3.sample_from.slice(0,4)} for TTF and ${j3.sample_from.slice(0,4)} for JKM; few such winters exist, so read the share with care. Called right: a model refitted every month only on data that ended before each date, judged on ${O.oos_from.slice(0,4)} onwards. Lower storage went with higher prices in ${t3.years_expected_sign} of ${t3.years_total} years for TTF and ${j3.years_expected_sign} of ${j3.years_total} for JKM. Front-month futures; jumps between contracts removed. Not investment advice.`;
+const B=t3.buckets,BJ=j3.buckets;
+const lab=b=>b.lo<=-100?`below ${b.hi}`:b.hi>=100?`above +${b.lo}`:`${b.lo>0?"+":""}${b.lo} to ${b.hi>0?"+":""}${b.hi}`;
+const cur=B.findIndex(b=>g>=b.lo&&g<b.hi);
+const labels=B.map((b,i)=>lab(b)+" pp"+(i===cur?" · now":""));
+const bg=(base,hi)=>B.map((b,i)=>i===cur?hi:base);
+document.getElementById("pxSection").style.display="block";
+new Chart(document.getElementById("chartPx"),{type:"bar",data:{labels,datasets:[
+ {label:"TTF higher 3 months later",data:B.map(b=>b.up_share==null?null:b.up_share*100),backgroundColor:bg("#4d4d4d","#7a2ff2")},
+ {label:"JKM higher 3 months later",data:BJ.map(b=>b.up_share==null?null:b.up_share*100),backgroundColor:bg("#bfbfbf","#b39af5")}]},
+ options:{responsive:true,maintainAspectRatio:false,scales:{x:{grid:{display:false},title:{display:true,text:"EU storage vs 5-year norm"}},y:{min:0,max:100,ticks:{stepSize:25,callback:v=>v+"%"},title:{display:true,text:"share of days"}}},
+ plugins:{legend:{labels:{boxWidth:14}},tooltip:{backgroundColor:"#fff",borderColor:"#d9d9d9",borderWidth:1,titleColor:"#767676",bodyColor:"#000",
+ callbacks:{label:c=>{const b=(c.datasetIndex?BJ:B)[c.dataIndex];return ` ${c.dataset.label}: ${c.parsed.y.toFixed(0)}% of ${b.n_days} days, median ${b.median_pct>0?"+":""}${b.median_pct}%`;}}}}}});
+}catch(e){console.error("price outlook",e);}})();
 </script>
 <div style="text-align:center;padding:12px 16px;font-size:11px;color:#767676;font-family:sans-serif;border-top:1px solid #1d1d1d;margin-top:24px">Contains modified Copernicus Sentinel data [2015–2026] · processed by OilRadar</div>
 </body>

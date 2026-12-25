@@ -30,6 +30,12 @@ jobs:
       - name: Weather forecast model
         run: python scripts/gas_forecast.py
 
+      - name: TTF and JKM outlook from EU storage vs norm
+        continue-on-error: true   # Yahoo outage leaves yesterday's outlook in place
+        run: |
+          pip install pandas yfinance -q
+          python scripts/gas_price_outlook.py
+
       - name: Europe LNG data (ENTSOG, Eurostat, EIA, GIE ALSI)
         continue-on-error: true   # an LNG source outage must not block the gas update
         env:
@@ -48,7 +54,7 @@ jobs:
         run: |
           git config user.email "actions@github.com"
           git config user.name "GitHub Actions"
-          git add site/data/gas_storage.json site/data/gas_forecast.json data/gas_weather.json site/data/lng.json site/data/lng_world.json site/data/lng_balance.json \
+          git add site/data/gas_storage.json site/data/gas_forecast.json site/data/gas_price_outlook.json data/gas_weather.json site/data/lng.json site/data/lng_world.json site/data/lng_balance.json \
             site/marketing/gas-storage.html site/marketing/lng*.html site/sitemap.xml site/llms.txt
           git diff --cached --quiet && echo "No changes" || git commit -m "data: update EU gas storage $(date -u +'%Y-%m-%d')"
           git pull --rebase --autostash origin main
