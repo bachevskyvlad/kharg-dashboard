@@ -274,9 +274,46 @@ def lng_balance_facts():
             f"of world LNG in {b['coverage']['year']} and these importers received {b['coverage']['imp'] * 100:.0f}%."], b["updated"][:10]
 
 
+def lng_flows_facts():
+    """Facts for /lng/flows. Each block is skipped when its file is missing; fails only when none is there."""
+    lines, days = [], []
+    al = (load("lng.json") or {}).get("alsi") or {}
+    if al.get("available") and al.get("dates"):
+        ds, inv, so = al["dates"], al["inventory_gwh"], al["sendout"]
+        u = {ds[i]: inv[i] - inv[i - 1] + so[i] for i in range(1, len(ds))
+             if None not in (inv[i], inv[i - 1], so[i])}
+        end = dt.date.fromisoformat(ds[-1])
+        ya = lambda d: d.replace(year=d.year - 1, day=28) if (d.month, d.day) == (2, 29) else d.replace(year=d.year - 1)
+        tot = lambda a, b: sum(u.get((a + dt.timedelta(days=k)).isoformat(), 0) for k in range((b - a).days + 1)) / 1000
+        f30 = end - dt.timedelta(days=29)
+        n30, p30 = tot(f30, end), tot(ya(f30), ya(end))
+        lines.append(f"LNG unloaded from ships in the EU, 30 days to {dlab(ds[-1])}: {n30:,.0f} TWh, {pct(n30, p30)} from the same days "
+                     f"a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).")
+        days.append(ds[-1])
+    q = load("lng_queue.json")
+    if q and q.get("latest") and q["latest"].get("eu") is not None:
+        lt = q["latest"]
+        norm = f", against {lt['eu_norm']:.0f} usual for the season ({q.get('norm_years', 'past years')} average)" if lt.get("eu_norm") is not None else ""
+        lines.append(f"Ships of LNG-carrier size at anchor off {len(q.get('sites', []))} EU LNG anchorages, 14 days to {dlab(lt['date'])}: "
+                     f"{lt['eu']:.0f} per satellite pass{norm} (Copernicus Sentinel-1).")
+        days.append(lt["date"])
+    a = load("lng_allocation.json")
+    if a and a.get("latest") and a["latest"].get("europe_vs_asia") is not None:
+        lt = a["latest"]
+        ch = f", {lt['change_13w'] * 100:+.0f} pp in 13 weeks" if lt.get("change_13w") is not None else ""
+        off = " Counted by berth time, not volume."
+        lines.append(f"Europe's share of LNG arrivals at terminals in Europe and Asia, 13 weeks to {dlab(lt['week'])}: "
+                     f"{lt['europe_vs_asia'] * 100:.0f}%{ch} (Copernicus Sentinel-1 berth counts).{off}")
+        days.append(lt["week"])
+    if not lines:
+        raise ValueError("no LNG flows data")
+    return lines, max(days)
+
+
 PAGES = [  # url, html file, title in llms.txt, facts
     ("https://oilradar.io/gas-storage", "marketing/gas-storage.html", "Europe gas storage", gas_facts),
     ("https://oilradar.io/lng", "marketing/lng.html", "LNG overview", lng_overview_facts),
+    ("https://oilradar.io/lng/flows", "marketing/lng-flows.html", "Where LNG goes", lng_flows_facts),
     ("https://oilradar.io/lng/europe", "marketing/lng-europe.html", "LNG in Europe", lng_europe_facts),
     ("https://oilradar.io/lng/asia", "marketing/lng-asia.html", "LNG in Asia", lng_asia_facts),
     ("https://oilradar.io/lng/suppliers", "marketing/lng-suppliers.html", "LNG suppliers", lng_suppliers_facts),

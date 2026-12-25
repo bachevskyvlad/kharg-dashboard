@@ -1,0 +1,360 @@
+{
+ "stream": "imp_seal",
+ "source": "research/lng_price/streams/imp_seal (code/berths.json, terminals.json, score.py), frozen 2026-12-26",
+ "rules": {
+  "s1": "share of footprint > -8 dB; ship > 0.35, unsure 0.2-0.5; ring median > -12 dB or p95 > -8 dB not readable",
+  "s2": "share of footprint > ring median + max(400, 1.5 (p90-p10)) DN; ship > 0.40, unsure 0.25-0.55; ring median > s2_max_water or spread > s2_max_spread not readable",
+  "static": "pixels bright on > 85 % of the passes (S1 same orbit; S2 clear scenes) within 60 days are removed; production uses the past 60 days",
+  "area": "bright area touching the mooring point / FSRU-alone median: >= 1.6 ship, < 0.7 FSRU away (0), 1.3-1.6 or > 3 dropped"
+ },
+ "terminals": {
+  "th_maptaphut": {
+   "name": "Map Ta Phut LNG 1 (PTT LNG)",
+   "country": "TH",
+   "region": "SE_ASIA",
+   "role": "import",
+   "lat": 12.6515,
+   "lon": 101.1482,
+   "n_berths": 2,
+   "from": "2011-05-01",
+   "half_m": 1500,
+   "grid": {
+    "epsg": 32647,
+    "x0": 731820,
+    "y0": 1401060,
+    "n": 300
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "164"
+   ],
+   "berths": [
+    [
+     197,
+     151
+    ],
+    [
+     220,
+     176
+    ]
+   ],
+   "r": 22
+  },
+  "sg_slng": {
+   "name": "Singapore LNG (Jurong Island)",
+   "country": "SG",
+   "region": "SE_ASIA",
+   "role": "import",
+   "lat": 1.23616,
+   "lon": 103.67135,
+   "n_berths": 2,
+   "from": "2013-05-01",
+   "half_m": 1500,
+   "grid": {
+    "epsg": 32648,
+    "x0": 350680,
+    "y0": 138170,
+    "n": 300
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "171"
+   ],
+   "berths": [
+    [
+     135,
+     174
+    ],
+    [
+     190,
+     212
+    ]
+   ],
+   "r": 22
+  },
+  "id_lampung": {
+   "name": "PGN FSRU Lampung",
+   "country": "ID",
+   "region": "SE_ASIA",
+   "role": "import",
+   "lat": -5.45,
+   "lon": 105.94,
+   "n_berths": 1,
+   "from": "2014-08-01",
+   "half_m": 2500,
+   "grid": {
+    "epsg": 32748,
+    "x0": 601630,
+    "y0": 9400010,
+    "n": 500
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "98"
+   ],
+   "berths": [
+    [
+     268,
+     152
+    ]
+   ],
+   "spm": [
+    268,
+    152
+   ],
+   "spm_r": 48
+  },
+  "br_bahia": {
+   "name": "TRBA Bahia (Todos os Santos Bay)",
+   "country": "BR",
+   "region": "LATAM",
+   "role": "import",
+   "lat": -12.8145,
+   "lon": -38.679,
+   "n_berths": 1,
+   "from": "2014-01-01",
+   "half_m": 1000,
+   "grid": {
+    "epsg": 32724,
+    "x0": 533840,
+    "y0": 8584360,
+    "n": 200
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "82"
+   ],
+   "berths": [
+    [
+     97,
+     100
+    ]
+   ],
+   "spm": [
+    97,
+    100
+   ],
+   "spm_r": 24
+  },
+  "br_guanabara": {
+   "name": "Guanabara Bay LNG (Petrobras)",
+   "country": "BR",
+   "region": "LATAM",
+   "role": "import",
+   "lat": -22.782922,
+   "lon": -43.131995,
+   "n_berths": 1,
+   "from": "2009-01-01",
+   "half_m": 1500,
+   "grid": {
+    "epsg": 32723,
+    "x0": 690260,
+    "y0": 7480800,
+    "n": 300
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "155"
+   ],
+   "berths": [
+    [
+     147,
+     145
+    ]
+   ],
+   "spm": [
+    147,
+    145
+   ],
+   "spm_r": 26
+  },
+  "br_sergipe": {
+   "name": "CELSE Sergipe FSRU",
+   "country": "BR",
+   "region": "LATAM",
+   "role": "import",
+   "lat": -10.862,
+   "lon": -36.882,
+   "n_berths": 1,
+   "from": "2019-12-01",
+   "half_m": 1200,
+   "grid": {
+    "epsg": 32724,
+    "x0": 730330,
+    "y0": 8799670,
+    "n": 240
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "9"
+   ],
+   "berths": [
+    [
+     123,
+     82
+    ]
+   ],
+   "spm": [
+    123,
+    82
+   ],
+   "spm_r": 34
+  },
+  "ar_escobar": {
+   "name": "GNL Escobar FSRU",
+   "country": "AR",
+   "region": "LATAM",
+   "role": "import",
+   "lat": -34.2423,
+   "lon": -58.7631,
+   "n_berths": 1,
+   "from": "2011-06-01",
+   "half_m": 1500,
+   "grid": {
+    "epsg": 32721,
+    "x0": 336140,
+    "y0": 6211070,
+    "n": 300
+   },
+   "sensors": [
+    "s1"
+   ],
+   "s1_orbits": [
+    "170"
+   ],
+   "berths": [
+    [
+     163,
+     133
+    ]
+   ],
+   "r": 14
+  },
+  "cl_quintero": {
+   "name": "GNL Quintero",
+   "country": "CL",
+   "region": "LATAM",
+   "role": "import",
+   "lat": -32.775,
+   "lon": -71.515,
+   "n_berths": 1,
+   "from": "2009-07-01",
+   "half_m": 2200,
+   "grid": {
+    "epsg": 32719,
+    "x0": 262230,
+    "y0": 6373060,
+    "n": 440
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "18"
+   ],
+   "berths": [
+    [
+     274,
+     119
+    ]
+   ],
+   "r": 15
+  },
+  "co_spec": {
+   "name": "SPEC FSRU Cartagena",
+   "country": "CO",
+   "region": "LATAM",
+   "role": "import",
+   "lat": 10.272155,
+   "lon": -75.552196,
+   "n_berths": 1,
+   "from": "2016-12-01",
+   "half_m": 1500,
+   "grid": {
+    "epsg": 32618,
+    "x0": 438030,
+    "y0": 1137060,
+    "n": 300
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s1_orbits": [
+    "150"
+   ],
+   "berths": [
+    [
+     92,
+     37
+    ]
+   ],
+   "r": 11,
+   "s1_water_db": -11,
+   "s2_static": false
+  },
+  "do_andres": {
+   "name": "AES Andres (Boca Chica)",
+   "country": "DO",
+   "region": "LATAM",
+   "role": "import",
+   "lat": 18.408,
+   "lon": -69.628,
+   "n_berths": 1,
+   "from": "2003-01-01",
+   "half_m": 1500,
+   "grid": {
+    "epsg": 32619,
+    "x0": 432170,
+    "y0": 2036940,
+    "n": 300
+   },
+   "sensors": [
+    "s1"
+   ],
+   "s1_orbits": [
+    "33"
+   ],
+   "berths": [
+    [
+     177,
+     157
+    ]
+   ],
+   "r": 12,
+   "s1_water_db": -11
+  }
+ },
+ "left_out": {
+  "br_pecem": "not measured in research: Pier 2: the vessel seen at the berth is mostly the Petrobras FSRU, which came and went (2019-2023, gone from 2024); at 10 m a carrier alongside cannot be separated from it, so presence is not cargo; stack fetched, scored, rejected after visual check",
+  "cl_mejillones": "not measured in research: LNG jetty not identified in the fetched 3x3 km window (GEM point = tank area); no visiting ship seen on the pier there in 350 S1 passes",
+  "id_nusantara": "not measured in research: FSRU not located: the GEM point and a 18 km wide S1/S2 look show open sea, islands and passing ships, no permanent FSRU-sized target",
+  "ph_fgen": "not measured in research: FGEN Batangas FSRU (BW Batangas, 2023+) not located reliably in the time budget; small volumes",
+  "ph_linseed": "not measured in research: Linseed/EERI Batangas (2023+) not located reliably in the time budget; small volumes",
+  "vn_thivai": "not measured in research: Thi Vai (2023+) berth on the river not located reliably in the time budget; small volumes",
+  "my_pengerang": "not measured in research: PIPC has several shared crude/product/LNG jetty heads; the RGT2 LNG berth could not be told apart from the oil berths on S1/S2 in the time budget",
+  "br_acu": "not measured in research: GNA FSRU berth not identified: in the fetched 4x4 km Port of Acu window the T2 breakwater berth holds a long vessel only from 2024, nothing FSRU-like in 2021-2023",
+  "my_melaka": "not measured in research: Melaka regas jetty found but the LNG berth on the long shared refinery jetty is ambiguous; not fetched/scored in the time budget",
+  "th_nongfab": "not measured in research: Nong Fab jetty not located: the Map Ta Phut window east of LNG1 showed no LNG-carrier berth; coordinates left empty (not verified)",
+  "ar_bahiablanca": "not measured in research: no FSRU at Bahia Blanca in 2019-2026 (Exmar FSRU left in 2018); coordinates left empty"
+ }
+}

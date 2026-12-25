@@ -1,0 +1,1171 @@
+{
+ "stream": "exp_meap",
+ "source_research": "research/lng_price/streams/exp_meap (README, code/detect.py, code/build.py, code/prior_s2.py, code/qatar_convert.py) and lng_data/code/berths.py (S2 Dec 2023 ->)",
+ "raslaffan": {
+  "source": "site/data/lng_qatar.json",
+  "note": "not re-measured: production qatar step, converted pass by pass"
+ },
+ "s1_rules": {
+  "abs_db": -8.0,
+  "delta_db": 5.0,
+  "bg_water_db": -14.0,
+  "bg_percentile": 10,
+  "bg_min_passes": 12,
+  "bg_min_passes_after_start": 8,
+  "water_max_db": -11.0,
+  "ship": 0.4,
+  "empty": 0.15,
+  "nodata_max": 0.05,
+  "ring_radius_px": 45,
+  "ring_gap_px": 4,
+  "encoding": "uint8 = round((10*log10(vv) + 40) * 4), 0 = no data",
+  "resampling": "nearest",
+  "fill_stop": 0.98,
+  "min_filled": 0.5
+ },
+ "s2_rules": {
+  "thr": 18,
+  "base_max": 110,
+  "spread_max": 32,
+  "zero_max": 0.2,
+  "unsure": [
+   0.35,
+   0.6
+  ],
+  "ship_share": 0.5,
+  "maxcc": 97,
+  "encoding": "uint8 = (B08 - offset) // 20 (offset 1000 from processing baseline 04.00)"
+ },
+ "s1_sites": {
+  "gladstone": {
+   "lat": -23.7736,
+   "lon": 151.1936,
+   "crs": "EPSG:32756",
+   "x0": 314630.0,
+   "y0": 7371270.0,
+   "h": 320,
+   "w": 260,
+   "hints_px": [
+    [
+     43.301,
+     49.024
+    ],
+    [
+     156.211,
+     213.957
+    ],
+    [
+     217.292,
+     271.999
+    ]
+   ]
+  },
+  "nws": {
+   "lat": -20.5953,
+   "lon": 116.7592,
+   "crs": "EPSG:32750",
+   "x0": 474010.0,
+   "y0": 7723920.0,
+   "h": 260,
+   "w": 180,
+   "hints_px": [
+    [
+     124.223,
+     75.742
+    ],
+    [
+     135.206,
+     31.79
+    ],
+    [
+     44.211,
+     228.804
+    ]
+   ]
+  },
+  "gorgon": {
+   "lat": -20.814,
+   "lon": 115.4923,
+   "crs": "EPSG:32750",
+   "x0": 342400.0,
+   "y0": 7698400.0,
+   "h": 140,
+   "w": 140,
+   "hints_px": [
+    [
+     57.263,
+     69.869
+    ],
+    [
+     83.287,
+     69.957
+    ]
+   ]
+  },
+  "wheatstone": {
+   "lat": -21.6759,
+   "lon": 115.0072,
+   "crs": "EPSG:32750",
+   "x0": 293110.0,
+   "y0": 7602420.0,
+   "h": 140,
+   "w": 140,
+   "hints_px": [
+    [
+     69.276,
+     69.587
+    ]
+   ]
+  },
+  "ichthys": {
+   "lat": -12.51,
+   "lon": 130.911,
+   "crs": "EPSG:32752",
+   "x0": 706770.0,
+   "y0": 8617200.0,
+   "h": 180,
+   "w": 180,
+   "hints_px": [
+    [
+     112.5,
+     74.549
+    ]
+   ]
+  },
+  "darwinlng": {
+   "lat": -12.5237,
+   "lon": 130.851,
+   "crs": "EPSG:32752",
+   "x0": 700330.0,
+   "y0": 8615630.0,
+   "h": 160,
+   "w": 160,
+   "hints_px": [
+    [
+     62.504,
+     87.534
+    ]
+   ]
+  },
+  "bintulu": {
+   "lat": 3.2645,
+   "lon": 113.0605,
+   "crs": "EPSG:32649",
+   "x0": 728060.0,
+   "y0": 361760.0,
+   "h": 140,
+   "w": 180,
+   "hints_px": [
+    [
+     63.481,
+     57.51
+    ],
+    [
+     72.863,
+     78.949
+    ],
+    [
+     116.875,
+     73.881
+    ]
+   ]
+  },
+  "das": {
+   "lat": 25.158,
+   "lon": 52.887,
+   "crs": "EPSG:32639",
+   "x0": 689290.0,
+   "y0": 2784670.0,
+   "h": 180,
+   "w": 180,
+   "hints_px": [
+    [
+     90.852,
+     89.402
+    ]
+   ]
+  },
+  "qalhat": {
+   "lat": 22.6656,
+   "lon": 59.4126,
+   "crs": "EPSG:32640",
+   "x0": 747000.0,
+   "y0": 2509410.0,
+   "h": 180,
+   "w": 180,
+   "hints_px": [
+    [
+     89.951,
+     89.43
+    ]
+   ]
+  },
+  "brunei": {
+   "lat": 4.7085,
+   "lon": 114.44,
+   "crs": "EPSG:32650",
+   "x0": 215100.0,
+   "y0": 521860.0,
+   "h": 180,
+   "w": 180,
+   "hints_px": [
+    [
+     84.486,
+     93.499
+    ]
+   ]
+  },
+  "bontang": {
+   "lat": 0.0923,
+   "lon": 117.4842,
+   "crs": "EPSG:32650",
+   "x0": 552880.0,
+   "y0": 11300.0,
+   "h": 220,
+   "w": 200,
+   "hints_px": [
+    [
+     52.474,
+     50.525
+    ],
+    [
+     125.475,
+     207.483
+    ]
+   ]
+  },
+  "tangguh": {
+   "lat": -2.4292,
+   "lon": 133.1273,
+   "crs": "EPSG:32753",
+   "x0": 290660.0,
+   "y0": 9732050.0,
+   "h": 140,
+   "w": 220,
+   "hints_px": [
+    [
+     170.54,
+     27.551
+    ],
+    [
+     100.489,
+     47.554
+    ]
+   ]
+  },
+  "png": {
+   "lat": -9.339,
+   "lon": 146.987,
+   "crs": "EPSG:32755",
+   "x0": 497770.0,
+   "y0": 8968470.0,
+   "h": 160,
+   "w": 160,
+   "hints_px": [
+    [
+     73.549,
+     85.452
+    ]
+   ]
+  }
+ },
+ "s2_sites": {
+  "gladstone": {
+   "center_lat": -23.773456504576604,
+   "center_lon": 151.1938877771801,
+   "half_m": 1600,
+   "maxcc": 97,
+   "time_lon": 151.19,
+   "epsg": 32756,
+   "x0": 314350.0,
+   "y0": 7371290.0,
+   "w": 320,
+   "h": 320,
+   "stack_shape": [
+    320,
+    320
+   ],
+   "stack_dates": [
+    "2023-12-03",
+    "2026-12-07",
+    223
+   ],
+   "hints_px": [
+    [
+     70,
+     50
+    ],
+    [
+     183,
+     215
+    ],
+    [
+     244,
+     273
+    ]
+   ]
+  },
+  "nws": {
+   "center_lat": -20.593990153730076,
+   "center_lon": 116.7607365703255,
+   "half_m": 1500,
+   "maxcc": 97,
+   "time_lon": 116.76,
+   "epsg": 32750,
+   "x0": 473560.0,
+   "y0": 7724270.0,
+   "w": 300,
+   "h": 300,
+   "stack_shape": [
+    300,
+    300
+   ],
+   "stack_dates": [
+    "2023-12-05",
+    "2026-12-09",
+    236
+   ],
+   "hints_px": [
+    [
+     168,
+     110
+    ],
+    [
+     179,
+     66
+    ],
+    [
+     88,
+     263
+    ]
+   ]
+  },
+  "gorgon": {
+   "center_lat": -20.814163889319005,
+   "center_lon": 115.49266814292615,
+   "half_m": 700,
+   "maxcc": 97,
+   "time_lon": 115.49,
+   "epsg": 32750,
+   "x0": 342430.0,
+   "y0": 7698390.0,
+   "w": 140,
+   "h": 140,
+   "stack_shape": [
+    140,
+    140
+   ],
+   "stack_dates": [
+    "2023-12-05",
+    "2026-12-09",
+    237
+   ],
+   "hints_px": [
+    [
+     53,
+     68
+    ],
+    [
+     79,
+     68
+    ]
+   ]
+  },
+  "wheatstone": {
+   "center_lat": -21.67599733491353,
+   "center_lon": 115.00662840930487,
+   "half_m": 700,
+   "maxcc": 97,
+   "time_lon": 115.01,
+   "epsg": 32750,
+   "x0": 293040.0,
+   "y0": 7602410.0,
+   "w": 140,
+   "h": 140,
+   "stack_shape": [
+    140,
+    140
+   ],
+   "stack_dates": [
+    "2023-12-05",
+    "2026-12-09",
+    234
+   ],
+   "hints_px": [
+    [
+     75,
+     68
+    ]
+   ]
+  },
+  "ichthys": {
+   "center_lat": -12.509257194405624,
+   "center_lon": 130.9130307352901,
+   "half_m": 700,
+   "maxcc": 97,
+   "time_lon": 130.91,
+   "epsg": 32752,
+   "x0": 707180.0,
+   "y0": 8617080.0,
+   "w": 140,
+   "h": 140,
+   "stack_shape": [
+    140,
+    140
+   ],
+   "stack_dates": [
+    "2023-12-10",
+    "2026-12-09",
+    214
+   ],
+   "hints_px": [
+    [
+     74,
+     65
+    ]
+   ]
+  },
+  "darwinlng": {
+   "center_lat": -12.523257644066302,
+   "center_lon": 130.84975751702424,
+   "half_m": 700,
+   "maxcc": 97,
+   "time_lon": 130.85,
+   "epsg": 32752,
+   "x0": 700290.0,
+   "y0": 8615580.0,
+   "w": 140,
+   "h": 140,
+   "stack_shape": [
+    140,
+    140
+   ],
+   "stack_dates": [
+    "2023-12-10",
+    "2026-12-09",
+    214
+   ],
+   "hints_px": [
+    [
+     63,
+     74,
+     13,
+     34
+    ]
+   ]
+  },
+  "bintulu": {
+   "center_lat": 3.264515257017699,
+   "center_lon": 113.06150334642905,
+   "half_m": 1000,
+   "maxcc": 97,
+   "time_lon": 113.06,
+   "epsg": 32649,
+   "x0": 728070.0,
+   "y0": 362070.0,
+   "w": 200,
+   "h": 200,
+   "stack_shape": [
+    200,
+    200
+   ],
+   "stack_dates": [
+    "2023-12-04",
+    "2026-12-08",
+    176
+   ],
+   "hints_px": [
+    [
+     58,
+     92
+    ],
+    [
+     71,
+     109
+    ],
+    [
+     115,
+     104
+    ]
+   ]
+  },
+  "das": {
+   "center_lat": 25.157876141484003,
+   "center_lon": 52.886692732366086,
+   "half_m": 900,
+   "maxcc": 97,
+   "time_lon": 52.887,
+   "epsg": 32639,
+   "x0": 689260.0,
+   "y0": 2784660.0,
+   "w": 180,
+   "h": 180,
+   "stack_shape": [
+    180,
+    180
+   ],
+   "stack_dates": [
+    "2023-12-02",
+    "2026-12-11",
+    233
+   ],
+   "hints_px": [
+    [
+     93,
+     88
+    ]
+   ]
+  },
+  "qalhat": {
+   "center_lat": 22.66660001843989,
+   "center_lon": 59.4097111198646,
+   "half_m": 900,
+   "maxcc": 97,
+   "time_lon": 59.41,
+   "epsg": 32640,
+   "x0": 746700.0,
+   "y0": 2509520.0,
+   "w": 180,
+   "h": 180,
+   "stack_shape": [
+    180,
+    180
+   ],
+   "stack_dates": [
+    "2023-12-03",
+    "2026-12-07",
+    239
+   ],
+   "hints_px": [
+    [
+     119,
+     100
+    ]
+   ]
+  },
+  "brunei": {
+   "center_lat": 4.708564330143554,
+   "center_lon": 114.43988295201672,
+   "half_m": 700,
+   "maxcc": 97,
+   "time_lon": 114.44,
+   "epsg": 32650,
+   "x0": 215280.0,
+   "y0": 521670.0,
+   "w": 140,
+   "h": 140,
+   "stack_shape": [
+    140,
+    140
+   ],
+   "stack_dates": [
+    "2023-12-04",
+    "2026-12-08",
+    199
+   ],
+   "hints_px": [
+    [
+     71,
+     70
+    ]
+   ]
+  }
+ },
+ "terminals": {
+  "raslaffan": {
+   "name": "Ras Laffan (Qatargas/RasGas, 6 LNG berths)",
+   "country": "QA",
+   "region": "QATAR",
+   "role": "export",
+   "lat": 25.935,
+   "lon": 51.61,
+   "n_berths": 6,
+   "in_service_from": "1999",
+   "source": "lng_qatar",
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "berth_from": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  "aplng": {
+   "name": "Curtis Island - APLNG jetty (Laird Point, northern)",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -23.76347,
+   "lon": 151.18525,
+   "n_berths": 1,
+   "in_service_from": "2016-01",
+   "site": "gladstone",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "111",
+    "45"
+   ],
+   "s1_bg_orbits": [
+    [
+     "111",
+     "45"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "gladstone",
+   "s2_berths": [
+    0
+   ]
+  },
+  "qclng": {
+   "name": "Curtis Island - QCLNG jetty (North China Bay, middle)",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -23.77849,
+   "lon": 151.19612,
+   "n_berths": 1,
+   "in_service_from": "2014-12",
+   "site": "gladstone",
+   "berths": [
+    1
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "111",
+    "45"
+   ],
+   "s1_bg_orbits": [
+    [
+     "111",
+     "45"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "gladstone",
+   "s2_berths": [
+    1
+   ]
+  },
+  "glng": {
+   "name": "Curtis Island - GLNG jetty (Hamilton Point, southern)",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -23.7838,
+   "lon": 151.20204,
+   "n_berths": 1,
+   "in_service_from": "2015-10",
+   "site": "gladstone",
+   "berths": [
+    2
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "111",
+    "45"
+   ],
+   "s1_bg_orbits": [
+    [
+     "111",
+     "45"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "gladstone",
+   "s2_berths": [
+    2
+   ]
+  },
+  "nws": {
+   "name": "Karratha - North West Shelf, Withnell Bay LNG jetty",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -20.58844,
+   "lon": 116.76305,
+   "n_berths": 2,
+   "in_service_from": "1989",
+   "site": "nws",
+   "berths": [
+    0,
+    1
+   ],
+   "berth_from": [
+    null,
+    null
+   ],
+   "s1_use_orbits": [
+    "61"
+   ],
+   "s1_bg_orbits": [
+    [
+     "61"
+    ],
+    [
+     "61"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "nws",
+   "s2_berths": [
+    0,
+    1
+   ]
+  },
+  "pluto": {
+   "name": "Karratha - Pluto LNG jetty (Holden Point)",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -20.60424,
+   "lon": 116.75482,
+   "n_berths": 1,
+   "in_service_from": "2012-04",
+   "site": "nws",
+   "berths": [
+    2
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "61"
+   ],
+   "s1_bg_orbits": [
+    [
+     "61"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "nws",
+   "s2_berths": [
+    2
+   ]
+  },
+  "gorgon": {
+   "name": "Gorgon LNG jetty, Barrow Island",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -20.81402,
+   "lon": 115.49233,
+   "n_berths": 2,
+   "in_service_from": "2016-03",
+   "site": "gorgon",
+   "berths": [
+    0,
+    1
+   ],
+   "berth_from": [
+    null,
+    null
+   ],
+   "s1_use_orbits": [
+    "134"
+   ],
+   "s1_bg_orbits": [
+    [
+     "134"
+    ],
+    [
+     "134"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "gorgon",
+   "s2_berths": [
+    0,
+    1
+   ]
+  },
+  "wheatstone": {
+   "name": "Wheatstone LNG jetty (Ashburton North)",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -21.67587,
+   "lon": 115.00716,
+   "n_berths": 1,
+   "in_service_from": "2017-10",
+   "site": "wheatstone",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "134"
+   ],
+   "s1_bg_orbits": [
+    [
+     "134"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "wheatstone",
+   "s2_berths": [
+    0
+   ]
+  },
+  "ichthys": {
+   "name": "Ichthys LNG jetty, Bladin Point (Darwin)",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -12.50859,
+   "lon": 130.9131,
+   "n_berths": 1,
+   "in_service_from": "2018-10",
+   "site": "ichthys",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "148"
+   ],
+   "s1_bg_orbits": [
+    [
+     "148"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "ichthys",
+   "s2_berths": [
+    0
+   ]
+  },
+  "darwinlng": {
+   "name": "Darwin LNG jetty, Wickham Point",
+   "country": "AU",
+   "region": "AUSTRALIA",
+   "role": "export",
+   "lat": -12.5244,
+   "lon": 130.84937,
+   "n_berths": 1,
+   "in_service_from": "2006-02",
+   "site": "darwinlng",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "148"
+   ],
+   "s1_bg_orbits": [
+    [
+     "148"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "darwinlng",
+   "s2_berths": [
+    0
+   ]
+  },
+  "bintulu": {
+   "name": "Bintulu - Malaysia LNG complex berths",
+   "country": "MY",
+   "region": "MALAYSIA",
+   "role": "export",
+   "lat": 3.26446,
+   "lon": 113.05998,
+   "n_berths": 3,
+   "in_service_from": "1983",
+   "site": "bintulu",
+   "berths": [
+    0,
+    1,
+    2
+   ],
+   "berth_from": [
+    null,
+    null,
+    null
+   ],
+   "s1_use_orbits": [
+    "76"
+   ],
+   "s1_bg_orbits": [
+    [
+     "76"
+    ],
+    [
+     "76"
+    ],
+    [
+     "76"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "bintulu",
+   "s2_berths": [
+    0,
+    1,
+    2
+   ]
+  },
+  "das": {
+   "name": "Das Island LNG (ADNOC Gas)",
+   "country": "AE",
+   "region": "UAE",
+   "role": "export",
+   "lat": 25.15801,
+   "lon": 52.88704,
+   "n_berths": 1,
+   "in_service_from": "1977",
+   "site": "das",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "28",
+    "64"
+   ],
+   "s1_bg_orbits": [
+    [
+     "28",
+     "64"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "das",
+   "s2_berths": [
+    0
+   ]
+  },
+  "qalhat": {
+   "name": "Qalhat (Oman LNG, Sur)",
+   "country": "OM",
+   "region": "OMAN",
+   "role": "export",
+   "lat": 22.66561,
+   "lon": 59.41256,
+   "n_berths": 1,
+   "in_service_from": "2000",
+   "site": "qalhat",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "159"
+   ],
+   "s1_bg_orbits": [
+    [
+     "159"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "qalhat",
+   "s2_berths": [
+    0
+   ]
+  },
+  "lumut": {
+   "name": "Lumut - Brunei LNG offshore jetty",
+   "country": "BN",
+   "region": "BRUNEI",
+   "role": "export",
+   "lat": 4.70815,
+   "lon": 114.43953,
+   "n_berths": 1,
+   "in_service_from": "1972",
+   "site": "brunei",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "3"
+   ],
+   "s1_bg_orbits": [
+    [
+     "3"
+    ]
+   ],
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "s2_site": "brunei",
+   "s2_berths": [
+    0
+   ]
+  },
+  "bontang": {
+   "name": "Bontang - Badak LNG docks",
+   "country": "ID",
+   "region": "INDONESIA",
+   "role": "export",
+   "lat": 0.09056,
+   "lon": 117.48321,
+   "n_berths": 2,
+   "in_service_from": "1977",
+   "site": "bontang",
+   "berths": [
+    0,
+    1
+   ],
+   "berth_from": [
+    null,
+    null
+   ],
+   "s1_use_orbits": [
+    "32"
+   ],
+   "s1_bg_orbits": [
+    [
+     "32"
+    ],
+    [
+     "32"
+    ]
+   ],
+   "sensors": [
+    "s1"
+   ]
+  },
+  "tangguh": {
+   "name": "Tangguh LNG jetties (Bintuni Bay)",
+   "country": "ID",
+   "region": "INDONESIA",
+   "role": "export",
+   "lat": -2.42631,
+   "lon": 133.12956,
+   "n_berths": 2,
+   "in_service_from": "2009",
+   "site": "tangguh",
+   "berths": [
+    0,
+    1
+   ],
+   "berth_from": [
+    null,
+    "2022-07-01"
+   ],
+   "s1_use_orbits": [
+    "148",
+    "24"
+   ],
+   "s1_bg_orbits": [
+    [
+     "148",
+     "24"
+    ],
+    [
+     "148",
+     "24"
+    ]
+   ],
+   "sensors": [
+    "s1"
+   ]
+  },
+  "png": {
+   "name": "PNG LNG jetty, Caution Bay",
+   "country": "PG",
+   "region": "PNG",
+   "role": "export",
+   "lat": -9.33948,
+   "lon": 146.98639,
+   "n_berths": 1,
+   "in_service_from": "2014-05",
+   "site": "png",
+   "berths": [
+    0
+   ],
+   "berth_from": [
+    null
+   ],
+   "s1_use_orbits": [
+    "111",
+    "162"
+   ],
+   "s1_bg_orbits": [
+    [
+     "111",
+     "162"
+    ]
+   ],
+   "sensors": [
+    "s1"
+   ]
+  }
+ },
+ "left_out": {
+  "prelude": "dataset exclusion list (research/lng_price/dataset/README.md)",
+  "donggi": "dataset exclusion list (research/lng_price/dataset/README.md)"
+ }
+}

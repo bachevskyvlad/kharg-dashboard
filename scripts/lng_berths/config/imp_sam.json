@@ -1,0 +1,505 @@
+{
+ "stream": "imp_sam",
+ "source": "research/lng_price/streams/imp_sam (code/terminals.json, score.py), frozen 2026-12-26",
+ "rules": {
+  "s2": "ring median + max(360 DN, p90-p10); ship >= 0.38, unsure 0.22-0.38; ring not water-like: median > typ+700 or spread > 900; haze: pier - water < 400 DN",
+  "s1": "max(ring median + 9 dB, -14 dB); ship >= 0.5, unsure 0.25-0.5; ring median >= -11 dB not readable; VH share < 0.2 vetoes a ship (Dahej)",
+  "area": "area / FSRU-alone ref (p30 of the past 120 days, floored at 0.8 x whole-period p30): ship >= 1.7 (S2) / 1.5 (S1), empty <= 1.3, < min_px = 0"
+ },
+ "terminals": {
+  "dahej": {
+   "name": "Dahej (Petronet)",
+   "country": "IN",
+   "region": "INDIA",
+   "role": "import",
+   "lat": 21.6716,
+   "lon": 72.5113,
+   "n_berths": 2,
+   "from": "2004-01-01",
+   "grid": {
+    "epsg": 32643,
+    "x0": 241570,
+    "y0": 2399440,
+    "n": 180
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 60,
+   "s1_orbits": [
+    "34"
+   ],
+   "s1_search_orbits": [
+    "34"
+   ],
+   "s1_pols": [
+    "vv",
+    "vh"
+   ],
+   "s1_fp": "own",
+   "berths": [
+    {
+     "id": "n",
+     "box": [
+      63,
+      44,
+      80,
+      84
+     ]
+    },
+    {
+     "id": "s",
+     "box": [
+      63,
+      94,
+      80,
+      136
+     ]
+    }
+   ]
+  },
+  "hazira": {
+   "name": "Hazira (Shell)",
+   "country": "IN",
+   "region": "INDIA",
+   "role": "import",
+   "lat": 21.09526,
+   "lon": 72.61929,
+   "n_berths": 1,
+   "from": "2005-04-01",
+   "grid": {
+    "epsg": 32643,
+    "x0": 251880,
+    "y0": 2335340,
+    "n": 160
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 60,
+   "s1_orbits": [
+    "34"
+   ],
+   "s1_search_orbits": [
+    "34"
+   ],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "s2",
+   "berths": [
+    {
+     "id": "1",
+     "poly": [
+      [
+       57,
+       95
+      ],
+      [
+       81,
+       71
+      ],
+      [
+       88,
+       78
+      ],
+      [
+       64,
+       102
+      ]
+     ]
+    }
+   ]
+  },
+  "port_qasim": {
+   "name": "Port Qasim EETL FSRU (Engro); PGPC FSRU excluded",
+   "country": "PK",
+   "region": "PAKISTAN",
+   "role": "import",
+   "lat": 24.77453,
+   "lon": 67.30845,
+   "n_berths": 1,
+   "from": "2015-03-01",
+   "grid": {
+    "epsg": 32642,
+    "x0": 327980,
+    "y0": 2742040,
+    "n": 200
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 60,
+   "s1_orbits": [
+    "42",
+    "78"
+   ],
+   "s1_search_orbits": [
+    "42"
+   ],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "s2",
+   "berths": [
+    {
+     "id": "eetl",
+     "poly": [
+      [
+       125.1,
+       106.8
+      ],
+      [
+       156.2,
+       132.0
+      ],
+      [
+       139.9,
+       152.2
+      ],
+      [
+       108.8,
+       127.0
+      ]
+     ]
+    },
+    {
+     "id": "pgpc",
+     "poly": [
+      [
+       49.3,
+       54.9
+      ],
+      [
+       86.8,
+       61.4
+      ],
+      [
+       82.7,
+       85.1
+      ],
+      [
+       45.2,
+       78.6
+      ]
+     ],
+     "from": "2017-11-01",
+     "s1_fp": "own",
+     "exclude": true
+    }
+   ]
+  },
+  "moheshkhali": {
+   "name": "Moheshkhali FSRUs (Excelerate MLNG + Summit SLNG)",
+   "country": "BD",
+   "region": "BANGLADESH",
+   "role": "import",
+   "lat": 21.54617,
+   "lon": 91.81759,
+   "n_berths": 2,
+   "from": "2018-08-01",
+   "grid": {
+    "epsg": 32646,
+    "x0": 375760,
+    "y0": 2384860,
+    "n": 360
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 40,
+   "s1_orbits": [
+    "41"
+   ],
+   "s1_search_orbits": [
+    "41"
+   ],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "own",
+   "berths": [
+    {
+     "id": "slng",
+     "type": "area",
+     "center": [
+      169,
+      63
+     ],
+     "r": 42,
+     "from": "2019-04-20"
+    },
+    {
+     "id": "mlng",
+     "type": "area",
+     "center": [
+      191,
+      298
+     ],
+     "r": 42
+    }
+   ]
+  },
+  "alzour": {
+   "name": "Al-Zour (KIPIC)",
+   "country": "KW",
+   "region": "MIDEAST_IMP",
+   "role": "import",
+   "lat": 28.71629,
+   "lon": 48.408,
+   "n_berths": 2,
+   "from": "2021-07-01",
+   "grid": {
+    "epsg": 32639,
+    "x0": 245810,
+    "y0": 3180310,
+    "n": 200
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 20,
+   "s1_orbits": [
+    "174"
+   ],
+   "s1_search_orbits": [
+    "174"
+   ],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "s2",
+   "berths": [
+    {
+     "id": "north",
+     "poly": [
+      [
+       119.8,
+       59.1
+      ],
+      [
+       114.1,
+       92.6
+      ],
+      [
+       104.2,
+       90.9
+      ],
+      [
+       109.9,
+       57.4
+      ]
+     ]
+    },
+    {
+     "id": "south",
+     "poly": [
+      [
+       107.8,
+       115.1
+      ],
+      [
+       102.1,
+       148.6
+      ],
+      [
+       92.2,
+       146.9
+      ],
+      [
+       97.9,
+       113.4
+      ]
+     ]
+    }
+   ]
+  },
+  "ain_sokhna": {
+   "name": "Ain Sokhna FSRUs",
+   "country": "EG",
+   "region": "MIDEAST_IMP",
+   "role": "import",
+   "lat": 29.59997,
+   "lon": 32.36262,
+   "n_berths": 2,
+   "from": "2015-04-01",
+   "grid": {
+    "epsg": 32636,
+    "x0": 437280,
+    "y0": 3275630,
+    "n": 200
+   },
+   "sensors": [
+    "s2"
+   ],
+   "s2_maxcc": 20,
+   "s1_orbits": [],
+   "s1_search_orbits": [],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "own",
+   "berths": [
+    {
+     "id": "spur",
+     "type": "area",
+     "center": [
+      87,
+      72
+     ],
+     "r": 22,
+     "fsru_min": 90
+    },
+    {
+     "id": "thead",
+     "type": "area",
+     "center": [
+      138,
+      119
+     ],
+     "r": 22,
+     "fsru_min": 90,
+     "cut_static": true
+    }
+   ]
+  },
+  "dabhol": {
+   "name": "Dabhol (Konkan LNG)",
+   "country": "IN",
+   "region": "INDIA",
+   "role": "import",
+   "lat": 17.52716,
+   "lon": 73.13926,
+   "n_berths": 1,
+   "from": "2013-05-01",
+   "grid": {
+    "epsg": 32643,
+    "x0": 301670,
+    "y0": 1939640,
+    "n": 160
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 30,
+   "s1_orbits": [
+    "136",
+    "34"
+   ],
+   "s1_search_orbits": [
+    "136",
+    "34"
+   ],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "s2",
+   "berths": [
+    {
+     "id": "1",
+     "box": [
+      72,
+      48,
+      122,
+      100
+     ]
+    }
+   ]
+  },
+  "kochi": {
+   "name": "Kochi (Petronet)",
+   "country": "IN",
+   "region": "INDIA",
+   "role": "import",
+   "lat": 9.97193,
+   "lon": 76.22997,
+   "n_berths": 1,
+   "from": "2013-08-01",
+   "grid": {
+    "epsg": 32643,
+    "x0": 633920,
+    "y0": 1103460,
+    "n": 180
+   },
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s2_maxcc": 30,
+   "s1_orbits": [
+    "165"
+   ],
+   "s1_search_orbits": [
+    "165"
+   ],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "own",
+   "berths": [
+    {
+     "id": "1",
+     "box": [
+      28,
+      78,
+      86,
+      100
+     ]
+    }
+   ]
+  },
+  "mundra": {
+   "name": "Mundra (GSPC LNG)",
+   "country": "IN",
+   "region": "INDIA",
+   "role": "import",
+   "lat": 22.72571,
+   "lon": 69.66531,
+   "n_berths": 1,
+   "from": "2020-01-01",
+   "grid": {
+    "epsg": 32642,
+    "x0": 567520,
+    "y0": 2514110,
+    "n": 160
+   },
+   "sensors": [
+    "s2"
+   ],
+   "s2_maxcc": 30,
+   "s1_orbits": [],
+   "s1_search_orbits": [],
+   "s1_pols": [
+    "vv"
+   ],
+   "s1_fp": "own",
+   "berths": [
+    {
+     "id": "1",
+     "box": [
+      62,
+      80,
+      100,
+      93
+     ]
+    }
+   ]
+  }
+ },
+ "left_out": {
+  "port_qasim_pgpc": "dataset exclusion list (PGPC FSRU, footprint artefact); the berth stays excluded inside port_qasim",
+  "ennore": "not measured in research (footprint on the jetty)",
+  "dhamra": "not measured in research",
+  "chhara": "not measured in research",
+  "mina_ahmadi": "not measured in research",
+  "hidd": "not measured in research",
+  "jebel_ali": "not measured in research",
+  "aqaba": "not measured in research"
+ }
+}

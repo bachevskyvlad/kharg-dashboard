@@ -155,6 +155,18 @@ def balance():
                 cap=f"Change in LNG exports, {MON[0]}–{mlab(W)} against a year earlier, bcm. Sources: EIA, JODI\u2011Gas")
 
 
+def flows():
+    a = load("lng_allocation.json")
+    w, v = a["weekly"]["weeks"][-156:], a["weekly"]["europe_vs_asia"][-156:]
+    lab = [x[:4] if i and x[:4] != w[i - 1][:4] else "" for i, x in enumerate(w)]
+    q = load("lng_queue.json")["latest"]
+    return dict(key="lng-flows", eyebrow="LNG Monitor", url="oilradar.io/lng/flows", title="Where LNG goes, seen from space",
+                foot=[("122", " LNG terminals"), ("Europe", " vs Asia"), (f"{q['eu']:.0f}", " big ships waiting off EU terminals")],
+                chart={"kind": "line", "labels": lab, "sets": [{"n": "Europe vs Asia", "c": VIOLET, "d": [None if x is None else round(x * 100, 1) for x in v], "w": 4}]},
+                cap=f"Europe's share of LNG arrivals at terminals in Europe and Asia, %, 13 weeks to {int(w[-1][8:])} {MON[int(w[-1][5:7]) - 1]} {w[-1][:4]}. "
+                    "Source: Copernicus Sentinel-1 and -2, OilRadar berth counts")
+
+
 # ----------------------------------------------------------------- render
 HTML = """<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -221,7 +233,7 @@ def render(card, tmp):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    cards = [gas(), overview(), europe(), asia(), suppliers(), balance()]
+    cards = [gas(), overview(), flows(), europe(), asia(), suppliers(), balance()]
     zh = dict(gas(), key="zh-gas-storage", lang="zh-CN", eyebrow="欧洲天然气储量监控", url="oilradar.io/zh/gas-storage",
               title="欧洲天然气储量，逐国每日更新", foot=[("每日", " GIE AGSI+ 数据"), ("8国", "及欧盟"), ("对比", "五年均值")])
     zh["chart"] = dict(zh["chart"], sets=[dict(x, n="五年均值") if x.get("dash") else x for x in zh["chart"]["sets"]])

@@ -35,6 +35,7 @@ Kharg Island handles about 90% of Iran's crude oil exports. Rising storage at Kh
 
 - **Europe Gas Storage Monitor** (`https://oilradar.io/gas-storage`): daily GIE AGSI+ data for 8 EU countries and the EU total against the 5-year norm, with a 60-day weather-based storage forecast
 - **LNG Monitor** (`https://oilradar.io/lng`): monthly LNG imports of the EU, Japan and India, US LNG exports, LNG from the US, Qatar and Russia, and gas prices in Europe, Japan and the US
+- **LNG Flows** (`https://oilradar.io/lng/flows`): where LNG cargoes go, from satellites: Europe vs Asia share of LNG arrivals (Sentinel-1 berth counts, 13 weeks), daily LNG unloading in the EU (GIE ALSI), LNG-carrier-size ships at anchor off 17 EU terminals since 2019, LNG export berths by supplier
 - **LNG Europe** (`https://oilradar.io/lng/europe`): daily LNG send-out at 32 EU terminals (ENTSOG), EU LNG imports by supplier (Eurostat), share of US LNG exports going to Europe (EIA) and terminal outages (GIE ALSI)
 - **LNG Suppliers** (`https://oilradar.io/lng/suppliers`): monthly US LNG exports by destination with the EIA forecast, and LNG from Qatar arriving in the EU and Japan (EIA, Eurostat, Trade Statistics of Japan)
 - **LNG Asia** (`https://oilradar.io/lng/asia`): monthly LNG imports of Japan and India, Japan's imports by origin, weekly LNG stocks of Japan's power utilities (METI) and gas prices (World Bank)
@@ -45,6 +46,8 @@ Kharg Island handles about 90% of Iran's crude oil exports. Rising storage at Kh
 The gas and LNG pages are free. Their figures are also published as JSON, rebuilt every day at 08:00 UTC:
 
 - `https://oilradar.io/data/gas_storage.json`: daily EU and country gas storage from GIE AGSI+ (% full, TWh, injection, withdrawal), since 2011
+- `https://oilradar.io/data/lng_allocation.json`: weekly share of world LNG arrivals by region and export-berth occupancy by supplier, from Sentinel-1 (13-week windows), with the official JODI-Gas split for comparison
+- `https://oilradar.io/data/lng_queue.json`: weekly LNG-carrier-size ships at anchor off EU LNG import terminals, by region, from Sentinel-1, since 2019
 - `https://oilradar.io/data/lng.json`: daily send-out of 32 EU LNG terminals (ENTSOG, GWh/d), monthly EU LNG imports by supplier (Eurostat, bcm), US LNG exports by region (EIA, bcm), terminal outages (GIE ALSI)
 - `https://oilradar.io/data/lng_world.json`: US LNG exports by destination country (EIA), Japan LNG imports by origin (Trade Statistics of Japan), India LNG imports (PPAC), Japan LNG stocks (METI), TTF, Japan LNG and Henry Hub prices (World Bank)
 
@@ -119,6 +122,7 @@ Written from the data above every day; each figure names its month and source.
 - [Home](https://oilradar.io/): Iran's oil exports from satellite images — what is measured, plans and pricing
 - [Europe Gas Storage Monitor](https://oilradar.io/gas-storage): European underground gas storage levels in 8 EU countries and the EU total, against the 5-year norm
 - [LNG Monitor](https://oilradar.io/lng): LNG imports of the EU, Japan and India, US LNG exports and gas prices on one page
+- [Where LNG goes](https://oilradar.io/lng/flows): LNG cargoes from satellites, Europe vs Asia, months before official data
 - [LNG Europe](https://oilradar.io/lng/europe): How much LNG reaches the EU each day, who supplies it and how full the terminals are
 - [LNG Suppliers](https://oilradar.io/lng/suppliers): US LNG exports by destination and LNG from Qatar
 - [LNG Asia](https://oilradar.io/lng/asia): LNG imports of Japan and India, LNG stocks in Japan and prices

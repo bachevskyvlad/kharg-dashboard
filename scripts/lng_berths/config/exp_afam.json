@@ -1,0 +1,415 @@
+{
+ "stream": "exp_afam",
+ "source": "research/lng_price/streams/exp_afam (code/sites.py, score.py, aggregate.py, berths.json), frozen 2026-12-26",
+ "res_m": 20,
+ "D_DB": 5.0,
+ "A_DB": -6.0,
+ "OCC": 0.5,
+ "EMPTY": 0.35,
+ "WIN_D": 183,
+ "FOOT_R_m": 260,
+ "terminals": {
+  "bonny": {
+   "name": "NLNG Bonny Island",
+   "country": "Nigeria",
+   "region": "NIGERIA",
+   "role": "export",
+   "n_berths": 2,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": 4.42179,
+   "lon": 7.14459,
+   "half_w_m": 1600,
+   "half_h_m": 1600,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "30": {
+     "thin_days": 11,
+     "research_passes": 226
+    },
+    "124": {
+     "thin_days": 11,
+     "research_passes": 233
+    }
+   },
+   "berths": [
+    {
+     "id": "n",
+     "lat": 4.42661,
+     "lon": 7.1458,
+     "px": [
+      86.98008075517718,
+      52.49015944740968
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 0
+    },
+    {
+     "id": "s",
+     "lat": 4.42161,
+     "lon": 7.14147,
+     "px": [
+      62.878682533919346,
+      80.07867223733047
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 0
+    }
+   ],
+   "research_last_pass": "2026-12-23 05:00:00"
+  },
+  "arzew": {
+   "name": "Arzew/Bethioua GL1Z GL2Z GL3Z",
+   "country": "Algeria",
+   "region": "ALGERIA",
+   "role": "export",
+   "n_berths": 4,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": 35.81573,
+   "lon": -0.22074,
+   "half_w_m": 4300,
+   "half_h_m": 1700,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "103": {
+     "thin_days": 11,
+     "research_passes": 228
+    },
+    "110": {
+     "thin_days": 11,
+     "research_passes": 236
+    }
+   },
+   "berths": [
+    {
+     "id": "jetty_w",
+     "lat": 35.81709,
+     "lon": -0.25797,
+     "px": [
+      46.10557104597101,
+      80.90348967195023
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 280
+    },
+    {
+     "id": "jetty_c",
+     "lat": 35.81564,
+     "lon": -0.25264,
+     "px": [
+      70.41458924782928,
+      88.27183671125677
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 280
+    },
+    {
+     "id": "pier_ns",
+     "lat": 35.81591,
+     "lon": -0.24664,
+     "px": [
+      97.48343377453276,
+      86.01184069793672
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 280
+    },
+    {
+     "id": "pier_e",
+     "lat": 35.81447,
+     "lon": -0.23018,
+     "px": [
+      172.08407305181026,
+      91.90102910117712
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 280
+    }
+   ],
+   "research_last_pass": "2026-12-22 06:00:00"
+  },
+  "trinidad": {
+   "name": "Atlantic LNG Point Fortin",
+   "country": "Trinidad and Tobago",
+   "region": "TRINIDAD",
+   "role": "export",
+   "n_berths": 2,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": 10.19042,
+   "lon": -61.69998,
+   "half_w_m": 1500,
+   "half_h_m": 1500,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "156": {
+     "thin_days": 11,
+     "research_passes": 229
+    },
+    "164": {
+     "thin_days": 0,
+     "research_passes": 371
+    }
+   },
+   "berths": [
+    {
+     "id": "b1",
+     "lat": 10.18902,
+     "lon": -61.70231,
+     "px": [
+      61.97510904612718,
+      81.69371778684436
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 0
+    },
+    {
+     "id": "b2",
+     "lat": 10.19095,
+     "lon": -61.69897,
+     "px": [
+      80.22844285832835,
+      70.94820767192869
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 0
+    }
+   ],
+   "research_last_pass": "2026-12-19 22:00:00"
+  },
+  "idku": {
+   "name": "Egyptian LNG Idku",
+   "country": "Egypt",
+   "region": "EGYPT",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": 31.3746,
+   "lon": 30.28727,
+   "half_w_m": 2800,
+   "half_h_m": 2800,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "58": {
+     "thin_days": 11,
+     "research_passes": 234
+    },
+    "65": {
+     "thin_days": 11,
+     "research_passes": 237
+    }
+   },
+   "berths": [
+    {
+     "id": "b1",
+     "lat": 31.3678,
+     "lon": 30.29573,
+     "px": [
+      179.8053757846821,
+      177.21635780853686
+     ],
+     "r_m": 300,
+     "rel": 0.2,
+     "min_len": 200
+    }
+   ],
+   "research_last_pass": "2026-12-19 03:00:00"
+  },
+  "soyo": {
+   "name": "Angola LNG Soyo",
+   "country": "Angola",
+   "region": "ANGOLA",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": -6.11278,
+   "lon": 12.33931,
+   "half_w_m": 1800,
+   "half_h_m": 1500,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "80": {
+     "thin_days": 11,
+     "research_passes": 228
+    },
+    "131": {
+     "thin_days": 11,
+     "research_passes": 136
+    }
+   },
+   "berths": [
+    {
+     "id": "lng",
+     "lat": -6.1146,
+     "lon": 12.33552,
+     "px": [
+      69.55326137978409,
+      83.67816331004724
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 280
+    }
+   ],
+   "research_last_pass": "2026-12-23 17:00:00"
+  },
+  "punta_europa": {
+   "name": "EG LNG Punta Europa",
+   "country": "Equatorial Guinea",
+   "region": "EQ_GUINEA",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": 3.78185,
+   "lon": 8.7055,
+   "half_w_m": 2000,
+   "half_h_m": 2000,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "51": {
+     "thin_days": 11,
+     "research_passes": 231
+    }
+   },
+   "berths": [
+    {
+     "id": "jetty",
+     "lat": 3.78231,
+     "lon": 8.69789,
+     "px": [
+      57.264979629049776,
+      95.95872939106485
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 200
+    }
+   ],
+   "research_last_pass": "2026-12-23 05:00:00"
+  },
+  "peru": {
+   "name": "Peru LNG Pampa Melchorita",
+   "country": "Peru",
+   "region": "PERU",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2019-01-01",
+   "start": "2019-01-01",
+   "lat": -13.25853,
+   "lon": -76.31442,
+   "half_w_m": 1200,
+   "half_h_m": 1200,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "18": {
+     "thin_days": 11,
+     "research_passes": 191
+    },
+    "171": {
+     "thin_days": 11,
+     "research_passes": 227
+    }
+   },
+   "berths": [
+    {
+     "id": "b1",
+     "lat": -13.26061,
+     "lon": -76.31397,
+     "px": [
+      62.01027562721574,
+      70.01741647198796
+     ],
+     "r_m": 200,
+     "rel": 0.3,
+     "min_len": 200
+    }
+   ],
+   "research_last_pass": "2026-12-21 23:00:00"
+  },
+  "gimi": {
+   "name": "GTA Gimi FLNG (hub terminal)",
+   "country": "Senegal/Mauritania",
+   "region": "SENEGAL_MAURITANIA",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2024-01-01",
+   "start": "2024-01-01",
+   "lat": 16.06519,
+   "lon": -16.60345,
+   "half_w_m": 1500,
+   "half_h_m": 1500,
+   "grid": "UTM zone of the centre, origin floored to 20 m",
+   "collection": "sentinel-1-rtc",
+   "asset": "vv",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 q = (dB + 35) * 4, 0 = no data",
+   "orbits": {
+    "133": {
+     "thin_days": 11,
+     "research_passes": 80
+    }
+   },
+   "berths": [
+    {
+     "id": "alongside",
+     "lat": 16.06416,
+     "lon": -16.60223,
+     "px": [
+      81.03294844706542,
+      79.71725198476342
+     ],
+     "r_m": 260,
+     "rel": 0.45,
+     "min_len": 200
+    }
+   ],
+   "research_last_pass": "2026-12-17 19:00:00"
+  }
+ },
+ "left_out": {
+  "skikda": "not measured in research (berths serve LNG, crude and products; not separable at 20 m)",
+  "damietta": "not measured in research (berth not identified with confidence)",
+  "hilli": "not measured in research (FLNG position not confirmed)",
+  "coral": "not measured in research (FLNG not in the S1 swath)"
+ }
+}

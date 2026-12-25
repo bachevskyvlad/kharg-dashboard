@@ -1,0 +1,866 @@
+{
+ "stream": "imp_jkt",
+ "sensor": "s1_vh",
+ "collection": "sentinel-1-rtc",
+ "asset": "vh",
+ "encoding": "uint8 = clip(round(10*log10(linear)*4 + 140), 1, 255), 0 = no data",
+ "read": "signed COG: window read when the COG is on the same UTM 10 m grid, else WarpedVRT nearest (src_nodata 0); slices of one (date, orbit) merged in datetime order (first non-zero kept) until > 99 % covered; no data when < 50 % covered",
+ "thresholds": {
+  "d_static_db": 6.0,
+  "d_sea_db": 12.0,
+  "occupied_share": 0.3,
+  "empty_share": 0.12,
+  "min_footprint_coverage": 0.95,
+  "sea_tolerance_db": 4.0,
+  "min_pass_coverage": 0.5,
+  "full_coverage": 0.99
+ },
+ "terminals": {
+  "boryeong": {
+   "name": "Boryeong (SK E&S/GS)",
+   "country": "KR",
+   "region": "KOREA",
+   "role": "import",
+   "lat": 36.4158,
+   "lon": 126.488,
+   "n_berths": 1,
+   "in_service_from": "2016",
+   "search_point": [
+    126.4947,
+    36.415
+   ],
+   "orbit": 127,
+   "grid": {
+    "epsg": 32652,
+    "x0": 274370,
+    "y0": 4033500,
+    "w": 80,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 309,
+     "centre_px": [
+      32.3,
+      68.5
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/boryeong.npz",
+   "stack_passes": 103,
+   "stack_first": "2019-01-09_127",
+   "stack_last": "2026-12-17_127",
+   "sea_med_db": -23.0
+  },
+  "chita": {
+   "name": "Chita LNG / Chita Kyodo / Chita Midorihama",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 34.9685,
+   "lon": 136.8202,
+   "n_berths": 2,
+   "in_service_from": "1977",
+   "search_point": [
+    136.8229,
+    34.9666
+   ],
+   "orbit": 119,
+   "grid": {
+    "epsg": 32653,
+    "x0": 665370,
+    "y0": 3872060,
+    "w": 160,
+    "h": 200,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 233,
+     "centre_px": [
+      100.1,
+      15.4
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 281,
+     "centre_px": [
+      60.7,
+      83.0
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/chita.npz",
+   "stack_passes": 230,
+   "stack_first": "2019-01-08_119",
+   "stack_last": "2026-12-16_119",
+   "sea_med_db": -25.25
+  },
+  "futtsu": {
+   "name": "Futtsu (JERA)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 35.3443,
+   "lon": 139.8224,
+   "n_berths": 2,
+   "in_service_from": "1985",
+   "search_point": [
+    139.8213,
+    35.3452
+   ],
+   "orbit": 46,
+   "grid": {
+    "epsg": 32654,
+    "x0": 392490,
+    "y0": 3912410,
+    "w": 100,
+    "h": 110,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 301,
+     "centre_px": [
+      37.8,
+      38.8
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 305,
+     "centre_px": [
+      60.0,
+      84.4
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/futtsu.npz",
+   "stack_passes": 230,
+   "stack_first": "2019-01-03_46",
+   "stack_last": "2026-12-23_46",
+   "sea_med_db": -23.5
+  },
+  "gwangyang": {
+   "name": "Gwangyang (POSCO)",
+   "country": "KR",
+   "region": "KOREA",
+   "role": "import",
+   "lat": 34.8877,
+   "lon": 127.7919,
+   "n_berths": 1,
+   "in_service_from": "2005",
+   "search_point": [
+    127.7815,
+    34.889
+   ],
+   "orbit": 127,
+   "grid": {
+    "epsg": 32652,
+    "x0": 389210,
+    "y0": 3861860,
+    "w": 80,
+    "h": 120,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 335,
+     "centre_px": [
+      35.3,
+      104.2
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/gwangyang.npz",
+   "stack_passes": 116,
+   "stack_first": "2019-01-09_127",
+   "stack_last": "2026-12-17_127",
+   "sea_med_db": -24.75
+  },
+  "higashi_niigata": {
+   "name": "Higashi-Niigata (Nihonkai LNG)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 37.9993,
+   "lon": 139.2304,
+   "n_berths": 1,
+   "in_service_from": "1984",
+   "search_point": [
+    139.2373,
+    37.9963
+   ],
+   "orbit": 46,
+   "grid": {
+    "epsg": 32654,
+    "x0": 343830,
+    "y0": 4208020,
+    "w": 160,
+    "h": 160,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 275,
+     "centre_px": [
+      75.2,
+      46.6
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/higashi_niigata.npz",
+   "stack_passes": 117,
+   "stack_first": "2019-01-03_46",
+   "stack_last": "2026-12-23_46",
+   "sea_med_db": -25.25
+  },
+  "himeji": {
+   "name": "Himeji (Osaka Gas + Kansai Electric)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 34.7651,
+   "lon": 134.691,
+   "n_berths": 1,
+   "in_service_from": "1979",
+   "search_point": [
+    134.6932,
+    34.7633
+   ],
+   "orbit": 90,
+   "grid": {
+    "epsg": 32653,
+    "x0": 471120,
+    "y0": 3847740,
+    "w": 120,
+    "h": 140,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 231,
+     "centre_px": [
+      52.6,
+      75.8
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/himeji.npz",
+   "stack_passes": 116,
+   "stack_first": "2019-01-06_90",
+   "stack_last": "2026-12-02_90",
+   "sea_med_db": -21.25
+  },
+  "hitachi": {
+   "name": "Hitachi (Tokyo Gas)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 36.4807,
+   "lon": 140.625,
+   "n_berths": 1,
+   "in_service_from": "2016",
+   "search_point": [
+    140.6189,
+    36.4843
+   ],
+   "orbit": 46,
+   "grid": {
+    "epsg": 32654,
+    "x0": 465810,
+    "y0": 4037830,
+    "w": 120,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 198,
+     "centre_px": [
+      67.9,
+      63.7
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/hitachi.npz",
+   "stack_passes": 116,
+   "stack_first": "2019-01-03_46",
+   "stack_last": "2026-12-23_46",
+   "sea_med_db": -23.25
+  },
+  "incheon": {
+   "name": "Incheon (KOGAS)",
+   "country": "KR",
+   "region": "KOREA",
+   "role": "import",
+   "lat": 37.3382,
+   "lon": 126.5967,
+   "n_berths": 3,
+   "in_service_from": "1996",
+   "search_point": [
+    126.602,
+    37.3512
+   ],
+   "orbit": 127,
+   "grid": {
+    "epsg": 32652,
+    "x0": 285750,
+    "y0": 4135400,
+    "w": 270,
+    "h": 60,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 333,
+     "centre_px": [
+      17.5,
+      33.0
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 220,
+     "centre_px": [
+      84.4,
+      34.1
+     ]
+    },
+    {
+     "n": 3,
+     "pixels": 218,
+     "centre_px": [
+      231.7,
+      36.6
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/incheon.npz",
+   "stack_passes": 209,
+   "stack_first": "2019-01-09_127",
+   "stack_last": "2026-12-17_127",
+   "sea_med_db": -24.0
+  },
+  "joetsu": {
+   "name": "Joetsu (JERA) + Naoetsu (INPEX)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 37.2065,
+   "lon": 138.2731,
+   "n_berths": 2,
+   "in_service_from": "2012",
+   "search_point": [
+    138.277,
+    37.207
+   ],
+   "orbit": 119,
+   "grid": {
+    "epsg": 32654,
+    "x0": 257400,
+    "y0": 4121860,
+    "w": 120,
+    "h": 120,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 239,
+     "centre_px": [
+      63.8,
+      18.7
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 159,
+     "centre_px": [
+      35.2,
+      57.9
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/joetsu.npz",
+   "stack_passes": 117,
+   "stack_first": "2019-01-08_119",
+   "stack_last": "2026-12-16_119",
+   "sea_med_db": -23.0
+  },
+  "kawagoe": {
+   "name": "Kawagoe (JERA)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 35.001,
+   "lon": 136.6979,
+   "n_berths": 1,
+   "in_service_from": "1997",
+   "search_point": [
+    136.697,
+    35.01
+   ],
+   "orbit": 119,
+   "grid": {
+    "epsg": 32653,
+    "x0": 654540,
+    "y0": 3874870,
+    "w": 80,
+    "h": 80,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 311,
+     "centre_px": [
+      34.7,
+      54.2
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/kawagoe.npz",
+   "stack_passes": 115,
+   "stack_first": "2019-01-08_119",
+   "stack_last": "2026-12-04_119",
+   "sea_med_db": -24.75
+  },
+  "negishi": {
+   "name": "Negishi (Tokyo Gas/JERA)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 35.402,
+   "lon": 139.6362,
+   "n_berths": 1,
+   "in_service_from": "1969",
+   "search_point": [
+    139.6285,
+    35.4042
+   ],
+   "orbit": 46,
+   "grid": {
+    "epsg": 32654,
+    "x0": 375360,
+    "y0": 3918980,
+    "w": 160,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 210,
+     "centre_px": [
+      59.9,
+      71.0
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/negishi.npz",
+   "stack_passes": 115,
+   "stack_first": "2019-01-03_46",
+   "stack_last": "2026-12-11_46",
+   "sea_med_db": -21.5
+  },
+  "pyeongtaek": {
+   "name": "Pyeongtaek (KOGAS)",
+   "country": "KR",
+   "region": "KOREA",
+   "role": "import",
+   "lat": 37.0005,
+   "lon": 126.782,
+   "n_berths": 2,
+   "in_service_from": "1986",
+   "search_point": [
+    126.7841,
+    37.0057
+   ],
+   "orbit": 127,
+   "grid": {
+    "epsg": 32652,
+    "x0": 301740,
+    "y0": 4097930,
+    "w": 180,
+    "h": 140,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 257,
+     "centre_px": [
+      22.4,
+      27.3
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 357,
+     "centre_px": [
+      84.3,
+      83.6
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/pyeongtaek.npz",
+   "stack_passes": 206,
+   "stack_first": "2019-01-09_127",
+   "stack_last": "2026-12-17_127",
+   "sea_med_db": -23.25
+  },
+  "sakai": {
+   "name": "Sakai LNG",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 34.5637,
+   "lon": 135.4052,
+   "n_berths": 1,
+   "in_service_from": "2006",
+   "search_point": [
+    135.414,
+    34.5714
+   ],
+   "orbit": 17,
+   "grid": {
+    "epsg": 32653,
+    "x0": 536770,
+    "y0": 3825240,
+    "w": 80,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 218,
+     "centre_px": [
+      37.8,
+      21.7
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/sakai.npz",
+   "stack_passes": 116,
+   "stack_first": "2019-01-01_17",
+   "stack_last": "2026-12-21_17",
+   "sea_med_db": -23.5
+  },
+  "samcheok": {
+   "name": "Samcheok (KOGAS)",
+   "country": "KR",
+   "region": "KOREA",
+   "role": "import",
+   "lat": 37.1692,
+   "lon": 129.355,
+   "n_berths": 1,
+   "in_service_from": "2014",
+   "search_point": [
+    129.3502,
+    37.1683
+   ],
+   "orbit": 54,
+   "grid": {
+    "epsg": 32652,
+    "x0": 531120,
+    "y0": 4114100,
+    "w": 80,
+    "h": 80,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 305,
+     "centre_px": [
+      41.2,
+      37.4
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/samcheok.npz",
+   "stack_passes": 81,
+   "stack_first": "2019-01-04_54",
+   "stack_last": "2026-12-24_54",
+   "sea_med_db": -24.75
+  },
+  "senboku": {
+   "name": "Senboku II (Osaka Gas)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 34.551,
+   "lon": 135.4124,
+   "n_berths": 2,
+   "in_service_from": "1972",
+   "search_point": [
+    135.4015,
+    34.5366
+   ],
+   "orbit": 17,
+   "grid": {
+    "epsg": 32653,
+    "x0": 536640,
+    "y0": 3823830,
+    "w": 240,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 252,
+     "centre_px": [
+      135.6,
+      36.3
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 241,
+     "centre_px": [
+      40.2,
+      44.3
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/senboku.npz",
+   "stack_passes": 145,
+   "stack_first": "2019-01-01_17",
+   "stack_last": "2026-12-21_17",
+   "sea_med_db": -23.25
+  },
+  "sodegaura": {
+   "name": "Sodegaura (Tokyo Gas/JERA)",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 35.4729,
+   "lon": 139.9702,
+   "n_berths": 2,
+   "in_service_from": "1973",
+   "search_point": [
+    139.9724,
+    35.468
+   ],
+   "orbit": 46,
+   "grid": {
+    "epsg": 32654,
+    "x0": 405770,
+    "y0": 3926480,
+    "w": 160,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 256,
+     "centre_px": [
+      80.7,
+      39.4
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 311,
+     "centre_px": [
+      38.4,
+      57.0
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/sodegaura.npz",
+   "stack_passes": 230,
+   "stack_first": "2019-01-03_46",
+   "stack_last": "2026-12-23_46",
+   "sea_med_db": -22.75
+  },
+  "taichung": {
+   "name": "Taichung (CPC)",
+   "country": "TW",
+   "region": "TAIWAN",
+   "role": "import",
+   "lat": 24.254,
+   "lon": 120.4993,
+   "n_berths": 1,
+   "in_service_from": "2009",
+   "search_point": [
+    120.4959,
+    24.253
+   ],
+   "orbit": 105,
+   "grid": {
+    "epsg": 32651,
+    "x0": 245750,
+    "y0": 2685270,
+    "w": 70,
+    "h": 130,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 284,
+     "centre_px": [
+      20.8,
+      85.3
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/taichung.npz",
+   "stack_passes": 358,
+   "stack_first": "2019-01-01_105",
+   "stack_last": "2026-12-21_105",
+   "sea_med_db": -22.5
+  },
+  "tongyeong": {
+   "name": "Tongyeong (KOGAS)",
+   "country": "KR",
+   "region": "KOREA",
+   "role": "import",
+   "lat": 34.9483,
+   "lon": 128.4364,
+   "n_berths": 2,
+   "in_service_from": "2002",
+   "search_point": [
+    128.4255,
+    34.9474
+   ],
+   "orbit": 54,
+   "grid": {
+    "epsg": 32652,
+    "x0": 447940,
+    "y0": 3867860,
+    "w": 120,
+    "h": 80,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 243,
+     "centre_px": [
+      59.5,
+      26.7
+     ]
+    },
+    {
+     "n": 2,
+     "pixels": 274,
+     "centre_px": [
+      66.0,
+      43.0
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/tongyeong.npz",
+   "stack_passes": 290,
+   "stack_first": "2019-01-04_54",
+   "stack_last": "2026-12-24_54",
+   "sea_med_db": -23.0
+  },
+  "yokkaichi": {
+   "name": "Yokkaichi LNG Center (JERA) + Toho Gas Yokkaichi",
+   "country": "JP",
+   "region": "JAPAN",
+   "role": "import",
+   "lat": 34.9759,
+   "lon": 136.6665,
+   "n_berths": 1,
+   "in_service_from": "1987",
+   "search_point": [
+    136.6665,
+    34.9782
+   ],
+   "orbit": 119,
+   "grid": {
+    "epsg": 32653,
+    "x0": 651420,
+    "y0": 3872140,
+    "w": 140,
+    "h": 100,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 241,
+     "centre_px": [
+      30.6,
+      87.8
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/yokkaichi.npz",
+   "stack_passes": 115,
+   "stack_first": "2019-01-08_119",
+   "stack_last": "2026-12-04_119",
+   "sea_med_db": -24.0
+  },
+  "yongan": {
+   "name": "Yong-An (CPC, Kaohsiung)",
+   "country": "TW",
+   "region": "TAIWAN",
+   "role": "import",
+   "lat": 22.8092,
+   "lon": 120.1985,
+   "n_berths": 1,
+   "in_service_from": "1990",
+   "search_point": [
+    120.2054,
+    22.8093
+   ],
+   "orbit": 69,
+   "grid": {
+    "epsg": 32651,
+    "x0": 211970,
+    "y0": 2525570,
+    "w": 90,
+    "h": 90,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "pixels": 193,
+     "centre_px": [
+      40.4,
+      46.3
+     ]
+    }
+   ],
+   "refs": "refs/imp_jkt/yongan.npz",
+   "stack_passes": 327,
+   "stack_first": "2019-01-05_69",
+   "stack_last": "2026-12-19_69",
+   "sea_med_db": -21.75
+  }
+ },
+ "left_out": {},
+ "not_measured": {
+  "ohgishima": "S1 fetched (58 passes, 2.4x2 km window over both islands): no clean LNG berth; the trestle footprint was weakly bimodal and held a long-staying object in 2022-23 (rejected, code/berths_rejected/); Tokyo Gas Ohgishima berth not found",
+  "tobata": "fetched 59 S1 passes, but no recurring ship on the water in the 1.2 km window (NE trestle is a pipe line); berth not located, not scored",
+  "taoyuan": "in service only since Apr 2025; not fetched (bandwidth/time budget)",
+  "sendai": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "hibiki": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "oita": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "mizushima": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "yanai": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "ishikari": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "sodeshi": "smaller terminal (<6 Mt/y); not fetched: S1 reads ran at ~0.1-0.2 MB/s per connection, budget spent on the largest terminals",
+  "ulsan": "small (2.4 Mt), since 2024; not fetched (bandwidth/time budget)"
+ }
+}

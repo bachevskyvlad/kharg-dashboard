@@ -1,0 +1,470 @@
+{
+ "stream": "imp_eunw",
+ "source": "research/lng_price/streams/imp_eunw (frozen 2026-12-25)",
+ "thresholds": {
+  "exc_db": 7.0,
+  "abs_db": -4.0,
+  "occ_share": 0.3,
+  "water_max_db": -9.0,
+  "half_win_d": 180,
+  "s1_min_src": 10,
+  "s1_own_orbit_min": 12,
+  "s2_min_src": 6,
+  "s2_exc": 25,
+  "s2_abs": 40,
+  "s2_cloud_scl": [
+   3,
+   8,
+   9,
+   10
+  ],
+  "store_days": 200
+ },
+ "terminals": {
+  "gate": {
+   "id": "gate",
+   "name": "Gate terminal, Rotterdam Maasvlakte",
+   "country": "NL",
+   "region": "EU_NW",
+   "role": "import",
+   "lat": 51.9715,
+   "lon": 4.072,
+   "search_lat": 51.955,
+   "search_lon": 4.035,
+   "grid": {
+    "epsg": 32631,
+    "x0": 572140.0,
+    "y0": 5759910.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "n_berths": 2,
+   "berth_from": [
+    null,
+    null
+   ],
+   "berth_px": [
+    263,
+    218
+   ],
+   "footprints": "refs/imp_eunw/gate.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2011-09-01",
+   "to": null,
+   "in_service_from": "2011-09-01",
+   "verified_visually": true,
+   "note": "2 big jetties on the Maasmond pier (east side); the small-scale break-bulk berth is not counted; jetty identity confirmed with ENTSOG (west-side berths = MOT crude, r~0)"
+  },
+  "zeebrugge": {
+   "id": "zeebrugge",
+   "name": "Zeebrugge LNG (Fluxys)",
+   "country": "BE",
+   "region": "EU_NW",
+   "role": "import",
+   "lat": 51.353,
+   "lon": 3.2165,
+   "search_lat": 51.335,
+   "search_lon": 3.205,
+   "grid": {
+    "epsg": 32631,
+    "x0": 513580.0,
+    "y0": 5690600.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "n_berths": 2,
+   "berth_from": [
+    null,
+    null
+   ],
+   "berth_px": [
+    255,
+    240
+   ],
+   "footprints": "refs/imp_eunw/zeebrugge.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "1987-01-01",
+   "to": null,
+   "in_service_from": "1987-01-01",
+   "verified_visually": true,
+   "note": "both jetties of the LNG dock; includes Yamal transshipment calls until 2025-03 and reloads"
+  },
+  "dunkerque": {
+   "id": "dunkerque",
+   "name": "Dunkerque LNG",
+   "country": "FR",
+   "region": "EU_NW",
+   "role": "import",
+   "lat": 51.0377,
+   "lon": 2.1893,
+   "search_lat": 51.035,
+   "search_lon": 2.225,
+   "grid": {
+    "epsg": 32631,
+    "x0": 441660.0,
+    "y0": 5655830.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "n_berths": 1,
+   "berth_from": [
+    null
+   ],
+   "berth_px": [
+    166
+   ],
+   "footprints": "refs/imp_eunw/dunkerque.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2017-01-01",
+   "to": null,
+   "in_service_from": "2017-01-01",
+   "verified_visually": true,
+   "note": ""
+  },
+  "montoir": {
+   "id": "montoir",
+   "name": "Montoir-de-Bretagne (Elengy)",
+   "country": "FR",
+   "region": "EU_NW",
+   "role": "import",
+   "lat": 47.3001,
+   "lon": -2.1401,
+   "search_lat": 47.31,
+   "search_lon": -2.14,
+   "grid": {
+    "epsg": 32630,
+    "x0": 563510.0,
+    "y0": 5240370.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 2,
+   "berth_from": [
+    null,
+    null
+   ],
+   "berth_px": [
+    194,
+    211
+   ],
+   "footprints": "refs/imp_eunw/montoir.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "1980-01-01",
+   "to": null,
+   "in_service_from": "1980-01-01",
+   "verified_visually": true,
+   "note": ""
+  },
+  "grain": {
+   "id": "grain",
+   "name": "Isle of Grain (National Grid)",
+   "country": "GB",
+   "region": "UK",
+   "role": "import",
+   "lat": 51.4324,
+   "lon": 0.7007,
+   "search_lat": 51.445,
+   "search_lon": 0.705,
+   "grid": {
+    "epsg": 32631,
+    "x0": 338170.0,
+    "y0": 5702420.0,
+    "w": 400,
+    "h": 400,
+    "res": 10
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "n_berths": 2,
+   "berth_from": [
+    null,
+    null
+   ],
+   "berth_px": [
+    104,
+    101
+   ],
+   "footprints": "refs/imp_eunw/grain.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2005-01-01",
+   "to": null,
+   "in_service_from": "2005-01-01",
+   "verified_visually": true,
+   "note": "jetties 8 and 10 picked by eye (trestles to the LNG site, carrier visible); no UK send-out in repo to confirm"
+  },
+  "south_hook": {
+   "id": "south_hook",
+   "name": "South Hook LNG, Milford Haven",
+   "country": "GB",
+   "region": "UK",
+   "role": "import",
+   "lat": 51.7016,
+   "lon": -5.075,
+   "search_lat": 51.698,
+   "search_lon": -5.075,
+   "grid": {
+    "epsg": 32630,
+    "x0": 355110.0,
+    "y0": 5731390.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "n_berths": 2,
+   "berth_from": [
+    null,
+    null
+   ],
+   "berth_px": [
+    153,
+    193
+   ],
+   "footprints": "refs/imp_eunw/south_hook.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2009-01-01",
+   "to": null,
+   "in_service_from": "2009-01-01",
+   "verified_visually": true,
+   "note": "two berths on the jetty head whose trestle leads to the tank farm; no UK send-out in repo to confirm"
+  },
+  "dragon": {
+   "id": "dragon",
+   "name": "Dragon LNG, Milford Haven",
+   "country": "GB",
+   "region": "UK",
+   "role": "import",
+   "lat": 51.7027,
+   "lon": -4.995,
+   "search_lat": 51.7,
+   "search_lon": -4.995,
+   "grid": {
+    "epsg": 32630,
+    "x0": 360640.0,
+    "y0": 5731360.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 1,
+   "berth_from": [
+    null
+   ],
+   "berth_px": [
+    166
+   ],
+   "footprints": "refs/imp_eunw/dragon.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2009-01-01",
+   "to": null,
+   "in_service_from": "2009-01-01",
+   "verified_visually": true,
+   "note": "west berth of the jetty head whose trestle leads to the two LNG tanks; the footprint at the trestle head was rejected (shares not bimodal, likely jetty/tugs); no UK send-out in repo"
+  },
+  "wilhelmshaven": {
+   "id": "wilhelmshaven",
+   "name": "Wilhelmshaven FSRU 1 (Uniper) and FSRU 2 (TES)",
+   "country": "DE",
+   "region": "EU_NW",
+   "role": "import",
+   "lat": 53.636,
+   "lon": 8.119,
+   "search_lat": 53.585,
+   "search_lon": 8.155,
+   "grid": {
+    "epsg": 32632,
+    "x0": 440150.0,
+    "y0": 5944980.0,
+    "w": 320,
+    "h": 320,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 2,
+   "berth_from": [
+    null,
+    "2025-05-01"
+   ],
+   "berth_px": [
+    172,
+    240
+   ],
+   "footprints": "refs/imp_eunw/wilhelmshaven.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2022-12-17",
+   "to": null,
+   "in_service_from": "2022-12-17",
+   "verified_visually": true,
+   "note": "berth 1 = carrier alongside FSRU Hoegh Esperanza (WHV1); berth 2 = alongside Excelsior at the island jetty (WHV2), counted from 2025-05-01"
+  },
+  "eemshaven": {
+   "id": "eemshaven",
+   "name": "Eemshaven EemsEnergyTerminal FSRUs",
+   "country": "NL",
+   "region": "EU_NW",
+   "role": "import",
+   "lat": 53.4443,
+   "lon": 6.8561,
+   "search_lat": 53.447,
+   "search_lon": 6.835,
+   "grid": {
+    "epsg": 32632,
+    "x0": 356110.0,
+    "y0": 5925340.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 1,
+   "berth_from": [
+    null
+   ],
+   "berth_px": [
+    206
+   ],
+   "footprints": "refs/imp_eunw/eemshaven.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2022-09-08",
+   "to": null,
+   "in_service_from": "2022-09-08",
+   "verified_visually": true,
+   "note": "carrier berth alongside the FSRU in the Wilhelminahaven; chosen among port berths with help of ENTSOG (c=0.82 vs other quays <0.3), so its validation is not independent"
+  },
+  "swinoujscie": {
+   "id": "swinoujscie",
+   "name": "Swinoujscie LNG (Polskie LNG)",
+   "country": "PL",
+   "region": "NORDIC_BALTIC",
+   "role": "import",
+   "lat": 53.9228,
+   "lon": 14.2952,
+   "search_lat": 53.93,
+   "search_lon": 14.28,
+   "grid": {
+    "epsg": 32633,
+    "x0": 452220.0,
+    "y0": 5976660.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 1,
+   "berth_from": [
+    null
+   ],
+   "berth_px": [
+    240
+   ],
+   "footprints": "refs/imp_eunw/swinoujscie.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2015-12-11",
+   "to": null,
+   "in_service_from": "2015-12-11",
+   "verified_visually": true,
+   "note": "main jetty on the east breakwater; the 2nd berth (2024+) is not counted"
+  },
+  "klaipeda": {
+   "id": "klaipeda",
+   "name": "Klaipeda FSRU Independence",
+   "country": "LT",
+   "region": "NORDIC_BALTIC",
+   "role": "import",
+   "lat": 55.6621,
+   "lon": 21.138,
+   "search_lat": 55.645,
+   "search_lon": 21.13,
+   "grid": {
+    "epsg": 32634,
+    "x0": 507180.0,
+    "y0": 6169980.0,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 1,
+   "berth_from": [
+    null
+   ],
+   "berth_px": [
+    216
+   ],
+   "footprints": "refs/imp_eunw/klaipeda.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2014-12-01",
+   "to": null,
+   "in_service_from": "2014-12-01",
+   "verified_visually": false,
+   "note": "footprint drawn by hand beside FSRU Independence (channel side); no clear S2 scene for the check; shares not cleanly bimodal"
+  },
+  "inkoo": {
+   "id": "inkoo",
+   "name": "Inkoo FSRU Exemplar",
+   "country": "FI",
+   "region": "NORDIC_BALTIC",
+   "role": "import",
+   "lat": 60.0178,
+   "lon": 23.9226,
+   "search_lat": 60.043,
+   "search_lon": 24.0,
+   "grid": {
+    "epsg": 32635,
+    "x0": 326480.0,
+    "y0": 6659380.0,
+    "w": 400,
+    "h": 400,
+    "res": 10
+   },
+   "sensors": [
+    "s1"
+   ],
+   "n_berths": 1,
+   "berth_from": [
+    null
+   ],
+   "berth_px": [
+    172
+   ],
+   "footprints": "refs/imp_eunw/inkoo.npz (fp_idx/fp_lab: flat pixel index and berth label of the frozen footprint masks)",
+   "from": "2022-12-28",
+   "to": null,
+   "in_service_from": "2022-12-28",
+   "verified_visually": false,
+   "note": "carrier berth beside FSRU Exemplar picked by eye; moderate match (r=0.39)"
+  }
+ },
+ "left_out": {
+  "brunsbuettel": "dataset exclusion list (low confidence: shared Elbehafen jetty, r 0.14 vs ENTSOG)",
+  "mukran": "dataset exclusion list (low confidence: two FSRUs moved in during 2024, r -0.1 vs ENTSOG)",
+  "lubmin": "dataset exclusion list (low confidence; FSRU left in 2024-01, no passes after)",
+  "stade": "not measured in the research: FSRU moored since 2024 but send-out only from 2026-11 (ENTSOG); LNG berth not separable from the chemical jetties with confidence; S1 stack fetched but not scored",
+  "le_havre": "not measured in the research: FSRU Cap Ferrat berth not located with confidence in the Le Havre port; operated only 2023-09..2024-07 with ENTSOG mean 9 GWh/d",
+  "hamina": "not measured in the research: small-scale terminal (ENTSOG mean 1 GWh/d, small carriers); dropped for time"
+ }
+}

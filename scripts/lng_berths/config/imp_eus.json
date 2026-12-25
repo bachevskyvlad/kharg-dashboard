@@ -1,0 +1,989 @@
+{
+ "_doc": "imp_eus production config, frozen from research/lng_price/streams/imp_eus (sites.json, berths.json, terminals.json, stack.py thresholds, score.py OCC). Grid: site window centred on (cx, cy) in its UTM zone, 20 m pixels, x0 = cx - size/2 snapped down to 20 m, y0 = cy + size/2 snapped down to 20 m, n = size/20. Berth xy in pixels of that window. Refs in refs/imp_eus/<terminal>.npz (built by build/build_imp_eus.py).",
+ "res_m": 20,
+ "params": {
+  "s1_abs": -17.0,
+  "s1_rel": 5.0,
+  "s2_rel": 600,
+  "s2_min": 700
+ },
+ "occ": 0.35,
+ "s2_query": {
+  "eo:cloud_cover": {
+   "lte": 30
+  }
+ },
+ "coverage_min": 0.6,
+ "coverage_stop": 0.97,
+ "max_items": 3,
+ "terminals": {
+  "adriatic": {
+   "name": "Adriatic LNG GBS (off Porto Levante)",
+   "country": "IT",
+   "region": "ITALY",
+   "role": "import",
+   "lat": 45.0922,
+   "lon": 12.5847,
+   "n_berths": 1,
+   "in_service_from": "2009-01-01",
+   "site": "adriatic",
+   "site_point_lonlat": [
+    12.584322170565693,
+    45.091195092827114
+   ],
+   "grid": {
+    "epsg": 32633,
+    "cx": 309910,
+    "cy": 4995920,
+    "size_m": 3000,
+    "x0": 308400.0,
+    "y0": 4997420.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s1_orbits": [
+    44,
+    95,
+    117
+   ],
+   "berths": [
+    {
+     "xy": [
+      76,
+      69
+     ],
+     "terminal": "adriatic",
+     "r": 6,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    42
+   ],
+   "research_s2_valid_scenes": 566,
+   "research_s2_scenes": 686
+  },
+  "barcelona": {
+   "name": "Barcelona (Enagas)",
+   "country": "ES",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 41.3406,
+   "lon": 2.1638,
+   "n_berths": 2,
+   "in_service_from": "1969-01-01",
+   "site": "barcelona",
+   "site_point_lonlat": [
+    2.162792538036429,
+    41.337843093427836
+   ],
+   "grid": {
+    "epsg": 32631,
+    "cx": 429950,
+    "cy": 4576600,
+    "size_m": 3000,
+    "x0": 428440.0,
+    "y0": 4578100.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s1_orbits": [
+    37,
+    110,
+    132
+   ],
+   "berths": [
+    {
+     "xy": [
+      86,
+      72
+     ],
+     "terminal": "barcelona",
+     "index_in_site": 0
+    },
+    {
+     "xy": [
+      72,
+      46
+     ],
+     "terminal": "barcelona",
+     "index_in_site": 1
+    }
+   ],
+   "footprint_px_s2": [
+    20,
+    20
+   ],
+   "research_s2_valid_scenes": 263,
+   "research_s2_scenes": 296
+  },
+  "bilbao": {
+   "name": "Bilbao (BBG)",
+   "country": "ES",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 43.3645,
+   "lon": -3.0959,
+   "n_berths": 1,
+   "in_service_from": "2003-01-01",
+   "site": "bilbao",
+   "site_point_lonlat": [
+    -3.082441280584346,
+    43.36264061219098
+   ],
+   "grid": {
+    "epsg": 32630,
+    "cx": 493320,
+    "cy": 4801090,
+    "size_m": 3000,
+    "x0": 491820.0,
+    "y0": 4802580.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      20,
+      64
+     ],
+     "terminal": "bilbao",
+     "r": 8,
+     "index_in_site": 2
+    }
+   ],
+   "footprint_px_s2": [
+    33
+   ],
+   "research_s2_valid_scenes": 284,
+   "research_s2_scenes": 347
+  },
+  "cartagena": {
+   "name": "Cartagena (Enagas)",
+   "country": "ES",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 37.573,
+   "lon": -0.966,
+   "n_berths": 1,
+   "in_service_from": "1989-01-01",
+   "site": "cartagena",
+   "site_point_lonlat": [
+    -0.9628566729412188,
+    37.5678559580783
+   ],
+   "grid": {
+    "epsg": 32630,
+    "cx": 679910,
+    "cy": 4159820,
+    "size_m": 3000,
+    "x0": 678400.0,
+    "y0": 4161320.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s1_orbits": [
+    8,
+    103,
+    110
+   ],
+   "berths": [
+    {
+     "xy": [
+      60,
+      46
+     ],
+     "terminal": "cartagena",
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    35
+   ],
+   "research_s2_valid_scenes": 308,
+   "research_s2_scenes": 365
+  },
+  "dortyol": {
+   "name": "Dortyol FSRU (BOTAS)",
+   "country": "TR",
+   "region": "TURKEY",
+   "role": "import",
+   "lat": 36.8507,
+   "lon": 36.1257,
+   "n_berths": 1,
+   "in_service_from": "2018-02-01",
+   "site": "dortyol2",
+   "site_point_lonlat": [
+    36.12562286449478,
+    36.85081305778606
+   ],
+   "grid": {
+    "epsg": 32637,
+    "cx": 243720,
+    "cy": 4082180,
+    "size_m": 3000,
+    "x0": 242220.0,
+    "y0": 4083680.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      75,
+      75
+     ],
+     "terminal": "dortyol",
+     "kind": "count",
+     "r": 10,
+     "thr_s2": 67,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    null
+   ],
+   "research_s2_valid_scenes": 287,
+   "research_s2_scenes": 299
+  },
+  "egegaz": {
+   "name": "Aliaga Egegaz",
+   "country": "TR",
+   "region": "TURKEY",
+   "role": "import",
+   "lat": 38.8222,
+   "lon": 26.9146,
+   "n_berths": 1,
+   "in_service_from": "2006-01-01",
+   "site": "aliaga",
+   "site_point_lonlat": [
+    26.931338003313392,
+    38.82717021529321
+   ],
+   "grid": {
+    "epsg": 32635,
+    "cx": 494040,
+    "cy": 4297600,
+    "size_m": 4000,
+    "x0": 492040.0,
+    "y0": 4299600.0,
+    "n": 200,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      25,
+      127
+     ],
+     "terminal": "egegaz",
+     "r": 6,
+     "index_in_site": 1
+    }
+   ],
+   "footprint_px_s2": [
+    29
+   ],
+   "research_s2_valid_scenes": 282,
+   "research_s2_scenes": 311
+  },
+  "etki": {
+   "name": "Etki FSRU (Aliaga)",
+   "country": "TR",
+   "region": "TURKEY",
+   "role": "import",
+   "lat": 38.7443,
+   "lon": 26.8959,
+   "n_berths": 1,
+   "in_service_from": "2016-12-01",
+   "site": "etki",
+   "site_point_lonlat": [
+    26.89574513821352,
+    38.74441660119364
+   ],
+   "grid": {
+    "epsg": 32635,
+    "cx": 490940,
+    "cy": 4288420,
+    "size_m": 3000,
+    "x0": 489440.0,
+    "y0": 4289920.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      75,
+      75
+     ],
+     "terminal": "etki",
+     "kind": "count",
+     "r": 10,
+     "thr_s2": 65,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    null
+   ],
+   "research_s2_valid_scenes": 279,
+   "research_s2_scenes": 305
+  },
+  "fos_cavaou": {
+   "name": "Fos Cavaou (Elengy/Fosmax)",
+   "country": "FR",
+   "region": "FRANCE_S",
+   "role": "import",
+   "lat": 43.414,
+   "lon": 4.8987,
+   "n_berths": 1,
+   "in_service_from": "2010-01-01",
+   "site": "fos",
+   "site_point_lonlat": [
+    4.898351552917993,
+    43.41408448499125
+   ],
+   "grid": {
+    "epsg": 32631,
+    "cx": 653690,
+    "cy": 4808550,
+    "size_m": 3000,
+    "x0": 652180.0,
+    "y0": 4810040.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      76,
+      75
+     ],
+     "terminal": "fos_cavaou",
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    35
+   ],
+   "research_s2_valid_scenes": 570,
+   "research_s2_scenes": 613
+  },
+  "huelva": {
+   "name": "Huelva (Enagas)",
+   "country": "ES",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 37.1697,
+   "lon": -6.9121,
+   "n_berths": 1,
+   "in_service_from": "1988-01-01",
+   "site": "huelva",
+   "site_point_lonlat": [
+    -6.901570315133913,
+    37.16384366501356
+   ],
+   "grid": {
+    "epsg": 32629,
+    "cx": 686320,
+    "cy": 4115110,
+    "size_m": 3000,
+    "x0": 684820.0,
+    "y0": 4116600.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      27,
+      43
+     ],
+     "terminal": "huelva",
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    38
+   ],
+   "research_s2_valid_scenes": 348,
+   "research_s2_scenes": 373
+  },
+  "krk": {
+   "name": "Krk FSRU (LNG Croatia, Omisalj)",
+   "country": "HR",
+   "region": "SE_EUROPE",
+   "role": "import",
+   "lat": 45.201,
+   "lon": 14.5336,
+   "n_berths": 1,
+   "in_service_from": "2021-01-01",
+   "site": "krk",
+   "site_point_lonlat": [
+    14.533738834768553,
+    45.20068424442777
+   ],
+   "grid": {
+    "epsg": 32633,
+    "cx": 463380,
+    "cy": 5005350,
+    "size_m": 3000,
+    "x0": 461880.0,
+    "y0": 5006840.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": "2021-01-15",
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      74,
+      73
+     ],
+     "terminal": "krk",
+     "r": 5,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    27
+   ],
+   "research_s2_valid_scenes": 120,
+   "research_s2_scenes": 124
+  },
+  "marmara": {
+   "name": "Marmara Ereglisi (BOTAS)",
+   "country": "TR",
+   "region": "TURKEY",
+   "role": "import",
+   "lat": 40.9925,
+   "lon": 27.9867,
+   "n_berths": 1,
+   "in_service_from": "1994-01-01",
+   "site": "marmara",
+   "site_point_lonlat": [
+    27.982430199371258,
+    40.987552513442225
+   ],
+   "grid": {
+    "epsg": 32635,
+    "cx": 582640,
+    "cy": 4537840,
+    "size_m": 3000,
+    "x0": 581140.0,
+    "y0": 4539340.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      92,
+      47
+     ],
+     "terminal": "marmara",
+     "r": 7,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    29
+   ],
+   "research_s2_valid_scenes": 206,
+   "research_s2_scenes": 234
+  },
+  "mugardos": {
+   "name": "Mugardos (Reganosa)",
+   "country": "ES",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 43.464,
+   "lon": -8.24,
+   "n_berths": 1,
+   "in_service_from": "2007-01-01",
+   "site": "mugardos",
+   "site_point_lonlat": [
+    -8.23764304737768,
+    43.46295965413706
+   ],
+   "grid": {
+    "epsg": 32629,
+    "cx": 561670,
+    "cy": 4812510,
+    "size_m": 3000,
+    "x0": 560160.0,
+    "y0": 4814000.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      65,
+      69
+     ],
+     "terminal": "mugardos",
+     "r": 6,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    30
+   ],
+   "research_s2_valid_scenes": 127,
+   "research_s2_scenes": 166
+  },
+  "olt": {
+   "name": "OLT Offshore Toscana FSRU (off Livorno)",
+   "country": "IT",
+   "region": "ITALY",
+   "role": "import",
+   "lat": 43.6445,
+   "lon": 9.9886,
+   "n_berths": 1,
+   "in_service_from": "2013-12-01",
+   "site": "olt",
+   "site_point_lonlat": [
+    9.988430933970522,
+    43.64329271479727
+   ],
+   "grid": {
+    "epsg": 32632,
+    "cx": 579720,
+    "cy": 4832730,
+    "size_m": 3000,
+    "x0": 578220.0,
+    "y0": 4834220.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      75,
+      68
+     ],
+     "terminal": "olt",
+     "kind": "count",
+     "r": 16,
+     "thr_s2": 58,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    null
+   ],
+   "research_s2_valid_scenes": 509,
+   "research_s2_scenes": 553
+  },
+  "panigaglia": {
+   "name": "Panigaglia (GNL Italia)",
+   "country": "IT",
+   "region": "ITALY",
+   "role": "import",
+   "lat": 44.077,
+   "lon": 9.8351,
+   "n_berths": 1,
+   "in_service_from": "1971-01-01",
+   "site": "panigaglia",
+   "site_point_lonlat": [
+    9.833257072105598,
+    44.07634622467924
+   ],
+   "grid": {
+    "epsg": 32632,
+    "cx": 566720,
+    "cy": 4880690,
+    "size_m": 3000,
+    "x0": 565220.0,
+    "y0": 4882180.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      82,
+      71
+     ],
+     "terminal": "panigaglia",
+     "r": 5,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    30
+   ],
+   "research_s2_valid_scenes": 364,
+   "research_s2_scenes": 412
+  },
+  "piombino": {
+   "name": "Piombino FSRU Italis LNG (ex Golar Tundra)",
+   "country": "IT",
+   "region": "ITALY",
+   "role": "import",
+   "lat": 42.9391,
+   "lon": 10.5595,
+   "n_berths": 1,
+   "in_service_from": "2023-05-01",
+   "site": "piombino",
+   "site_point_lonlat": [
+    10.55867136106542,
+    42.93972580290355
+   ],
+   "grid": {
+    "epsg": 32632,
+    "cx": 627170,
+    "cy": 4755300,
+    "size_m": 3000,
+    "x0": 625660.0,
+    "y0": 4756800.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": "2023-05-01",
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      78,
+      78
+     ],
+     "terminal": "piombino",
+     "kind": "count",
+     "r": 7,
+     "thr_s2": 90,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    null
+   ],
+   "research_s2_valid_scenes": 114,
+   "research_s2_scenes": 124
+  },
+  "ravenna": {
+   "name": "Ravenna FSRU BW Singapore",
+   "country": "IT",
+   "region": "ITALY",
+   "role": "import",
+   "lat": 44.4642,
+   "lon": 12.3969,
+   "n_berths": 1,
+   "in_service_from": "2025-04-01",
+   "site": "ravenna",
+   "site_point_lonlat": [
+    12.396752516156472,
+    44.464298953502116
+   ],
+   "grid": {
+    "epsg": 32633,
+    "cx": 292920,
+    "cy": 4926740,
+    "size_m": 3000,
+    "x0": 291420.0,
+    "y0": 4928240.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": "2025-04-01",
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      75,
+      75
+     ],
+     "terminal": "ravenna",
+     "kind": "count",
+     "r": 12,
+     "thr_s2": 85,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    null
+   ],
+   "research_s2_valid_scenes": 103,
+   "research_s2_scenes": 107
+  },
+  "revithoussa": {
+   "name": "Revithoussa (DESFA)",
+   "country": "GR",
+   "region": "SE_EUROPE",
+   "role": "import",
+   "lat": 37.9586,
+   "lon": 23.4032,
+   "n_berths": 1,
+   "in_service_from": "2000-01-01",
+   "site": "revithoussa",
+   "site_point_lonlat": [
+    23.401581847709036,
+    37.96074163194924
+   ],
+   "grid": {
+    "epsg": 32634,
+    "cx": 710980,
+    "cy": 4204180,
+    "size_m": 3000,
+    "x0": 709480.0,
+    "y0": 4205680.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      82,
+      86
+     ],
+     "terminal": "revithoussa",
+     "r": 7,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    36
+   ],
+   "research_s2_valid_scenes": 386,
+   "research_s2_scenes": 499
+  },
+  "sagunto": {
+   "name": "Sagunto (Saggas)",
+   "country": "ES",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 39.6372,
+   "lon": -0.213,
+   "n_berths": 1,
+   "in_service_from": "2006-01-01",
+   "site": "sagunto",
+   "site_point_lonlat": [
+    -0.21316556305933793,
+    39.6358205548221
+   ],
+   "grid": {
+    "epsg": 32630,
+    "cx": 739160,
+    "cy": 4391050,
+    "size_m": 3000,
+    "x0": 737660.0,
+    "y0": 4392540.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s1_orbits": [
+    30,
+    103,
+    110
+   ],
+   "berths": [
+    {
+     "xy": [
+      75,
+      67
+     ],
+     "terminal": "sagunto",
+     "r": 6,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    19
+   ],
+   "research_s2_valid_scenes": 348,
+   "research_s2_scenes": 393
+  },
+  "saros": {
+   "name": "Saros FSRU (BOTAS)",
+   "country": "TR",
+   "region": "TURKEY",
+   "role": "import",
+   "lat": 40.6343,
+   "lon": 26.6566,
+   "n_berths": 1,
+   "in_service_from": "2023-01-01",
+   "site": "saros",
+   "site_point_lonlat": [
+    26.656469178730543,
+    40.63566122956189
+   ],
+   "grid": {
+    "epsg": 32635,
+    "cx": 470950,
+    "cy": 4498370,
+    "size_m": 3000,
+    "x0": 469440.0,
+    "y0": 4499860.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2"
+   ],
+   "s1_orbits": [],
+   "berths": [
+    {
+     "xy": [
+      75,
+      82
+     ],
+     "terminal": "saros",
+     "kind": "count",
+     "r": 10,
+     "thr_s2": 76,
+     "index_in_site": 0
+    }
+   ],
+   "footprint_px_s2": [
+    null
+   ],
+   "research_s2_valid_scenes": 186,
+   "research_s2_scenes": 272
+  },
+  "sines": {
+   "name": "Sines (REN Atlantico)",
+   "country": "PT",
+   "region": "IBERIA",
+   "role": "import",
+   "lat": 37.9357,
+   "lon": -8.8582,
+   "n_berths": 1,
+   "in_service_from": "2004-01-01",
+   "site": "sines",
+   "site_point_lonlat": [
+    -8.854672728326705,
+    37.93848684141842
+   ],
+   "grid": {
+    "epsg": 32629,
+    "cx": 512770,
+    "cy": 4199000,
+    "size_m": 3000,
+    "x0": 511260.0,
+    "y0": 4200500.0,
+    "n": 150,
+    "res_m": 20
+   },
+   "site_from": null,
+   "sensors": [
+    "s2",
+    "s1"
+   ],
+   "s1_orbits": [
+    45,
+    52,
+    125
+   ],
+   "berths": [
+    {
+     "xy": [
+      59,
+      90
+     ],
+     "terminal": "sines",
+     "index_in_site": 1
+    }
+   ],
+   "footprint_px_s2": [
+    34
+   ],
+   "research_s2_valid_scenes": 299,
+   "research_s2_scenes": 379
+  }
+ },
+ "left_out": {},
+ "not_measured_in_research": {
+  "musel": "berth not located on 20 m imagery (port extension under works); ~1 cargo every 3 weeks (ENTSOG ~30 GWh/d), too rare for ~2 looks/month",
+  "fos_tonkin": "jetty at the head of Darse 1 not located on imagery in time; ENTSOG FR_FOS is Cavaou+Tonkin together",
+  "alexandroupolis": "FSRU 17 km offshore: the S2 hull count (68 passes) did not separate FSRU alone from FSRU + carrier; occupancy vs ENTSOG daily r = -0.35, so not trusted",
+  "malta": "dropped: shared bandwidth (~0.3 MB/s per stream) spent on the larger terminals"
+ }
+}

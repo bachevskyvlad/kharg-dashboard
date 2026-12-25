@@ -1,0 +1,496 @@
+{
+ "stream": "imp_cn",
+ "sensor": "s1",
+ "collection": "sentinel-1-rtc",
+ "asset": "vv",
+ "encoding": "uint8 = clip(round(10*log10(linear)*4 + 140), 1, 255), 0 = no data (dB = u8/4 - 35)",
+ "read": "signed COG through WarpedVRT nearest (src_nodata = COG nodata or 0) on the site grid; slices of one (date, orbit) merged in datetime order (first non-zero kept) until fully covered",
+ "thresholds": {
+  "d_static_db": 8.0,
+  "d_sea_db": 12.0,
+  "t_abs_db": -8.0,
+  "half_days": 182,
+  "block_days": 30,
+  "min_passes": 10,
+  "nodata_db": -35.0,
+  "percentile": 20,
+  "occupied_share": 0.3,
+  "rough_sea_db": -12.0,
+  "min_footprint_px": 8
+ },
+ "rolling": {
+  "keep_days": 220,
+  "keep_min_passes": 12
+ },
+ "terminals": {
+  "gd_dapeng": {
+   "name": "Guangdong Dapeng LNG (Shenzhen)",
+   "country": "CN",
+   "region": "CHINA_S",
+   "role": "import",
+   "lat": 22.57408,
+   "lon": 114.43179,
+   "n_berths": 1,
+   "in_service_from": "2006-06-01",
+   "site": "dapeng_bay",
+   "search_point": [
+    114.42967,
+    22.58371
+   ],
+   "orbit": 113,
+   "grid": {
+    "epsg": 32650,
+    "x0": 234320,
+    "y0": 2501120,
+    "w": 280,
+    "h": 280,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      160,
+      247
+     ],
+     "pixels": 211
+    }
+   ],
+   "refs": "refs/imp_cn/gd_dapeng.npz",
+   "rolling_seed": "state/rolling/imp_cn/gd_dapeng.npz",
+   "stack_passes": 230,
+   "stack_first": "2019-01-08T1025_113",
+   "stack_last": "2026-12-16T1025_113",
+   "seed_passes": 17
+  },
+  "sz_diefu": {
+   "name": "Shenzhen Diefu LNG (CNOOC/PipeChina)",
+   "country": "CN",
+   "region": "CHINA_S",
+   "role": "import",
+   "lat": 22.58894,
+   "lon": 114.42967,
+   "n_berths": 1,
+   "in_service_from": "2018-08-01",
+   "site": "dapeng_bay",
+   "search_point": [
+    114.42967,
+    22.58371
+   ],
+   "orbit": 113,
+   "grid": {
+    "epsg": 32650,
+    "x0": 234320,
+    "y0": 2501120,
+    "w": 280,
+    "h": 280,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      141,
+      82
+     ],
+     "pixels": 199
+    }
+   ],
+   "refs": "refs/imp_cn/sz_diefu.npz",
+   "rolling_seed": "state/rolling/imp_cn/sz_diefu.npz",
+   "stack_passes": 230,
+   "stack_first": "2019-01-08T1025_113",
+   "stack_last": "2026-12-16T1025_113",
+   "seed_passes": 17
+  },
+  "tj_nangang": {
+   "name": "Tianjin Nangang LNG cluster (Sinopec + Beijing Gas)",
+   "country": "CN",
+   "region": "CHINA_N",
+   "role": "import",
+   "lat": 38.75501,
+   "lon": 117.71838,
+   "n_berths": 2,
+   "in_service_from": "2018-02-01",
+   "site": "tj_nangang",
+   "search_point": [
+    117.71495,
+    38.75151
+   ],
+   "orbit": 69,
+   "grid": {
+    "epsg": 32650,
+    "x0": 560930,
+    "y0": 4290640,
+    "w": 240,
+    "h": 240,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      125,
+      88
+     ],
+     "pixels": 193
+    },
+    {
+     "n": 2,
+     "point_px": [
+      172,
+      72
+     ],
+     "pixels": 307
+    }
+   ],
+   "refs": "refs/imp_cn/tj_nangang.npz",
+   "rolling_seed": "state/rolling/imp_cn/tj_nangang.npz",
+   "stack_passes": 218,
+   "stack_first": "2019-01-05T1005_69",
+   "stack_last": "2026-12-13T1004_69",
+   "seed_passes": 12
+  },
+  "caofeidian": {
+   "name": "Tangshan Caofeidian LNG (PetroChina)",
+   "country": "CN",
+   "region": "CHINA_N",
+   "role": "import",
+   "lat": 38.91871,
+   "lon": 118.54816,
+   "n_berths": 1,
+   "in_service_from": "2013-11-01",
+   "site": "caofeidian",
+   "search_point": [
+    118.55491,
+    38.92141
+   ],
+   "orbit": 69,
+   "grid": {
+    "epsg": 32650,
+    "x0": 633790,
+    "y0": 4310200,
+    "w": 200,
+    "h": 200,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      42,
+      130
+     ],
+     "pixels": 211
+    }
+   ],
+   "refs": "refs/imp_cn/caofeidian.npz",
+   "rolling_seed": "state/rolling/imp_cn/caofeidian.npz",
+   "stack_passes": 218,
+   "stack_first": "2019-01-05T1005_69",
+   "stack_last": "2026-12-13T1004_69",
+   "seed_passes": 12
+  },
+  "rudong": {
+   "name": "Jiangsu Rudong LNG (PetroChina)",
+   "country": "CN",
+   "region": "CHINA_E",
+   "role": "import",
+   "lat": 32.54925,
+   "lon": 121.43018,
+   "n_berths": 1,
+   "in_service_from": "2011-05-01",
+   "site": "rudong",
+   "search_point": [
+    121.42485,
+    32.54945
+   ],
+   "orbit": 171,
+   "grid": {
+    "epsg": 32651,
+    "x0": 350600,
+    "y0": 3603930,
+    "w": 300,
+    "h": 300,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      200,
+      152
+     ],
+     "pixels": 210
+    }
+   ],
+   "refs": "refs/imp_cn/rudong.npz",
+   "rolling_seed": "state/rolling/imp_cn/rudong.npz",
+   "stack_passes": 298,
+   "stack_first": "2019-01-12T0955_171",
+   "stack_last": "2026-12-20T0955_171",
+   "seed_passes": 15
+  },
+  "qingdao": {
+   "name": "Shandong LNG Qingdao Dongjiakou (Sinopec)",
+   "country": "CN",
+   "region": "CHINA_N",
+   "role": "import",
+   "lat": 35.57659,
+   "lon": 119.7602,
+   "n_berths": 1,
+   "in_service_from": "2014-11-01",
+   "site": "qingdao",
+   "search_point": [
+    119.75967,
+    35.57381
+   ],
+   "orbit": 171,
+   "grid": {
+    "epsg": 32650,
+    "x0": 749090,
+    "y0": 3941180,
+    "w": 200,
+    "h": 200,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      103,
+      68
+     ],
+     "pixels": 209
+    }
+   ],
+   "refs": "refs/imp_cn/qingdao.npz",
+   "rolling_seed": "state/rolling/imp_cn/qingdao.npz",
+   "stack_passes": 274,
+   "stack_first": "2019-01-12T0956_171",
+   "stack_last": "2026-12-20T0955_171",
+   "seed_passes": 12
+  },
+  "ningbo": {
+   "name": "Zhejiang Ningbo LNG (CNOOC)",
+   "country": "CN",
+   "region": "CHINA_E",
+   "role": "import",
+   "lat": 29.89803,
+   "lon": 122.0888,
+   "n_berths": 1,
+   "in_service_from": "2012-09-01",
+   "site": "ningbo",
+   "search_point": [
+    122.09201,
+    29.89814
+   ],
+   "orbit": 171,
+   "grid": {
+    "epsg": 32651,
+    "x0": 411440,
+    "y0": 3308740,
+    "w": 180,
+    "h": 180,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      58,
+      90
+     ],
+     "pixels": 186
+    }
+   ],
+   "refs": "refs/imp_cn/ningbo.npz",
+   "rolling_seed": "state/rolling/imp_cn/ningbo.npz",
+   "stack_passes": 304,
+   "stack_first": "2019-01-12T0954_171",
+   "stack_last": "2026-12-20T0954_171",
+   "seed_passes": 17
+  },
+  "putian": {
+   "name": "Fujian Putian LNG (CNOOC)",
+   "country": "CN",
+   "region": "CHINA_E",
+   "role": "import",
+   "lat": 25.20903,
+   "lon": 118.99526,
+   "n_berths": 1,
+   "in_service_from": "2008-04-01",
+   "site": "putian",
+   "search_point": [
+    118.99646,
+    25.20992
+   ],
+   "orbit": 142,
+   "grid": {
+    "epsg": 32650,
+    "x0": 700540,
+    "y0": 2790290,
+    "w": 120,
+    "h": 120,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      48,
+      70
+     ],
+     "pixels": 183
+    }
+   ],
+   "refs": "refs/imp_cn/putian.npz",
+   "rolling_seed": "state/rolling/imp_cn/putian.npz",
+   "stack_passes": 235,
+   "stack_first": "2019-01-10T1009_142",
+   "stack_last": "2026-12-18T1009_142",
+   "seed_passes": 18
+  },
+  "sh_yangshan": {
+   "name": "Shanghai Yangshan LNG",
+   "country": "CN",
+   "region": "CHINA_E",
+   "role": "import",
+   "lat": 30.60081,
+   "lon": 122.10336,
+   "n_berths": 1,
+   "in_service_from": "2009-10-01",
+   "site": "sh_yangshan",
+   "search_point": [
+    122.10857,
+    30.60093
+   ],
+   "orbit": 171,
+   "grid": {
+    "epsg": 32651,
+    "x0": 413540,
+    "y0": 3386710,
+    "w": 200,
+    "h": 200,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      50,
+      100
+     ],
+     "pixels": 156
+    }
+   ],
+   "refs": "refs/imp_cn/sh_yangshan.npz",
+   "rolling_seed": "state/rolling/imp_cn/sh_yangshan.npz",
+   "stack_passes": 165,
+   "stack_first": "2019-01-12T0954_171",
+   "stack_last": "2026-12-08T0954_171",
+   "seed_passes": 12
+  },
+  "dalian": {
+   "name": "Dalian LNG (PetroChina/PipeChina)",
+   "country": "CN",
+   "region": "CHINA_N",
+   "role": "import",
+   "lat": 38.95673,
+   "lon": 121.88633,
+   "n_berths": 1,
+   "in_service_from": "2011-11-01",
+   "site": "dalian",
+   "search_point": [
+    121.88586,
+    38.95727
+   ],
+   "orbit": 98,
+   "grid": {
+    "epsg": 32651,
+    "x0": 402870,
+    "y0": 4313220,
+    "w": 120,
+    "h": 120,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      63,
+      65
+     ],
+     "pixels": 161
+    }
+   ],
+   "refs": "refs/imp_cn/dalian.npz",
+   "rolling_seed": "state/rolling/imp_cn/dalian.npz",
+   "stack_passes": 154,
+   "stack_first": "2019-01-07T0949_98",
+   "stack_last": "2026-12-03T0948_98",
+   "seed_passes": 12
+  },
+  "yuedong": {
+   "name": "Yuedong LNG (Jieyang, CNOOC/PipeChina)",
+   "country": "CN",
+   "region": "CHINA_S",
+   "role": "import",
+   "lat": 22.92372,
+   "lon": 116.3683,
+   "n_berths": 1,
+   "in_service_from": "2017-05-01",
+   "site": "yuedong",
+   "search_point": [
+    116.36966,
+    22.92499
+   ],
+   "orbit": 113,
+   "grid": {
+    "epsg": 32650,
+    "x0": 434670,
+    "y0": 2536050,
+    "w": 140,
+    "h": 140,
+    "res": 10
+   },
+   "berths": [
+    {
+     "n": 1,
+     "point_px": [
+      55,
+      83
+     ],
+     "pixels": 181
+    }
+   ],
+   "refs": "refs/imp_cn/yuedong.npz",
+   "rolling_seed": "state/rolling/imp_cn/yuedong.npz",
+   "stack_passes": 115,
+   "stack_first": "2019-01-08T1025_113",
+   "stack_last": "2026-12-04T1025_113",
+   "seed_passes": 12
+  }
+ },
+ "left_out": {
+  "zhoushan": "dataset exclusion list (research README: likely moved to a berth outside the footprint, low confidence)",
+  "zhuhai": "dataset exclusion list (research README: likely moved to a berth outside the footprint, low confidence)"
+ },
+ "not_measured": {
+  "sz_gas": "jetty found (NW Dapeng Bay platform) but no consistent ship footprint on S1; small (0.8 Mtpa), rarely used; transients on the platform are construction",
+  "dg_jiufeng": "riverside multi-product quay (Shizi channel) shared with oil/chemical berths; small carriers cannot be attributed at 10 m",
+  "chaozhou_hy": "under construction on the March-2025 S2 scene; no operating history worth measuring in time budget",
+  "beihai": "tank farm at the Tieshan port tip (21.447N 109.531E) checked on S1: no ship transients at its quays, so the LNG berth was not identified",
+  "fangchenggang": "small (0.6 Mtpa); two piers next to oil tanks, LNG berth not identified with confidence",
+  "yangpu": "not located on S2 near the GEM/port coordinates in the time budget",
+  "zhangzhou": "jetty along the breakwater located on S2; 59 S1 passes 2023-26 show no ship transients next to it (berth side unknown, many rough-sea passes); not measured",
+  "wenzhou": "Xiaomen island jetties located on S2; S1 frequency map shows only edge artefacts along the trestle, no ship-shaped patch; not measured",
+  "sh_wuhaogou": "not located at the GEM coordinates (river bank, no tanks visible); small river terminal",
+  "qidong": "berth at the end of a >4 km trestle outside the located crop; small; not measured in time budget",
+  "yancheng": "jetties inside the Binhai breakwater basin checked on 26 S1 passes (2022-23): no ship transients at them; LNG berth not identified in the time budget",
+  "tj_sinopec": "measured jointly as tj_nangang (same island, berths not attributable to owner)",
+  "tj_bjgas": "measured jointly as tj_nangang (same island, berths not attributable to owner)",
+  "tj_cnooc": "GEM point falls inside crowded Tianjin Nanjiang container/coal port; LNG berth not identified",
+  "longkou": "jetty located (S2 2026); S1 transients 2021-24 are dominated by construction of the terminal and jetty; operation began only ~2025-26, not separable in the time budget"
+ }
+}

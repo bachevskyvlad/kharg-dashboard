@@ -1,0 +1,287 @@
+{
+ "stream": "exp_runo",
+ "source": "research/lng_price/streams/exp_runo (code/sites.py, detect.py, build.py), frozen 2026-12-26",
+ "terminals": {
+  "yamal_lng": {
+   "site": "sabetta",
+   "name": "Yamal LNG, Sabetta (Ob Bay)",
+   "country": "RU",
+   "region": "RUSSIA_ARCTIC",
+   "role": "export",
+   "n_berths": 2,
+   "in_service_from": "2017-12-08",
+   "lat": 71.274,
+   "lon": 72.101,
+   "half_m": 2500,
+   "res_m": 40,
+   "grid": "UTM zone of the centre, origin snapped to res",
+   "collection": "sentinel-1-grd",
+   "mode": "EW",
+   "pols": [
+    "hv",
+    "hh"
+   ],
+   "sensor": "s1ew_hv",
+   "resampling": "GCP thin-plate spline, nearest (EW GRD)",
+   "encoding": "u8 = 20*log10(DN)*3",
+   "anchor": {
+    "site": "sabetta",
+    "lat": 71.274,
+    "lon": 72.101
+   },
+   "cap_per_week": 4,
+   "berth_centres_rc": [
+    [
+     50,
+     66
+    ],
+    [
+     61,
+     59
+    ]
+   ],
+   "search_radius_px": 4,
+   "union_footprint": false,
+   "footprint_px": [
+    17,
+    11
+   ],
+   "ctrl_px": 7914,
+   "occ": 0.3,
+   "D1": 6,
+   "D2": 10,
+   "fa": 0.01,
+   "season": true,
+   "ice_months": [
+    11,
+    12,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "minpx": 4,
+   "research_passes": 742,
+   "research_last_pass": "2026-12-22T01:45:19"
+  },
+  "sakhalin2": {
+   "site": "prigorodnoye",
+   "name": "Sakhalin-2, Prigorodnoye (Aniva Bay)",
+   "country": "RU",
+   "region": "RUSSIA_PACIFIC",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2009-03-01",
+   "lat": 46.615,
+   "lon": 142.915,
+   "half_m": 1500,
+   "res_m": 20,
+   "grid": "UTM zone of the centre, origin snapped to res",
+   "collection": "sentinel-1-rtc",
+   "mode": "IW",
+   "pols": [
+    "vh",
+    "hv"
+   ],
+   "sensor": "s1iw_vh",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 = dB*4+140",
+   "anchor": {
+    "site": "prigorodnoye",
+    "lat": 46.615,
+    "lon": 142.915
+   },
+   "cap_per_week": 7,
+   "berth_centres_rc": [
+    [
+     53,
+     14
+    ]
+   ],
+   "search_radius_px": 8,
+   "union_footprint": false,
+   "footprint_px": [
+    61
+   ],
+   "ctrl_px": 15836,
+   "occ": 0.3,
+   "D1": 6,
+   "D2": 10,
+   "fa": 0.02,
+   "season": false,
+   "ice_months": [],
+   "minpx": 12,
+   "research_passes": 541,
+   "research_last_pass": "2026-12-23T20:39:48"
+  },
+  "hammerfest_lng": {
+   "site": "hammerfest",
+   "name": "Hammerfest LNG, Melkoya",
+   "country": "NO",
+   "region": "NORWAY",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2007-10-01",
+   "lat": 70.6809,
+   "lon": 23.5837,
+   "half_m": 1000,
+   "res_m": 20,
+   "grid": "UTM zone of the centre, origin snapped to res",
+   "collection": "sentinel-1-rtc",
+   "mode": "IW",
+   "pols": [
+    "vh",
+    "hv"
+   ],
+   "sensor": "s1iw_vh",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 = dB*4+140",
+   "anchor": {
+    "site": "hammerfest",
+    "lat": 70.6809,
+    "lon": 23.5837
+   },
+   "cap_per_week": 2,
+   "berth_centres_rc": [
+    [
+     32,
+     75
+    ]
+   ],
+   "search_radius_px": 7,
+   "union_footprint": false,
+   "footprint_px": [
+    38
+   ],
+   "ctrl_px": 6890,
+   "occ": 0.3,
+   "D1": 6,
+   "D2": 10,
+   "fa": 0.02,
+   "season": false,
+   "ice_months": [],
+   "minpx": 12,
+   "research_passes": 833,
+   "research_last_pass": "2026-12-23T04:55:02"
+  },
+  "vysotsk_lng": {
+   "site": "vysotsk",
+   "name": "Cryogas-Vysotsk LNG (Gulf of Finland)",
+   "country": "RU",
+   "region": "RUSSIA_BALTIC",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2019-04-01",
+   "lat": 60.5979,
+   "lon": 28.5505,
+   "half_m": 1000,
+   "res_m": 20,
+   "grid": "UTM zone of the centre, origin snapped to res",
+   "collection": "sentinel-1-rtc",
+   "mode": "IW",
+   "pols": [
+    "vh",
+    "hv"
+   ],
+   "sensor": "s1iw_vh",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 = dB*4+140",
+   "anchor": {
+    "site": "vysotsk",
+    "lat": 60.5979,
+    "lon": 28.5505
+   },
+   "cap_per_week": 2,
+   "berth_centres_rc": [
+    [
+     6,
+     45
+    ]
+   ],
+   "search_radius_px": 6,
+   "union_footprint": false,
+   "footprint_px": [
+    18
+   ],
+   "ctrl_px": 4141,
+   "occ": 0.3,
+   "D1": 6,
+   "D2": 10,
+   "fa": 0.02,
+   "season": true,
+   "ice_months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "minpx": 12,
+   "research_passes": 790,
+   "research_last_pass": "2026-12-21T15:40:05"
+  },
+  "portovaya_lng": {
+   "site": "portovaya",
+   "name": "Portovaya LNG (Gulf of Finland)",
+   "country": "RU",
+   "region": "RUSSIA_BALTIC",
+   "role": "export",
+   "n_berths": 1,
+   "in_service_from": "2022-09-01",
+   "lat": 60.5089,
+   "lon": 28.1803,
+   "half_m": 1000,
+   "res_m": 20,
+   "grid": "UTM zone of the centre, origin snapped to res",
+   "collection": "sentinel-1-rtc",
+   "mode": "IW",
+   "pols": [
+    "vh",
+    "hv"
+   ],
+   "sensor": "s1iw_vh",
+   "resampling": "first COG overview (20 m), nearest",
+   "encoding": "u8 = dB*4+140",
+   "anchor": {
+    "site": "vysotsk",
+    "lat": 60.5979,
+    "lon": 28.5505
+   },
+   "cap_per_week": 2,
+   "berth_centres_rc": [
+    [
+     44,
+     45
+    ]
+   ],
+   "search_radius_px": 8,
+   "union_footprint": true,
+   "footprint_px": [
+    56
+   ],
+   "ctrl_px": 7201,
+   "occ": 0.3,
+   "D1": 6,
+   "D2": 10,
+   "fa": 0.02,
+   "season": true,
+   "ice_months": [
+    12,
+    1,
+    2,
+    3,
+    4
+   ],
+   "minpx": 12,
+   "research_passes": 491,
+   "research_last_pass": "2026-12-21T15:40:05"
+  }
+ },
+ "left_out": {
+  "saam_fsu": "transshipment FSU (Ura Bay): research series is fsu_alongside (carriers moored alongside, bright-area ratio), not berth occupancy; not in dataset/lng_berth_weekly.csv and it re-counts Yamal cargoes",
+  "koryak_fsu": "transshipment FSU (Kamchatka): same as saam_fsu; also 84 of 97 orbit-60 passes fail the FSU-at-mooring test",
+  "arctic_lng2": "not measured in research (EW 93 m cannot separate carrier and GBS; measured=false)"
+ }
+}

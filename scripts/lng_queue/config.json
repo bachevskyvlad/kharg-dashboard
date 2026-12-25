@@ -1,0 +1,1524 @@
+{
+ "_doc": "Frozen 2026-12-26 from research/lng_price/streams/r8_queues (code/polys.py, code/lib.py, code/detect.py, code/series.py; static masks from its cache). Do not edit thresholds or polygons without re-validating; see README.md.",
+ "collection": "sentinel-1-rtc",
+ "stac": "https://planetarycomputer.microsoft.com/api/stac/v1",
+ "data_api_crop": "https://planetarycomputer.microsoft.com/api/data/v1/item/crop",
+ "floor_db": -8.0,
+ "u8": "dB*4+140 (PNG rendered with rescale -35,28.75); 0 = no data",
+ "items_per_pass_max": 4,
+ "pass_cover_stop": 0.995,
+ "skip_cover_below": 0.05,
+ "sparse_cap_px": 40000,
+ "sparse_thresholds_u8": [
+  108,
+  128,
+  140,
+  160
+ ],
+ "poly_dilate_px": 5,
+ "ship_peak_db": 0.0,
+ "ship_min_px": 6,
+ "valid_cover_min": 0.95,
+ "clutter_add": 0.004,
+ "lng_len_m": [
+  250,
+  370
+ ],
+ "window_days": 14,
+ "rolling_days": 28,
+ "recheck_days": 20,
+ "regions": {
+  "eu": "EU total",
+  "iberia": "Iberia",
+  "nwe": "North-west Europe",
+  "uk": "United Kingdom",
+  "med": "Mediterranean",
+  "baltic": "Baltic"
+ },
+ "validation": [
+  "Autumn 2022 offshore Cádiz: 9 LNG-size ships on 21–22 Oct 2022 vs 7–9 LNG carriers reported at anchor off Cádiz (Reuters, Kpler)",
+  "Autumn 2022 (15 Sep–25 Nov) EU total: 32.0 ships per pass vs 19.2–22.3 in the same weeks of 2019–2021 and 2023–2026",
+  "Autumn 2022 Iberia: 12.5 ships per pass vs 6.0–7.8 in the other years; offshore Cádiz 6.6 vs 0.6–1.8",
+  "Queue cleared after Spain ended its LNG exceptional situation on 25 Nov 2022: 2 ships off Cádiz on 26–27 Nov",
+  "Monthly EU total follows EU LNG-tank fill (GIE ALSI): correlation 0.57, 2021–2026",
+  "Small episodes are missed: 3 carriers reported off Spain in Apr 2020 vs 0.5 seen off Cádiz; 6 off southern Spain in Sep 2023 vs 2–3"
+ ],
+ "sites": [
+  {
+   "id": "cadiz_off",
+   "name": "Offshore Cádiz (Gulf of Cádiz waiting area)",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 36.535,
+   "lon": -6.63,
+   "source": "Waiting area found on the wide Sentinel-1 map of 2022-10-21, ~25 km W of Cádiz, where Reuters (26 Oct 2022) placed 9 LNG carriers at anchor off Cádiz",
+   "source_url": "https://pgjonline.com/news/2022/october/lng-ships-wait-off-spains-coast-as-higher-prices-eyed",
+   "kind": "wide",
+   "polygons": [
+    [
+     [
+      -6.74,
+      36.42
+     ],
+     [
+      -6.52,
+      36.42
+     ],
+     [
+      -6.52,
+      36.65
+     ],
+     [
+      -6.74,
+      36.65
+     ]
+    ]
+   ],
+   "search_box": [
+    -6.74223601395186,
+    36.41819070019903,
+    -6.51776398604814,
+    36.65180929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32629",
+    "x0": 701810.0,
+    "y1": 4059120.0,
+    "res": 10.0,
+    "w": 2075,
+    "h": 2642
+   },
+   "poly_px": 5029848,
+   "static_px": 64,
+   "clutter_median": 0.0
+  },
+  {
+   "id": "cadiz",
+   "name": "Bay of Cádiz anchorage",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 36.57,
+   "lon": -6.353,
+   "source": "Bay of Cádiz anchorage (Autoridad Portuaria de la Bahía de Cádiz); polygon drawn where ships wait",
+   "source_url": null,
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      -6.44,
+      36.535
+     ],
+     [
+      -6.3,
+      36.535
+     ],
+     [
+      -6.285,
+      36.575
+     ],
+     [
+      -6.3,
+      36.6
+     ],
+     [
+      -6.44,
+      36.605
+     ]
+    ]
+   ],
+   "search_box": [
+    -6.4422370268346265,
+    36.53319070019902,
+    -6.282762973165374,
+    36.60680929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32629",
+    "x0": 728760.0,
+    "y1": 4054700.0,
+    "res": 10.0,
+    "w": 1451,
+    "h": 857
+   },
+   "poly_px": 987663,
+   "static_px": 2649,
+   "clutter_median": 3e-05
+  },
+  {
+   "id": "huelva",
+   "name": "Huelva outer anchorage (Zona II)",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 37.0887,
+   "lon": -6.8575,
+   "source": "Huelva Zona II anchorage, BOE-A-2025-3277",
+   "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3277",
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      -6.93,
+      37.045
+     ],
+     [
+      -6.8,
+      37.045
+     ],
+     [
+      -6.8,
+      37.095
+     ],
+     [
+      -6.835,
+      37.103
+     ],
+     [
+      -6.85,
+      37.122
+     ],
+     [
+      -6.93,
+      37.122
+     ]
+    ]
+   ],
+   "search_box": [
+    -6.932252244045213,
+    37.04319070019903,
+    -6.797747755954787,
+    37.123809299800975
+   ],
+   "grid": {
+    "crs": "EPSG:32629",
+    "x0": 683690.0,
+    "y1": 4110880.0,
+    "res": 10.0,
+    "w": 1217,
+    "h": 922
+   },
+   "poly_px": 894252,
+   "static_px": 81,
+   "clutter_median": 2e-05
+  },
+  {
+   "id": "cartagena",
+   "name": "Cartagena / Escombreras anchorages",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 37.5524,
+   "lon": -1.0662,
+   "source": "Cartagena anchorages F–J incl. LNG (APC normas), BOE-A-2024-10737",
+   "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-10737",
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      -1.118,
+      37.548
+     ],
+     [
+      -1.105,
+      37.53
+     ],
+     [
+      -0.995,
+      37.53
+     ],
+     [
+      -0.995,
+      37.577
+     ],
+     [
+      -1.118,
+      37.577
+     ]
+    ]
+   ],
+   "search_box": [
+    -1.1202661841773547,
+    37.528190700199026,
+    -0.9927338158226453,
+    37.57880929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32630",
+    "x0": 665980.0,
+    "y1": 4160980.0,
+    "res": 10.0,
+    "w": 1139,
+    "h": 586
+   },
+   "poly_px": 555463,
+   "static_px": 31308,
+   "clutter_median": 0.00049
+  },
+  {
+   "id": "sagunto",
+   "name": "Sagunto dangerous-goods anchorage",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 39.6065,
+   "lon": -0.1675,
+   "source": "Valenciaport, Cuadernillo Sagunto, dangerous-goods anchorage",
+   "source_url": "https://www.valenciaport.com/wp-content/uploads/CUADERNILLO-SAGUNTO.pdf",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      -0.19,
+      39.588
+     ],
+     [
+      -0.145,
+      39.588
+     ],
+     [
+      -0.145,
+      39.625
+     ],
+     [
+      -0.19,
+      39.625
+     ]
+    ]
+   ],
+   "search_box": [
+    -0.19233194044238341,
+    39.586190700199026,
+    -0.14266805955761658,
+    39.626809299800975
+   ],
+   "grid": {
+    "crs": "EPSG:32630",
+    "x0": 740970.0,
+    "y1": 4390240.0,
+    "res": 10.0,
+    "w": 442,
+    "h": 465
+   },
+   "poly_px": 158870,
+   "static_px": 0,
+   "clutter_median": 0.0
+  },
+  {
+   "id": "bilbao",
+   "name": "Bilbao outer anchorage (Zona II)",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 43.3881,
+   "lon": -3.1006,
+   "source": "Bilbao Zona II, BOE-A-2025-3858, minus breakwater",
+   "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2025-3858",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      -3.15,
+      43.366
+     ],
+     [
+      -3.115,
+      43.366
+     ],
+     [
+      -3.115,
+      43.378
+     ],
+     [
+      -3.0367,
+      43.385
+     ],
+     [
+      -3.0367,
+      43.4167
+     ],
+     [
+      -3.15,
+      43.4167
+     ]
+    ]
+   ],
+   "search_box": [
+    -3.152472242253175,
+    43.364190700199025,
+    -3.0342277577468253,
+    43.418509299800974
+   ],
+   "grid": {
+    "crs": "EPSG:32630",
+    "x0": 487640.0,
+    "y1": 4807310.0,
+    "res": 10.0,
+    "w": 959,
+    "h": 606
+   },
+   "poly_px": 407504,
+   "static_px": 0,
+   "clutter_median": 0.0001
+  },
+  {
+   "id": "mugardos",
+   "name": "Ría de Ares anchorage (Mugardos)",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 43.4037,
+   "lon": -8.275,
+   "source": "Ría de Ares anchorage (Autoridad Portuaria de Ferrol-San Cibrao), BOE-A-2024-5588",
+   "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2024-5588",
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      -8.325,
+      43.427
+     ],
+     [
+      -8.29,
+      43.432
+     ],
+     [
+      -8.255,
+      43.415
+     ],
+     [
+      -8.225,
+      43.385
+     ],
+     [
+      -8.24,
+      43.372
+     ],
+     [
+      -8.27,
+      43.385
+     ],
+     [
+      -8.32,
+      43.41
+     ]
+    ]
+   ],
+   "search_box": [
+    -8.32747288072559,
+    43.370190700199025,
+    -8.222527119274408,
+    43.43380929980098
+   ],
+   "grid": {
+    "crs": "EPSG:32629",
+    "x0": 554420.0,
+    "y1": 4809290.0,
+    "res": 10.0,
+    "w": 857,
+    "h": 715
+   },
+   "poly_px": 256752,
+   "static_px": 2752,
+   "clutter_median": 0.00016
+  },
+  {
+   "id": "barcelona",
+   "name": "Barcelona east anchorage (Fondeadero Este)",
+   "region": "iberia",
+   "country": "Spain",
+   "lat": 41.3134,
+   "lon": 2.1927,
+   "source": "Fondeadero Este, BOE-A-2023-6719",
+   "source_url": "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6719",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      2.182,
+      41.3453
+     ],
+     [
+      2.186,
+      41.3453
+     ],
+     [
+      2.2142,
+      41.3303
+     ],
+     [
+      2.203,
+      41.2932
+     ],
+     [
+      2.189,
+      41.2833
+     ],
+     [
+      2.182,
+      41.2833
+     ]
+    ]
+   ],
+   "search_box": [
+    2.1796080410159657,
+    41.28149070019902,
+    2.216591958984034,
+    41.34710929980098
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 431290.0,
+    "y1": 4577620.0,
+    "res": 10.0,
+    "w": 318,
+    "h": 732
+   },
+   "poly_px": 129821,
+   "static_px": 0,
+   "clutter_median": 9e-05
+  },
+  {
+   "id": "sines",
+   "name": "Sines anchorage",
+   "region": "iberia",
+   "country": "Portugal",
+   "lat": 37.8935,
+   "lon": -8.8688,
+   "source": "Sines waiting anchorages (port information, TPQ terminal report)",
+   "source_url": "https://www.repsol.com/content/dam/repsol-corporate/es/conocenos/documentos-conocenos/tpq-sines-petrochemical-terminal.pdf",
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      -8.895,
+      37.925
+     ],
+     [
+      -8.845,
+      37.925
+     ],
+     [
+      -8.84,
+      37.862
+     ],
+     [
+      -8.895,
+      37.862
+     ]
+    ]
+   ],
+   "search_box": [
+    -8.897276644200883,
+    37.86019070019903,
+    -8.837723355799117,
+    37.92680929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32629",
+    "x0": 509020.0,
+    "y1": 4197710.0,
+    "res": 10.0,
+    "w": 526,
+    "h": 741
+   },
+   "poly_px": 322687,
+   "static_px": 256,
+   "clutter_median": 9e-05
+  },
+  {
+   "id": "westhinder",
+   "name": "Westhinder anchorage (Zeebrugge)",
+   "region": "nwe",
+   "country": "Belgium",
+   "lat": 51.414,
+   "lon": 2.6191,
+   "source": "Westhinder anchorage, notice GB 01-2019 (LNG carriers, art. 1)",
+   "source_url": "https://zoek.officielebekendmakingen.nl/stcrt-2019-21256.html",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      2.582,
+      51.4325
+     ],
+     [
+      2.6717,
+      51.4325
+     ],
+     [
+      2.6717,
+      51.4067
+     ],
+     [
+      2.615,
+      51.3992
+     ],
+     [
+      2.5553,
+      51.3992
+     ]
+    ]
+   ],
+   "search_box": [
+    2.552419358782364,
+    51.397390700199026,
+    2.674580641217636,
+    51.43430929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 468860.0,
+    "y1": 5698220.0,
+    "res": 10.0,
+    "w": 852,
+    "h": 416
+   },
+   "poly_px": 248986,
+   "static_px": 0,
+   "clutter_median": 0.00012
+  },
+  {
+   "id": "oostdyck",
+   "name": "Oostdyck anchorage (Zeebrugge)",
+   "region": "nwe",
+   "country": "Belgium",
+   "lat": 51.3332,
+   "lon": 2.561,
+   "source": "Oostdyck anchorage, notice GB 01-2019",
+   "source_url": "https://zoek.officielebekendmakingen.nl/stcrt-2019-21256.html",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      2.525,
+      51.34
+     ],
+     [
+      2.6167,
+      51.34
+     ],
+     [
+      2.575,
+      51.3325
+     ],
+     [
+      2.5633,
+      51.3267
+     ],
+     [
+      2.525,
+      51.3267
+     ]
+    ]
+   ],
+   "search_box": [
+    2.5221244408314587,
+    51.32489070019903,
+    2.619575559168541,
+    51.34180929980098
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 466700.0,
+    "y1": 5687950.0,
+    "res": 10.0,
+    "w": 681,
+    "h": 193
+   },
+   "poly_px": 61056,
+   "static_px": 0,
+   "clutter_median": 8e-05
+  },
+  {
+   "id": "gate",
+   "name": "Rotterdam anchorage 3 East and LNG anchorage 3B (Gate)",
+   "region": "nwe",
+   "country": "Netherlands",
+   "lat": 52.0313,
+   "lon": 3.5864,
+   "source": "Rotterdam anchorage 3 East + LNG anchorage 3B 52°02'N 3°36'E (Gate terminal master marine manual, May 2025)",
+   "source_url": "https://www.gateterminal.com/wp-content/uploads/2025/05/GT-CM-MA-001-MASTER-MARINE-SERVICE-MANUAL-version-May-2025.pdf",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      3.5585,
+      52.0095
+     ],
+     [
+      3.4502,
+      52.0005
+     ],
+     [
+      3.4552,
+      52.0315
+     ],
+     [
+      3.556,
+      52.0359
+     ]
+    ],
+    [
+     [
+      3.6219027852917183,
+      52.0333
+     ],
+     [
+      3.6211564659809348,
+      52.03681210935095
+     ],
+     [
+      3.618968368476264,
+      52.04008487425366
+     ],
+     [
+      3.6154876080066467,
+      52.04289526118853
+     ],
+     [
+      3.610951392645859,
+      52.04505174693031
+     ],
+     [
+      3.605668857974288,
+      52.04640737053947
+     ],
+     [
+      3.6,
+      52.046869748507326
+     ],
+     [
+      3.594331142025712,
+      52.04640737053947
+     ],
+     [
+      3.589048607354141,
+      52.04505174693031
+     ],
+     [
+      3.5845123919933535,
+      52.04289526118853
+     ],
+     [
+      3.5810316315237363,
+      52.04008487425366
+     ],
+     [
+      3.5788435340190654,
+      52.03681210935095
+     ],
+     [
+      3.578097214708282,
+      52.0333
+     ],
+     [
+      3.5788435340190654,
+      52.02978789064905
+     ],
+     [
+      3.5810316315237363,
+      52.026515125746336
+     ],
+     [
+      3.5845123919933535,
+      52.02370473881147
+     ],
+     [
+      3.589048607354141,
+      52.02154825306968
+     ],
+     [
+      3.594331142025712,
+      52.020192629460524
+     ],
+     [
+      3.6,
+      52.01973025149267
+     ],
+     [
+      3.605668857974288,
+      52.020192629460524
+     ],
+     [
+      3.610951392645859,
+      52.02154825306968
+     ],
+     [
+      3.6154876080066467,
+      52.02370473881147
+     ],
+     [
+      3.618968368476264,
+      52.026515125746336
+     ],
+     [
+      3.6211564659809348,
+      52.02978789064905
+     ]
+    ]
+   ],
+   "search_box": [
+    3.4472797587875736,
+    51.99869070019903,
+    3.624823026504145,
+    52.0486790483083
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 530670.0,
+    "y1": 5766640.0,
+    "res": 10.0,
+    "w": 1223,
+    "h": 566
+   },
+   "poly_px": 298804,
+   "static_px": 0,
+   "clutter_median": 3e-05
+  },
+  {
+   "id": "dunkerque",
+   "name": "Dunkerque waiting anchorage",
+   "region": "nwe",
+   "country": "France",
+   "lat": 51.0575,
+   "lon": 1.83,
+   "source": "Guide portuaire, Port de Dunkerque (LNG sub-zone of the waiting anchorage)",
+   "source_url": "https://www.dunkerque-port.fr/wp-content/uploads/2026/04/Guide-portuaire.pdf",
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      1.765,
+      51.03
+     ],
+     [
+      1.895,
+      51.03
+     ],
+     [
+      1.895,
+      51.085
+     ],
+     [
+      1.765,
+      51.085
+     ]
+    ]
+   ],
+   "search_box": [
+    1.762141594970164,
+    51.028190700199026,
+    1.897858405029836,
+    51.086809299800976
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 413190.0,
+    "y1": 5660210.0,
+    "res": 10.0,
+    "w": 962,
+    "h": 668
+   },
+   "poly_px": 557332,
+   "static_px": 0,
+   "clutter_median": 2e-05
+  },
+  {
+   "id": "montoir",
+   "name": "Loire waiting anchorage (Montoir)",
+   "region": "nwe",
+   "country": "France",
+   "lat": 47.1235,
+   "lon": -2.4375,
+   "source": "Loire waiting anchorage, Montoir LNG terminal handbook 2020",
+   "source_url": "https://swing.nantes.port.fr/files/25f3468a55721e7d4a1d6ae1a28e8569f88dd88b96fd2a200a7b805c3189ef9d",
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      -2.475,
+      47.095
+     ],
+     [
+      -2.4,
+      47.095
+     ],
+     [
+      -2.4,
+      47.152
+     ],
+     [
+      -2.475,
+      47.152
+     ]
+    ]
+   ],
+   "search_box": [
+    -2.477640459430962,
+    47.093190700199024,
+    -2.397359540569038,
+    47.153809299800976
+   ],
+   "grid": {
+    "crs": "EPSG:32630",
+    "x0": 539590.0,
+    "y1": 5222440.0,
+    "res": 10.0,
+    "w": 615,
+    "h": 679
+   },
+   "poly_px": 360365,
+   "static_px": 0,
+   "clutter_median": 2e-05
+  },
+  {
+   "id": "jade_outer",
+   "name": "German Bight deep-water roads (Wilhelmshaven)",
+   "region": "nwe",
+   "country": "Germany",
+   "lat": 54.0775,
+   "lon": 7.4552,
+   "source": "Tiefwasserreede, German Bight (KüstmProkBek)",
+   "source_url": "https://www.gesetze-im-internet.de/k_stmprokbek/BJNR342800994.html",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      7.41,
+      54.1364
+     ],
+     [
+      7.4497,
+      54.1386
+     ],
+     [
+      7.5511,
+      54.0275
+     ],
+     [
+      7.41,
+      54.0075
+     ]
+    ]
+   ],
+   "search_box": [
+    7.406937699497498,
+    54.005690700199025,
+    7.554162300502502,
+    54.14040929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32632",
+    "x0": 395590.0,
+    "y1": 6000320.0,
+    "res": 10.0,
+    "w": 996,
+    "h": 1520
+   },
+   "poly_px": 831357,
+   "static_px": 0,
+   "clutter_median": 0.00012
+  },
+  {
+   "id": "grain",
+   "name": "Medway anchorages K1, W1, W2 (Isle of Grain)",
+   "region": "uk",
+   "country": "United Kingdom",
+   "lat": 51.5134,
+   "lon": 0.9841,
+   "source": "Knob and Warp anchorages K1, W1, W2 (Port of London Authority chart)",
+   "source_url": "https://charges.pla.co.uk/map.pdf",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      1.0757160361840907,
+      51.5054
+     ],
+     [
+      1.0754701557136497,
+      51.506570703116985
+     ],
+     [
+      1.0747492706500503,
+      51.50766162475122
+     ],
+     [
+      1.073602508119058,
+      51.508598420396176
+     ],
+     [
+      1.0721080180920453,
+      51.50931724897677
+     ],
+     [
+      1.0703676475945916,
+      51.50976912351316
+     ],
+     [
+      1.0685,
+      51.50992324950244
+     ],
+     [
+      1.0666323524054084,
+      51.50976912351316
+     ],
+     [
+      1.0648919819079548,
+      51.50931724897677
+     ],
+     [
+      1.063397491880942,
+      51.508598420396176
+     ],
+     [
+      1.0622507293499497,
+      51.50766162475122
+     ],
+     [
+      1.0615298442863503,
+      51.506570703116985
+     ],
+     [
+      1.0612839638159093,
+      51.5054
+     ],
+     [
+      1.0615298442863503,
+      51.50422929688302
+     ],
+     [
+      1.0622507293499497,
+      51.50313837524878
+     ],
+     [
+      1.063397491880942,
+      51.50220157960383
+     ],
+     [
+      1.0648919819079548,
+      51.50148275102323
+     ],
+     [
+      1.0666323524054084,
+      51.501030876486844
+     ],
+     [
+      1.0685,
+      51.50087675049756
+     ],
+     [
+      1.0703676475945916,
+      51.501030876486844
+     ],
+     [
+      1.0721080180920453,
+      51.50148275102323
+     ],
+     [
+      1.073602508119058,
+      51.50220157960383
+     ],
+     [
+      1.0747492706500503,
+      51.50313837524878
+     ],
+     [
+      1.0754701557136497,
+      51.50422929688302
+     ]
+    ],
+    [
+     [
+      0.9382833989947921,
+      51.5146
+     ],
+     [
+      0.9380556676964641,
+      51.515684071086326
+     ],
+     [
+      0.9373879933131173,
+      51.516694264519636
+     ],
+     [
+      0.9363258767505929,
+      51.51756173728686
+     ],
+     [
+      0.934941699497396,
+      51.51822737255249
+     ],
+     [
+      0.9333297909458712,
+      51.518645808373186
+     ],
+     [
+      0.9316,
+      51.51878852903926
+     ],
+     [
+      0.9298702090541288,
+      51.518645808373186
+     ],
+     [
+      0.9282583005026039,
+      51.51822737255249
+     ],
+     [
+      0.9268741232494071,
+      51.51756173728686
+     ],
+     [
+      0.9258120066868827,
+      51.516694264519636
+     ],
+     [
+      0.9251443323035359,
+      51.515684071086326
+     ],
+     [
+      0.9249166010052079,
+      51.5146
+     ],
+     [
+      0.9251443323035359,
+      51.51351592891368
+     ],
+     [
+      0.9258120066868827,
+      51.51250573548037
+     ],
+     [
+      0.9268741232494071,
+      51.51163826271314
+     ],
+     [
+      0.9282583005026039,
+      51.510972627447515
+     ],
+     [
+      0.9298702090541288,
+      51.51055419162682
+     ],
+     [
+      0.9316,
+      51.51041147096074
+     ],
+     [
+      0.9333297909458712,
+      51.51055419162682
+     ],
+     [
+      0.934941699497396,
+      51.510972627447515
+     ],
+     [
+      0.9363258767505929,
+      51.51163826271314
+     ],
+     [
+      0.9373879933131173,
+      51.51250573548037
+     ],
+     [
+      0.9380556676964641,
+      51.51351592891368
+     ]
+    ],
+    [
+     [
+      0.9587842060968055,
+      51.5201
+     ],
+     [
+      0.9585564472971433,
+      51.521184071086324
+     ],
+     [
+      0.9578886922839643,
+      51.522194264519634
+     ],
+     [
+      0.9568264474578996,
+      51.52306173728686
+     ],
+     [
+      0.9554421030484027,
+      51.523727372552486
+     ],
+     [
+      0.9538299998392435,
+      51.524145808373184
+     ],
+     [
+      0.9521,
+      51.52428852903926
+     ],
+     [
+      0.9503700001607563,
+      51.524145808373184
+     ],
+     [
+      0.9487578969515972,
+      51.523727372552486
+     ],
+     [
+      0.9473735525421003,
+      51.52306173728686
+     ],
+     [
+      0.9463113077160356,
+      51.522194264519634
+     ],
+     [
+      0.9456435527028566,
+      51.521184071086324
+     ],
+     [
+      0.9454157939031944,
+      51.5201
+     ],
+     [
+      0.9456435527028566,
+      51.519015928913674
+     ],
+     [
+      0.9463113077160356,
+      51.518005735480365
+     ],
+     [
+      0.9473735525421003,
+      51.51713826271314
+     ],
+     [
+      0.9487578969515972,
+      51.51647262744751
+     ],
+     [
+      0.9503700001607563,
+      51.516054191626814
+     ],
+     [
+      0.9521,
+      51.51591147096074
+     ],
+     [
+      0.9538299998392435,
+      51.516054191626814
+     ],
+     [
+      0.9554421030484027,
+      51.51647262744751
+     ],
+     [
+      0.9568264474578996,
+      51.51713826271314
+     ],
+     [
+      0.9578886922839643,
+      51.518005735480365
+     ],
+     [
+      0.9585564472971433,
+      51.519015928913674
+     ]
+    ]
+   ],
+   "search_box": [
+    0.9220296817639612,
+    51.499067450696586,
+    1.0786029554253376,
+    51.526097828840236
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 355760.0,
+    "y1": 5710380.0,
+    "res": 10.0,
+    "w": 1096,
+    "h": 331
+   },
+   "poly_px": 21247,
+   "static_px": 0,
+   "clutter_median": 0.0
+  },
+  {
+   "id": "milford",
+   "name": "St Brides Bay (Milford Haven)",
+   "region": "uk",
+   "country": "United Kingdom",
+   "lat": 51.787,
+   "lon": -5.2353,
+   "source": "St Brides Bay waiting area for Milford Haven (DataMapWales anchorage areas)",
+   "source_url": "https://datamap.gov.wales/layers/geonode:wg_anchorage_areas/metadata_detail",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      -5.3334,
+      51.7502
+     ],
+     [
+      -5.225,
+      51.7502
+     ],
+     [
+      -5.19,
+      51.765
+     ],
+     [
+      -5.165,
+      51.79
+     ],
+     [
+      -5.165,
+      51.8332
+     ],
+     [
+      -5.3334,
+      51.8332
+     ]
+    ]
+   ],
+   "search_box": [
+    -5.336304396532862,
+    51.748390700199025,
+    -5.162095603467138,
+    51.83500929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32630",
+    "x0": 338720.0,
+    "y1": 5745270.0,
+    "res": 10.0,
+    "w": 1232,
+    "h": 1001
+   },
+   "poly_px": 1000660,
+   "static_px": 0,
+   "clutter_median": 1e-05
+  },
+  {
+   "id": "fos",
+   "name": "Golfe de Fos anchorages",
+   "region": "med",
+   "country": "France",
+   "lat": 43.3545,
+   "lon": 4.9771,
+   "source": "Mouillages Ouest/Est, inter-prefectural order 048/2021",
+   "source_url": "https://www.marseille-port.fr/sites/default/files/2021-09/2021-ZMFR.pdf",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      4.9339,
+      43.3903
+     ],
+     [
+      4.9229,
+      43.3257
+     ],
+     [
+      4.97,
+      43.3257
+     ],
+     [
+      4.955,
+      43.3779
+     ],
+     [
+      4.9422,
+      43.3867
+     ]
+    ],
+    [
+     [
+      5.0011,
+      43.3757
+     ],
+     [
+      4.9782,
+      43.3757
+     ],
+     [
+      4.9729,
+      43.3631
+     ],
+     [
+      4.9915,
+      43.3257
+     ],
+     [
+      5.0395,
+      43.3257
+     ],
+     [
+      5.0412,
+      43.3275
+     ]
+    ]
+   ],
+   "search_box": [
+    4.920429124899844,
+    43.32389070019902,
+    5.043670875100156,
+    43.39210929980098
+   ],
+   "grid": {
+    "crs": "EPSG:32631",
+    "x0": 655530.0,
+    "y1": 4806390.0,
+    "res": 10.0,
+    "w": 1018,
+    "h": 782
+   },
+   "poly_px": 365538,
+   "static_px": 3975,
+   "clutter_median": 0.00454
+  },
+  {
+   "id": "revithoussa",
+   "name": "Pachi anchorage (Revithoussa)",
+   "region": "med",
+   "country": "Greece",
+   "lat": 37.9514,
+   "lon": 23.373,
+   "source": "Pachi anchorage off Revithoussa (non-official point; polygon drawn where ships wait)",
+   "source_url": null,
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      23.345,
+      37.935
+     ],
+     [
+      23.395,
+      37.935
+     ],
+     [
+      23.395,
+      37.955
+     ],
+     [
+      23.385,
+      37.966
+     ],
+     [
+      23.345,
+      37.966
+     ]
+    ]
+   ],
+   "search_box": [
+    23.342721562635464,
+    37.93319070019903,
+    23.397278437364534,
+    37.967809299800976
+   ],
+   "grid": {
+    "crs": "EPSG:32634",
+    "x0": 705780.0,
+    "y1": 4204960.0,
+    "res": 10.0,
+    "w": 491,
+    "h": 397
+   },
+   "poly_px": 145872,
+   "static_px": 921,
+   "clutter_median": 0.0001
+  },
+  {
+   "id": "swinoujscie",
+   "name": "Świnoujście anchorage No. 3",
+   "region": "baltic",
+   "country": "Poland",
+   "lat": 54.2935,
+   "lon": 14.135,
+   "source": "Anchorage No. 3, LNG carriers' anchoring area centred 54°17.6'N 14°08.1'E, Szczecin–Świnoujście port regulations (Urząd Morski w Szczecinie, order no. 3 of 6 April 2023)",
+   "source_url": "https://www.ums.gov.pl/po/2023/PP_060423.pdf",
+   "kind": "src",
+   "polygons": [
+    [
+     [
+      14.105,
+      54.262
+     ],
+     [
+      14.165,
+      54.262
+     ],
+     [
+      14.165,
+      54.325
+     ],
+     [
+      14.105,
+      54.325
+     ]
+    ]
+   ],
+   "search_box": [
+    14.101921659129914,
+    54.260190700199026,
+    14.168078340870085,
+    54.32680929980098
+   ],
+   "grid": {
+    "crs": "EPSG:32633",
+    "x0": 441490.0,
+    "y1": 6020260.0,
+    "res": 10.0,
+    "w": 441,
+    "h": 747
+   },
+   "poly_px": 273760,
+   "static_px": 0,
+   "clutter_median": 0.0
+  },
+  {
+   "id": "klaipeda",
+   "name": "Klaipėda outer anchorage",
+   "region": "baltic",
+   "country": "Lithuania",
+   "lat": 55.72,
+   "lon": 20.85,
+   "source": "Klaipėda outer anchorage (non-official point; polygon drawn where ships wait)",
+   "source_url": null,
+   "kind": "loc",
+   "polygons": [
+    [
+     [
+      20.82,
+      55.695
+     ],
+     [
+      20.88,
+      55.695
+     ],
+     [
+      20.88,
+      55.745
+     ],
+     [
+      20.82,
+      55.745
+     ]
+    ]
+   ],
+   "search_box": [
+    20.816810187770834,
+    55.693190700199025,
+    20.883189812229165,
+    55.74680929980097
+   ],
+   "grid": {
+    "crs": "EPSG:32634",
+    "x0": 488480.0,
+    "y1": 6177920.0,
+    "res": 10.0,
+    "w": 419,
+    "h": 599
+   },
+   "poly_px": 209688,
+   "static_px": 0,
+   "clutter_median": 0.0
+  }
+ ]
+}

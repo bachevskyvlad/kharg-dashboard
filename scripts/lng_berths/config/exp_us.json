@@ -1,0 +1,742 @@
+{
+ "stream": "exp_us",
+ "source": "research/lng_price/streams/exp_us (code/detect.py, aggregate.py, berths_manual.json), frozen 2026-12-26",
+ "search": {
+  "s1": {
+   "collection": "sentinel-1-rtc",
+   "group": "date + sat:relative_orbit",
+   "assets": [
+    "vv",
+    "vh"
+   ]
+  },
+  "s2": {
+   "collection": "sentinel-2-l2a",
+   "query": {
+    "eo:cloud_cover": {
+     "lte": 70
+    }
+   },
+   "group": "date",
+   "assets": [
+    "B08",
+    "SCL"
+   ],
+   "order": "item id[-15:] descending (newest processing first)"
+  },
+  "max_items_per_group": 3,
+  "min_window_coverage": 0.3
+ },
+ "encoding": {
+  "s1": "uint8 [VV, VH] = clip(round(dB*4+140), 1, 255), 0 = no data",
+  "s2": "uint8 [B08 = clip(round((DN - offset)/20)), SCL]; offset 1000 for processing baseline >= 4, 0 = no data"
+ },
+ "thresholds": {
+  "s2_unsure": [
+   0.27,
+   0.73
+  ],
+  "s2_ship_share": 0.5,
+  "s2_min_dn_over_water": 20,
+  "s2_haze_base_max": 45,
+  "s2_haze_spread_max": 18,
+  "s2_cloud_ring_max": 0.1,
+  "s2_nodata_near_max": 0.02,
+  "s2_cloud_scl": [
+   3,
+   8,
+   9,
+   10
+  ],
+  "s1_ship_u8": 116,
+  "s1_ship_share": 0.5,
+  "s1_water_max_u8": 100,
+  "s1_min_footprint_px": 15,
+  "s1_min_ring_px": 30,
+  "s1_static_u8": 100
+ },
+ "weekly": "mean berths_occupied over valid passes (S1 and S2) on or after in_service_from, per W-FRI week; n = passes",
+ "terminals": {
+  "sabine": {
+   "name": "Sabine Pass LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 29.7445,
+   "lon": -93.87,
+   "n_berths": 3,
+   "in_service_from": "2016-02-24",
+   "capacity_mtpa": 30.0,
+   "grid": {
+    "epsg": 32615,
+    "x0": 414570.0,
+    "y0": 3292090.0,
+    "res": 10,
+    "w": 260,
+    "h": 260
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      112.5,
+      145.5,
+      260,
+      40,
+      135
+     ],
+     "s1": [
+      110,
+      142.5,
+      280,
+      40,
+      133
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      130.5,
+      153.5,
+      260,
+      40,
+      121
+     ],
+     "s1": [
+      129.4,
+      152,
+      280,
+      40,
+      124
+     ]
+    },
+    {
+     "n": 3,
+     "s2": [
+      149,
+      171,
+      260,
+      40,
+      124
+     ],
+     "s1": [
+      144.4,
+      166.5,
+      280,
+      40,
+      125
+     ]
+    }
+   ],
+   "note": "3 berths in the basin south of the plant; boxes read from S2/S1 transient-frequency maps (img/zoom_sabine.png)",
+   "verified_visually": true,
+   "s1_orbits": [
+    70,
+    136
+   ],
+   "s2_clear_scenes_for_f2": 113
+  },
+  "corpus": {
+   "name": "Corpus Christi LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 27.88,
+   "lon": -97.2712,
+   "n_berths": 2,
+   "in_service_from": "2018-12-11",
+   "capacity_mtpa": 25.0,
+   "grid": {
+    "epsg": 32614,
+    "x0": 668880.0,
+    "y0": 3086110.0,
+    "res": 10,
+    "w": 260,
+    "h": 200
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      140,
+      96,
+      260,
+      40,
+      24.8
+     ],
+     "s1": [
+      137,
+      95.5,
+      280,
+      40,
+      24
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      181.5,
+      103.5,
+      260,
+      40,
+      31
+     ],
+     "s1": [
+      179,
+      102,
+      280,
+      40,
+      36
+     ]
+    }
+   ],
+   "note": "2 berths on La Quinta channel south of the plant",
+   "verified_visually": true,
+   "s1_orbits": [
+    107
+   ],
+   "s2_clear_scenes_for_f2": 63
+  },
+  "cameron": {
+   "name": "Cameron LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 30.0405,
+   "lon": -93.333,
+   "n_berths": 2,
+   "in_service_from": "2019-05-31",
+   "capacity_mtpa": 13.5,
+   "grid": {
+    "epsg": 32615,
+    "x0": 466800.0,
+    "y0": 3324620.0,
+    "res": 10,
+    "w": 220,
+    "h": 260
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      115.5,
+      126.7,
+      260,
+      40,
+      -35.5
+     ],
+     "s1": [
+      112.5,
+      125.4,
+      280,
+      40,
+      -35.5
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      112.6,
+      168,
+      250,
+      40,
+      45
+     ],
+     "s1": [
+      110.5,
+      165,
+      270,
+      40,
+      47
+     ]
+    }
+   ],
+   "note": "2 berths in the basin on the west bank of the Calcasieu channel",
+   "verified_visually": true,
+   "s1_orbits": [
+    70,
+    136
+   ],
+   "s2_clear_scenes_for_f2": 122
+  },
+  "freeport": {
+   "name": "Freeport LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 28.9365,
+   "lon": -95.312,
+   "n_berths": 2,
+   "in_service_from": "2019-09-03",
+   "capacity_mtpa": 15.0,
+   "grid": {
+    "epsg": 32615,
+    "x0": 273340.0,
+    "y0": 3204250.0,
+    "res": 10,
+    "w": 260,
+    "h": 220
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      155,
+      77,
+      260,
+      40,
+      -41.6
+     ],
+     "s1": [
+      153.7,
+      74.2,
+      280,
+      40,
+      -41
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      182.5,
+      84.2,
+      260,
+      40,
+      -42.8
+     ],
+     "s1": [
+      179,
+      81.7,
+      280,
+      40,
+      -38
+     ]
+    }
+   ],
+   "note": "2 docks on the north shore of Quintana Island (Old Brazos channel)",
+   "verified_visually": true,
+   "s1_orbits": [
+    34,
+    70,
+    143
+   ],
+   "s2_clear_scenes_for_f2": 221
+  },
+  "calcasieu": {
+   "name": "Calcasieu Pass LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 29.776,
+   "lon": -93.338,
+   "n_berths": 2,
+   "in_service_from": "2022-03-01",
+   "capacity_mtpa": 10.0,
+   "grid": {
+    "epsg": 32615,
+    "x0": 466230.0,
+    "y0": 3295310.0,
+    "res": 10,
+    "w": 220,
+    "h": 260
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      80,
+      147.5,
+      280,
+      40,
+      90
+     ],
+     "s1": [
+      77.3,
+      146.3,
+      290,
+      45,
+      90
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      79.5,
+      186.7,
+      280,
+      40,
+      90
+     ],
+     "s1": [
+      77.3,
+      185.8,
+      290,
+      45,
+      90
+     ]
+    }
+   ],
+   "note": "2 berths along the east bank of the Calcasieu channel, west of the plant",
+   "verified_visually": true,
+   "s1_orbits": [
+    136
+   ],
+   "s2_clear_scenes_for_f2": 125
+  },
+  "plaquemines": {
+   "name": "Plaquemines LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 29.602,
+   "lon": -89.888,
+   "n_berths": 3,
+   "in_service_from": "2024-12-26",
+   "capacity_mtpa": 20.0,
+   "grid": {
+    "epsg": 32616,
+    "x0": 218790.0,
+    "y0": 3279670.0,
+    "res": 10,
+    "w": 300,
+    "h": 300
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      151.5,
+      65.6,
+      260,
+      40,
+      28
+     ],
+     "s1": [
+      143,
+      59.5,
+      280,
+      40,
+      29
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      183.8,
+      80,
+      260,
+      40,
+      28.6
+     ],
+     "s1": [
+      181.1,
+      75.6,
+      280,
+      40,
+      27
+     ]
+    },
+    {
+     "n": 3,
+     "s2": [
+      219.4,
+      96.9,
+      260,
+      40,
+      29.5
+     ],
+     "s1": [
+      216.1,
+      93,
+      280,
+      40,
+      29
+     ]
+    }
+   ],
+   "note": "berths along the west bank of the Mississippi; berth 1 (upstream) is used less often - checked by eye",
+   "verified_visually": true,
+   "s1_orbits": [
+    165
+   ],
+   "s2_clear_scenes_for_f2": 46
+  },
+  "goldenpass": {
+   "name": "Golden Pass LNG",
+   "country": "US",
+   "region": "US_GULF",
+   "role": "export",
+   "lat": 29.765,
+   "lon": -93.925,
+   "n_berths": 2,
+   "in_service_from": "2026-03-15",
+   "capacity_mtpa": 18.0,
+   "grid": {
+    "epsg": 32615,
+    "x0": 409270.0,
+    "y0": 3294400.0,
+    "res": 10,
+    "w": 260,
+    "h": 260
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      121.5,
+      151,
+      250,
+      40,
+      99.8
+     ],
+     "s1": [
+      119.5,
+      149,
+      250,
+      40,
+      99.8
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      144,
+      153,
+      250,
+      40,
+      101
+     ],
+     "s1": [
+      142,
+      153,
+      260,
+      40,
+      100
+     ]
+    }
+   ],
+   "note": "2 berths on both sides of the slip; west berth S1 box partly hidden by the jetty (static pixels removed)",
+   "verified_visually": true,
+   "s1_orbits": [
+    136
+   ],
+   "s2_clear_scenes_for_f2": 41
+  },
+  "cove": {
+   "name": "Cove Point LNG",
+   "country": "US",
+   "region": "US_EAST",
+   "role": "export",
+   "lat": 38.404,
+   "lon": -76.385,
+   "n_berths": 2,
+   "in_service_from": "2018-03-01",
+   "capacity_mtpa": 5.25,
+   "grid": {
+    "epsg": 32618,
+    "x0": 378070.0,
+    "y0": 4252550.0,
+    "res": 10,
+    "w": 200,
+    "h": 200
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      98.5,
+      93,
+      270,
+      40,
+      54
+     ],
+     "s1": [
+      98.5,
+      93,
+      280,
+      40,
+      54
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      121.5,
+      128.3,
+      270,
+      40,
+      53
+     ],
+     "s1": [
+      121.5,
+      128.3,
+      280,
+      40,
+      53
+     ]
+    }
+   ],
+   "note": "offshore pier, 2 berths on its NE side; S1 boxes = S2 boxes (ship not separable from the pier on the S1 frequency map)",
+   "verified_visually": true,
+   "s1_orbits": [
+    4,
+    84,
+    106
+   ],
+   "s2_clear_scenes_for_f2": 248
+  },
+  "elba": {
+   "name": "Elba Island LNG",
+   "country": "US",
+   "region": "US_EAST",
+   "role": "export",
+   "lat": 32.086,
+   "lon": -80.996,
+   "n_berths": 2,
+   "in_service_from": "2019-12-01",
+   "capacity_mtpa": 2.5,
+   "grid": {
+    "epsg": 32617,
+    "x0": 499280.0,
+    "y0": 3550970.0,
+    "res": 10,
+    "w": 220,
+    "h": 200
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      153,
+      138,
+      240,
+      40,
+      -4
+     ],
+     "s1": [
+      152,
+      138,
+      250,
+      40,
+      -3
+     ]
+    },
+    {
+     "n": 2,
+     "s2": [
+      160,
+      157.5,
+      240,
+      40,
+      0
+     ],
+     "s1": [
+      157,
+      155.5,
+      250,
+      40,
+      0
+     ]
+    }
+   ],
+   "note": "2 berths in the slip on the south side of Elba Island (north and south faces); faint on the frequency maps (few calls)",
+   "verified_visually": true,
+   "s1_orbits": [
+    48,
+    150,
+    157
+   ],
+   "s2_clear_scenes_for_f2": 125
+  },
+  "lngcanada": {
+   "name": "LNG Canada (Kitimat)",
+   "country": "CA",
+   "region": "CANADA",
+   "role": "export",
+   "lat": 53.9965,
+   "lon": -128.6835,
+   "n_berths": 1,
+   "in_service_from": "2025-06-30",
+   "capacity_mtpa": 14.0,
+   "grid": {
+    "epsg": 32609,
+    "x0": 519550.0,
+    "y0": 5984380.0,
+    "res": 10,
+    "w": 240,
+    "h": 240
+   },
+   "sensors": [
+    "s1",
+    "s2"
+   ],
+   "berths": [
+    {
+     "n": 1,
+     "s2": [
+      121.5,
+      105,
+      280,
+      40,
+      90
+     ],
+     "s1": [
+      119,
+      102,
+      290,
+      45,
+      90
+     ]
+    }
+   ],
+   "note": "provisional: one berth on the west face of the marine terminal pier; second berth not identified",
+   "verified_visually": false,
+   "s1_orbits": [
+    6,
+    35,
+    108
+   ],
+   "s2_clear_scenes_for_f2": 60
+  }
+ },
+ "left_out": {
+  "altamira": "not measured in research: a permanent FSU sits at the only vessel position; carriers not resolvable",
+  "eca": "not measured in research: export start-up July 2026, jetty not located"
+ }
+}
