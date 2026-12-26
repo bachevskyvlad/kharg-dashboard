@@ -2,7 +2,7 @@ name: Pipeline
 run-name: "Pipeline — ${{ inputs.steps || 'all (schedule)' }}"
 
 # Two kinds of run (the balance step = skill oilradar-exits rides with the three review skills):
-#  * schedule 04:00 UTC (GitHub may start it hours late) or steps=all: tanks, hormuz_queue, gulf_exit, exports, qatar, lng_queue, lng_berths, freshness.
+#  * schedule 04:00 UTC (GitHub may start it hours late) or steps=all: tanks, hormuz_queue, gulf_exit, exports, qatar, lng_queue, lng_alloc (LNG berths), freshness.
 #  * steps=anchorage,berths,sts — the three review skills TOGETHER, started by the analyst's Mac at 12:00 and 23:00 Kyiv
 #    (10:00 / 21:00 UTC in winter) by the Claude task "oilradar-review-3", which then builds the three review pages. One start,
 #    one run, Telegram for all three at the end of it — so scenes, counts, messages and pages share the same moment.
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar,lng_queue,lng_berths). The three review skills only by name, together: anchorage,berths,sts"
+        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar,lng_queue,lng_alloc). The three review skills only by name, together: anchorage,berths,sts"
         required: false
         default: "all"
       hormuz_backfill_since:
@@ -329,7 +329,7 @@ jobs:
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
         run: python scripts/qatar/run.py
 
-      # ── step 6b2: lng_berths — LNG carriers at the berths of 82 import and 40 export terminals ──
+      # ── step 6b2: lng_alloc (scripts/lng_berths; not 'lng_berths', which would also match the 'berths' skill step) — LNG carriers at the berths of 82 import and 40 export terminals ──
       # Sentinel-1 RTC (GRD EW for Yamal) and Sentinel-2 from Planetary Computer, frozen footprints and masks (scripts/lng_berths/config, refs).
       # Reads Ras Laffan from site/data/lng_qatar.json, so it runs after the qatar step. Merges new passes into scripts/lng_berths/state/,
       # rebuilds site/data/lng_allocation.json (Europe vs Asia, basin shares, export berths); touches nothing when there is no new pass.
@@ -341,7 +341,7 @@ jobs:
         timeout-minutes: 20
         if: >
           (inputs.steps || 'all') == 'all' ||
-          contains(inputs.steps || 'all', 'lng_berths')
+          contains(inputs.steps || 'all', 'lng_alloc')
         env:
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
         run: python scripts/lng_berths/run.py

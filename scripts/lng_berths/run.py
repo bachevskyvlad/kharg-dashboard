@@ -347,8 +347,7 @@ def write_json(out):
 def main():
     ap = argparse.ArgumentParser()
     today = dt.datetime.now(dt.timezone.utc).date().isoformat()
-    if os.environ.get('GITHUB_ACTIONS') == 'true' and not os.environ.get('PC_SDK_SUBSCRIPTION_KEY'):
-        sys.exit('FATAL: PC_SDK_SUBSCRIPTION_KEY is empty (set secrets.PC_SDK_SUBSCRIPTION_KEY)')
+    # Planetary Computer needs no key (as scripts/qatar/run.py); PC_SDK_SUBSCRIPTION_KEY is used by the package when set.
     ap.add_argument('--to', default=today); ap.add_argument('--recheck-days', type=int, default=20)
     ap.add_argument('--workers', type=int, default=8); ap.add_argument('--budget-min', type=float, default=17)
     ap.add_argument('--only', default=''); ap.add_argument('--rebuild', action='store_true', help='no search: rebuild the JSON from the state')

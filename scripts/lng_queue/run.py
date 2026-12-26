@@ -345,8 +345,7 @@ def main():
     ap.add_argument('--to', default=today.isoformat()); ap.add_argument('--workers', type=int, default=6)
     ap.add_argument('--dry-run', action='store_true', help='count and print, write nothing')
     a = ap.parse_args(); t0 = time.time()
-    if os.environ.get('GITHUB_ACTIONS') == 'true' and not os.environ.get('PC_SDK_SUBSCRIPTION_KEY'):
-        sys.exit('FATAL: PC_SDK_SUBSCRIPTION_KEY is empty (secret not passed to the step)')
+    # Planetary Computer needs no key (as scripts/qatar/run.py); PC_SDK_SUBSCRIPTION_KEY is used by the package when set.
     old = load_state()
     start = a.start or (pd.Timestamp(old.time.max()).date() - dt.timedelta(days=CFG['recheck_days'])).isoformat()
     jobs, failed = [], []
