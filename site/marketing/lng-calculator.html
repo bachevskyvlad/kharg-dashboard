@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LNG Cargo Calculator: Netback Europe vs Asia, Switching Levels, EU Storage Refill | OilRadar</title>
+<meta name="description" content="Free LNG calculator with live prices: netback for a US LNG cargo to Europe (TTF) or Asia (JKM) at your freight rate, LNG vs coal switching level for India, US cargo cancellation level, and how many LNG cargoes Europe needs to refill gas storage. Updated daily.">
+<meta name="keywords" content="LNG calculator, LNG netback calculator, LNG netback Europe Asia, US LNG netback, JKM TTF spread, LNG arbitrage, LNG shipping cost, LNG freight calculator, LNG cargo economics, US LNG cargo cancellation, LNG coal switching, India LNG coal parity, EU gas storage refill, LNG cargoes needed Europe, JKM vs TTF">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://oilradar.io/lng/calculator">
+<link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oilradar.io/lng/calculator">
+<meta property="og:title" content="LNG Cargo Calculator: Netback Europe vs Asia, Switching Levels, EU Storage Refill | OilRadar">
+<meta property="og:description" content="Where does the next US LNG cargo go, Europe or Asia? Live TTF and JKM netbacks at your freight rate, fuel switching levels and the LNG Europe needs to refill storage.">
+<meta property="og:image" content="https://oilradar.io/assets/images/og/lng-calculator.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="JKM and TTF prices with the netback of a US LNG cargo">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="OilRadar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@IberianLobos">
+<meta name="twitter:creator" content="@IberianLobos">
+<meta name="twitter:title" content="LNG Cargo Calculator: Netback Europe vs Asia, Switching Levels, EU Storage Refill | OilRadar">
+<meta name="twitter:description" content="Where does the next US LNG cargo go, Europe or Asia? Live TTF and JKM netbacks at your freight rate, fuel switching levels and the LNG Europe needs to refill storage.">
+<meta name="twitter:image" content="https://oilradar.io/assets/images/og/lng-calculator.png">
+<meta name="twitter:image:alt" content="JKM and TTF prices with the netback of a US LNG cargo">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "LNG cargo calculator inputs — prices, coal, EU storage, satellite LNG flows", "description": "Free LNG calculator with live prices: netback for a US LNG cargo to Europe (TTF) or Asia (JKM) at your freight rate, LNG vs coal switching level for India, US cargo cancellation level, and how many LNG cargoes Europe needs to refill gas storage. Updated daily.", "url": "https://oilradar.io/lng/calculator", "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "provider": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "spatialCoverage": {"@type": "Place", "name": "World"}, "updateFrequency": "Daily", "keywords": ["LNG calculator", "LNG netback calculator", "LNG netback Europe Asia", "US LNG netback", "JKM TTF spread", "LNG arbitrage", "LNG shipping cost", "LNG freight calculator", "LNG cargo economics", "US LNG cargo cancellation", "LNG coal switching", "India LNG coal parity", "EU gas storage refill", "LNG cargoes needed Europe", "JKM vs TTF"], "isAccessibleForFree": true, "inLanguage": "en", "isBasedOn": ["https://agsi.gie.eu", "https://www.worldbank.org/en/research/commodity-markets", "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"], "variableMeasured": ["Netback of a US LNG cargo in Europe and Asia, USD/MMBtu", "JKM minus TTF, USD/MMBtu", "LNG vs coal switching level for India, USD/MMBtu", "LNG cargoes needed to refill EU gas storage"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/lng_calc.json"}], "dateModified": "2026-12-29"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an LNG netback?", "acceptedAnswer": {"@type": "Answer", "text": "The price a seller gets at the loading port: the price at the destination minus shipping. For a US Gulf cargo the calculator compares the TTF netback in Europe with the JKM netback in Asia at the freight rate you enter."}}, {"@type": "Question", "name": "How much higher must JKM be than TTF for a US cargo to go to Asia?", "acceptedAnswer": {"@type": "Answer", "text": "By the extra cost of the longer voyage. At $60,000 a day via Panama that is about $0.6 per MMBtu; via the Cape of Good Hope about $1.0. The calculator recomputes it for your rate and route."}}, {"@type": "Question", "name": "At what LNG price does India switch from coal to gas?", "acceptedAnswer": {"@type": "Answer", "text": "When gas is cheaper per MWh of power than imported coal. With Richards Bay coal converted to heat and adjusted for plant efficiency, the calculator shows the switching band from the latest World Bank coal price."}}, {"@type": "Question", "name": "Does the calculator forecast gas prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows today's economics. The only price signal we found that held up in testing is EU storage against its 5-year norm, and the page shows its current backtest."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oilradar.io/"}, {"@type": "ListItem", "position": 2, "name": "LNG Monitor", "item": "https://oilradar.io/lng"}, {"@type": "ListItem", "position": 3, "name": "LNG cargo calculator", "item": "https://oilradar.io/lng/calculator"}]}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+<noscript></noscript>
+<style>
+:root{--black:#ffffff;--deep:#ffffff;--panel:#ffffff;--border:#d9d9d9;--accent:#7a2ff2;--accent-glow:rgba(122,47,242,0.10);--red:#c4262e;--gold:#b45309;--green:#1f7a3f;--text:#3a3a3a;--muted:#767676;--white:#000000;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--text);font-family:Archivo,sans-serif;overflow-x:hidden;min-height:100vh;}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.07) 3px,rgba(0,0,0,0.07) 4px);}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:56px;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:20px;letter-spacing:0;color:var(--white);text-decoration:none;}
+.nav-logo em{color:var(--accent);font-style:normal;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);}
+.nav-live{display:flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);}
+.nav-live::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(31,122,63,.4)}50%{opacity:.7;box-shadow:0 0 0 4px rgba(31,122,63,0)}}
+.page{padding:80px 48px 60px;max-width:1400px;margin:0 auto;}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;padding:48px 0 40px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:24px;}
+.hero-eyebrow{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--accent);margin-bottom:16px;display:block;}
+.hero-title{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:clamp(48px,6vw,88px);line-height:.92;color:var(--white);}
+.hero-title em{color:inherit;font-style:normal;}
+.hero-sub{margin-top:14px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.8;}
+.hero-right{display:flex;gap:2px;flex-shrink:0;flex-wrap:wrap;}
+.hero-stat{background:var(--panel);border:1px solid var(--border);padding:20px 28px;min-width:140px;}
+.hero-stat-label{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px;}
+.hero-stat-val{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:36px;color:var(--white);line-height:1;}
+.hero-stat-val.up{color:var(--gold);}.hero-stat-val.down{color:var(--accent);}.hero-stat-val.warn{color:var(--red);}.hero-stat-val.green{color:var(--green);}
+.readiness-block{background:var(--panel);border:1px solid var(--border);padding:20px 28px;min-width:200px;position:relative;overflow:hidden;}
+.readiness-block::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;}
+.readiness-block.ahead::before{background:linear-gradient(135deg,rgba(31,122,63,.06),transparent);opacity:1;border-color:var(--green);}
+.readiness-block.behind::before{background:linear-gradient(135deg,rgba(196,38,46,.06),transparent);opacity:1;}
+.readiness-label{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:8px;}
+.readiness-val{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:36px;line-height:1;}
+.readiness-badge{display:inline-flex;align-items:center;gap:6px;font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;padding:4px 10px;border:1px solid;margin-top:6px;}
+.readiness-badge.ahead{border-color:var(--green);color:var(--green);}
+.readiness-badge.behind{border-color:var(--red);color:var(--red);}
+.readiness-badge::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;}
+.readiness-avg{font-family:Archivo,sans-serif;font-size:10.5px;color:var(--muted);letter-spacing:0;margin-top:4px;}
+.grid-main{display:grid;grid-template-columns:1fr 340px;gap:2px;margin-top:2px;}
+.panel{background:var(--panel);border:1px solid var(--border);padding:28px;}
+.panel-title{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;}
+.panel-title span{color:var(--accent);}
+.chart-wrap{position:relative;width:100%;}.chart-wrap canvas{width:100%!important;}
+.country-list{display:flex;flex-direction:column;gap:12px;}
+.country-row{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;}
+.country-name{font-family:Archivo,sans-serif;font-size:11px;color:var(--text);letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.country-track{height:4px;background:rgba(30,45,61,.8);position:relative;}
+.country-fill{height:100%;transition:width 1.2s ease;}
+.country-pct{font-family:Archivo,sans-serif;font-size:11px;text-align:right;}
+.signal-badge{display:inline-flex;align-items:center;gap:8px;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;padding:6px 14px;border:1px solid;}
+.signal-badge.green{border-color:var(--green);color:var(--green);background:rgba(31,122,63,.06);}
+.signal-badge.amber{border-color:var(--gold);color:var(--gold);background:rgba(180,83,9,.06);}
+.signal-badge.red{border-color:var(--red);color:var(--red);background:rgba(196,38,46,.06);}
+.signal-badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;}
+.section-label{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);padding:20px 0 14px;margin-top:32px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;gap:16px;}
+.loading-spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted);}
+.data-table{width:100%;border-collapse:collapse;font-family:Archivo,sans-serif;font-size:11px;}
+.data-table th{text-align:left;color:var(--muted);font-size:10.5px;letter-spacing:0;text-transform:none;padding:8px 0;border-bottom:1px solid var(--border);}
+.data-table td{padding:9px 0;border-bottom:1px solid rgba(217,217,217,.4);color:var(--text);}
+.data-table td.accent{color:var(--accent);}.data-table td.up{color:var(--gold);}.data-table td.down{color:var(--red);}.data-table td.green{color:var(--green);}
+.wr-delta-bar{display:flex;align-items:center;gap:8px;}
+footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;max-width:1400px;margin:40px auto 0;}
+.footer-logo{font-family:Archivo,sans-serif;font-stretch:84%;font-weight:800;font-size:18px;letter-spacing:0;color:var(--muted);}
+.footer-logo em{color:var(--accent);font-style:normal;}
+.footer-center{display:flex;align-items:center;gap:24px;}
+.footer-text{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;color:var(--muted);text-transform:none;line-height:2;}
+.footer-nav{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-nav:hover{color:var(--accent);}
+.footer-link{font-family:Archivo,sans-serif;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:8px 16px;transition:all .2s;}
+.footer-link:hover{border-color:var(--accent);color:var(--accent);}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.on{opacity:1;transform:translateY(0);}
+@media(max-width:960px){.page{padding:72px 20px 40px;}nav{padding:0 20px;}.grid-main{grid-template-columns:1fr;}.hero{flex-direction:column;align-items:flex-start;}.hero-right{flex-wrap:wrap;}footer{flex-direction:column;text-align:center;}.footer-center{flex-direction:column;gap:12px;}}
+.day-line{font-family:'Source Serif 4',serif;font-size:20px;line-height:1.45;color:#000;padding:26px 0 22px;max-width:980px;}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.tile{background:var(--panel);border:1px solid var(--border);padding:20px 24px;}
+.tile-label{font-size:12px;color:var(--muted);margin-bottom:8px;}
+.tile-val{font-stretch:84%;font-weight:800;font-size:38px;color:#000;line-height:1;}
+.tile-sub{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.4;}
+.note{font-size:11.5px;color:var(--muted);margin-top:14px;line-height:1.6;}
+.data-table th.num,.data-table td.num{text-align:right;padding-right:14px;}
+.data-table tr.eu td{font-weight:700;color:#000;}
+.data-table td{font-variant-numeric:tabular-nums;font-size:12px;}
+.data-table th{font-size:11px;}
+@media(max-width:960px){.tiles{grid-template-columns:1fr 1fr;}.day-line{font-size:17px;}}
+</style>
+<link rel="stylesheet" href="/assets/css/report.css">
+<style>
+.story{margin-top:56px;padding-top:28px;border-top:1px solid #000}
+.ch-title{font-family:Archivo,sans-serif;font-stretch:90%;font-weight:800;font-size:26px;line-height:1.15;color:#000;max-width:900px}
+.ch-sub{font-size:14px;color:#3a3a3a;margin:10px 0 22px;line-height:1.5;max-width:900px}
+.ch-src{font-size:11.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.multi{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.m-h{font-size:13px;color:#3a3a3a;margin-bottom:6px}.m-h b{color:#000;margin-left:6px}
+.more{margin-top:56px;border-top:1px solid #000;padding-top:18px}
+.more{overflow-x:auto}
+.more summary{cursor:pointer;font-weight:700;font-size:15px;color:#000;margin-bottom:14px}
+.tiles .tile:first-child .tile-val{color:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid #000}
+.seg button{font:600 13px Archivo,sans-serif;background:#fff;color:#000;border:0;border-right:1px solid #000;padding:7px 14px;cursor:pointer}
+.seg button:last-child{border-right:0}.seg button.on{background:#000;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 13px Archivo,sans-serif;background:#fff;color:#000;border:1px solid #bdbdbd;padding:6px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:10px;height:10px;display:inline-block;background:var(--c);opacity:.25}
+.chip.on{border-color:#000}.chip.on i{opacity:1}
+.chip:disabled{color:#b0b0b0;cursor:default;border-color:#e3e3e3}
+.ch-note{font-size:12.5px;color:var(--muted);min-height:18px;margin-bottom:6px}
+.tbl{overflow-x:auto}
+@media(max-width:960px){.multi{grid-template-columns:1fr}.ch-title{font-size:22px}}
+/* Section tabs under the title */
+.lng-tabs{display:flex;gap:26px;border-bottom:1px solid #d9d9d9;overflow-x:auto;margin-top:4px}
+.lng-tabs a{font:600 15px Archivo,sans-serif;color:#767676;text-decoration:none;padding:14px 0 11px;border-bottom:3px solid transparent;white-space:nowrap}
+.lng-tabs a:hover{color:#000}.lng-tabs a.on{color:#000;border-bottom-color:#7a2ff2}
+@media(max-width:700px){.lng-tabs{gap:16px}}
+.tiles{margin-top:28px}
+</style>
+<link rel="stylesheet" href="/assets/css/nav.css?v=1">
+<style>
+.sec-empty{font-size:13px;color:var(--muted);padding:28px 0}
+.site-tbl td.num,.site-tbl th.num{text-align:right;padding-right:14px}
+.cta{margin-top:56px;border:1px solid #000;padding:26px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h2{font:800 24px Archivo,sans-serif;font-stretch:90%;color:#000}
+.cta p{font-size:14px;color:#3a3a3a;margin-top:6px;max-width:640px;line-height:1.5}
+.cta a{font:700 14px Archivo,sans-serif;background:#000;color:#fff;text-decoration:none;padding:12px 20px;white-space:nowrap}
+.cta a.alt{background:#fff;color:#000;border:1px solid #000}
+</style>
+<style>
+.inputs{margin-top:28px;border:1px solid #000;padding:20px 24px}
+.in-main{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:12px;color:#3a3a3a;font-weight:600}
+.fld input[type=number]{font:700 20px Archivo,sans-serif;color:#000;border:1px solid #bdbdbd;padding:8px 10px;width:160px;min-height:44px;background:#fff}
+.fld input[type=number]:focus{outline:2px solid #7a2ff2;outline-offset:1px}
+#rateR{width:260px;accent-color:#7a2ff2;min-height:44px}
+.page .seg button{min-height:44px;padding:0 16px;font-size:14px}
+.assume{margin-top:16px}.assume summary{cursor:pointer;font-weight:700;font-size:14px;color:#000;min-height:32px;display:flex;align-items:center}
+.in-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 24px;margin-top:12px}
+.in-grid input[type=number]{width:100%;font-size:17px}
+.nb{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2px}
+.nb-card{border:1px solid #d9d9d9;padding:22px 24px;display:flex;flex-direction:column;gap:10px}
+.nb-card.verdict{border:2px solid #7a2ff2}
+.nb-h{font-size:12px;font-weight:700;color:#767676}.verdict .nb-h{color:#7a2ff2}
+.nb-big{font-stretch:84%;font-weight:800;font-size:38px;line-height:1;color:#000}
+.nb-mid{font-size:17px;color:#000;font-weight:600}
+.nb-txt{font-size:14px;line-height:1.5;color:#3a3a3a}
+.nb-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-variant-numeric:tabular-nums}.nb-row span:last-child{white-space:nowrap}
+.nb-row.tot{border-top:1px solid #d9d9d9;padding-top:10px;font-weight:800;font-size:22px;color:#000}
+.sub-h{font-size:14px;font-weight:600;color:#000;margin:28px 0 10px}
+.scale{position:relative;height:178px;margin:6px 0 30px;border-bottom:1px solid #000}
+.sc-axis{position:absolute;left:0;right:0;bottom:-22px;height:18px}
+.sc-t{position:absolute;transform:translateX(-50%);font-size:11px;color:#767676}
+.sc-line{position:absolute;top:66px;bottom:0;width:2px;margin-left:-1px}
+.sc-band{position:absolute;top:66px;bottom:0;opacity:.22}
+.sc-lab{position:absolute;transform:translateX(-50%);font-size:12px;font-weight:700;white-space:nowrap;line-height:16px}
+.sc-lab::after{content:'';position:absolute;left:50%;top:17px;width:1px;height:var(--h);background:currentColor;opacity:.5}
+.sc-us{background:#1f7a3f;color:#1f7a3f}.sc-full{background:#767676;color:#5f5f5f}.sc-coal{background:#b45309;color:#b45309}.sc-jp{background:#0a84a8;color:#076b88}
+span.sc-lab{background:none}
+.sc-pt{position:absolute;bottom:0;height:62px;width:3px;margin-left:-1.5px;background:#000}
+.sc-plab{position:absolute;font-size:12px;font-weight:800;color:#000;white-space:nowrap;background:#fff;padding:0 4px;line-height:16px}
+.sc-plab.l{transform:translateX(calc(-100% - 4px))}.sc-plab.r{transform:translateX(4px)}
+.sw-tbl{min-width:640px}.sw-tbl th[scope=row]{font-weight:600;color:#000;padding-right:16px}
+.sw-tbl td,.sw-tbl th{vertical-align:top;line-height:1.45}
+.multi2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.qbox{border:1px solid #d9d9d9;padding:24px;height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.q-big{font-stretch:84%;font-weight:800;font-size:64px;line-height:1;color:#000}.q-sub{font-size:14px;color:#3a3a3a}
+.calc{display:flex;flex-direction:column;gap:14px}
+.c-big{font-stretch:84%;font-weight:800;font-size:44px;line-height:1;color:#000}
+.c-txt{font-size:14px;line-height:1.5}
+.yr-tbl td.num,.yr-tbl th.num{text-align:right;padding-right:14px}
+.signal{background:#f6f4fb;padding:24px 26px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.sig-h{font-size:12px;font-weight:700;color:#7a2ff2}
+.sig-big{font-family:'Source Serif 4',serif;font-size:22px;line-height:1.35;color:#000}
+.sig-txt{font-size:13.5px;line-height:1.55;color:#3a3a3a}
+.sig-a{font-weight:700;font-size:14px;color:#000}
+@media(max-width:960px){.nb,.multi2{grid-template-columns:1fr}.in-grid{grid-template-columns:1fr 1fr}#rateR{width:100%}.scale{height:160px}}
+@media(max-width:560px){.in-grid{grid-template-columns:1fr}.fld input[type=number]{width:100%}.in-main .fld{width:100%}}
+</style>
+</head>
+<body>
+<header class="or-mast"><div class="or-wrap">
+  <a class="or-logo" href="/">OILRADAR</a>
+  <button class="or-burger" type="button" aria-expanded="false" aria-controls="or-nav" onclick="var m=this.closest('.or-mast'),o=m.classList.toggle('open');this.setAttribute('aria-expanded',o);this.lastChild.textContent=o?'Close':'Menu'"><span>Menu</span></button>
+  <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
+    <a href="/">Iran oil</a>
+    <a href="/gas-storage">Gas storage</a>
+    <div class="or-dd"><a href="/lng" class="on">LNG</a><div class="or-ddm"><div><a href="/lng">LNG overview</a><a href="/lng/flows">Flows</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a><a href="/lng/calculator" aria-current="page">Calculator</a></div></div></div>
+    <a href="/#pricing">Pricing</a>
+    <a href="/team">Team</a>
+    <a href="/app">Sign in</a>
+  </div>
+</div></header>
+<noscript><div style="padding:32px;margin:80px 48px 0;font-family:Archivo,sans-serif;font-size:13px;line-height:2;border:1px solid #d9d9d9;"><h1 style="font-size:24px;color:#000;margin-bottom:16px;">LNG cargo calculator — OilRadar</h1><p>Netback of a US LNG cargo in Europe (TTF) and Asia (JKM) at your freight rate, LNG vs coal switching levels, and the LNG cargoes Europe needs to refill gas storage. Needs JavaScript.</p></div></noscript>
+<div class="page">
+  <div class="hero">
+    <div class="hero-left">
+      <span class="hero-eyebrow">LNG Monitor</span>
+      <h1 class="hero-title">LNG cargo calculator</h1>
+      <p class="hero-sub">Where the next US cargo pays more, the prices at which buyers switch, and how much LNG Europe must buy. Live prices, your freight rate.</p>
+    </div>
+  </div>
+  <div class="lng-tabs" role="navigation" aria-label="LNG pages"><a href="/lng">Overview</a><a href="/lng/flows">Flows</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a><a href="/lng/calculator" class="on" aria-current="page">Calculator</a></div>
+  <div class="loading" id="loadingState"><div class="loading-spinner"></div><div class="loading-text">Loading prices</div></div>
+  <div id="mainContent" style="display:none">
+    <div class="tiles">
+      <div class="tile"><div class="tile-label">Next US cargo pays more in</div><div class="tile-val" id="k1">—</div><div class="tile-sub" id="k1s">—</div></div>
+      <div class="tile"><div class="tile-label">JKM minus TTF</div><div class="tile-val" id="k2">—</div><div class="tile-sub" id="k2s">—</div></div>
+      <div class="tile"><div class="tile-label">EU storage vs 5-year norm</div><div class="tile-val" id="k3">—</div><div class="tile-sub" id="k3s">—</div></div>
+      <div class="tile"><div class="tile-label">Extra LNG cargoes Europe needs</div><div class="tile-val" id="k4">—</div><div class="tile-sub" id="k4s">—</div></div>
+    </div>
+
+    <form class="inputs" id="inputs" onsubmit="return false">
+      <div class="in-main">
+        <label class="fld"><span>Charter rate, $ per day</span>
+          <input type="number" id="rate" min="5000" max="400000" step="5000" value="60000" inputmode="numeric"></label>
+        <input type="range" id="rateR" min="10000" max="250000" step="5000" value="60000" aria-label="Charter rate slider">
+        <div class="fld"><span>Route to Asia</span>
+          <div class="seg" id="route"><button type="button" data-p="panama" class="on">Panama</button><button type="button" data-p="cape">Cape of Good Hope</button></div></div>
+      </div>
+      <details class="assume"><summary>Voyage assumptions</summary>
+        <div class="in-grid">
+          <label class="fld"><span>Ship size, m³</span><input type="number" id="cargo" min="60000" max="270000" step="1000" value="174000"></label>
+          <label class="fld"><span>Speed, knots</span><input type="number" id="speed" min="10" max="21" step="0.5" value="17"></label>
+          <label class="fld"><span>Boil-off, % per day</span><input type="number" id="boil" min="0" max="0.3" step="0.01" value="0.10"></label>
+          <label class="fld"><span>Port costs per voyage, $M</span><input type="number" id="port" min="0" max="3" step="0.05" value="0.30"></label>
+          <label class="fld"><span>Panama, both ways, $M</span><input type="number" id="canal" min="0" max="3" step="0.05" value="0.80"></label>
+          <label class="fld"><span>US liquefaction fee, $/MMBtu</span><input type="number" id="fee" min="0" max="5" step="0.05" value="2.50"></label>
+        </div>
+        <p class="note">Sabine Pass, US Gulf: 4,950 nautical miles to Rotterdam, 9,200 to Tokyo via Panama, 15,900 via the Cape. The ship is chartered for the round trip plus 3 days in port; it comes back empty. Gas is bought at 115% of Henry Hub, the usual US contract. A cargo holds about 21.5 MMBtu per m³. There is no free daily freight rate, so the rate is yours to set.</p>
+      </details>
+    </form>
+
+    <section class="story" id="s1">
+      <h2 class="ch-title">Europe or Asia: who pays more for a US cargo</h2>
+      <p class="ch-sub">Price at the destination minus the cost of getting there.</p>
+      <div class="nb">
+        <div class="nb-card verdict"><div class="nb-h">Verdict</div><div class="nb-big" id="vWin">—</div><div class="nb-mid" id="vDiff">—</div><p class="nb-txt" id="vTxt">—</p></div>
+        <div class="nb-card"><div class="nb-h">Europe · TTF</div>
+          <div class="nb-row"><span>Price</span><span id="eP">—</span></div>
+          <div class="nb-row"><span id="eDays">Shipping</span><span id="eS">—</span></div>
+          <div class="nb-row tot"><span>Netback</span><span id="eN">—</span></div></div>
+        <div class="nb-card"><div class="nb-h">Asia · JKM</div>
+          <div class="nb-row"><span>Price</span><span id="aP">—</span></div>
+          <div class="nb-row"><span id="aDays">Shipping</span><span id="aS">—</span></div>
+          <div class="nb-row tot"><span>Netback</span><span id="aN">—</span></div></div>
+      </div>
+      <h3 class="sub-h">JKM minus TTF, daily, USD per MMBtu. Above the dashed line Asia wins the cargo.</h3>
+      <div class="chart-wrap" style="height:320px"><canvas id="c1"></canvas></div>
+      <p class="ch-src" id="c1src"></p>
+    </section>
+
+    <section class="story" id="s2">
+      <h2 class="ch-title">Switching levels: where buyers change course</h2>
+      <p class="ch-sub">Each line is a price at which someone buys, burns or ships less gas. Where JKM and TTF stand against them tells you who is in the market.</p>
+      <div class="scale" id="scale" aria-hidden="true"></div>
+      <div class="tbl"><table class="data-table sw-tbl">
+        <thead><tr><th style="width:30%">Level</th><th class="num" style="width:13%">$/MMBtu</th><th class="num" style="width:13%">JKM vs level</th><th>What it means now</th></tr></thead>
+        <tbody id="swBody"></tbody>
+      </table></div>
+      <p class="ch-src" id="c2src"></p>
+    </section>
+
+    <section class="story" id="s3">
+      <h2 class="ch-title">Do ships follow the math?</h2>
+      <p class="ch-sub" id="s3sub">—</p>
+      <div class="multi2">
+        <div>
+          <div class="m-h">Europe's share of LNG arrivals vs Asia, satellite, 13 weeks <b id="aVal">—</b></div>
+          <div class="chart-wrap" style="height:220px"><canvas id="c3"></canvas></div>
+        </div>
+        <div>
+          <div class="m-h">Ships of LNG-carrier size waiting off EU terminals <b id="qVal">—</b></div>
+          <div class="qbox"><div class="q-big" id="qBig">—</div><div class="q-sub" id="qSub">—</div></div>
+        </div>
+      </div>
+      <p class="ch-src">Copernicus Sentinel-1 radar, OilRadar counts. Cargoes follow the price gap with a lag of 3–10 weeks. More on <a href="/lng/flows">LNG Flows</a>.</p>
+    </section>
+
+    <section class="story" id="s4">
+      <h2 class="ch-title">How much LNG Europe must buy</h2>
+      <p class="ch-sub" id="s4sub">—</p>
+      <div class="multi2">
+        <div class="calc">
+          <div class="fld"><span>Target fill on 1 November</span>
+            <div class="seg" id="target"><button type="button" data-p="80">80%</button><button type="button" data-p="85">85%</button><button type="button" data-p="90" class="on">90%</button></div></div>
+          <div class="c-big" id="cBig">—</div>
+          <p class="c-txt" id="cTxt">—</p>
+          <div class="tbl"><table class="data-table yr-tbl"><thead><tr><th>Winter</th><th class="num">Fall to 1 Apr, TWh</th><th class="num">Summer injection, TWh</th></tr></thead><tbody id="yrBody"></tbody></table></div>
+        </div>
+        <div class="signal">
+          <div class="sig-h">The one tested price signal</div>
+          <p class="sig-big" id="sigBig">—</p>
+          <p class="sig-txt" id="sigTxt">—</p>
+          <a class="sig-a" href="/gas-storage">Storage and the price outlook →</a>
+        </div>
+      </div>
+      <p class="ch-src">GIE AGSI+, EU aggregate. One cargo = the ship size above, after boil-off. If part of the gap is closed by lower demand or more pipeline gas, fewer cargoes are needed.</p>
+    </section>
+
+    <div class="cta">
+      <div><h2>Need the inputs behind the calculator?</h2><p>Terminal-by-terminal satellite counts, Ras Laffan berths in Qatar, the storage signal and history since 2019.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/#pricing">See plans</a><a class="alt" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Talk to us</a></div>
+    </div>
+  </div>
+<section class="or-about" id="about">
+  <h2>About the calculator</h2>
+  <h3>Latest figures</h3>
+  <!--facts--><ul><li>Front-month futures, 29 Dec 2026: TTF $20.94 per MMBtu (EUR 67.00 per MWh), JKM $20.67, Henry Hub $2.76; JKM minus TTF −$0.27 (Yahoo Finance).</li><li>Thermal coal, Richards Bay, Nov 2026: $101 per tonne. LNG is cheaper than imported coal for Indian power below about $5.8–7.0 per MMBtu (World Bank Pink Sheet).</li><li>Average LNG import price in Japan, mostly oil-linked contracts, Nov 2026: $16.66 per MMBtu (World Bank Pink Sheet).</li><li>EU gas storage, 24 Dec 2026: 54.7% full against a 5-year norm of 73.0% (GIE AGSI+).</li></ul><!--/facts-->
+  <h3>Sources and method</h3>
+  <p><b>Prices.</b> Front-month futures closes from Yahoo Finance: TTF (EUR/MWh, converted at the EUR/USD rate; 1 MWh = 3.412 MMBtu), JKM, Henry Hub and Brent. Coal and the LNG import price in Japan: World Bank Pink Sheet, monthly averages. Each figure shows its own date.</p>
+  <p><b>Netback.</b> Destination price minus shipping: the charter for the round trip plus 3 days in port, port costs, the Panama Canal both ways on that route, and gas lost to boil-off on the laden leg, valued at 115% of Henry Hub. Fuel for the empty leg is not counted. Netbacks are FOB US Gulf.</p>
+  <p><b>Switching levels.</b> US cargo cancellation: a buyer of US LNG pays the liquefaction fee anyway, so a cargo is lifted while the netback is above the gas cost, 115% of Henry Hub. India: imported coal (Richards Bay, 6,000 kcal/kg = 23.8 MMBtu per tonne) converted to the gas price at which a gas plant costs the same per MWh, as a gas plant turns 1.38–1.66 times as much of its fuel into power as a coal plant. In our 2019–2026 tests, months when LNG was dear against this level saw less gas-fired power in India and lower Indian LNG imports (r about −0.55). Japan: the average LNG import price, mostly oil-linked long-term contracts.</p>
+  <p><b>Storage.</b> EU aggregate from GIE AGSI+. The 5-year norm is the average fill on the same day over the last five years. The fall to 1 April and the summer injection are those of each of the last five seasons, from the same calendar date.</p>
+  <p><b>What this is not.</b> Not a price forecast. Of about 1,700 hypotheses we tested on gas prices, only EU storage against its norm held up out of sample; its numbers here are recomputed every day.</p>
+  <h3>Related pages</h3>
+  <p><a href="/lng/flows">LNG Flows</a> · <a href="/lng">LNG overview</a> · <a href="/lng/europe">LNG Europe</a> · <a href="/lng/asia">LNG Asia</a> · <a href="/gas-storage">Europe gas storage</a></p>
+</section>
+</div>
+<footer>
+  <div class="footer-logo">Oil<em>Radar</em></div>
+  <div class="footer-center">
+    <a href="/gas-storage" class="footer-nav">Gas storage</a>
+    <a href="/team" class="footer-nav">Team</a>
+    <div class="footer-text">Data: Yahoo Finance, World Bank, GIE AGSI+, Copernicus Sentinel-1 · Updated daily<br>LNG cargo calculator · oilradar.io/lng/calculator</div>
+  </div>
+  <a class="footer-link" href="https://calendly.com/bachevsky/intro" target="_blank">Request Data Access</a>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/assets/js/chart-theme.js"></script>
+<script src="/assets/js/lng-calc.js?v=1"></script>
+</body>
+</html>

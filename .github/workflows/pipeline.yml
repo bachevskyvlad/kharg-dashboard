@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar,lng_queue,lng_alloc). The three review skills only by name, together: anchorage,berths,sts"
+        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar,lng_queue,lng_alloc,lng_calc). The three review skills only by name, together: anchorage,berths,sts"
         required: false
         default: "all"
       hormuz_backfill_since:
@@ -362,6 +362,24 @@ jobs:
           LNG_QUEUE_WORK:          ${{ runner.temp }}/lng_queue
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
         run: python scripts/lng_queue/run.py
+
+      # ── step 6d: lng_calc — inputs of the LNG cargo calculator (/lng/calculator) ──
+      # Yahoo Finance front-month futures (TTF, JKM, Henry Hub, Brent, EUR/USD) plus files already in site/data
+      # (gas_storage, lng_world coal and Japan price, lng_allocation, lng_queue, gas_price_outlook). Writes site/data/lng_calc.json.
+      # Also rides with the anchorage,berths,sts runs so prices refresh up to three times a day. No keys, no Supabase, no Telegram.
+      # A ticker Yahoo does not return keeps its previous value with its own date.
+      # ─────────────────────────────────────────────────────────────────────────
+      - name: LNG calculator — prices and inputs
+        id: lng_calc
+        continue-on-error: true
+        timeout-minutes: 5
+        if: >
+          (inputs.steps || 'all') == 'all' ||
+          contains(inputs.steps || 'all', 'lng_calc') ||
+          contains(inputs.steps || '', 'sts') || steps.guard.outputs.skills == 'true'
+        run: |
+          pip install yfinance --quiet
+          python scripts/lng_calc.py
 
       # ── step 7: freshness ─────────────────────────────────────────────────────
       - name: Freshness check (sources vs SLA)

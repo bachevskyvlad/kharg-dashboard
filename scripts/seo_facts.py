@@ -310,6 +310,37 @@ def lng_flows_facts():
     return lines, max(days)
 
 
+def lng_calc_facts():
+    """Facts for /lng/calculator, from site/data/lng_calc.json (scripts/lng_calc.py). Each block is skipped when missing."""
+    c = load("lng_calc.json")
+    if not c:
+        raise ValueError("no lng_calc.json")
+    lines, days = [], []
+    P = c.get("prices") or {}
+    v = lambda k: (P.get(k) or {}).get("v")
+    if v("ttf") is not None and v("jkm") is not None:
+        d = P["ttf"]["date"]
+        hh = f", Henry Hub ${v('hh'):.2f}" if v("hh") is not None else ""
+        lines.append(f"Front-month futures, {dlab(d)}: TTF ${v('ttf'):.2f} per MMBtu (EUR {v('ttf_eur_mwh'):.2f} per MWh), "
+                     f"JKM ${v('jkm'):.2f}{hh}; JKM minus TTF {'+' if v('jkm') >= v('ttf') else '−'}${abs(v('jkm') - v('ttf')):.2f} (Yahoo Finance).")
+        days.append(d)
+    co = c.get("coal") or {}
+    if co.get("sa_usd_t"):
+        lo, hi = co["sa_usd_t"] / 23.81 * 1.375, co["sa_usd_t"] / 23.81 * 1.657
+        lines.append(f"Thermal coal, Richards Bay, {mlab(co['sa_month'])}: ${co['sa_usd_t']:.0f} per tonne. LNG is cheaper than imported "
+                     f"coal for Indian power below about ${lo:.1f}–{hi:.1f} per MMBtu (World Bank Pink Sheet).")
+    jp = c.get("japan_lng") or {}
+    if jp.get("v"):
+        lines.append(f"Average LNG import price in Japan, mostly oil-linked contracts, {mlab(jp['month'])}: ${jp['v']:.2f} per MMBtu (World Bank Pink Sheet).")
+    st = c.get("storage") or {}
+    if st.get("full") is not None and st.get("norm") is not None:
+        lines.append(f"EU gas storage, {dlab(st['date'])}: {st['full']:.1f}% full against a 5-year norm of {st['norm']:.1f}% (GIE AGSI+).")
+        days.append(st["date"])
+    if not lines:
+        raise ValueError("no calculator data")
+    return lines, max(days) if days else c["updated"][:10]
+
+
 PAGES = [  # url, html file, title in llms.txt, facts
     ("https://oilradar.io/gas-storage", "marketing/gas-storage.html", "Europe gas storage", gas_facts),
     ("https://oilradar.io/lng", "marketing/lng.html", "LNG overview", lng_overview_facts),
@@ -318,6 +349,7 @@ PAGES = [  # url, html file, title in llms.txt, facts
     ("https://oilradar.io/lng/asia", "marketing/lng-asia.html", "LNG in Asia", lng_asia_facts),
     ("https://oilradar.io/lng/suppliers", "marketing/lng-suppliers.html", "LNG suppliers", lng_suppliers_facts),
     ("https://oilradar.io/lng/balance", "marketing/lng-balance.html", "World LNG balance", lng_balance_facts),
+    ("https://oilradar.io/lng/calculator", "marketing/lng-calculator.html", "LNG cargo calculator", lng_calc_facts),
 ]
 
 

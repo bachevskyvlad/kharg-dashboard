@@ -40,6 +40,7 @@ Kharg Island handles about 90% of Iran's crude oil exports. Rising storage at Kh
 - **LNG Suppliers** (`https://oilradar.io/lng/suppliers`): monthly US LNG exports by destination with the EIA forecast, and LNG from Qatar arriving in the EU and Japan (EIA, Eurostat, Trade Statistics of Japan)
 - **LNG Asia** (`https://oilradar.io/lng/asia`): monthly LNG imports of Japan and India, Japan's imports by origin, weekly LNG stocks of Japan's power utilities (METI) and gas prices (World Bank)
 - **LNG Balance** (`https://oilradar.io/lng/balance`): monthly LNG exports of 10 countries (US, Qatar, Australia, Malaysia, Nigeria, Algeria, Trinidad and Tobago, Brunei, Norway, Canada) and imports of 12 (EU, UK, Türkiye, China, Japan, South Korea, India, Taiwan, Thailand, Singapore, Egypt, Kuwait), with the change from a year earlier (EIA, Eurostat, Japan customs, PPAC, JODI-Gas)
+- **LNG cargo calculator** (`https://oilradar.io/lng/calculator`): netback of a US Gulf LNG cargo in Europe (TTF) and Asia (JKM) at a freight rate the visitor sets, the JKM–TTF spread against the shipping breakeven, switching levels (US cargo cancellation, US full cost, India LNG vs imported coal, Japan average LNG import price) and the LNG cargoes Europe needs to refill gas storage by 1 November (Yahoo Finance futures, World Bank, GIE AGSI+, Sentinel-1)
 
 ## Gas and LNG data
 
@@ -133,4 +134,5 @@ Written from the data above every day; each figure names its month and source.
 - [LNG Suppliers](https://oilradar.io/lng/suppliers): US LNG exports by destination and LNG from Qatar
 - [LNG Asia](https://oilradar.io/lng/asia): LNG imports of Japan and India, LNG stocks in Japan and prices
 - [LNG Balance](https://oilradar.io/lng/balance): World LNG exports and imports by country, monthly, against a year earlier
+- [LNG cargo calculator](https://oilradar.io/lng/calculator): Where the next US LNG cargo pays more, Europe or Asia, at your freight rate; fuel switching levels; LNG Europe needs to refill storage
 - [Team](https://oilradar.io/team): Who runs OilRadar

@@ -167,6 +167,18 @@ def flows():
                     "Source: Copernicus Sentinel-1 and -2, OilRadar berth counts")
 
 
+def calculator():
+    c = load("lng_calc.json")
+    S = c["spread"]
+    d, v = S["dates"][-260:], S["jkm_ttf"][-260:]
+    lab = [MON[int(x[5:7]) - 1] if i and x[5:7] != d[i - 1][5:7] and int(x[5:7]) % 3 == 1 else "" for i, x in enumerate(d)]
+    return dict(key="lng-calculator", eyebrow="LNG Monitor", url="oilradar.io/lng/calculator", title="Where does the next LNG cargo go?",
+                foot=[("Netback", " Europe vs Asia"), ("Coal", " switching levels"), ("EU", " storage refill")],
+                chart={"kind": "line", "labels": lab, "suffix": "", "sets": [{"n": "JKM minus TTF, $/MMBtu", "c": VIOLET, "d": v, "w": 3}]},
+                cap=f"JKM minus TTF, front-month futures, USD per MMBtu, daily to {int(d[-1][8:])} {MON[int(d[-1][5:7]) - 1]} {d[-1][:4]}. "
+                    "Source: Yahoo Finance")
+
+
 # ----------------------------------------------------------------- render
 HTML = """<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -233,7 +245,7 @@ def render(card, tmp):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    cards = [gas(), overview(), flows(), europe(), asia(), suppliers(), balance()]
+    cards = [gas(), overview(), flows(), europe(), asia(), suppliers(), balance(), calculator()]
     zh = dict(gas(), key="zh-gas-storage", lang="zh-CN", eyebrow="欧洲天然气储量监控", url="oilradar.io/zh/gas-storage",
               title="欧洲天然气储量，逐国每日更新", foot=[("每日", " GIE AGSI+ 数据"), ("8国", "及欧盟"), ("对比", "五年均值")])
     zh["chart"] = dict(zh["chart"], sets=[dict(x, n="五年均值") if x.get("dash") else x for x in zh["chart"]["sets"]])

@@ -235,7 +235,22 @@ def fetch_prices():
         for k, c in col.items():
             if isinstance(r[c], (int, float)):
                 out[k][f"{m.group(1)}-{m.group(2)}"] = round(r[c], 2)
-    return {"source": "World Bank Commodity Price Data (Pink Sheet), CC BY 4.0", "unit": "USD/MMBtu", **out}
+    # thermal coal, USD per tonne (page /lng/calculator: gas-vs-coal switching level for South Asia)
+    ccol = {"sa": next((c for c, v in enumerate(rows[h]) if "Coal, South Afr" in str(v)), None),
+            "au": next((c for c, v in enumerate(rows[h]) if "Coal, Austral" in str(v)), None)}
+    coal = {k: {} for k, c in ccol.items() if c is not None}
+    for r in rows[h + 1:]:
+        m = re.match(r"(\d{4})M(\d\d)$", str(r[0] or ""))
+        if not m or f"{m.group(1)}-{m.group(2)}" < START:
+            continue
+        for k in coal:
+            v = r[ccol[k]]
+            if isinstance(v, (int, float)):
+                coal[k][f"{m.group(1)}-{m.group(2)}"] = round(v, 2)
+    res = {"source": "World Bank Commodity Price Data (Pink Sheet), CC BY 4.0", "unit": "USD/MMBtu", **out}
+    if coal:
+        res["coal"] = {"unit": "USD/t", **coal}
+    return res
 
 
 # ----------------------------------------------------------------- 6. JODI-Gas (balance page)
