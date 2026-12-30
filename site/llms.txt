@@ -61,34 +61,34 @@ Written from the data above every day; each figure names its month and source.
 <!-- facts:start -->
 ### Europe gas storage (https://oilradar.io/gas-storage)
 
-- EU gas storage on 27 Dec 2026: 54.8% full, 620 TWh. 5-year norm for the date: 72.4%, so 17.6 points below it. Change over 7 days: −0.7 points.
-- By country, % full on 27 Dec 2026: Germany 45.7% (norm 74.6%); Italy 69.8% (norm 77.5%); France 50.4% (norm 70.6%); Netherlands 45.5% (norm 61.1%); Austria 53.4% (norm 71.4%); Poland 81.2% (norm 88.9%); Hungary 60.5% (norm 68.2%); Spain 67.9% (norm 81.0%).
+- EU gas storage on 28 Dec 2026: 54.7% full, 619 TWh. 5-year norm for the date: 72.1%, so 17.4 points below it. Change over 7 days: −0.5 points.
+- By country, % full on 28 Dec 2026: Germany 45.9% (norm 74.5%); Italy 69.3% (norm 77.2%); France 50.4% (norm 70.2%); Netherlands 45.2% (norm 60.8%); Austria 53.6% (norm 71.4%); Poland 81.1% (norm 88.8%); Hungary 60.4% (norm 67.9%); Spain 67.7% (norm 80.8%).
 - Source: GIE AGSI+. Norm: average fill on the same date over the previous five years.
 
 ### LNG overview (https://oilradar.io/lng)
 
 - EU LNG imports, Oct 2026: 11.8 bcm, −10% from a year earlier (Eurostat).
 - Japan LNG imports, Nov 2026: 6.7 bcm, +5% from a year earlier (Trade Statistics of Japan).
-- India LNG imports, Oct 2026 (provisional): 3.1 bcm, −6% from a year earlier (PPAC).
+- India LNG imports, Nov 2026 (provisional): 3.2 bcm, +16% from a year earlier (PPAC).
 - US LNG exports, Sep 2026: 15.1 bcm, +18% from a year earlier (EIA).
 - Gas prices, Nov 2026: TTF $28.37 per MMBtu, LNG import price in Japan $16.66, Henry Hub $2.94 (World Bank Pink Sheet, monthly averages).
 
 ### Where LNG goes (https://oilradar.io/lng/flows)
 
-- LNG unloaded from ships in the EU, 30 days to 27 Dec 2026: 135 TWh, +10% from the same days a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).
-- Ships of LNG-carrier size at anchor off 21 EU LNG anchorages, 14 days to 29 Dec 2026: 29 per satellite pass, against 19 usual for the season (2019–2025 average) (Copernicus Sentinel-1).
+- LNG unloaded from ships in the EU, 30 days to 28 Dec 2026: 135 TWh, +9% from the same days a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).
+- Ships of LNG-carrier size at anchor off 21 EU LNG anchorages, 14 days to 29 Dec 2026: 30 per satellite pass, against 19 usual for the season (2019–2025 average) (Copernicus Sentinel-1).
 - Europe's share of LNG arrivals at terminals in Europe and Asia, 13 weeks to 25 Dec 2026: 44%, +5 pp in 13 weeks (Copernicus Sentinel-1 berth counts). Counted by berth time, not volume.
 
 ### LNG in Europe (https://oilradar.io/lng/europe)
 
-- LNG send-out from EU terminals into the gas grid, 30 days to 27 Dec 2026: 138 TWh, +9% from the same days a year earlier. Since 1 January: 1,396 TWh, −5% (ENTSOG).
+- LNG send-out from EU terminals into the gas grid, 30 days to 28 Dec 2026: 138 TWh, +9% from the same days a year earlier. Since 1 January: 1,400 TWh, −5% (ENTSOG).
 - EU LNG imports, Oct 2026: 11.8 bcm, −10% from a year earlier. By supplier: United States 53%, Algeria 20%, Nigeria 7%, Norway 0%, Qatar 0% (Eurostat). Russia is left out: several member states report Russian cargoes as not specified.
 - Share of US LNG exports going to Europe (EU, UK and Türkiye), Sep 2026: 55%, against 63% a year earlier (EIA).
 
 ### LNG in Asia (https://oilradar.io/lng/asia)
 
 - Japan LNG imports, Nov 2026: 6.7 bcm (4.95 million tonnes), +5% from a year earlier. Largest suppliers that month: Australia 34%, Malaysia 19%, United States 9% (Trade Statistics of Japan).
-- India LNG imports, Oct 2026 (provisional): 3.1 bcm, −6% from a year earlier (PPAC).
+- India LNG imports, Nov 2026 (provisional): 3.2 bcm, +16% from a year earlier (PPAC).
 - LNG stocks of Japan's power utilities on 20 Dec 2026: 2.44 million tonnes, +0.62 million tonnes over four weeks (METI).
 - US LNG exports to Asia, Sep 2026: 4.5 bcm, +84% from a year earlier (EIA).
 - Gas prices, Nov 2026: TTF $28.37 per MMBtu, LNG import price in Japan $16.66, Henry Hub $2.94 (World Bank Pink Sheet, monthly averages).
@@ -109,10 +109,10 @@ Written from the data above every day; each figure names its month and source.
 
 ### LNG cargo calculator (https://oilradar.io/lng/calculator)
 
-- Front-month futures, 29 Dec 2026: TTF $20.94 per MMBtu (EUR 67.00 per MWh), JKM $20.67, Henry Hub $2.76; JKM minus TTF −$0.27 (Yahoo Finance).
+- Front-month futures, 30 Dec 2026: TTF $19.81 per MMBtu (EUR 63.70 per MWh), JKM $20.45, Henry Hub $2.74; JKM minus TTF +$0.64 (Yahoo Finance).
 - Thermal coal, Richards Bay, Nov 2026: $101 per tonne. LNG is cheaper than imported coal for Indian power below about $5.8–7.0 per MMBtu (World Bank Pink Sheet).
 - Average LNG import price in Japan, mostly oil-linked contracts, Nov 2026: $16.66 per MMBtu (World Bank Pink Sheet).
-- EU gas storage, 24 Dec 2026: 54.7% full against a 5-year norm of 73.0% (GIE AGSI+).
+- EU gas storage, 27 Dec 2026: 54.8% full against a 5-year norm of 72.4% (GIE AGSI+).
 <!-- facts:end -->
 
 ## Articles
