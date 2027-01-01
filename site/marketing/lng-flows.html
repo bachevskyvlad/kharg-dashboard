@@ -155,6 +155,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
 .xs{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.xs::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .xs.ok{color:var(--green)}.xs.chk{color:var(--gold)}.xs.stop{color:var(--red)}.xs.na{color:var(--muted)}
 .xh{font-size:15px;margin:26px 0 8px;color:#000}
+.xev{min-width:760px}.xev th,.xev td{padding-right:16px}.xev td:nth-child(-n+5){white-space:nowrap}.xtbl th,.xtbl td{padding-right:12px}
 @media(max-width:960px){.multi{grid-template-columns:1fr}.ch-title{font-size:22px}}
 /* Section tabs under the title */
 .lng-tabs{display:flex;gap:26px;border-bottom:1px solid #d9d9d9;overflow-x:auto;margin-top:4px}
@@ -255,7 +256,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
       <p class="xsum" id="xSum"></p>
       <div class="tbl"><table class="data-table site-tbl xtbl"><thead><tr><th>Plant</th><th>Country</th><th class="num">Carriers per pass, 3 weeks</th><th class="num">Usual</th><th>Last 24 months</th><th>Status</th><th class="num">Sees stops from</th></tr></thead><tbody id="xTable"></tbody></table></div>
       <div id="xEvents" hidden><h3 class="xh">Stops and restarts confirmed on the images</h3>
-        <div class="tbl"><table class="data-table site-tbl"><thead><tr><th>Plant</th><th>What</th><th>From</th><th>To</th><th>Seen by satellite</th><th>Note</th></tr></thead><tbody id="xEvTable"></tbody></table></div>
+        <div class="tbl"><table class="data-table site-tbl xev"><thead><tr><th>Plant</th><th>What</th><th>From</th><th>To</th><th>Seen by satellite</th><th>Note</th></tr></thead><tbody id="xEvTable"></tbody></table></div>
       </div>
       <p class="ch-src" id="c5src"></p>
     </section>
