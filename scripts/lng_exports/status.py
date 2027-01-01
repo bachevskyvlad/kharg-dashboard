@@ -165,7 +165,8 @@ def main():
             alert = {'since': since, 'kind': 'fewer' if sign < 0 else 'more'}
         elif idle and idle['idle'] and not ev:
             alert = {'since': None, 'kind': 'idle'}
-        if ev:
+        back = bool(alert) and alert['kind'] == 'more' and ev and ev['kind'] in ('stop', 'idle')  # carriers back at a stopped plant
+        if ev and not back:
             status = ev['kind'] if ev['kind'] != 'stop' else 'stopped'
         elif alert:
             status = 'checking'

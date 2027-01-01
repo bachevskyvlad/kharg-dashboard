@@ -78,7 +78,7 @@ Written from the data above every day; each figure names its month and source.
 - LNG unloaded from ships in the EU, 30 days to 30 Dec 2026: 140 TWh, +15% from the same days a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).
 - Ships of LNG-carrier size at anchor off 21 EU LNG anchorages, 14 days to 1 Jan 2027: 27 per satellite pass, against 19 usual for the season (2019–2026 average) (Copernicus Sentinel-1).
 - Europe's share of LNG arrivals at terminals in Europe and Asia, 13 weeks to 25 Dec 2026: 44%, +5 pp in 13 weeks (Copernicus Sentinel-1 berth counts). Counted by berth time, not volume.
-- LNG export plants watched by satellite, 3 weeks to 1 Jan 2027: 30 of 39 show no sign of a stop, 0 stopped or idle (checked on the images), 3 being checked (Copernicus Sentinel-1 and -2; Qatar not included).
+- LNG export plants watched by satellite, 3 weeks to 1 Jan 2027: 31 of 39 show no sign of a stop, 2 stopped or idle (checked on the images), 0 being checked (Copernicus Sentinel-1 and -2; Qatar not included).
 
 ### LNG in Europe (https://oilradar.io/lng/europe)
 

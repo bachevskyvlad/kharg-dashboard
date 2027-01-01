@@ -1,5 +1,62 @@
 {
-  "note": "Analyst verdicts after looking at the images (review page built by scripts/lng_exports/review.py). events: confirmed stops, restarts and start-ups; only these are called stops on the site. cleared: alerts the analyst looked at and found normal; an alert episode that started on alert_since is then shown as usual. Dates are satellite pass dates.",
-  "events": [],
-  "cleared": []
+ "note": "Analyst verdicts after looking at the images (review page built by scripts/lng_exports/review.py). events: confirmed stops, restarts and start-ups; only these are called stops on the site. cleared: alerts the analyst looked at and found normal; an alert episode that started on alert_since is then shown as usual. Dates are satellite pass dates.",
+ "events": [
+  {
+   "terminal": "idku",
+   "kind": "idle",
+   "start": "2022-12-15",
+   "seen": "2023-04-13",
+   "checked": "2027-01-02",
+   "note": "LNG carriers at the berth on 3 of 233 passes since (April 2024, October 2025)"
+  },
+  {
+   "terminal": "vysotsk_lng",
+   "kind": "idle",
+   "start": "2025-02-22",
+   "seen": "2025-05-29",
+   "checked": "2027-01-02",
+   "note": "LNG carriers at the berth on 3 of 188 passes since; jetty empty on clear summer 2026 images"
+  },
+  {
+   "terminal": "freeport",
+   "kind": "stop",
+   "start": "2022-06-08",
+   "end": "2023-02-11",
+   "seen": "2022-06-22",
+   "checked": "2027-01-02",
+   "note": "explosion at the plant on 8 June 2022 (operator)"
+  },
+  {
+   "terminal": "freeport",
+   "kind": "restart",
+   "start": "2023-02-11",
+   "seen": "2023-02-23",
+   "checked": "2027-01-02",
+   "note": "first LNG carrier at the berth after the June 2022 explosion"
+  },
+  {
+   "terminal": "hammerfest_lng",
+   "kind": "stop",
+   "start": "2020-09-28",
+   "end": "2022-06-02",
+   "checked": "2027-01-02",
+   "note": "fire at the plant on 28 September 2020 (operator); visible on the images, missed by the alert"
+  },
+  {
+   "terminal": "hammerfest_lng",
+   "kind": "restart",
+   "start": "2022-06-02",
+   "seen": "2022-06-24",
+   "checked": "2027-01-02",
+   "note": "restart after the 2020 fire (operator)"
+  }
+ ],
+ "cleared": [
+  {
+   "terminal": "ichthys",
+   "alert_since": "2026-12-18",
+   "checked": "2027-01-02",
+   "note": "carrier at the berth on 14 Dec 2026; two empty passes since, within chance"
+  }
+ ]
 }
