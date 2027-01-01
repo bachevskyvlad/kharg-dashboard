@@ -1,5 +1,7 @@
-// LNG Flows page (/lng/flows): satellite LNG allocation, EU LNG unloading, LNG-carrier queue off EU terminals, export berths.
-// Data: /data/lng_allocation.json, /data/lng_queue.json (Sentinel-1 via Planetary Computer), /data/lng.json (GIE ALSI, ENTSOG).
+// LNG Flows page (/lng/flows): satellite LNG allocation, EU LNG unloading, LNG-carrier queue off EU terminals, export berths,
+// export plants loading or stopped.
+// Data: /data/lng_allocation.json, /data/lng_queue.json, /data/lng_exports.json (Sentinel-1/-2 via Planetary Computer),
+// /data/lng.json (GIE ALSI, ENTSOG).
 (function(){
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const VIOLET="#7a2ff2",GREY="#9a9a9a";
@@ -129,12 +131,38 @@ function queue(Q){
   document.getElementById("qTable").innerHTML=rows.length?rows.map(r=>{const s=site[r.id]||{};return`<tr><td>${s.name||r.id}</td><td>${s.country||""}</td><td class="num">${r.n_lng==null?"—":r.n_lng.toFixed(1)}</td><td>${r.pass_utc?fmt(r.pass_utc.slice(0,10)):"—"}</td></tr>`;}).join(""):`<tr><td colspan="4" style="color:var(--muted)">No valid pass in the last 14 days.</td></tr>`;
 }
 
+// ---------------------------------------------------------------- 4. export plants: loading or stopped (satellite + analyst check)
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function exportsTable(X){
+  if(!X||!X.terminals||!X.terminals.length){hide("s5");return;}
+  const M=X.monthly||{},two=v=>v==null?"—":v.toFixed(2);
+  const st=t=>{const a=t.alert,e=t.event;
+    if(t.status==="stopped")return["stop",`Stopped since ${fmt(e.start)}`];
+    if(t.status==="idle")return["stop",`Idle since ${fmt(e.start)}`];
+    if(t.status==="restart")return["ok",`Restarted ${fmt(e.start)}`];
+    if(t.status==="start")return["ok",`Started ${fmt(e.start)}`];
+    if(t.status==="checking")return["chk",a&&a.kind==="more"?"More carriers, checking images":a&&a.kind==="idle"?"Few carriers for 6 months, checking images":"Fewer carriers than usual, checking images"];
+    if(t.status==="few_passes")return["na","Too few passes in 3 weeks"];
+    return["ok","No sign of a stop"];};
+  const spark=id=>{const m=M[id]||[],mx=Math.max(0.5,...m.map(r=>r[1]||0));
+    return`<span class="spark" title="Carriers per pass by month">${m.map(r=>`<i class="${r[1]==null?"na":""}" style="height:${r[1]==null?8:Math.max(4,r[1]/mx*100).toFixed(0)}%" title="${esc(mLab(r[0]))}: ${r[1]==null?"too few passes":r[1].toFixed(2)}"></i>`).join("")}</span>`;};
+  document.getElementById("xTable").innerHTML=X.terminals.map(t=>{const[c,l]=st(t);
+    return`<tr><td>${esc(t.name)}</td><td>${esc(t.country)}</td><td class="num">${two(t.carriers_21d)}</td><td class="num">${two(t.usual)}</td><td>${spark(t.id)}</td><td><span class="xs ${c}">${esc(l)}</span></td><td class="num">${t.shortest_stop_weeks==null?"—":Math.ceil(t.shortest_stop_weeks)+" wk"}</td></tr>`;}).join("");
+  const n=X.counts||{},tot=X.terminals.length,stop=(n.stopped||0)+(n.idle||0),chk=n.checking||0;
+  document.getElementById("xSum").innerHTML=`<b>${n.usual||0}</b> of ${tot} plants show no sign of a stop · <b>${stop}</b> stopped or idle (checked on the images) · <b>${chk}</b> being checked · to ${esc(fmt(X.as_of))}`;
+  const E=(X.events||[]);
+  if(E.length){document.getElementById("xEvents").hidden=false;
+    const nm={};X.terminals.forEach(t=>nm[t.id]=t.name);const what={stop:"Stop",restart:"Restart",start:"Start-up",idle:"Idle"};
+    document.getElementById("xEvTable").innerHTML=E.map(e=>`<tr><td>${esc(nm[e.terminal]||e.terminal)}</td><td>${esc(what[e.kind]||e.kind)}</td><td>${esc(fmt(e.start))}</td><td>${e.end?esc(fmt(e.end)):"—"}</td><td>${e.seen?esc(fmt(e.seen)):"—"}</td><td>${esc(e.note||"")}</td></tr>`).join("");}
+  set("c5src",`Carriers per pass: LNG carriers moored at the plant's loading berths, average per valid Sentinel-1 radar or Sentinel-2 optical pass. Usual: the same plant 6 months to 1 month before. Sees stops from: how long a full stop must last before it stands out from chance at this plant's usual traffic and number of passes. Stops shorter than that, such as most hurricane shutdowns, are not visible. Qatar's Ras Laffan is in the OilRadar dashboard. Contains modified Copernicus Sentinel data ${X.as_of.slice(0,4)}, processed by OilRadar via Microsoft Planetary Computer.`);
+}
+
 async function init(){
-  const [L,A,Q]=await Promise.all([getJ("/data/lng.json"),getJ("/data/lng_allocation.json"),getJ("/data/lng_queue.json")]);
+  const [L,A,Q,X]=await Promise.all([getJ("/data/lng.json"),getJ("/data/lng_allocation.json"),getJ("/data/lng_queue.json"),getJ("/data/lng_exports.json")]);
   const ld=document.getElementById("loadingState");
   if(!L&&!A&&!Q){ld.innerHTML=`<div class="loading-text" style="color:#c4262e">Failed to load data</div>`;return;}
   ld.style.display="none";document.getElementById("mainContent").style.display="block";
-  for(const f of [()=>allocation(A),()=>unloading(L),()=>terminalUse(L),()=>queue(Q)]){try{f();}catch(e){console.error(e);}}
+  for(const f of [()=>allocation(A),()=>unloading(L),()=>terminalUse(L),()=>queue(Q),()=>exportsTable(X)]){try{f();}catch(e){console.error(e);}}
   const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on");}),{threshold:0.05});
   document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
 }

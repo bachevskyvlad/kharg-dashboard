@@ -1,0 +1,5 @@
+{
+  "note": "Analyst verdicts after looking at the images (review page built by scripts/lng_exports/review.py). events: confirmed stops, restarts and start-ups; only these are called stops on the site. cleared: alerts the analyst looked at and found normal; an alert episode that started on alert_since is then shown as usual. Dates are satellite pass dates.",
+  "events": [],
+  "cleared": []
+}

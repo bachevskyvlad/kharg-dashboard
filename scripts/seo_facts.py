@@ -305,6 +305,14 @@ def lng_flows_facts():
         lines.append(f"Europe's share of LNG arrivals at terminals in Europe and Asia, 13 weeks to {dlab(lt['week'])}: "
                      f"{lt['europe_vs_asia'] * 100:.0f}%{ch} (Copernicus Sentinel-1 berth counts).{off}")
         days.append(lt["week"])
+    x = load("lng_exports.json")
+    if x and x.get("terminals"):
+        n = x.get("counts", {})
+        stop = n.get("stopped", 0) + n.get("idle", 0)
+        lines.append(f"LNG export plants watched by satellite, 3 weeks to {dlab(x['as_of'])}: {n.get('usual', 0)} of {len(x['terminals'])} "
+                     f"show no sign of a stop, {stop} stopped or idle (checked on the images), {n.get('checking', 0)} being checked "
+                     f"(Copernicus Sentinel-1 and -2; Qatar not included).")
+        days.append(x["as_of"])
     if not lines:
         raise ValueError("no LNG flows data")
     return lines, max(days)

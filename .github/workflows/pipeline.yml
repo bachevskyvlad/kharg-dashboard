@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar,lng_queue,lng_alloc,lng_calc). The three review skills only by name, together: anchorage,berths,sts"
+        description: "Steps: comma-separated or 'all' (= tanks,hormuz_queue,gulf_exit,export_static,qatar,lng_queue,lng_alloc,lng_exports,lng_calc). The three review skills only by name, together: anchorage,berths,sts"
         required: false
         default: "all"
       hormuz_backfill_since:
@@ -345,6 +345,21 @@ jobs:
         env:
           PC_SDK_SUBSCRIPTION_KEY: ${{ secrets.PC_SDK_SUBSCRIPTION_KEY }}
         run: python scripts/lng_berths/run.py
+
+      # ── step 6b3: lng_exports — LNG export plants loading or stopped (page /lng/flows) ──
+      # Reads the export-berth passes lng_alloc just merged (scripts/lng_berths/state/observations.csv.gz) and the analyst's verdicts
+      # (scripts/lng_exports/reviews.json). Rule frozen from research stream r16. Writes site/data/lng_exports.json only.
+      # Alerts are checked by eye on a review page Claude builds on the Mac (skill oilradar-lng-exports). No network, no keys.
+      # ─────────────────────────────────────────────────────────────────────────
+      - name: LNG export plants — loading or stopped
+        id: lng_exports
+        continue-on-error: true
+        timeout-minutes: 5
+        if: >
+          (inputs.steps || 'all') == 'all' ||
+          contains(inputs.steps || 'all', 'lng_exports') ||
+          contains(inputs.steps || 'all', 'lng_alloc')
+        run: python scripts/lng_exports/status.py
 
       # ── step 6c: lng_queue — LNG-carrier-size ships at anchor off 21 EU anchorages ──
       # Sentinel-1 RTC from Planetary Computer, frozen polygons and masks (scripts/lng_queue/config.json).
