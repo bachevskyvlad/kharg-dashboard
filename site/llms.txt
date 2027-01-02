@@ -60,15 +60,15 @@ Written from the data above every day; each figure names its month and source.
 <!-- facts:start -->
 ### Europe gas storage (https://oilradar.io/gas-storage)
 
-- EU gas storage on 30 Dec 2026: 54.4% full, 616 TWh. 5-year norm for the date: 71.6%, so 17.2 points below it. Change over 7 days: −0.3 points.
-- By country, % full on 30 Dec 2026: Germany 46.3% (norm 74.2%); Italy 68.4% (norm 76.5%); France 50.1% (norm 69.5%); Netherlands 44.7% (norm 60.2%); Austria 53.8% (norm 71.3%); Poland 81.0% (norm 88.6%); Hungary 60.4% (norm 67.2%); Spain 67.5% (norm 80.4%).
+- EU gas storage on 31 Dec 2026: 54.4% full, 615 TWh. 5-year norm for the date: 71.5%, so 17.1 points below it. Change over 7 days: −0.4 points.
+- By country, % full on 31 Dec 2026: Germany 46.5% (norm 74.2%); Italy 68.1% (norm 76.3%); France 50.1% (norm 69.2%); Netherlands 44.4% (norm 60.0%); Austria 54.0% (norm 71.3%); Poland 81.0% (norm 88.5%); Hungary 60.4% (norm 66.9%); Spain 67.3% (norm 80.2%).
 - Source: GIE AGSI+. Norm: average fill on the same date over the previous five years.
 
 ### LNG Monitor (https://oilradar.io/lng)
 
-- EU gas storage on 30 Dec 2026: 54.4% full, 17.2 points below its 5-year norm of 71.6%; a year earlier 11.5 points below (GIE AGSI+).
-- Weather-driven forecast of EU gas storage for 28 Feb 2027: about 29% (range 20–38%). In a walk-forward test on past winters the 60-day outcome fell in the range 16 of 16 times, average miss 3.8 points (5-year average path: 5.0).
-- LNG unloaded from ships in the EU, 30 days to 30 Dec 2026: 140 TWh, +15% from the same days a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).
+- EU gas storage on 30 Dec 2026: 54.4% full, 17.2 points below its 5-year norm of 71.6% (GIE AGSI+).
+- Weather-driven forecast of EU gas storage for 1 Mar 2027: about 28% (range 18–37%). In a walk-forward test on past winters the 60-day outcome fell in the range 16 of 16 times, average miss 3.8 points (5-year average path: 5.0).
+- LNG unloaded from ships in the EU, 30 days to 31 Dec 2026: 136 TWh, +10% from the same days a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).
 - Ships of LNG-carrier size at anchor off 21 EU LNG anchorages, 14 days to 2 Jan 2027: 27 per satellite pass, against 19 usual for the season (2019–2026 average) (Copernicus Sentinel-1).
 - Europe's share of LNG arrivals at terminals in Europe and Asia, 13 weeks to 1 Jan 2027: 44%, +3 pp in 13 weeks (Copernicus Sentinel-1 berth counts). Counted by berth time, not volume.
 - LNG export plants watched by satellite, 3 weeks to 2 Jan 2027: 31 of 39 show no sign of a stop, 2 stopped or idle (checked on the images), 0 being checked (Copernicus Sentinel-1 and -2; Qatar not included).
