@@ -168,11 +168,6 @@ function storage(R){
   set("cTxt",ok(need)?`To reach ${A.target}% on 1 November Europe must inject ${num(need)} TWh ${winter?"from 1 April":"from today"}, against ${num(inj)} TWh in an average summer (most: ${num(maxInj)} TWh). One cargo ≈ ${perCargo.toFixed(2)} TWh.`:"—");
   set("k4",ok(n)?(n>0?"+"+num(n):"0"):"—"); set("k4s","for "+A.target+"% full on 1 Nov, on an average winter");
   html("yrBody",Y.slice().sort((a,b)=>b.year-a.year).map(y=>`<tr><td>${y.year-1}–${String(y.year).slice(2)}</td><td class="num">${winter?num(y.fall_twh):"—"}</td><td class="num">${num(y.injection_twh)}</td></tr>`).join(""));
-  const G=J.signal;
-  if(G&&ok(G.up_share)){
-    set("sigBig",`With storage this far below norm, TTF was higher a month later ${(G.up_share*100).toFixed(0)}% of the time.`);
-    set("sigTxt",`Past days with a storage gap within ${G.near_pp} pp of today's (${G.gap_pp<0?"−":"+"}${Math.abs(G.gap_pp)} pp): ${(G.years||[]).join(", ")}. Median change in a month ${G.median_pct>0?"+":""}${G.median_pct}%. A model refitted every month since ${String(G.oos_from).slice(0,4)} called the direction right on ${(G.walkforward_hit*100).toFixed(0)}% of days. Of about 1,700 hypotheses we tested, this is the only one that held up.`);
-  }else{$("sigBig").closest(".signal").style.display="none";}
 }
 
 // ---------------------------------------------------------------- inputs

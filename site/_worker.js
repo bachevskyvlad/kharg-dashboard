@@ -40,6 +40,9 @@ export default {
     // The public monitor page was retired: send old links to the landing page
     if (path === '/monitor')    return Response.redirect(url.origin + '/', 301);
     if (path === '/zh/monitor') return Response.redirect(url.origin + '/zh', 301);
+    // The LNG section was folded into one page, /lng, in January 2027: old pages go to the matching block
+    const lngMoved = { '/lng/flows': '#cargoes', '/lng/europe': '#europe', '/lng/asia': '#cargoes', '/lng/suppliers': '#supply', '/lng/balance': '#moreData' };
+    if (lngMoved[path]) return Response.redirect(url.origin + '/lng' + lngMoved[path], 301);
     // The separate access page was folded into the landing page (pricing and request form live there)
     if (path === '/access' || path === '/access/') return Response.redirect(url.origin + '/#pricing', 301);
 

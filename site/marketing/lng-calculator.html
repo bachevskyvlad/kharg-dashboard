@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://oilradar.io/assets/images/og/lng-calculator.png">
 <meta name="twitter:image:alt" content="JKM and TTF prices with the netback of a US LNG cargo">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "LNG cargo calculator inputs — prices, coal, EU storage, satellite LNG flows", "description": "Free LNG calculator with live prices: netback for a US LNG cargo to Europe (TTF) or Asia (JKM) at your freight rate, LNG vs coal switching level for India, US cargo cancellation level, and how many LNG cargoes Europe needs to refill gas storage. Updated daily.", "url": "https://oilradar.io/lng/calculator", "creator": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "provider": {"@type": "Organization", "name": "OilRadar", "url": "https://oilradar.io"}, "spatialCoverage": {"@type": "Place", "name": "World"}, "updateFrequency": "Daily", "keywords": ["LNG calculator", "LNG netback calculator", "LNG netback Europe Asia", "US LNG netback", "JKM TTF spread", "LNG arbitrage", "LNG shipping cost", "LNG freight calculator", "LNG cargo economics", "US LNG cargo cancellation", "LNG coal switching", "India LNG coal parity", "EU gas storage refill", "LNG cargoes needed Europe", "JKM vs TTF"], "isAccessibleForFree": true, "inLanguage": "en", "isBasedOn": ["https://agsi.gie.eu", "https://www.worldbank.org/en/research/commodity-markets", "https://planetarycomputer.microsoft.com/dataset/sentinel-1-rtc"], "variableMeasured": ["Netback of a US LNG cargo in Europe and Asia, USD/MMBtu", "JKM minus TTF, USD/MMBtu", "LNG vs coal switching level for India, USD/MMBtu", "LNG cargoes needed to refill EU gas storage"], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://oilradar.io/data/lng_calc.json"}], "dateModified": "2026-12-31"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an LNG netback?", "acceptedAnswer": {"@type": "Answer", "text": "The price a seller gets at the loading port: the price at the destination minus shipping. For a US Gulf cargo the calculator compares the TTF netback in Europe with the JKM netback in Asia at the freight rate you enter."}}, {"@type": "Question", "name": "How much higher must JKM be than TTF for a US cargo to go to Asia?", "acceptedAnswer": {"@type": "Answer", "text": "By the extra cost of the longer voyage. At $60,000 a day via Panama that is about $0.6 per MMBtu; via the Cape of Good Hope about $1.0. The calculator recomputes it for your rate and route."}}, {"@type": "Question", "name": "At what LNG price does India switch from coal to gas?", "acceptedAnswer": {"@type": "Answer", "text": "When gas is cheaper per MWh of power than imported coal. With Richards Bay coal converted to heat and adjusted for plant efficiency, the calculator shows the switching band from the latest World Bank coal price."}}, {"@type": "Question", "name": "Does the calculator forecast gas prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows today's economics. The only price signal we found that held up in testing is EU storage against its 5-year norm, and the page shows its current backtest."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is an LNG netback?", "acceptedAnswer": {"@type": "Answer", "text": "The price a seller gets at the loading port: the price at the destination minus shipping. For a US Gulf cargo the calculator compares the TTF netback in Europe with the JKM netback in Asia at the freight rate you enter."}}, {"@type": "Question", "name": "How much higher must JKM be than TTF for a US cargo to go to Asia?", "acceptedAnswer": {"@type": "Answer", "text": "By the extra cost of the longer voyage. At $60,000 a day via Panama that is about $0.6 per MMBtu; via the Cape of Good Hope about $1.0. The calculator recomputes it for your rate and route."}}, {"@type": "Question", "name": "At what LNG price does India switch from coal to gas?", "acceptedAnswer": {"@type": "Answer", "text": "When gas is cheaper per MWh of power than imported coal. With Richards Bay coal converted to heat and adjusted for plant efficiency, the calculator shows the switching band from the latest World Bank coal price."}}, {"@type": "Question", "name": "Does the calculator forecast gas prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows today's economics. We tested about 1,700 gas price hypotheses; none beat simple rules reliably enough to publish as a forecast."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://oilradar.io/"}, {"@type": "ListItem", "position": 2, "name": "LNG Monitor", "item": "https://oilradar.io/lng"}, {"@type": "ListItem", "position": 3, "name": "LNG cargo calculator", "item": "https://oilradar.io/lng/calculator"}]}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TZQ5VH3GPY');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -225,7 +225,7 @@ span.sc-lab{background:none}
   <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
     <a href="/">Iran oil</a>
     <a href="/gas-storage">Gas storage</a>
-    <div class="or-dd"><a href="/lng" class="on">LNG</a><div class="or-ddm"><div><a href="/lng">LNG overview</a><a href="/lng/flows">Flows</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a><a href="/lng/calculator" aria-current="page">Calculator</a></div></div></div>
+    <div class="or-dd"><a href="/lng" class="on">LNG</a><div class="or-ddm"><div><a href="/lng">LNG Monitor</a><a href="/lng/calculator" aria-current="page">Cargo calculator</a></div></div></div>
     <a href="/#pricing">Pricing</a>
     <a href="/team">Team</a>
     <a href="/app">Sign in</a>
@@ -240,7 +240,7 @@ span.sc-lab{background:none}
       <p class="hero-sub">Where the next US cargo pays more, the prices at which buyers switch, and how much LNG Europe must buy. Live prices, your freight rate.</p>
     </div>
   </div>
-  <div class="lng-tabs" role="navigation" aria-label="LNG pages"><a href="/lng">Overview</a><a href="/lng/flows">Flows</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a><a href="/lng/calculator" class="on" aria-current="page">Calculator</a></div>
+  <div class="lng-tabs" role="navigation" aria-label="LNG pages"><a href="/lng">LNG Monitor</a><a href="/lng/calculator" class="on" aria-current="page">Cargo calculator</a></div>
   <div class="loading" id="loadingState"><div class="loading-spinner"></div><div class="loading-text">Loading prices</div></div>
   <div id="mainContent" style="display:none">
     <div class="tiles">
@@ -314,13 +314,13 @@ span.sc-lab{background:none}
           <div class="qbox"><div class="q-big" id="qBig">—</div><div class="q-sub" id="qSub">—</div></div>
         </div>
       </div>
-      <p class="ch-src">Copernicus Sentinel-1 radar, OilRadar counts. Cargoes follow the price gap with a lag of 3–10 weeks. More on <a href="/lng/flows">LNG Flows</a>.</p>
+      <p class="ch-src">Copernicus Sentinel-1 radar, OilRadar counts. Cargoes follow the price gap with a lag of 3–10 weeks. More on the <a href="/lng#cargoes">LNG Monitor</a>.</p>
     </section>
 
     <section class="story" id="s4">
       <h2 class="ch-title">How much LNG Europe must buy</h2>
       <p class="ch-sub" id="s4sub">—</p>
-      <div class="multi2">
+      <div>
         <div class="calc">
           <div class="fld"><span>Target fill on 1 November</span>
             <div class="seg" id="target"><button type="button" data-p="80">80%</button><button type="button" data-p="85">85%</button><button type="button" data-p="90" class="on">90%</button></div></div>
@@ -328,33 +328,27 @@ span.sc-lab{background:none}
           <p class="c-txt" id="cTxt">—</p>
           <div class="tbl"><table class="data-table yr-tbl"><thead><tr><th>Winter</th><th class="num">Fall to 1 Apr, TWh</th><th class="num">Summer injection, TWh</th></tr></thead><tbody id="yrBody"></tbody></table></div>
         </div>
-        <div class="signal">
-          <div class="sig-h">The one tested price signal</div>
-          <p class="sig-big" id="sigBig">—</p>
-          <p class="sig-txt" id="sigTxt">—</p>
-          <a class="sig-a" href="/gas-storage">Storage and the price outlook →</a>
-        </div>
       </div>
       <p class="ch-src">GIE AGSI+, EU aggregate. One cargo = the ship size above, after boil-off. If part of the gap is closed by lower demand or more pipeline gas, fewer cargoes are needed.</p>
     </section>
 
     <div class="cta">
-      <div><h2>Need the inputs behind the calculator?</h2><p>Terminal-by-terminal satellite counts, Ras Laffan berths in Qatar, the storage signal and history since 2019.</p></div>
+      <div><h2>Need the inputs behind the calculator?</h2><p>Terminal-by-terminal satellite counts, Ras Laffan berths in Qatar and history since 2019.</p></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="/#pricing">See plans</a><a class="alt" href="https://calendly.com/bachevsky/intro" target="_blank" rel="noopener">Talk to us</a></div>
     </div>
   </div>
 <section class="or-about" id="about">
   <h2>About the calculator</h2>
   <h3>Latest figures</h3>
-  <!--facts--><ul><li>Front-month futures, 31 Dec 2026: TTF $20.61 per MMBtu (EUR 66.65 per MWh), JKM $20.58, Henry Hub $2.69; JKM minus TTF −$0.03 (Yahoo Finance).</li><li>Thermal coal, Richards Bay, Nov 2026: $101 per tonne. LNG is cheaper than imported coal for Indian power below about $5.8–7.0 per MMBtu (World Bank Pink Sheet).</li><li>Average LNG import price in Japan, mostly oil-linked contracts, Nov 2026: $16.66 per MMBtu (World Bank Pink Sheet).</li><li>EU gas storage, 30 Dec 2026: 54.4% full against a 5-year norm of 71.6% (GIE AGSI+).</li></ul><!--/facts-->
+  <!--facts--><ul><li>Front-month futures, 31 Dec 2026: TTF $20.70 per MMBtu (EUR 66.65 per MWh), JKM $20.58, Henry Hub $2.69; JKM minus TTF −$0.12 (Yahoo Finance).</li><li>Thermal coal, Richards Bay, Nov 2026: $101 per tonne. LNG is cheaper than imported coal for Indian power below about $5.8–7.0 per MMBtu (World Bank Pink Sheet).</li><li>Average LNG import price in Japan, mostly oil-linked contracts, Nov 2026: $16.66 per MMBtu (World Bank Pink Sheet).</li><li>EU gas storage, 30 Dec 2026: 54.4% full against a 5-year norm of 71.6% (GIE AGSI+).</li></ul><!--/facts-->
   <h3>Sources and method</h3>
   <p><b>Prices.</b> Front-month futures closes from Yahoo Finance: TTF (EUR/MWh, converted at the EUR/USD rate; 1 MWh = 3.412 MMBtu), JKM, Henry Hub and Brent. Coal and the LNG import price in Japan: World Bank Pink Sheet, monthly averages. Each figure shows its own date.</p>
   <p><b>Netback.</b> Destination price minus shipping: the charter for the round trip plus 3 days in port, port costs, the Panama Canal both ways on that route, and gas lost to boil-off on the laden leg, valued at 115% of Henry Hub. Fuel for the empty leg is not counted. Netbacks are FOB US Gulf.</p>
   <p><b>Switching levels.</b> US cargo cancellation: a buyer of US LNG pays the liquefaction fee anyway, so a cargo is lifted while the netback is above the gas cost, 115% of Henry Hub. India: imported coal (Richards Bay, 6,000 kcal/kg = 23.8 MMBtu per tonne) converted to the gas price at which a gas plant costs the same per MWh, as a gas plant turns 1.38–1.66 times as much of its fuel into power as a coal plant. In our 2019–2026 tests, months when LNG was dear against this level saw less gas-fired power in India and lower Indian LNG imports (r about −0.55). Japan: the average LNG import price, mostly oil-linked long-term contracts.</p>
   <p><b>Storage.</b> EU aggregate from GIE AGSI+. The 5-year norm is the average fill on the same day over the last five years. The fall to 1 April and the summer injection are those of each of the last five seasons, from the same calendar date.</p>
-  <p><b>What this is not.</b> Not a price forecast. Of about 1,700 hypotheses we tested on gas prices, only EU storage against its norm held up out of sample; its numbers here are recomputed every day.</p>
+  <p><b>What this is not.</b> Not a price forecast. We tested about 1,700 hypotheses on gas prices, EU storage against its norm among them; none beat simple rules, such as prices keep rising or keep their last trend, reliably enough to publish as a forecast.</p>
   <h3>Related pages</h3>
-  <p><a href="/lng/flows">LNG Flows</a> · <a href="/lng">LNG overview</a> · <a href="/lng/europe">LNG Europe</a> · <a href="/lng/asia">LNG Asia</a> · <a href="/gas-storage">Europe gas storage</a></p>
+  <p><a href="/lng">LNG Monitor</a> · <a href="/gas-storage">Europe gas storage</a></p>
 </section>
 </div>
 <footer>
@@ -368,6 +362,6 @@ span.sc-lab{background:none}
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="/assets/js/chart-theme.js"></script>
-<script src="/assets/js/lng-calc.js?v=1"></script>
+<script src="/assets/js/lng-calc.js?v=2"></script>
 </body>
 </html>

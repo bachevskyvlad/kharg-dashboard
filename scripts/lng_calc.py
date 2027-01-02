@@ -10,11 +10,14 @@ assumptions. This script only collects the measured inputs; it invents nothing:
            and EURUSD=X to put TTF in USD/MMBtu (1 MWh = 3.41214 MMBtu). A ticker that cannot be fetched keeps its
            previous value and date from the last file; with no previous value it is null and the page shows a dash.
   spread   JKM minus TTF in USD/MMBtu, daily, last 400 days (dates where both closed).
+  history  daily closes of TTF (in USD/MMBtu), JKM and Henry Hub for the last 2 years, for the price chart on /lng;
+           a day a market did not close is null. Kept from the last file when a ticker cannot be fetched.
   coal     World Bank Pink Sheet monthly thermal coal, South Africa (Richards Bay) and Australia (Newcastle), USD/t,
            from site/data/lng_world.json (written by scripts/fetch_lng_world.py).
   japan    World Bank monthly LNG import price in Japan (mostly oil-linked contracts), same file.
   storage  EU aggregate from site/data/gas_storage.json (GIE AGSI+): fill, TWh, the 5-year norm for the same day
-           (the gas-storage page rule), the 7-day net withdrawal, and from the last five seasons the average fall from
+           (the gas-storage page rule), the gap a year earlier, the daily series of this gas year from 1 April, with its
+           norm and last year also 60 days ahead (chart on /lng), the 7-day net withdrawal, and from the last five seasons the average fall from
            today's date to 1 April and the average injection from 1 April (or today, in summer) to 1 November.
   flows    satellite Europe-vs-Asia share of LNG arrivals (site/data/lng_allocation.json) and LNG-carrier-size ships
            waiting off EU terminals (site/data/lng_queue.json), both by OilRadar.
@@ -31,6 +34,7 @@ OUT = D / "lng_calc.json"
 MMBTU_PER_MWH = 3.41214
 TICKERS = {"ttf_eur_mwh": "TTF=F", "jkm": "JKM=F", "hh": "NG=F", "brent": "BZ=F", "eurusd": "EURUSD=X"}
 SPREAD_DAYS = 400
+HISTORY_DAYS = 730
 
 
 def load(name):
@@ -58,6 +62,7 @@ def prices(prev):
     import pandas as pd
     pp = (prev or {}).get("prices", {})
     out, series = {}, {}
+    history = (prev or {}).get("history")
     for k, t in TICKERS.items():
         try:
             c = closes(t)
@@ -77,7 +82,13 @@ def prices(prev):
         j = pd.concat([series["jkm"].rename("jkm"), ttf_usd.rename("ttf")], axis=1, join="inner").dropna()
         j = j[j.index >= j.index[-1] - pd.Timedelta(days=SPREAD_DAYS)]
         spread = {"dates": [d.date().isoformat() for d in j.index], "jkm_ttf": [r2(v) for v in (j.jkm - j.ttf)]}
-    return out, spread
+        if "hh" in series:
+            h = pd.concat([ttf_usd.rename("ttf"), series["jkm"].rename("jkm"), series["hh"].rename("hh")], axis=1, join="outer")
+            h = h[h.index >= h.index[-1] - pd.Timedelta(days=HISTORY_DAYS)].dropna(how="all")
+            history = {"dates": [d.date().isoformat() for d in h.index],
+                       **{k: [r2(v) for v in h[k]] for k in ("ttf", "jkm", "hh")},
+                       "unit": "USD/MMBtu", "source": "Yahoo Finance front-month futures: TTF=F x EURUSD=X, JKM=F, NG=F"}
+    return out, spread, history
 
 
 # ------------------------------------------------------------------ World Bank coal and Japan LNG
@@ -129,8 +140,22 @@ def storage():
         hist.append({"year": back(nov1, k).year, "fall_twh": r2(a - b, 1), "injection_twh": r2(c - b, 1)})
     last7 = sorted(m)[-7:]
     netw = sum((m[d].get("withdrawal") or 0) - (m[d].get("injection") or 0) for d in last7) / len(last7)  # GWh/d
+    # this gas year from 1 April, day by day, with the 5-year norm and last year (for the storage chart on /lng)
+    def norm_at(d):
+        xs = [x for x in (near(back(d, k), "full") for k in range(1, 6)) if x is not None]
+        return r2(sum(xs) / len(xs)) if len(xs) >= 3 else None
+    s0 = dt.date(today.year if today.month >= 4 else today.year - 1, 4, 1)
+    days = [s0 + dt.timedelta(days=i) for i in range((today - s0).days + 61)]   # 60 days past today: the norm ahead, under the storage forecast
+    ly = back(today, 1)
+    ly_full, ly_norm = near(ly, "full"), norm_at(ly)
+    series = {"dates": [d.isoformat() for d in days],
+              "full": [r2(m[d.isoformat()]["full"]) if d.isoformat() in m and d <= today else None for d in days],
+              "norm": [norm_at(d) for d in days],
+              "last_year": [r2(near(back(d, 1), "full")) for d in days]}
     return {
         "date": last, "full": r2(cur["full"]), "twh": r2(cur["gasInStorage"], 1), "cap_twh": r2(cap, 0),
+        "gap_last_year": r2(ly_full - ly_norm) if ly_full is not None and ly_norm is not None else None,
+        "series": series,
         "norm": r2(sum(norm) / len(norm)) if len(norm) >= 3 else None, "norm_years": len(norm),
         "net_withdrawal_gwh_d": r2(netw, 0),
         # each past season: fall from today's date to `start`, then injection from `start` to 1 November
@@ -163,10 +188,10 @@ def signal():
 
 def main():
     prev = load("lng_calc.json")
-    p, spread = prices(prev)
+    p, spread, history = prices(prev)
     coal, japan = world_bank()
     out = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-           "prices": p, "spread": spread, "coal": coal, "japan_lng": japan,
+           "prices": p, "spread": spread, "history": history, "coal": coal, "japan_lng": japan,
            "storage": storage(), "flows": flows(), "signal": signal(),
            "sources": "Yahoo Finance front-month futures (TTF=F, JKM=F, NG=F, BZ=F, EURUSD=X); World Bank Pink Sheet; "
                       "GIE AGSI+; OilRadar satellite counts (Copernicus Sentinel-1 via Microsoft Planetary Computer)"}
@@ -174,7 +199,7 @@ def main():
     s = out["storage"]
     print(f"lng_calc: TTF ${p['ttf']['v']} JKM ${p['jkm']['v']} HH ${p['hh']['v']} Brent ${p['brent']['v']} | "
           f"coal SA ${coal['sa_usd_t']}/t {coal['sa_month']} | storage {s['full']}% vs norm {s['norm']}% | "
-          f"spread days {len((spread or {}).get('dates', []))}")
+          f"spread days {len((spread or {}).get('dates', []))} | history days {len((history or {}).get('dates', []))}")
 
 
 if __name__ == "__main__":

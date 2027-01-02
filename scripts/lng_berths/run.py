@@ -319,7 +319,7 @@ def build(O, today):
                    'share': {k: tl(v) for k, v in share.items()}, 'europe_vs_asia': tl(eva)},
         'exports': {'weeks': [d.strftime('%Y-%m-%d') for d in weeks], 'window_weeks': WINDOW, 'suppliers': SUPPLIERS,
                     'occupancy': {k: [rnd(v, 3) for v in E[k].values] for k in SUPPLIERS}},
-        # The official ratio is built partly from JODI-Gas (rights reserved; published only on /lng/balance), so only the
+        # The official ratio is built partly from JODI-Gas (rights reserved; published only in the official trade data block under More data on /lng), so only the
         # validation statistics leave this script, not the monthly values.
         'official': {'source': 'Eurostat, JODI-Gas, Japan customs and PPAC monthly LNG imports, ratio of 3-month sums; used for validation only',
                      'published_through': str(off.index.max()) if len(off) else None},

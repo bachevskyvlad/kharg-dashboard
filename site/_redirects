@@ -1,10 +1,6 @@
 / /marketing/index.html 200
 /gas-storage /marketing/gas-storage.html 200
 /lng /marketing/lng.html 200
-/lng/europe /marketing/lng-europe.html 200
-/lng/flows /marketing/lng-flows.html 200
-/lng/suppliers /marketing/lng-suppliers.html 200
-/lng/asia /marketing/lng-asia.html 200
 /team /marketing/team.html 200
 /access /#pricing 301
 /app /product/index.html 200
@@ -12,5 +8,4 @@
 /dashboard.html /product/dashboard.html 200
 /tutorial /product/tutorial.html 200
 /hormuz-strait / 301
-/lng/balance /marketing/lng-balance.html 200
 /lng/calculator /marketing/lng-calculator.html 200

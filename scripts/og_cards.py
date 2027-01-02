@@ -87,81 +87,12 @@ def gas():
 
 
 def overview():
-    w, L = load("lng_world.json"), load("lng.json")
-    es = L["eurostat"]
-    ch, ms = monthly([("US exports", BLACK, w["eia"]["total"]), ("EU imports", VIOLET, zipm(es["months"], es["series"]["TOTAL"])),
-                      ("Japan imports", GREY, w["japan"]["total"])])
-    ch["suffix"] = ""
-    return dict(key="lng", eyebrow="LNG Monitor", url="oilradar.io/lng", title="LNG imports, exports and prices, by month",
-                foot=[("EU, Japan, India", " imports"), ("US", " exports"), ("Gas prices", " in 3 markets")],
-                chart=ch, cap=f"LNG, bcm per month, {mlab(ms[0])} – {mlab(ms[-1])}. Sources: EIA, Eurostat, Japan customs")
-
-
-def europe():
-    e = load("lng.json")["entsog"]
-    st, end = dt.date.fromisoformat(e["start"]), dt.date.fromisoformat(e["complete_through"])
-    def avg7(d):
-        i = (d - st).days
-        xs = [x for x in e["eu"][max(0, i - 6):i + 1] if x is not None]
-        return round(sum(xs) / len(xs)) if i >= 6 and len(xs) == 7 else None
-    y = end.year
-    days = [dt.date(y, 1, 1) + dt.timedelta(days=i) for i in range(365)]
-    now = [avg7(d) if d <= end else None for d in days]
-    prev = [avg7(d.replace(year=y - 1)) for d in days]
-    lab = [MON[d.month - 1] if d.day == 1 else "" for d in days]
-    return dict(key="lng-europe", eyebrow="LNG Monitor", url="oilradar.io/lng/europe", title="LNG into Europe, every day",
-                foot=[("32", " EU terminals"), ("Imports", " by supplier"), ("Outages", " and utilisation")],
-                chart={"kind": "line", "labels": lab, "ymin": 0, "sets": [{"n": str(y - 1), "c": GREY, "d": prev}, {"n": str(y), "c": VIOLET, "d": now, "w": 4}]},
-                cap=f"LNG send-out of EU terminals into the grid, GWh a day, 7-day average, to {end.day} {MON[end.month - 1]} {y}. Source: ENTSOG")
-
-
-def asia():
-    w = load("lng_world.json")
-    ch, ms = monthly([("Japan", VIOLET, w["japan"]["total"]), ("India", BLACK, w["india"]["v"])], 36)
-    return dict(key="lng-asia", eyebrow="LNG Monitor", url="oilradar.io/lng/asia", title="LNG imports of Japan and India",
-                foot=[("By", " country of origin"), ("Weekly", " stocks in Japan"), ("Prices", " in $/MMBtu")],
-                chart=ch, cap=f"LNG imports, bcm per month, {mlab(ms[0])} – {mlab(ms[-1])}. Sources: Japan customs, PPAC")
-
-
-def suppliers():
-    w = load("lng_world.json")
-    R = {"Europe": {}, "Asia": {}}
-    for c in w["eia"]["dest"].values():
-        if c["region"] in R:
-            for m, v in c["v"].items():
-                R[c["region"]][m] = R[c["region"]].get(m, 0) + v
-    for r in R.values():
-        for m in w["eia"]["total"]:
-            r.setdefault(m, 0)
-    ch, ms = monthly([("To Europe", VIOLET, R["Europe"]), ("To Asia", BLACK, R["Asia"])])
-    return dict(key="lng-suppliers", eyebrow="LNG Monitor", url="oilradar.io/lng/suppliers", title="US LNG exports by country, and Qatar",
-                foot=[("Every", " destination"), ("EIA", " forecast"), ("Qatar", " to the EU and Japan")],
-                chart=ch, cap=f"US LNG exports, bcm per month, {mlab(ms[0])} – {mlab(ms[-1])}. Source: EIA")
-
-
-def balance():
-    b = load("lng_balance.json")
-    W = b["common"]
-    ms = mrange(W[:4] + "-01", W)
-    rows = []
-    for x in b["exp"].values():
-        a = [x["v"].get(m) for m in ms]; p = [x["v"].get(madd(m, -12)) for m in ms]
-        if None not in a and None not in p:
-            rows.append((round(sum(a) - sum(p), 1), x["name"].replace("Trinidad and Tobago", "Trinidad")))
-    rows.sort(reverse=True)
-    return dict(key="lng-balance", eyebrow="LNG Monitor", url="oilradar.io/lng/balance", title="World LNG balance, country by country",
-                foot=[("10", " exporters"), ("12", " importers"), ("Monthly,", " vs a year earlier")],
-                chart={"kind": "bar", "labels": [n for _, n in rows], "d": [v for v, _ in rows]},
-                cap=f"Change in LNG exports, {MON[0]}–{mlab(W)} against a year earlier, bcm. Sources: EIA, JODI\u2011Gas")
-
-
-def flows():
     a = load("lng_allocation.json")
     w, v = a["weekly"]["weeks"][-156:], a["weekly"]["europe_vs_asia"][-156:]
     lab = [x[:4] if i and x[:4] != w[i - 1][:4] else "" for i, x in enumerate(w)]
     q = load("lng_queue.json")["latest"]
-    return dict(key="lng-flows", eyebrow="LNG Monitor", url="oilradar.io/lng/flows", title="Where LNG goes, seen from space",
-                foot=[("122", " LNG terminals"), ("Europe", " vs Asia"), (f"{q['eu']:.0f}", " big ships waiting off EU terminals")],
+    return dict(key="lng", eyebrow="LNG Monitor", url="oilradar.io/lng", title="Europe's gas, LNG cargoes and supply, seen from space",
+                foot=[("EU", " storage vs normal"), ("Europe", " vs Asia"), ("39", " export plants watched")],
                 chart={"kind": "line", "labels": lab, "sets": [{"n": "Europe vs Asia", "c": VIOLET, "d": [None if x is None else round(x * 100, 1) for x in v], "w": 4}]},
                 cap=f"Europe's share of LNG arrivals at terminals in Europe and Asia, %, 13 weeks to {int(w[-1][8:])} {MON[int(w[-1][5:7]) - 1]} {w[-1][:4]}. "
                     "Source: Copernicus Sentinel-1 and -2, OilRadar berth counts")
@@ -245,7 +176,7 @@ def render(card, tmp):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    cards = [gas(), overview(), flows(), europe(), asia(), suppliers(), balance(), calculator()]
+    cards = [gas(), overview(), calculator()]
     zh = dict(gas(), key="zh-gas-storage", lang="zh-CN", eyebrow="欧洲天然气储量监控", url="oilradar.io/zh/gas-storage",
               title="欧洲天然气储量，逐国每日更新", foot=[("每日", " GIE AGSI+ 数据"), ("8国", "及欧盟"), ("对比", "五年均值")])
     zh["chart"] = dict(zh["chart"], sets=[dict(x, n="五年均值") if x.get("dash") else x for x in zh["chart"]["sets"]])

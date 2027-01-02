@@ -217,7 +217,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
   <div class="or-nav" id="or-nav" role="navigation" aria-label="Main">
     <a href="/">Iran oil</a>
     <a href="/gas-storage" aria-current="page">Gas storage</a>
-    <div class="or-dd"><a href="/lng">LNG</a><div class="or-ddm"><div><a href="/lng">LNG overview</a><a href="/lng/flows">Flows</a><a href="/lng/europe">Europe</a><a href="/lng/asia">Asia</a><a href="/lng/suppliers">Suppliers</a><a href="/lng/balance">Balance</a><a href="/lng/calculator">Calculator</a></div></div></div>
+    <div class="or-dd"><a href="/lng">LNG</a><div class="or-ddm"><div><a href="/lng">LNG Monitor</a><a href="/lng/calculator">Cargo calculator</a></div></div></div>
     <a href="/#pricing">Pricing</a>
     <a href="/team">Team</a>
     <a href="/app">Sign in</a>
@@ -284,7 +284,7 @@ footer{border-top:1px solid var(--border);padding:32px 48px;display:flex;align-i
   <h3>Sources and method</h3>
   <p>Daily data from GIE AGSI+ (Gas Infrastructure Europe), refreshed at 08:00 UTC. The EU figure is the fill of all EU storage sites as GIE publishes it. Norm: average fill on the same date over the previous five years. A country is AHEAD at or above its norm, WATCH up to 10 points below it and TIGHT further below. The forecast projects storage 30 and 60 days ahead from each country's withdrawal at a given temperature, the weather forecast and past winters.</p>
   <h3>Related pages</h3>
-  <p><a href="/lng/europe">LNG in Europe</a> · <a href="/lng">LNG overview</a> · <a href="/lng/flows">Where LNG goes</a> · <a href="/lng/balance">World LNG balance</a> · <a href="/zh/gas-storage" lang="zh-CN" style="white-space:nowrap">中文</a></p>
+  <p><a href="/lng">LNG Monitor</a> · <a href="/lng/calculator">LNG cargo calculator</a> · <a href="/zh/gas-storage" lang="zh-CN" style="white-space:nowrap">中文</a></p>
 </section>
 </div>
 <footer>
@@ -386,7 +386,7 @@ const med=ax.map(d=>at(F.median,d)),lo=ax.map(d=>at(F.lo,d)),hi=ax.map(d=>at(F.h
 const nr=ax.map(d=>norm(eu.m,d,fullAt));
 const lbl=ax.map(d=>d.slice(8)==="01"?MON[+d.slice(5,7)-1]:"");
 const W=FC.weather;
-document.getElementById("fcNote").textContent=`For each country, daily withdrawal is modelled from temperature, weekday and storage fill, fitted on winters since ${FC.model.fit_winters_from}; the current week's pace (which carries LNG arrivals and prices) is added and fades over about six weeks. Weather: observed to ${fmt(W.observed_through)}, forecast to ${W.forecast_through?fmt(W.forecast_through):"—"}, then each of the ${W.scenarios} as a scenario. Shaded: likely range. Tested on ${FC.model.test.starts} start dates in winters ${FC.model.test.winters}: average miss ${FC.model.test.mae_pp["30"]} pp at 30 days and ${FC.model.test.mae_pp["60"]} pp at 60 days. Coldest scenario (${F.coldest.winter}) ends at ${F.coldest.end.toFixed(0)}%, mildest (${F.warmest.winter}) at ${F.warmest.end.toFixed(0)}%.`;
+document.getElementById("fcNote").textContent=`For each country, daily withdrawal is modelled from temperature, weekday and storage fill, fitted on winters since ${FC.model.fit_winters_from}; the current week's pace (which carries LNG arrivals and prices) is added and fades over about six weeks. Weather: observed to ${fmt(W.observed_through)}, forecast to ${W.forecast_through?fmt(W.forecast_through):"—"}, then each of the ${W.scenarios} as a scenario. Shaded: likely range. Tested on ${FC.model.test.starts} start dates in winters ${FC.model.test.winters}: average miss ${FC.model.test.mae_pp["30"]} pp at 30 days and ${FC.model.test.mae_pp["60"]} pp at 60 days${FC.model.test.norm5_mae_pp?` (the 5-year average path: ${FC.model.test.norm5_mae_pp["30"]} and ${FC.model.test.norm5_mae_pp["60"]} pp), using only data available at each start`:""}. Coldest scenario (${F.coldest.winter}) ends at ${F.coldest.end.toFixed(0)}%, mildest (${F.warmest.winter}) at ${F.warmest.end.toFixed(0)}%.`;
 const tipF={backgroundColor:"#fff",borderColor:"#d9d9d9",borderWidth:1,titleColor:"#767676",bodyColor:"#000",callbacks:{title:it=>fmt(ax[it[0].dataIndex])}};
 new Chart(document.getElementById("chartFc"),{type:"line",data:{labels:ax,datasets:[
  {label:"5-yr max",data:nr.map(n=>n&&n.max),borderWidth:0,pointRadius:0,fill:false},

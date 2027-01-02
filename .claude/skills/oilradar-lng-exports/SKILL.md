@@ -1,6 +1,6 @@
 ---
 name: oilradar-lng-exports
-description: OilRadar — работают или стоят экспортные заводы СПГ (39 заводов, без Катара) по спутникам Sentinel-1 и Sentinel-2 с проверкой глазами. Сколько газовозов у причалов погрузки за 3 недели против обычного, тревоги, страница проверки со снимками для аналитика, подтверждённые остановки и возвраты. Считает GitHub (pipeline, шаг lng_exports) → site/data/lng_exports.json → блок «LNG export plants: loading or stopped» на /lng/flows; страницу проверки собирает Claude на Mac и выдаёт артефактом. Используй ВСЕГДА, когда просят «проверь экспорт», «остановки экспорта СПГ», «стоит ли завод», «Freeport / Хаммерфест / Idku / Высоцк встал?», «сводка по экспортным заводам», «возобновил ли завод отгрузки», LNG export outage, plant shutdown, lng_exports, reviews.json. Не для Катара (oilradar-qatar-lng, платный) и не для цен.
+description: OilRadar — работают или стоят экспортные заводы СПГ (39 заводов, без Катара) по спутникам Sentinel-1 и Sentinel-2 с проверкой глазами. Сколько газовозов у причалов погрузки за 3 недели против обычного, тревоги, страница проверки со снимками для аналитика, подтверждённые остановки и возвраты. Считает GitHub (pipeline, шаг lng_exports) → site/data/lng_exports.json → блок экспортных заводов на /lng (строка под «Is supply changing?» и полная таблица в «More data»); страницу проверки собирает Claude на Mac и выдаёт артефактом. Используй ВСЕГДА, когда просят «проверь экспорт», «остановки экспорта СПГ», «стоит ли завод», «Freeport / Хаммерфест / Idku / Высоцк встал?», «сводка по экспортным заводам», «возобновил ли завод отгрузки», LNG export outage, plant shutdown, lng_exports, reviews.json. Не для Катара (oilradar-qatar-lng, платный) и не для цен.
 ---
 
 # OilRadar: работают или стоят экспортные заводы СПГ
@@ -35,7 +35,7 @@ description: OilRadar — работают или стоят экспортны�
 | `scripts/lng_exports/review.py` | снимки для проверки из Planetary Computer с кружками на причалах |
 | `scripts/lng_exports/review_page.py` | страница проверки (index.html) из снимков и предложений Claude |
 | `.github/workflows/pipeline.yml`, шаг `lng_exports` | после `lng_alloc`, каждый день |
-| `site/assets/js/lng-flows.js`, `exportsTable` | блок на /lng/flows |
+| `site/assets/js/lng.js`, `plants` | на /lng: строка под «Is supply changing?» (новая остановка / проверка / простаивают) и таблица всех заводов в «More data»; заголовки собираются из статусов |
 
 Данные — пролёты над причалами из шага `lng_alloc` (`scripts/lng_berths/state/observations.csv.gz`, skill-а нет, код в `scripts/lng_berths`).
 

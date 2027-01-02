@@ -125,133 +125,6 @@ def gas_facts():
     return lines, g["updated_at"][:10]
 
 
-def lng_overview_facts():
-    w, L = load("lng_world.json"), load("lng.json")
-    es = L["eurostat"]
-    EU = zipm(es["months"], es["series"]["TOTAL"])
-    V = [("EU LNG imports", EU, "Eurostat"), ("Japan LNG imports", w["japan"]["total"], "Trade Statistics of Japan"),
-         ("India LNG imports", w["india"]["v"], "PPAC"), ("US LNG exports", w["eia"]["total"], "EIA")]
-    lines = []
-    for n, v, src in V:
-        m = last(v)
-        prov = " (provisional)" if n.startswith("India") and w["india"].get("provisional") == m else ""
-        lines.append(f"{n}, {mlab(m)}{prov}: {num(v[m])} bcm{yoy(v[m], v.get(madd(m, -12)))} ({src}).")
-    lines.append(price_line(w))
-    return lines, max(w["updated"][:10], L["updated"][:10])
-
-
-def price_line(w):
-    P = w["prices"]
-    m = min(last(P["ttf"]), last(P["japan"]))
-    s = f"Gas prices, {mlab(m)}: TTF ${P['ttf'][m]:.2f} per MMBtu, LNG import price in Japan ${P['japan'][m]:.2f}"
-    if P["hh"].get(m) is not None:
-        s += f", Henry Hub ${P['hh'][m]:.2f}"
-    return s + " (World Bank Pink Sheet, monthly averages)."
-
-
-def lng_europe_facts():
-    L = load("lng.json")
-    e, es, ei = L["entsog"], L["eurostat"], L["eia"]
-    start = dt.date.fromisoformat(e["start"])
-    end = dt.date.fromisoformat(e["complete_through"])
-
-    def total(d0, d1):  # TWh, as the page's tiles: missing days count as zero
-        i, j = (d0 - start).days, (d1 - start).days
-        return sum(x or 0 for x in e["eu"][max(0, i):j + 1]) / 1000
-    ya = lambda d: d.replace(year=d.year - 1, day=28) if (d.month, d.day) == (2, 29) else d.replace(year=d.year - 1)
-    f30, y0 = end - dt.timedelta(days=29), dt.date(end.year, 1, 1)
-    n30, p30 = total(f30, end), total(ya(f30), ya(end))
-    ny, py = total(y0, end), total(ya(y0), ya(end))
-    lines = [f"LNG send-out from EU terminals into the gas grid, 30 days to {dlab(end.isoformat())}: {n30:,.0f} TWh, {pct(n30, p30)} "
-             f"from the same days a year earlier. Since 1 January: {ny:,.0f} TWh, {pct(ny, py)} (ENTSOG)."]
-    T = zipm(es["months"], es["series"]["TOTAL"])
-    m = last(T)
-    sh = []
-    # no Russia: several member states (France among them) report Russian cargoes as "not specified", so Eurostat undercounts it
-    for k, n in (("US", "United States"), ("QA", "Qatar"), ("DZ", "Algeria"), ("NG", "Nigeria"), ("NO", "Norway")):
-        v = zipm(es["months"], es["series"][k]).get(m)
-        if v is not None:
-            sh.append((v, f"{n} {v / T[m] * 100:.0f}%"))
-    lines.append(f"EU LNG imports, {mlab(m)}: {num(T[m])} bcm{yoy(T[m], T.get(madd(m, -12)))}. By supplier: "
-                 + ", ".join(s for _, s in sorted(sh, reverse=True))
-                 + " (Eurostat). Russia is left out: several member states report Russian cargoes as not specified.")
-    tot, eur = zipm(ei["months"], ei["total"]), zipm(ei["months"], ei["europe"])
-    m = last(tot)
-    m0 = madd(m, -12)
-    s = f"Share of US LNG exports going to Europe (EU, UK and Türkiye), {mlab(m)}: {eur[m] / tot[m] * 100:.0f}%"
-    if tot.get(m0) and eur.get(m0) is not None:
-        s += f", against {eur[m0] / tot[m0] * 100:.0f}% a year earlier"
-    lines.append(s + " (EIA).")
-    return lines, L["updated"][:10]
-
-
-def lng_asia_facts():
-    w = load("lng_world.json")
-    J, I = w["japan"], w["india"]
-    lines = []
-    m = last(J["total"])
-    v = J["total"][m]
-    org = sorted(((s.get(m, 0), n) for n, s in J["origin"].items() if n != "Other"), reverse=True)[:3]
-    lines.append(f"Japan LNG imports, {mlab(m)}: {num(v)} bcm ({v / w['bcm_per_mt']:.2f} million tonnes)"
-                 f"{yoy(v, J['total'].get(madd(m, -12)))}. Largest suppliers that month: "
-                 + ", ".join(f"{n} {x / v * 100:.0f}%" for x, n in org) + " (Trade Statistics of Japan).")
-    m = last(I["v"])
-    lines.append(f"India LNG imports, {mlab(m)}{' (provisional)' if I.get('provisional') == m else ''}: "
-                 f"{num(I['v'][m])} bcm{yoy(I['v'][m], I['v'].get(madd(m, -12)))} (PPAC).")
-    wk = w["stocks"]["weekly"]
-    d, x = wk[-1]
-    s = f"LNG stocks of Japan's power utilities on {dlab(d)}: {x / 100:.2f} million tonnes"
-    if len(wk) >= 5:
-        s += f", {sign((x - wk[-5][1]) / 100, 2)} million tonnes over four weeks"
-    lines.append(s + " (METI).")
-    A = {}
-    for c in w["eia"]["dest"].values():
-        if c["region"] == "Asia":
-            for k, y in c["v"].items():
-                A[k] = A.get(k, 0) + y
-    m = last(w["eia"]["total"])
-    lines.append(f"US LNG exports to Asia, {mlab(m)}: {num(A.get(m, 0))} bcm{yoy(A.get(m, 0), A.get(madd(m, -12)))} (EIA).")
-    lines.append(price_line(w))
-    return lines, w["updated"][:10]
-
-
-def lng_suppliers_facts():
-    w, L = load("lng_world.json"), load("lng.json")
-    T, dest = w["eia"]["total"], w["eia"]["dest"]
-    m = last(T)
-    ytd = mrange(m[:4] + "-01", m)
-    a, b = sum_m(T, ytd), sum_m(T, [madd(x, -12) for x in ytd])
-    lines = [f"US LNG exports, {mlab(m)}: {num(T[m])} bcm{yoy(T[m], T.get(madd(m, -12)))}. {span(ytd)}: {num(a)} bcm"
-             + (f", {pct(a, b)} from a year earlier" if b else "") + " (EIA)."]
-    top = sorted(((c["v"].get(m, 0), n) for n, c in dest.items()), reverse=True)[:5]
-    lines.append(f"Largest destinations of US LNG, {mlab(m)}: " + ", ".join(f"{n} {num(x)} bcm" for x, n in top) + ".")
-    reg = {}
-    for c in dest.values():
-        reg[c["region"]] = reg.get(c["region"], 0) + c["v"].get(m, 0)
-    lines.append(f"Where US LNG went, {mlab(m)}: Europe {reg.get('Europe', 0) / T[m] * 100:.0f}%, Asia {reg.get('Asia', 0) / T[m] * 100:.0f}%, "
-                 f"Middle East and Africa {reg.get('Middle East and Africa', 0) / T[m] * 100:.0f}%, Americas {reg.get('Americas', 0) / T[m] * 100:.0f}%.")
-    st = L["eia"].get("steo") or {}
-    if st.get("months") and st.get("bcm"):
-        S = zipm(st["months"], st["bcm"])
-        y = str(int(st.get("last_historical", m)[:4]) + 1)
-        ys = [f"{y}-{i:02d}" for i in range(1, 13)]
-        ed = re.search(r"(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}", st.get("edition", ""))
-        if all(k in S for k in ys):
-            lines.append(f"EIA forecast of US LNG exports for {y}: {num(sum(S[k] for k in ys), 0)} bcm "
-                         f"(Short-Term Energy Outlook, {ed.group(0) if ed else 'latest'} edition).")
-    es = L["eurostat"]
-    qe = zipm(es["months"], es["series"]["QA"])
-    qj = w["japan"]["origin"].get("Qatar", {})
-    both = sorted(set(qe) & set(qj))
-    if both:
-        ms = [k for k in both if k[:4] == both[-1][:4]]
-        x = sum(qe[k] + qj[k] for k in ms)
-        y0 = sum(qe.get(madd(k, -12), 0) + qj.get(madd(k, -12), 0) for k in ms)
-        lines.append(f"LNG from Qatar arriving in the EU and Japan, {span(ms)}: {num(x)} bcm{yoy(x, y0)}; "
-                     f"{mlab(both[-1])} alone: {num(qe[both[-1]] + qj[both[-1]], 2)} bcm (Eurostat, Trade Statistics of Japan).")
-    return lines, max(w["updated"][:10], L["updated"][:10])
-
-
 def lng_balance_facts():
     b = load("lng_balance.json")
     W = b["common"]
@@ -275,7 +148,7 @@ def lng_balance_facts():
 
 
 def lng_flows_facts():
-    """Facts for /lng/flows. Each block is skipped when its file is missing; fails only when none is there."""
+    """Satellite and GIE ALSI facts for the "What satellites see today" block of /lng. Each block is skipped when its file is missing."""
     lines, days = [], []
     al = (load("lng.json") or {}).get("alsi") or {}
     if al.get("available") and al.get("dates"):
@@ -318,6 +191,66 @@ def lng_flows_facts():
     return lines, max(days)
 
 
+
+def lng_facts():
+    """Facts for /lng (LNG Monitor), block by block: EU storage against its norm, unloading, queue, Europe vs Asia, plants,
+    export berths by supplier, official balance, Japan utility stocks, prices. No price forecast (it failed the backtest audit).
+    Each block is skipped when its data is missing; fails only when none is there."""
+    lines, days = [], []
+    c = load("lng_calc.json") or {}
+    s = c.get("storage") or {}
+    if s.get("full") is not None and s.get("norm") is not None:
+        g, gl = s["full"] - s["norm"], s.get("gap_last_year")
+        ly = f"; a year earlier {abs(gl):.1f} points {'below' if gl < 0 else 'above'}" if gl is not None else ""
+        lines.append(f"EU gas storage on {dlab(s['date'])}: {s['full']:.1f}% full, {abs(g):.1f} points {'below' if g < 0 else 'above'} "
+                     f"its 5-year norm of {s['norm']:.1f}%{ly} (GIE AGSI+).")
+        days.append(s["date"])
+    f = load("gas_forecast.json") or {}
+    T, p60 = (f.get("model") or {}).get("test") or {}, ((f.get("eu") or {}).get("points") or {}).get("60")
+    if f.get("active") and p60 and str(T.get("method", "")).startswith("walk-forward"):   # only the tested forecast is stated
+        n = (T.get("inside") or {}).get("60")
+        lines.append(f"Weather-driven forecast of EU gas storage for {dlab(p60['date'])}: about {p60['median']:.0f}% (range {p60['lo']:.0f}–{p60['hi']:.0f}%). "
+                     f"In a walk-forward test on past winters the 60-day outcome fell in the range {n[0]} of {n[1]} times, average miss "
+                     f"{T['mae_pp']['60']} points (5-year average path: {T['norm5_mae_pp']['60']}).")
+    for fn, keep in ((lng_flows_facts, None), (lng_balance_facts, 2)):
+        try:
+            ls, d = fn()
+            lines += ls[:keep] if keep else ls
+            days.append(d)
+        except Exception as e:  # one missing source must not hide the others
+            print(f"  lng: {fn.__name__} skipped ({e.__class__.__name__}: {e})")
+    a = load("lng_allocation.json") or {}
+    X = a.get("exports") or {}
+    occ, names = X.get("occupancy") or {}, X.get("suppliers") or {}
+    def yoy(k):
+        v = [x for x in occ.get(k) or []]
+        return None if len(v) < 53 or v[-1] is None or not v[-53] else (v[-1] / v[-53] - 1) * 100
+    ys = [(names.get(k, k), yoy(k)) for k in ("us", "australia", "russia") if yoy(k) is not None]  # Qatar is a paid series
+    if ys:
+        lines.append(f"LNG carriers at export berths, 13 weeks to {dlab(X['weeks'][-1])}, against a year earlier: "
+                     + ", ".join(f"{n} {'+' if p >= 0 else MINUS}{abs(p):.0f}%" for n, p in ys) + " (Copernicus Sentinel-1 and -2 berth counts).")
+        days.append(X["weeks"][-1])
+    w = load("lng_world.json")
+    wk = ((w or {}).get("stocks") or {}).get("weekly") or []
+    if wk:
+        d, x = wk[-1]
+        s = f"LNG stocks of Japan's power utilities on {dlab(d)}: {x / 100:.2f} million tonnes"
+        ref = (w["stocks"].get("month_end") or {}).get(d[:7]) or {}
+        if ref.get("avg5"):
+            s += f"; 5-year average for the end of the month {ref['avg5'] / 100:.2f}"
+        lines.append(s + " (METI).")
+        days.append(d)
+    P = c.get("prices") or {}
+    v = lambda k: (P.get(k) or {}).get("v")
+    if v("ttf") is not None and v("jkm") is not None:
+        hh = f", Henry Hub ${v('hh'):.2f}" if v("hh") is not None else ""
+        lines.append(f"Front-month futures, {dlab(P['ttf']['date'])}: TTF ${v('ttf'):.2f} per MMBtu, JKM ${v('jkm'):.2f}{hh}; "
+                     f"JKM minus TTF {'+' if v('jkm') >= v('ttf') else MINUS}${abs(v('jkm') - v('ttf')):.2f} (Yahoo Finance).")
+        days.append(P["ttf"]["date"])
+    if not lines:
+        raise ValueError("no LNG data")
+    return lines, max(days)
+
 def lng_calc_facts():
     """Facts for /lng/calculator, from site/data/lng_calc.json (scripts/lng_calc.py). Each block is skipped when missing."""
     c = load("lng_calc.json")
@@ -351,12 +284,7 @@ def lng_calc_facts():
 
 PAGES = [  # url, html file, title in llms.txt, facts
     ("https://oilradar.io/gas-storage", "marketing/gas-storage.html", "Europe gas storage", gas_facts),
-    ("https://oilradar.io/lng", "marketing/lng.html", "LNG overview", lng_overview_facts),
-    ("https://oilradar.io/lng/flows", "marketing/lng-flows.html", "Where LNG goes", lng_flows_facts),
-    ("https://oilradar.io/lng/europe", "marketing/lng-europe.html", "LNG in Europe", lng_europe_facts),
-    ("https://oilradar.io/lng/asia", "marketing/lng-asia.html", "LNG in Asia", lng_asia_facts),
-    ("https://oilradar.io/lng/suppliers", "marketing/lng-suppliers.html", "LNG suppliers", lng_suppliers_facts),
-    ("https://oilradar.io/lng/balance", "marketing/lng-balance.html", "World LNG balance", lng_balance_facts),
+    ("https://oilradar.io/lng", "marketing/lng.html", "LNG Monitor", lng_facts),
     ("https://oilradar.io/lng/calculator", "marketing/lng-calculator.html", "LNG cargo calculator", lng_calc_facts),
 ]
 

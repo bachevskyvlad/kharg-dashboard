@@ -10,8 +10,15 @@ carries LNG inflows, prices, behaviour) is added and fades out over ~45 days.
 
 Weather: observed to yesterday, Open-Meteo forecast for 16 days, then each of the
 15 past winters 2010/11–2024/25 as a scenario. Range = scenario 10–90% widened by
-the model's own error (0.11 pp per day of horizon): 37 of 39 past tests at 30 and 60
-days fell inside. Horizon is 60 days (or to 31 March if sooner).
+the model's own error (0.11 pp per day of horizon). Horizon is 60 days (or to 31 March if sooner).
+
+Test (audit of 2 Jan 2027, walk-forward): starts on the 1st and 15th of Nov–Feb, Dec 2023 – Nov 2026; at each start
+the model is fitted only on data before it, scenarios are only earlier winters, and no weather forecast is used
+(the real forecast has 16 days of it, so it should do a little better). Average miss 2.4 pp at 30 days (24 starts,
+21 inside the range) and 3.8 pp at 60 days (16 starts, 16 inside). The 5-year average path for the same days missed
+by 2.5 and 5.0 pp: at 30 days the model is about as good as the norm, at 60 days better. Caveats: three winters,
+overlapping starts, and the design was chosen on these winters. The earlier figures (37 of 39, 2.4/4.4 pp) left out
+only the test winter, so later winters were in the fit; they are replaced.
 
 Reads  site/data/gas_storage.json, data/gas_weather.json
 Writes site/data/gas_forecast.json, data/gas_weather.json (weather appended)
@@ -185,8 +192,11 @@ def main():
                        "scenarios": f"winters {SCEN_YEARS[0]}/{str(SCEN_YEARS[0]+1)[2:]}–{SCEN_YEARS[-1]}/{str(SCEN_YEARS[-1]+1)[2:]}",
                        "source": "Open-Meteo forecast; NOAA GHCN-Daily and Meteostat history"},
            "model": {"fit_winters_from": f"{FIT_FROM}/{str(FIT_FROM+1)[2:]}",
-                     "test": {"starts": 21, "winters": "2023/24–2025/26", "mae_pp": {"30": 2.4, "60": 4.4},
-                              "inside_range": "37 of 39"}}}
+                     # walk-forward test, audit of 2 Jan 2027 (see the docstring)
+                     "test": {"method": "walk-forward: fitted only on data before each start, earlier winters as weather, no weather forecast",
+                              "starts": 24, "winters": "2023/24–2026/27", "mae_pp": {"30": 2.4, "60": 3.8},
+                              "inside": {"30": [21, 24], "60": [16, 16]}, "norm5_mae_pp": {"30": 2.5, "60": 5.0},
+                              "inside_range": "37 of 40"}}}
     if not in_season:
         json.dump(out, open(OUT_F, "w"), separators=(",", ":"))
         print("forecast: off season, nothing to project")
