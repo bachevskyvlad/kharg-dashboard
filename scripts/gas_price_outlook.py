@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+NOT RUN, NOT PUBLISHED since 2 Jan 2027. A walk-forward audit found this storage -> TTF/JKM outlook does not beat
+simple baselines (always up, momentum, seasonal) reliably: no edge in 2023-26, TTF result depends on roll handling.
+Kept only to re-test it; do not put it back on a page without a new audit.
+
 TTF and JKM outlook for the next 1-3 months from EU gas storage vs its 5-year norm.
 
 Research basis: research/lng_price/REPORT.md (rounds 3-6). Of ~520 pre-registered price hypotheses, the one that held

@@ -380,7 +380,7 @@ jobs:
 
       # ── step 6d: lng_calc — inputs of the LNG cargo calculator (/lng/calculator) ──
       # Yahoo Finance front-month futures (TTF, JKM, Henry Hub, Brent, EUR/USD) plus files already in site/data
-      # (gas_storage, lng_world coal and Japan price, lng_allocation, lng_queue, gas_price_outlook). Writes site/data/lng_calc.json.
+      # (gas_storage, lng_world coal and Japan price, lng_allocation, lng_queue). Writes site/data/lng_calc.json.
       # Also rides with the anchorage,berths,sts runs so prices refresh up to three times a day. No keys, no Supabase, no Telegram.
       # A ticker Yahoo does not return keeps its previous value with its own date.
       # ─────────────────────────────────────────────────────────────────────────

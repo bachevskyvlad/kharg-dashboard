@@ -46,7 +46,6 @@ The gas and LNG pages are free. Their figures are also published as JSON, rebuil
 - `https://oilradar.io/data/lng_queue.json`: weekly LNG-carrier-size ships at anchor off EU LNG import terminals, by region, from Sentinel-1, since 2019
 - `https://oilradar.io/data/lng.json`: daily send-out of 32 EU LNG terminals (ENTSOG, GWh/d), monthly EU LNG imports by supplier (Eurostat, bcm), US LNG exports by region (EIA, bcm), terminal outages (GIE ALSI)
 - `https://oilradar.io/data/lng_world.json`: US LNG exports by destination country (EIA), Japan LNG imports by origin (Trade Statistics of Japan), India LNG imports (PPAC), Japan LNG stocks (METI), TTF, Japan LNG and Henry Hub prices (World Bank)
-- `https://oilradar.io/data/gas_price_outlook.json`: EU gas storage against its 5-year norm and how often TTF and JKM front-month futures were higher 1, 2 and 3 months later on days with a similar gap, with the walk-forward hit rate
 - `https://oilradar.io/data/lng_exports.json`: 39 LNG export plants (Qatar not included): LNG carriers per satellite pass over 3 weeks against usual, status (no sign of a stop, being checked, stopped or idle after an analyst's check of the images), monthly series and confirmed stops and restarts since 2019
 - `https://oilradar.io/data/lng_balance.json`: monthly LNG exports of 10 countries and imports of 12 (EIA, Eurostat, Japan customs, PPAC, JODI-Gas), bcm
 - `https://oilradar.io/data/lng_calc.json`: latest TTF, JKM, Henry Hub and Brent front-month futures, their daily closes for 2 years, the JKM–TTF spread, EU gas storage against its norm with the daily series since 1 April, and the inputs of the LNG cargo calculator
@@ -66,7 +65,7 @@ Written from the data above every day; each figure names its month and source.
 
 ### LNG Monitor (https://oilradar.io/lng)
 
-- EU gas storage on 30 Dec 2026: 54.4% full, 17.2 points below its 5-year norm of 71.6% (GIE AGSI+).
+- EU gas storage on 31 Dec 2026: 54.4% full, 17.1 points below its 5-year norm of 71.5%; a year earlier 11.9 points below (GIE AGSI+).
 - Weather-driven forecast of EU gas storage for 1 Mar 2027: about 28% (range 18–37%). In a walk-forward test on past winters the 60-day outcome fell in the range 16 of 16 times, average miss 3.8 points (5-year average path: 5.0).
 - LNG unloaded from ships in the EU, 30 days to 31 Dec 2026: 136 TWh, +10% from the same days a year earlier (change in terminal tank stocks plus send-out, GIE ALSI).
 - Ships of LNG-carrier size at anchor off 21 EU LNG anchorages, 14 days to 2 Jan 2027: 27 per satellite pass, against 19 usual for the season (2019–2026 average) (Copernicus Sentinel-1).
@@ -83,7 +82,7 @@ Written from the data above every day; each figure names its month and source.
 - Front-month futures, 31 Dec 2026: TTF $20.70 per MMBtu (EUR 66.65 per MWh), JKM $20.58, Henry Hub $2.69; JKM minus TTF −$0.12 (Yahoo Finance).
 - Thermal coal, Richards Bay, Nov 2026: $101 per tonne. LNG is cheaper than imported coal for Indian power below about $5.8–7.0 per MMBtu (World Bank Pink Sheet).
 - Average LNG import price in Japan, mostly oil-linked contracts, Nov 2026: $16.66 per MMBtu (World Bank Pink Sheet).
-- EU gas storage, 30 Dec 2026: 54.4% full against a 5-year norm of 71.6% (GIE AGSI+).
+- EU gas storage, 31 Dec 2026: 54.4% full against a 5-year norm of 71.5% (GIE AGSI+).
 <!-- facts:end -->
 
 ## Articles

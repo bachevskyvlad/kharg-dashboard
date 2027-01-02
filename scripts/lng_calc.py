@@ -21,7 +21,6 @@ assumptions. This script only collects the measured inputs; it invents nothing:
            today's date to 1 April and the average injection from 1 April (or today, in summer) to 1 November.
   flows    satellite Europe-vs-Asia share of LNG arrivals (site/data/lng_allocation.json) and LNG-carrier-size ships
            waiting off EU terminals (site/data/lng_queue.json), both by OilRadar.
-  signal   the tested storage -> TTF relation from site/data/gas_price_outlook.json (scripts/gas_price_outlook.py).
 
 Writes site/data/lng_calc.json. No keys needed.
 """
@@ -164,7 +163,7 @@ def storage():
     }
 
 
-# ------------------------------------------------------------------ satellites and the tested signal
+# ------------------------------------------------------------------ satellites
 def flows():
     a = (load("lng_allocation.json") or {})
     q = (load("lng_queue.json") or {})
@@ -175,24 +174,13 @@ def flows():
             "queue_date": lq.get("date"), "queue_eu": lq.get("eu"), "queue_norm": lq.get("eu_norm")}
 
 
-def signal():
-    o = load("gas_price_outlook.json") or {}
-    h = (((o.get("markets") or {}).get("ttf") or {}).get("horizons") or {}).get("21") or {}
-    if not h:
-        return None
-    return {"storage_date": o.get("storage_date"), "gap_pp": o.get("gap_pp"), "near_pp": o.get("near_pp"),
-            "up_share": h.get("similar_up_share"), "median_pct": h.get("similar_median_pct"),
-            "years": h.get("similar_years"), "n_days": h.get("similar_n_days"),
-            "walkforward_hit": h.get("walkforward_hit"), "oos_from": o.get("oos_from")}
-
-
 def main():
     prev = load("lng_calc.json")
     p, spread, history = prices(prev)
     coal, japan = world_bank()
     out = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
            "prices": p, "spread": spread, "history": history, "coal": coal, "japan_lng": japan,
-           "storage": storage(), "flows": flows(), "signal": signal(),
+           "storage": storage(), "flows": flows(),
            "sources": "Yahoo Finance front-month futures (TTF=F, JKM=F, NG=F, BZ=F, EURUSD=X); World Bank Pink Sheet; "
                       "GIE AGSI+; OilRadar satellite counts (Copernicus Sentinel-1 via Microsoft Planetary Computer)"}
     OUT.write_text(json.dumps(out, separators=(",", ":")))
